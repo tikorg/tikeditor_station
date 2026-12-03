@@ -46,7 +46,7 @@
  * rendered inside an order: a file is only made on "Baixar".
  */
 
-import type { Step, StepState } from '../contracts/worker.ts'
+import type { Step, StepState } from '../contracts/publico.ts'
 
 /*
 |--------------------------------------------------------------------------
@@ -247,6 +247,13 @@ export const GATEWAY_ERRORS = {
   cardFirst: 'E_PERGUNTE_ANTES',
   /** 404: `galeria pegar` of an id that is not in this job's Galeria. */
   notInGallery: 'E_FORA_DA_GALERIA',
+  /**
+   * (2026-12-03, CONTRATO_PEDIDOS 137, slice 4) `galeria subir` refused:
+   * 403 on our station (only the account's agent keeps files in the
+   * Galeria), or the API's refusal in its words (a kind the Galeria does
+   * not take, too big, the order no longer open). Nothing is kept.
+   */
+  galleryRefused: 'E_GALERIA_RECUSOU',
   /**
    * (2026-12-02, CONTRATO_PEDIDOS 137) 403: a paid tool, or an LLM call of
    * the station, on the account's agent (fase 1: no key of ours on the
@@ -726,12 +733,21 @@ export type ProjetoResult = {
 |   The gateway keeps what each job fetched (id, path, sha256): the runner
 |   reports `FimRequest.usou` from it. The same id again answers the same
 |   file. An id the job does not have: 404 E_FORA_DA_GALERIA.
+| - (2026-12-03, CONTRATO_PEDIDOS 137, slice 4) `galeria subir <arquivo>
+|   --titulo "…" --descricao "…"`, the account's agent only: an image, a
+|   video or an audio of the job's folder kept in the account's Galeria
+|   with those texts (`ToolDeps.subirNaGaleria`: the API's upload path, no
+|   credit). The same bytes the account already keeps answer that item
+|   (`existia`). On our station: 403 E_GALERIA_RECUSOU, nothing runs. The
+|   API's refusal (kind, size, the order closed): E_GALERIA_RECUSOU with
+|   its words.
 |
 */
 
 export type GaleriaRequest =
   | { acao: 'buscar'; palavras: string }
   | { acao: 'pegar'; id: string }
+  | { acao: 'subir'; arquivo: WorkPath; titulo: string; descricao: string }
 
 export type GaleriaResult =
   | {
@@ -745,10 +761,21 @@ export type GaleriaResult =
       acao: 'pegar'
       id: string
       arquivo: WorkPath
-      tipo: 'imagem' | 'video'
+      /** `audio` only in the account's agent's Galeria (slice 4). */
+      tipo: 'imagem' | 'video' | 'audio'
       bytes: number
       /** This job had already fetched it: the same file, not downloaded again. */
       jaEstava: boolean
+    }
+  | {
+      acao: 'subir'
+      /** The Galeria's id (`arq_…`). */
+      id: string
+      tipo: 'imagem' | 'video' | 'audio'
+      titulo: string | null
+      descricao: string | null
+      /** The account already kept these bytes: that item, nothing new (its own texts). */
+      existia: boolean
     }
 
 /*

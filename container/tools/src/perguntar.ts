@@ -71,7 +71,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
-import type { WorkerQuestion } from '../../../src/contracts/worker.ts'
+import type { WorkerQuestion } from '../../../src/contracts/publico.ts'
 
 import { papelKey, ROLE_MAX_CHARACTERS } from './contrato.ts'
 import { type Env, run, ToolError, UsageError, workDir } from './lib.ts'

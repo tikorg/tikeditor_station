@@ -29,7 +29,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
-import type { WorkerLook } from '../../../src/contracts/worker.ts'
+import type { WorkerLook } from '../../../src/contracts/publico.ts'
 import { type Env, run, ToolError, UsageError, workDir } from './lib.ts'
 import { MOSTROU_ARQUIVO, VISUAIS_ARQUIVO } from './perguntar.ts'
 
