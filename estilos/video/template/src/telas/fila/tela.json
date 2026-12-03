@@ -1,0 +1,155 @@
+{
+  "id": "fila",
+  "nome": "Fila de fotos com foco",
+  "resumo": "De 3 a 5 cartões de foto lado a lado, sem cartão em volta: o do meio inteiro, os vizinhos menores e apagados. A fila é trazida de fora do quadro, cada cartão preenche o painel dele (título e até dois números), o cursor arrasta e a fila anda um cartão, e o do meio cresce enquanto os outros somem.",
+  "quando": "A fala passa por várias coisas do mesmo tipo e para em UMA: os serviços, os produtos da vitrine, as rotas, os horários do dia. As fotos são do cliente (sem foto, cada cartão sai num tom da cor da marca). Os números e as unidades vêm da fala, do documento ou da tela do cliente. Para uma coisa só, a `vitrine`; para uma lista que se lê, a `lista`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
+  "campos": {
+    "casca": "a pele do painel de cada cartão: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "saida": "como sai: \"recolher\", \"cair\", \"levado\" (padrão \"levado\")",
+    "itens": "[{ titulo, selo, foto, valor, unidade, valor2, unidade2 }]: de 3 a 5; `foto` = o id de uma mídia do projeto (opcional); os dois números com a unidade embaixo (opcionais)",
+    "foco": "o cartão que começa no meio, contando de 1 (padrão 2)",
+    "passaEm": "o segundo em que o cursor arrasta: a fila anda um cartão (opcional). O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "abreEm": "o segundo em que o cartão do meio cresce e os outros somem (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 1520,
+    "altura": 620
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.4
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Cartões",
+      "itens": {
+        "titulo": {
+          "tipo": "texto",
+          "rotulo": "Título"
+        },
+        "selo": {
+          "tipo": "texto",
+          "rotulo": "Selo"
+        },
+        "foto": {
+          "tipo": "midia",
+          "rotulo": "Foto"
+        },
+        "valor": {
+          "tipo": "texto",
+          "rotulo": "Número"
+        },
+        "unidade": {
+          "tipo": "texto",
+          "rotulo": "Unidade"
+        },
+        "valor2": {
+          "tipo": "texto",
+          "rotulo": "Outro número"
+        },
+        "unidade2": {
+          "tipo": "texto",
+          "rotulo": "Outra unidade"
+        }
+      }
+    },
+    "foco": {
+      "tipo": "numero",
+      "rotulo": "Em foco"
+    },
+    "passaEm": {
+      "tipo": "tempo"
+    },
+    "abreEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "escuro",
+    "itens": [
+      {
+        "selo": "Fácil",
+        "titulo": "Morro do Anhangava",
+        "valor": "4,1",
+        "unidade": "km",
+        "valor2": "2h",
+        "unidade2": "tempo"
+      },
+      {
+        "selo": "Médio",
+        "titulo": "Pico do Marumbi",
+        "valor": "8,4",
+        "unidade": "km",
+        "valor2": "5h",
+        "unidade2": "tempo"
+      },
+      {
+        "selo": "Difícil",
+        "titulo": "Itaguaré",
+        "valor": "12",
+        "unidade": "km",
+        "valor2": "9h",
+        "unidade2": "tempo"
+      }
+    ],
+    "foco": 2,
+    "passaEm": 3.4,
+    "abreEm": 4.8
+  },
+  "sons": [
+    {
+      "som": "swish-out",
+      "em": "entrada",
+      "ganho": 0.3,
+      "sobre": "a fila é trazida"
+    },
+    {
+      "som": "swish-out",
+      "em": "campo:passaEm",
+      "ganho": 0.3,
+      "sobre": "a fila anda"
+    },
+    {
+      "som": "pop",
+      "em": "campo:abreEm",
+      "ganho": 0.3,
+      "sobre": "o cartão do meio abre"
+    }
+  ],
+  "tempos": [
+    "passaEm",
+    "abreEm"
+  ],
+  "pedacos": {
+    "itens[]": {
+      "nome": "Cartão",
+      "tipo": "texto",
+      "campo": "itens[].titulo",
+      "apagar": "item"
+    }
+  }
+}

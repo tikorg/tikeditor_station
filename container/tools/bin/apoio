@@ -1,0 +1,9 @@
+#!/bin/sh
+# apoio: builds a support clip for a piece from a screen of the library (WP3d)
+# Registered ahead (ARQUITETURA_UNICA 6.2): until its package lands the script is not here.
+script="$(dirname "$0")/../apoio.mjs"
+if [ ! -f "$script" ]; then
+  echo "apoio: este comando ainda não existe nesta estação" >&2
+  exit 2
+fi
+exec node --disable-warning=ExperimentalWarning "$script" "$@"

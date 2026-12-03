@@ -1,0 +1,219 @@
+{
+  "id": "oferta",
+  "nome": "Oferta com preço",
+  "resumo": "Um cartão com a marca da conta num disco, um botão de guardar no canto, o que se oferece, uma linha grande (a data, o plano), etiquetas, o preço e um botão. O cursor guarda (o botão do canto enche na cor da marca), aperta o botão principal e o cartão encolhe numa pílula com o anel que se fecha, o check e a frase.",
+  "quando": "A fala faz a oferta: o serviço com dia e hora, o plano com o preço, o produto com a condição. Preço, data e condição só os que o cliente deu, escritos como ele escreve: nunca invente valor. Para escolher entre opções, a `escolha`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão \"virar\")",
+    "saida": "como sai: \"recolher\", \"cair\", \"levado\" (padrão \"cair\")",
+    "oque": "o que se oferece (\"Consulta nutricional\")",
+    "apoio": "de quem ou para quem, ao lado (\"com a Dra. Ana\") (opcional)",
+    "titulo": "a linha grande: a data, o plano, o tamanho (\"Quinta, 14:00\")",
+    "etiquetas": "até 3 etiquetas curtas ([\"Presencial\", \"1 hora\"]) (opcional)",
+    "preco": "o preço como o cliente escreve (\"R$ 350\") (opcional)",
+    "nota": "a linha pequena embaixo do preço (\"Pix ou cartão\") (opcional)",
+    "salvar": "o botão de guardar no canto (\"Salvar\") (opcional)",
+    "salvo": "o que ele diz depois de marcado (\"Salvo\") (opcional)",
+    "salvoEm": "o segundo em que o cursor marca o botão do canto. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "botao": "o botão principal (\"Reservar horário\") (opcional)",
+    "apertoEm": "o segundo em que o cursor aperta o botão principal. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "feito": "a frase em que o cartão se resolve (\"Horário reservado\") (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 740,
+    "altura": 620
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.6
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "oque": {
+      "tipo": "texto",
+      "rotulo": "Oferta"
+    },
+    "apoio": {
+      "tipo": "texto",
+      "rotulo": "Apoio"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "etiquetas": {
+      "tipo": "lista",
+      "rotulo": "Etiquetas",
+      "itens": {
+        "tipo": "texto",
+        "rotulo": "Etiqueta"
+      }
+    },
+    "preco": {
+      "tipo": "texto",
+      "rotulo": "Preço"
+    },
+    "nota": {
+      "tipo": "texto",
+      "rotulo": "Nota"
+    },
+    "salvar": {
+      "tipo": "texto",
+      "rotulo": "Guardar"
+    },
+    "salvo": {
+      "tipo": "texto",
+      "rotulo": "Guardado"
+    },
+    "salvoEm": {
+      "tipo": "tempo"
+    },
+    "botao": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "cor",
+    "oque": "Cesta de café da manhã",
+    "apoio": "para 4 pessoas",
+    "titulo": "Sábado, 8:00",
+    "etiquetas": [
+      "Retirada",
+      "Sem lactose"
+    ],
+    "preco": "R$ 96",
+    "nota": "Pague na retirada",
+    "salvar": "Salvar",
+    "salvo": "Salvo",
+    "salvoEm": 3.0,
+    "botao": "Encomendar",
+    "apertoEm": 4.2,
+    "feito": "Cesta reservada"
+  },
+  "sons": [
+    {
+      "som": "open",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.28,
+      "sobre": "o cartão vira"
+    },
+    {
+      "som": "switch",
+      "em": "campo:salvoEm",
+      "ganho": 0.32,
+      "sobre": "a oferta é guardada"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "o botão é apertado",
+      "pedaco": "botao"
+    },
+    {
+      "som": "success",
+      "em": "campo:apertoEm",
+      "atraso": 0.6,
+      "ganho": 0.3,
+      "se": "feito",
+      "sobre": "o resultado"
+    }
+  ],
+  "tempos": [
+    "salvoEm",
+    "apertoEm"
+  ],
+  "pedacos": {
+    "oque": {
+      "nome": "Oferta",
+      "tipo": "texto",
+      "campo": "oque",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "preco": {
+      "nome": "Preço",
+      "tipo": "texto",
+      "campo": "preco",
+      "apagar": {
+        "preco": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "botao": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "botao",
+      "apagar": {
+        "botao": null,
+        "apertoEm": null,
+        "feito": null
+      },
+      "cores": [
+        "cor",
+        "fundo"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

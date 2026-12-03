@@ -1,0 +1,3 @@
+#!/bin/sh
+# mostrar <<'FIM' … FIM: 2 or 3 looks of the same story (short pieces made in this turn) for the customer to pick; the turn ends with them (on this machine, no cost)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/mostrar.ts" "$@"

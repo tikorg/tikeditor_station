@@ -1,0 +1,144 @@
+{
+  "v": 1,
+  "rev": 3,
+  "midias": {
+    "base": {
+      "id": "base",
+      "tipo": "imagem",
+      "nome": "base.png",
+      "largura": 1024,
+      "altura": 1024,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-base.png"
+    },
+    "asa-fora": {
+      "id": "asa-fora",
+      "tipo": "imagem",
+      "nome": "asa-fora.png",
+      "largura": 1024,
+      "altura": 1024,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-asa-fora.png"
+    },
+    "asa-dentro": {
+      "id": "asa-dentro",
+      "tipo": "imagem",
+      "nome": "asa-dentro.png",
+      "largura": 1024,
+      "altura": 1024,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-asa-dentro.png"
+    },
+    "olhos-fechados": {
+      "id": "olhos-fechados",
+      "tipo": "imagem",
+      "nome": "olhos-fechados.png",
+      "largura": 1024,
+      "altura": 1024,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-olhos-fechados.png"
+    }
+  },
+  "pecas": [
+    {
+      "id": "acenando",
+      "tipo": "video",
+      "nome": "Acenando",
+      "formato": "quadrado",
+      "fundo": "transparente",
+      "saida": "gif",
+      "trechos": [
+        {
+          "id": "t1",
+          "de": 0,
+          "ate": 3.2,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 3.2,
+          "tela": "personagem",
+          "campos": {
+            "pe": 470,
+            "altura": 380,
+            "poses": {
+              "base": {
+                "midia": "base"
+              },
+              "asa-fora": {
+                "midia": "asa-fora"
+              },
+              "asa-dentro": {
+                "midia": "asa-dentro"
+              },
+              "olhos-fechados": {
+                "midia": "olhos-fechados"
+              }
+            },
+            "trocas": [
+              {
+                "em": 0,
+                "pose": "base"
+              },
+              {
+                "em": 0.4,
+                "pose": "olhos-fechados"
+              },
+              {
+                "em": 0.533,
+                "pose": "base"
+              },
+              {
+                "em": 1,
+                "pose": "asa-fora"
+              },
+              {
+                "em": 1.267,
+                "pose": "asa-dentro"
+              },
+              {
+                "em": 1.533,
+                "pose": "asa-fora"
+              },
+              {
+                "em": 1.8,
+                "pose": "asa-dentro"
+              },
+              {
+                "em": 2.067,
+                "pose": "base"
+              }
+            ],
+            "movimentos": [
+              {
+                "tipo": "respirar",
+                "em": 0,
+                "ate": 0.9
+              },
+              {
+                "tipo": "assentar",
+                "em": 2.067,
+                "ate": 2.6
+              },
+              {
+                "tipo": "respirar",
+                "em": 2.6,
+                "ate": 3.2
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "corte",
+          "sai": "corte"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": []
+    }
+  ]
+}

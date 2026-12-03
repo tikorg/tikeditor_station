@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "rev": 4,
+  "midias": {
+    "rosto": {
+      "id": "rosto",
+      "tipo": "imagem",
+      "nome": "Rosto",
+      "largura": 640,
+      "altura": 929,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-rosto.png"
+    }
+  },
+  "pecas": [
+    {
+      "id": "capa-1",
+      "tipo": "slides",
+      "nome": "Capa 1",
+      "formato": "youtube",
+      "unica": true,
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "linear-gradient(120deg, #111827, #1e3a8a)",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 54,
+              "y": 8,
+              "largura": 40,
+              "tipo": "imagem",
+              "midia": "rosto"
+            },
+            {
+              "id": "el2",
+              "x": 5,
+              "y": 18,
+              "largura": 48,
+              "tipo": "texto",
+              "texto": "PARE DE ERRAR",
+              "tamanho": 170,
+              "peso": 400,
+              "cor": "#ffe500",
+              "fonte": "Anton",
+              "contorno": {
+                "cor": "#000000",
+                "largura": 10
+              }
+            },
+            {
+              "id": "el3",
+              "x": 5,
+              "y": 83.7,
+              "largura": 48,
+              "tipo": "texto",
+              "texto": "no protetor solar",
+              "tamanho": 64,
+              "peso": 800,
+              "cor": "#ffffff"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

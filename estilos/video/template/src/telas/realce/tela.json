@@ -1,0 +1,35 @@
+{
+  "id": "realce",
+  "nome": "Realce sobre uma tela gravada",
+  "resumo": "Uma marca presa num ponto da gravação de uma tela ou de um print: um anel na cor da marca em volta do que a fala aponta, uma caixa lisa que cobre um pedaço (um dado que não pode aparecer, o texto antigo de um campo), ou o botão que afunda no instante do clique.",
+  "quando": "Num vídeo que mostra uma tela (um tutorial, a demonstração de um sistema), sobre o trecho da gravação ou do print: ponha o cartão com `--segue imagem --x --y` (o centro, em % da imagem) e ele acompanha o zoom. \"anel\": a fala diz \"clique aqui\", \"este campo\"; \"caixa\": cobrir um pedaço (com a `digitado` por cima, para escrever outro texto num campo); \"aperto\": junto com o clique do `cursor` num botão, no mesmo segundo. Aparece no lugar, sem deslizar.",
+  "sobreAImagem": true,
+  "campos": {
+    "forma": "\"anel\" (padrão), \"caixa\" ou \"aperto\"",
+    "largura": "a largura, em % da largura da imagem (com --segue imagem) ou do quadro",
+    "altura": "a altura, em % da altura da imagem (ou do quadro)",
+    "cor": "\"#rrggbb\" (opcional; padrão: a cor da marca no anel, branco na caixa, escuro no aperto). Na caixa, a cor do fundo da tela gravada naquele ponto",
+    "canto": "o arredondado do canto, em % da altura do realce (opcional, padrão 18; 50 = pílula)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2
+  },
+  "tipos": {
+    "forma": { "tipo": "opcao", "opcoes": ["anel", "caixa", "aperto"], "rotulo": "Forma" },
+    "largura": { "tipo": "numero", "rotulo": "Largura" },
+    "altura": { "tipo": "numero", "rotulo": "Altura" },
+    "cor": { "tipo": "cor", "rotulo": "Cor" },
+    "canto": { "tipo": "numero", "rotulo": "Canto" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 5,
+    "forma": "anel",
+    "largura": 24,
+    "altura": 12
+  },
+  "sons": [],
+  "tempos": [],
+  "pedacos": {}
+}

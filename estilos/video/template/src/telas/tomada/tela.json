@@ -1,0 +1,213 @@
+{
+  "id": "tomada",
+  "nome": "Tomada de produto",
+  "resumo": "Um movimento inteiro de um filme de lançamento, com a interface do produto redesenhada (nunca um print): uma peça da tela enche o quadro, o cursor aperta, a peça muda de estado, e a câmera recua até a janela inteira, inclinada sobre a luz da marca, enquanto o título entra e o resto da tela se monta.",
+  "quando": "Num vídeo de lançamento de um sistema, app ou site, para mostrar UMA função: a ação (o aperto), a reação (a peça muda) e onde ela mora (a tela inteira). Uma tomada por função, de 3 a 4 s. Os textos são os da tela de verdade (lidos do print ou do pedido).",
+  "cheia": true,
+  "tomDoChao": {
+    "campo": "chao",
+    "padrao": "escuro"
+  },
+  "campos": {
+    "tipo": "\"recuo\" (a peça de perto, o aperto, a câmera recua até a janela)",
+    "tema": "a interface: \"claro\" (padrão) ou \"escuro\"",
+    "chao": "o chão por baixo da janela: \"escuro\" (padrão: a cor da marca bem escura, o papel claro salta dele) ou \"claro\" quando o pedido pede",
+    "titulo": "o título da tomada, 2 a 5 palavras com verbo: entra enquanto a câmera recua (opcional)",
+    "realce": "a palavra (ou as palavras) do título na cor da marca (opcional)",
+    "janela": "{ nome, menu, pagina, linhas }: o nome do produto, os itens do menu do lado (até 8), o título da página e as linhas dela [{ titulo, sub, cor }] (até 6; cor \"marca\", \"apoio\" ou \"neutra\"). Sem um texto, fica um traço cinza no lugar",
+    "peca": "{ rotulo, estado, valor, botao, estadoDepois, botaoDepois, ondas }: o controle que enche o quadro. `valor` \"mm:ss\" é um relógio que corre até o aperto; `ondas` false tira as ondas",
+    "apertoEm": "o segundo em que o cursor aperta o botão (fala:\"...\"); sem ele, 1,1 s depois de a tomada começar",
+    "recuoEm": "o segundo em que a câmera começa a recuar; sem ele, 0,45 s depois do aperto"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2.9
+  },
+  "tipos": {
+    "tipo": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recuo"
+      ],
+      "rotulo": "Tipo"
+    },
+    "tema": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "escuro"
+      ],
+      "rotulo": "Tema"
+    },
+    "chao": {
+      "tipo": "opcao",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ],
+      "rotulo": "Chão"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "realce": {
+      "tipo": "texto",
+      "rotulo": "Realce"
+    },
+    "janela": {
+      "tipo": "grupo",
+      "rotulo": "Janela",
+      "campos": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "menu": {
+          "tipo": "lista",
+          "rotulo": "Menu",
+          "itens": {
+            "tipo": "texto",
+            "rotulo": "Item"
+          }
+        },
+        "pagina": {
+          "tipo": "texto",
+          "rotulo": "Página"
+        },
+        "linhas": {
+          "tipo": "lista",
+          "rotulo": "Linhas",
+          "itens": {
+            "titulo": {
+              "tipo": "texto",
+              "rotulo": "Título"
+            },
+            "sub": {
+              "tipo": "texto",
+              "rotulo": "Sub"
+            },
+            "cor": {
+              "tipo": "opcao",
+              "opcoes": [
+                "marca",
+                "apoio",
+                "neutra"
+              ],
+              "rotulo": "Cor"
+            }
+          }
+        }
+      }
+    },
+    "peca": {
+      "tipo": "grupo",
+      "rotulo": "Peça",
+      "campos": {
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        },
+        "estado": {
+          "tipo": "texto",
+          "rotulo": "Estado"
+        },
+        "valor": {
+          "tipo": "texto",
+          "rotulo": "Valor"
+        },
+        "botao": {
+          "tipo": "texto",
+          "rotulo": "Botão"
+        },
+        "estadoDepois": {
+          "tipo": "texto",
+          "rotulo": "Estado depois"
+        },
+        "botaoDepois": {
+          "tipo": "texto",
+          "rotulo": "Botão depois"
+        },
+        "ondas": {
+          "tipo": "simnao",
+          "rotulo": "Ondas"
+        }
+      }
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "recuoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.2,
+    "tipo": "recuo",
+    "titulo": "Grave a consulta",
+    "realce": "consulta",
+    "janela": {
+      "nome": "Clínica Ipê",
+      "menu": [
+        "Assistente",
+        "Agendamentos",
+        "Clientes",
+        "Conversas",
+        "Serviços"
+      ],
+      "pagina": "Terça, 27 de outubro",
+      "linhas": [
+        {
+          "titulo": "Consulta · Marina Alves",
+          "sub": "14:00 – 15:00"
+        },
+        {
+          "titulo": "Retorno · Pedro Henrique",
+          "sub": "15:30 – 16:00"
+        },
+        {
+          "titulo": "Consulta · Beatriz Lima",
+          "sub": "16:30 – 17:30"
+        },
+        {
+          "titulo": "Retorno · Lucas Ferreira",
+          "sub": "18:00 – 18:30"
+        }
+      ]
+    },
+    "peca": {
+      "rotulo": "Gravação",
+      "estado": "Gravando",
+      "valor": "36:13",
+      "botao": "Parar",
+      "estadoDepois": "Resumo pronto",
+      "botaoDepois": "Abrir"
+    },
+    "apertoEm": 1.3
+  },
+  "sons": [
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "padrao": 1.1,
+      "ganho": 0.5,
+      "sobre": "o aperto"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "campo:recuoEm",
+      "padrao": 1.55,
+      "ganho": 0.5,
+      "sobre": "a câmera recua"
+    }
+  ],
+  "tempos": [
+    "apertoEm",
+    "recuoEm"
+  ],
+  "textos": [
+    "titulo"
+  ],
+  "pedacos": {}
+}

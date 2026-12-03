@@ -1,0 +1,228 @@
+{
+  "id": "andamento",
+  "nome": "Andamento com barra e botão",
+  "resumo": "Um cartão de algo que está em andamento: uma pílula, o título, uma linha de apoio, dois dados com ícone, a barra que enche com a porcentagem contando e, no rodapé, a etapa e um botão. O cursor aperta o botão e a cor da marca toma o cartão com um check e a frase do resultado.",
+  "quando": "A fala mostra uma coisa do cliente no meio do caminho e o passo que a conclui: um pedido sendo preparado, um cadastro quase completo, um plano na semana 4 de 8, um documento que a IA preencheu em parte. Os textos e a porcentagem vêm da fala, do documento ou da tela do cliente: nunca invente o número. Uma quantidade solta é a `numero`; aqui há um todo e um passo seguinte. Com o `cursor` no segundo do `apertoEm`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como sai: \"recolher\" (padrão), \"cair\", \"levado\"",
+    "selo": "a pílula de cima (\"Pedido 218\") (opcional)",
+    "titulo": "o que está em andamento",
+    "texto": "uma linha de apoio (opcional)",
+    "dados": "até 2 dados curtos (\"3 itens\", \"Entrega 10:00\") (opcional)",
+    "rotulo": "o nome da barra (\"Progresso\")",
+    "valor": "quanto a barra enche, de 0 a 100",
+    "valorEm": "o segundo em que a barra enche e o número conta (fala:\"...\")",
+    "rodape": "o nome do dado do rodapé (\"Etapa\") (opcional)",
+    "rodapeValor": "o valor dele (\"No forno\") (opcional)",
+    "botao": "o botão (\"Avisar cliente\") (opcional)",
+    "apertoEm": "o segundo em que o cursor aperta o botão. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "feito": "a frase do resultado, que toma o cartão na cor da marca depois do aperto (\"Cliente avisado\") (opcional)",
+    "logo": "true: o logo da conta no canto de cima (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 840,
+    "altura": 560
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "selo": {
+      "tipo": "texto",
+      "rotulo": "Selo"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Texto"
+    },
+    "dados": {
+      "tipo": "lista",
+      "rotulo": "Dados",
+      "itens": {
+        "tipo": "texto",
+        "rotulo": "Dado"
+      }
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Barra"
+    },
+    "valor": {
+      "tipo": "numero",
+      "rotulo": "Porcentagem"
+    },
+    "valorEm": {
+      "tipo": "tempo"
+    },
+    "rodape": {
+      "tipo": "texto",
+      "rotulo": "Rodapé"
+    },
+    "rodapeValor": {
+      "tipo": "texto",
+      "rotulo": "Valor final"
+    },
+    "botao": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    },
+    "logo": {
+      "tipo": "simnao",
+      "rotulo": "Logo"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "cor",
+    "entrada": "desdobrar",
+    "selo": "Pedido 218",
+    "titulo": "Bolo de cenoura inteiro",
+    "texto": "Entrega na Rua das Flores, 120.",
+    "dados": [
+      "3 itens",
+      "Entrega 10:00"
+    ],
+    "rotulo": "Progresso",
+    "valor": 60,
+    "valorEm": 1.4,
+    "rodape": "Etapa",
+    "rodapeValor": "No forno",
+    "botao": "Avisar cliente",
+    "apertoEm": 4.2,
+    "feito": "Cliente avisado"
+  },
+  "sons": [
+    {
+      "som": "open",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.3,
+      "sobre": "o cartão abre"
+    },
+    {
+      "som": "rise",
+      "em": "campo:valorEm",
+      "ganho": 0.1,
+      "sobre": "a barra enche"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "o botão é apertado",
+      "pedaco": "botao"
+    },
+    {
+      "som": "success",
+      "em": "campo:apertoEm",
+      "atraso": 0.6,
+      "ganho": 0.3,
+      "se": "feito",
+      "sobre": "o resultado"
+    }
+  ],
+  "tempos": [
+    "valorEm",
+    "apertoEm"
+  ],
+  "pedacos": {
+    "selo": {
+      "nome": "Selo",
+      "tipo": "texto",
+      "campo": "selo",
+      "apagar": {
+        "selo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "texto": {
+      "nome": "Texto",
+      "tipo": "texto",
+      "campo": "texto",
+      "apagar": {
+        "texto": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "botao": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "botao",
+      "apagar": {
+        "botao": null,
+        "apertoEm": null,
+        "feito": null
+      },
+      "cores": [
+        "cor",
+        "fundo"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

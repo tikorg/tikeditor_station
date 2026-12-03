@@ -1,0 +1,88 @@
+{
+  "id": "numero",
+  "nome": "Número que conta e pousa",
+  "resumo": "Um cartão branco no meio com um número grande na cor da marca: ele conta de zero e pousa na palavra em que é dito, com o que ele é embaixo e de onde vem.",
+  "quando": "A fala dá uma quantidade SOLTA que prova ou que impressiona: um total, uma contagem, um aumento ou uma queda (\"4.800 vendidos\", \"três unidades\", \"cresceu 12%\"). Uma parte de um todo (uma porcentagem DE um grupo, \"73% dos pacientes\", \"9 em cada 10\") vai na tela `anel`; um dado que mora num objeto (uma hora ou um tanto de horas, um ano, uma data, um prazo em dias, um peso, uma dose, uma nota: \"às 19h\", \"12 horas de jejum\", \"desde 2008\", \"em 10 dias\") vai na tela `objeto`, que o desenha, e não aqui. Na dúvida entre as duas, olhe a lista do campo `tipo` da `objeto`: havendo um objeto para o dado, é ela. Um por vez. Só um número que a fala ou um documento do cliente dá; nunca invente o número nem a fonte. O preço de uma coisa que se vende, com a data e o botão, é a `oferta`; o total de um período com os dias dele (a semana, o mês, \"o dia mais cheio\"), o `medidor`.",
+  "aoPor": "a `numero` é da quantidade solta. Se este dado mora num objeto (uma hora ou um tanto de horas, um ano, uma data, um prazo, um peso, uma dose, uma nota), a tela dele é a `objeto`, que o desenha: troque (`projeto tirar <id>` deste cartão e `projeto cartao por --tela objeto`; a lista dos objetos está no campo `tipo` dela)",
+  "campos": {
+    "valor": "o número (conta de 0 até ele)",
+    "texto": "no lugar de `valor`, um texto curto que pousa inteiro, sem contar (\"R$ 0\", \"Zero\")",
+    "valorEm": "o segundo em que o número é dito: ele pousa aí, com o som do pouso (fala:\"sete\"). Sempre: sem ele o número pousa 1 s depois de entrar, sem som",
+    "casas": "casas depois da vírgula (opcional, padrão 0)",
+    "prefixo": "o que vem antes, pequeno (\"R$\", \"+\") (opcional)",
+    "sufixo": "o que vem colado depois (\"%\", \"×\", \" mil\") (opcional)",
+    "rotulo": "o que o número é, numa frase curta",
+    "fonte": "de onde vem, com as palavras do cliente (opcional; escreva inteiro: \"Fonte: pesquisa de 2025\")",
+    "fonteEmbaixo": "true: a fonte numa pílula embaixo do cartão, que entra depois do pouso (opcional)",
+    "sublinha": "true: um traço na cor da marca se desenha embaixo quando o número pousa (opcional)",
+    "popTarde": "true: o pop do cartão toca quando ele assenta (0,18 s depois de entrar), e não na entrada: para o número que entra junto com outro som (o da seção, o do corte)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "valor": { "tipo": "numero", "rotulo": "Número" },
+    "texto": { "tipo": "texto", "rotulo": "Texto fixo" },
+    "valorEm": { "tipo": "tempo" },
+    "casas": { "tipo": "numero", "rotulo": "Casas decimais" },
+    "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
+    "sufixo": { "tipo": "texto", "rotulo": "Sufixo" },
+    "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+    "fonte": { "tipo": "texto", "rotulo": "Fonte" },
+    "fonteEmbaixo": { "tipo": "simnao", "rotulo": "Fonte embaixo" },
+    "sublinha": { "tipo": "simnao", "rotulo": "Sublinhado" },
+    "popTarde": { "tipo": "simnao", "rotulo": "Pop tardio" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "centro",
+    "valor": 7,
+    "valorEm": 1.6,
+    "rotulo": "dias para desistir de uma compra feita fora da loja",
+    "fonte": "Código de Defesa do Consumidor, art. 49"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "seNao": "popTarde",
+      "sobre": "cartão"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.18,
+      "ganho": 0.3,
+      "se": "popTarde",
+      "sobre": "cartão, quando assenta"
+    },
+    {
+      "som": "rise",
+      "em": "campo:valorEm",
+      "atraso": -0.37,
+      "ganho": 0.08,
+      "se": "valor",
+      "sobre": "o número conta",
+      "pedaco": "@numero"
+    },
+    {
+      "som": "knock",
+      "em": "campo:valorEm",
+      "ganho": 0.35,
+      "sobre": "o número pousa",
+      "pedaco": "@numero"
+    }
+  ],
+  "tempos": [
+    "valorEm"
+  ],
+  "pedacos": {
+    "@numero": {"nome": "Número", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "rotulo": {"nome": "Rótulo", "tipo": "texto", "campo": "rotulo", "cores": ["cor"], "fonte": true, "sombra": true},
+    "fonte": {"nome": "Fonte", "tipo": "texto", "campo": "fonte", "apagar": {"fonte": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

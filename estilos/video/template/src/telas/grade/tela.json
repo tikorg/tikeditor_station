@@ -1,0 +1,247 @@
+{
+  "id": "grade",
+  "nome": "Grade de funções",
+  "resumo": "Um cartão dividido em casas (4 colunas deitado, 2 em pé): cada casa tem um ícone num quadrado, o nome e uma ação pequena. As casas entram em cascata, algumas acendem um ponto verde, o cursor aperta uma e ela cresce do lugar dela até tomar o cartão, na cor da marca, com o ícone grande e a frase.",
+  "quando": "A fala lista as partes do produto, as funções, os aplicativos com que ele se liga ou os lugares onde ele funciona, e depois fala de UMA delas. De 4 a 8 itens com nome curto, do que a fala, o documento ou a tela do cliente dá. Nunca o logo de outra empresa: só ícones da biblioteca. Para itens que se leem com texto, a `lista`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como sai: \"recolher\" (padrão), \"cair\", \"levado\"",
+    "itens": "[{ nome, icone, ligadoEm }]: de 4 a 8; `icone` da biblioteca; `ligadoEm` = o segundo em que o ponto verde acende (opcional)",
+    "acao": "a ação pequena embaixo de cada nome (\"Abrir\", \"Ligar\") (opcional)",
+    "colunas": "quantas colunas, de 2 a 4 (padrão: 4 deitado, 2 em pé)",
+    "aberto": "o item que o cursor aperta, contando de 1 (opcional, com `abertoEm`)",
+    "abertoEm": "o segundo em que o cursor aperta o item: ele toma o cartão. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "feito": "a frase que aparece quando o item toma o cartão (\"Clientes ligado\"); sem ela, o nome do item"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 1000,
+    "altura": 440
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.8
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "icone": {
+          "tipo": "opcao",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ],
+          "rotulo": "Ícone"
+        },
+        "ligadoEm": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "acao": {
+      "tipo": "texto",
+      "rotulo": "Ação"
+    },
+    "colunas": {
+      "tipo": "numero",
+      "rotulo": "Colunas"
+    },
+    "aberto": {
+      "tipo": "numero",
+      "rotulo": "Item apertado"
+    },
+    "abertoEm": {
+      "tipo": "tempo"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "escuro",
+    "itens": [
+      {
+        "nome": "WhatsApp",
+        "icone": "message",
+        "ligadoEm": 1.8
+      },
+      {
+        "nome": "Pix",
+        "icone": "wallet",
+        "ligadoEm": 2.1
+      },
+      {
+        "nome": "Encomendas",
+        "icone": "calendar",
+        "ligadoEm": 2.4
+      },
+      {
+        "nome": "Cardápio",
+        "icone": "utensils"
+      },
+      {
+        "nome": "Vendas",
+        "icone": "grafico"
+      },
+      {
+        "nome": "Clientes",
+        "icone": "pessoa"
+      },
+      {
+        "nome": "Notas",
+        "icone": "file"
+      },
+      {
+        "nome": "Entregas",
+        "icone": "pacote"
+      }
+    ],
+    "acao": "Abrir",
+    "aberto": 6,
+    "abertoEm": 4,
+    "feito": "Clientes ligado"
+  },
+  "sons": [
+    {
+      "som": "open",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.28,
+      "sobre": "a grade abre"
+    },
+    {
+      "som": "tick",
+      "em": "cada:itens",
+      "no": "ligadoEm",
+      "ganho": 0.2,
+      "sobre": "um item acende"
+    },
+    {
+      "som": "tap",
+      "em": "campo:abertoEm",
+      "ganho": 0.4,
+      "sobre": "o item é apertado"
+    },
+    {
+      "som": "done",
+      "em": "campo:abertoEm",
+      "atraso": 0.5,
+      "ganho": 0.28,
+      "sobre": "o item toma o cartão"
+    }
+  ],
+  "tempos": [
+    "itens[].ligadoEm",
+    "abertoEm"
+  ],
+  "pedacos": {
+    "itens[]": {
+      "nome": "Item",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    }
+  }
+}

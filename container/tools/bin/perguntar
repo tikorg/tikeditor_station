@@ -1,0 +1,3 @@
+#!/bin/sh
+# perguntar <<'FIM' … FIM: up to 4 questions to the customer before making anything; the turn ends with them (on this machine, no cost)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/perguntar.ts" "$@"

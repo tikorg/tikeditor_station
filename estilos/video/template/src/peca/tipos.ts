@@ -1,0 +1,272 @@
+import type { Escuro } from "./escuro";
+import type { SlideElemento, SlideFace, SlideSlide } from "./slide_desenho";
+
+export type { Escuro } from "./escuro";
+
+/* O documento que a composição desenha: `{ peca, midias, pecas }` nas formas do contrato do editor
+   (resources/contracts/projeto.ts da API, v2). É o mesmo JSON no player do editor e no render: o que
+   toca é o que sai. Nada aqui é lido de um arquivo do projeto.
+
+   Unidades: tempos em segundos no relógio da peça; volume 0..200 (%, 100 = o arquivo como é);
+   x, y = o centro, em % do quadro; tamanho = % do tamanho padrão; escala 1..4.
+
+   2026-11-11 (um formato para todo vídeo): nada aqui diz de que estilo a peça é. Um trecho é de um vídeo,
+   de um áudio (uma narração: toca o som sobre o fundo da peça), de uma imagem (fica parada o tempo dele)
+   ou de nada (só o fundo). */
+
+export type Seg = number;
+
+export type Midia = {
+  id: string;
+  tipo: "video" | "imagem" | "audio" | "fonte";
+  nome?: string;
+  duracao?: Seg;
+  largura?: number;
+  altura?: number;
+  /** a cópia leve: o player toca esta quando existe */
+  previa?: string;
+  /** o arquivo: um link, ou um caminho dentro de public/ do projeto ("gravado.mp4") */
+  url?: string;
+  /** só o MOTOR do render escreve (nunca o documento): o vídeo é de 8 bits, 4:2:0 e faixa limitada, e a
+      extração de quadros o entrega mais escuro (peca/cor.tsx desfaz) */
+  faixaLimitada?: boolean;
+  /** só o MOTOR do render escreve (2026-11-27, `container/render/desfoque.mjs`): o fundo de um trecho sobre o próprio
+      desfoque já pronto (o arquivo cobrindo o quadro, 1,15× maior, desfocado e escurecido, em 1/4 do tamanho, no
+      mesmo relógio): a página só estica, em vez de desfocar o vídeo inteiro a cada quadro */
+  desfocado?: string;
+  /** os picos do som, 0..1, ~8 por segundo (um áudio, um vídeo com som): o nível de um efeito que é arquivo */
+  onda?: number[];
+};
+
+/** `soco`: entra 10% mais perto e assenta; `clarao`: um clarão branco na virada; `descida`: a `viagem` para baixo (o bloco seguinte sobe de baixo: a câmera desce até ele); `viagem`: desliza com
+    borrão, entre dois blocos que enchem o quadro. */
+export type Passagem = "corte" | "empurrar" | "esmaecer" | "soco" | "clarao" | "viagem" | "descida" | "preto" | "queimado" | "luz" | "dissolver" | "apagao" | "forma";
+
+/** Um jeito de ver a imagem: preto e branco, ou escura e fria. */
+export type Filtro = "pb" | "noite";
+
+/** Um pedaço de uma mídia, em ordem. O relógio da peça é a soma de (ate - de) / velocidade. Sem `midia`:
+    um trecho vazio (só o fundo da peça). */
+export type Trecho = {
+  id: string;
+  midia?: string;
+  de: Seg;
+  ate: Seg;
+  velocidade: number;
+  volume: number;
+  /** "inteiro": a imagem inteira sobre o próprio desfoque; "cobrir": enche o quadro; ausente: o do formato */
+  encaixe?: "cobrir" | "inteiro";
+  filtro?: Filtro;
+  escuro?: Escuro;
+  /** só num trecho de ÁUDIO: a mídia de imagem que se vê enquanto a narração toca (ausente: o fundo da peça) */
+  imagem?: string;
+  /** (2026-11-19, os reels do Cliente B) a passagem no corte em que este trecho começa (no 1º: como o vídeo abre) e
+      no corte em que ele acaba (no último: como o vídeo fecha). Só as que cobrem um corte seco (`PASSAGEM_DO_TRECHO`). */
+  entra?: Passagem;
+  sai?: Passagem;
+  /** (2026-11-25, o reel do Cliente E) a força do `soco` em cada ponta, 5 a 100: a imagem entra `forca / 200` mais
+      perto (`socoDaForca`). Só o `soco` que o corte toca a lê; ausente = a da peça. */
+  entraForca?: number;
+  saiForca?: number;
+  /** (2026-11-20, CONTRATO_PEDIDOS 96, a tela dividida) a caixa do quadro em que a imagem é desenhada, cobrindo-a: o
+      meio e o tamanho em % do quadro; `foco` = o ponto da imagem que fica à vista (% dela). Ausente = a do formato. */
+  quadro?: { x: number; y: number; l: number; a: number; foco?: { x: number; y: number } };
+  /** (2026-11-22, o filme de lançamento) a imagem (um print da tela do produto) numa JANELA solta no quadro: canto
+      redondo, sombra e inclinada em 3D, com o fundo da peça em volta. A câmera (os zooms) move a JANELA inteira: o
+      ponto do zoom (em % dela) vai para o meio do quadro e, de perto, ela fica de frente (a inclinação zera a partir
+      de 2×). `inclina`: os graus em repouso (x = para trás, y = de lado; ausente: 7 e −14). Sem `quadro`, a janela
+      ocupa 74% da largura, no meio. */
+  janela?: { inclina?: { x: number; y: number } };
+};
+
+type NoTempo = { id: string; em: Seg; ate: Seg; off?: boolean };
+
+export type Zoom = NoTempo & {
+  nome?: string;
+  escala: number;
+  /** o ponto do quadro (sem zoom) que vai para o meio, em % dele; nunca aparece borda */
+  x: number;
+  y: number;
+  /** segundos para chegar (0 = corte seco) */
+  chegada: Seg;
+  /** (2026-11-19) o jeito de andar, na ida e na volta: `suave` (ausente: devagar no começo e no fim), `direta` (anda
+      logo e assenta devagar) ou `constante` (sempre no mesmo passo: o zoom bem devagar) */
+  curva?: CurvaDoZoom;
+  /** segundos para voltar ao quadro inteiro no `ate` (ausente: a `chegada`; 0 = volta seca) */
+  volta?: Seg;
+};
+export type CurvaDoZoom = "suave" | "direta" | "constante";
+
+export type Cartao = NoTempo & {
+  /** uma tela da biblioteca (src/telas) */
+  tela: string;
+  /** os campos dela; um tempo dentro deles (`em`, `ate`, `…Em`) conta a partir do `em` do cartão */
+  campos: Record<string, unknown>;
+  /** o centro, em % do quadro, e o tamanho em % do padrão da tela */
+  x: number;
+  y: number;
+  tamanho: number;
+  entra: Passagem;
+  sai: Passagem;
+  /** o vídeo escurece e desfoca embaixo do cartão */
+  escurece?: boolean;
+  /** "imagem": x, y e tamanho são da imagem do trecho e acompanham o zoom; ausente = "quadro" */
+  segue?: "quadro" | "imagem";
+  /** (motion, 2026-11-14) uma batida de atenção com o cartão inteiro, uma vez; `em` conta do `em` do cartão (enfase.ts) */
+  enfase?: { tipo: import("./enfase").EnfaseTipo; em: Seg };
+  /** (2026-11-24) só no documento que o render do "Baixar" lê, nunca no projeto: os quadros da versão final de um
+      `personagem` (public/<pasta>/q_00000.png em diante), postos pelo motor do render (baixar_motor.ts) */
+  finalQuadros?: { pasta: string; quadros: number };
+  /** quanto a entrada e a saída levam (s), onde a passagem tem duração; ausente = a de sempre */
+  entraDur?: Seg;
+  saiDur?: Seg;
+  /** (2026-11-25) a força do `soco` de entrada, 5 a 100 (`soco.ts`); ausente = a de sempre (1,1×) */
+  entraForca?: number;
+  /** (peças, 2026-11-15) o que a pessoa mudou numa peça DENTRO do cartão, pela chave da peça (telas/base.tsx, `Pedaco`) */
+  pedacos?: Record<string, PedacoDoCartao>;
+};
+
+/** (peças) Uma peça mudada dentro de um cartão: o `Pedaco` do contrato (contracts/projeto.ts da estação). */
+export type PedacoDoCartao = {
+  troca?: { tipo: "texto"; texto: string } | { tipo: "imagem"; midia: string } | { tipo: "icone"; nome: string } | { tipo: "logo" };
+  apagado?: true;
+  dx?: number;
+  dy?: number;
+  tamanho?: number;
+  /** (cores, 2026-11-18) a cor da peça (o traço do ícone, as letras do texto): CSS, `marca`, `marca2` */
+  cor?: string;
+  /** (cores) o fundo do ícone (o disco, a caixa), só onde a tela desenha um */
+  fundo?: string;
+  /** (cores) a fonte do texto, uma das FONTES do contrato (`marca` = a da conta) */
+  fonte?: string;
+  /** (sombra, 2026-11-20) a sombra do texto: "nenhuma" ou { x, y, borrao, cor } em px da escala do formato */
+  sombra?: "nenhuma" | { x: number; y: number; borrao: number; cor: string };
+  /** (forma, 2026-12-02) "circulo": a imagem dentro da peça cortada em círculo */
+  forma?: "circulo";
+};
+
+/** "Por cima": uma mídia, ou um slide de uma peça de slides do mesmo projeto. */
+export type Sobreposta = NoTempo & {
+  midia?: string;
+  peca?: string;
+  slide?: string;
+  inicio: Seg;
+  x: number;
+  y: number;
+  /** 100 = a altura é 34% da do quadro */
+  tamanho: number;
+  entra: Passagem;
+  sai: Passagem;
+  /** (2026-11-25) a força do `soco` de entrada, 5 a 100 (`soco.ts`); ausente = a de sempre (1,1×) */
+  entraForca?: number;
+  /** solta sobre o vídeo: sem o fundo escuro atrás nem o canto arredondado (um logo, um selo) */
+  solta?: boolean;
+  filtro?: Filtro;
+  escuro?: Escuro;
+  /** 0..20: quanto cresce enquanto aparece, em %; ausente = 7 numa foto que enche o quadro, 0 no resto */
+  aproxima?: number;
+  forma?: "retangulo" | "circulo";
+  /** (CONTRATO_PEDIDOS 96) a caixa tem esta largura (% do quadro) e a altura do `tamanho`, e a imagem a cobre (cortada);
+      ausente = a proporção da imagem */
+  largura?: number;
+  /** (CONTRATO_PEDIDOS 96) a beira que encontra o vídeo: some num degradê, ou papel rasgado; ausente = seca */
+  borda?: "degrade" | "rasgada";
+  /** (2026-11-19, CONTRATO_PEDIDOS 84) vai UMA vez para outro lugar e tamanho e fica lá: `em` conta do `em` do bloco */
+  movimento?: { em: Seg; x: number; y: number; tamanho: number; dur?: Seg };
+  /** (CONTRATO_PEDIDOS 84) o grupo da linha do tempo em que está (só o painel lê) */
+  emGrupo?: string;
+};
+
+export type Musica = NoTempo & { midia: string; inicio: Seg; volume: number };
+/** (2026-11-29, CONTRATO_PEDIDOS 134) O bipe de TV: de `em` a `ate` (no relógio da peça) nenhum trecho soa e toca o tom
+    de 1 kHz (`BIPE`, linha.ts); a imagem segue. */
+export type Bipe = NoTempo;
+/** `midia` (2026-11-18): um áudio de `midias` (um som de um banco) que toca no lugar do arquivo do kit; `nome` é o
+    som do kit mais parecido, o que toca quando o arquivo não veio. */
+export type Efeito = { id: string; nome: string; midia?: string; grupo: string; em: Seg; volume: number; off?: boolean };
+
+export type FormatoVideo = "youtube" | "reels" | "feed" | "quadrado";
+
+export type PecaVideo = {
+  id: string;
+  tipo: "video";
+  nome: string;
+  formato: FormatoVideo;
+  saida?: "mp4" | "gif";
+  /** só numa peça que sai como GIF: o segundo do laço em que os ARQUIVOS abrem (o motor gira os quadros) */
+  primeiro?: number;
+  /** o nível dos efeitos sonoros da peça, em % do da biblioteca (ausente = 100) */
+  volumeDosEfeitos?: number;
+  /** o que fica atrás de tudo: uma cor CSS, "transparente" ou "midia:<id>"; ausente = preto */
+  fundo?: string;
+  nota?: number;
+  motivo?: string;
+  pacote?: string;
+  trechos: Trecho[];
+  zooms: Zoom[];
+  cartoes: Cartao[];
+  sobre: Sobreposta[];
+  musicas: Musica[];
+  efeitos: Efeito[];
+  /** (CONTRATO_PEDIDOS 134) os bipes de TV; ausente = nenhum */
+  bipes?: Bipe[];
+};
+
+/* Uma peça de slides, como o desenho de slide a lê (slide_desenho.ts: o mesmo código do editor de imagem
+   e do Baixar). Os elementos são os do contrato: texto, imagem, forma, icone, vetor, marca. */
+export type Elemento = SlideElemento;
+export type Slide = SlideSlide & { nome?: string; nota?: string };
+
+export type PecaSlides = {
+  id: string;
+  tipo: "slides";
+  nome?: string;
+  formato: "feed" | "quadrado" | "stories" | "youtube" | "livre";
+  /** com "livre": o tamanho em px */
+  tamanho?: { largura: number; altura: number };
+  slides: Slide[];
+  unica?: boolean;
+  papel?: "logo" | "mascote";
+  cores?: Record<string, string>;
+  pontos?: { cor: string; x: number; y: number };
+  grupo?: string;
+  dados?: Record<string, unknown>;
+};
+
+export type Documento = {
+  peca: PecaVideo;
+  midias: Record<string, Midia>;
+  /** as peças de slides usadas por cima */
+  pecas?: PecaSlides[];
+  /** a marca da conta (fora do contrato; sem ela, a do projeto) */
+  marca?: { nome?: string; cores?: string[]; logo?: string | null; fonte?: string | null } | null;
+  /** só no player do editor (fora do contrato): o arquivo de cada família do CATÁLOGO que um slide por cima
+      usa, pelo endereço inteiro (`{ fonte, url, pesos?, italico? }`). No render a face vem de container/fonts. */
+  faces?: SlideFace[] | null;
+};
+
+/** O que a composição recebe: o documento e, só no render, o que conferir. */
+export type PecaProps = Partial<Documento> & {
+  /** "full" = tudo; "sfx" / "voice" / "musica" = uma trilha só, para conferir a mixagem */
+  audio?: "full" | "sfx" | "voice" | "musica";
+  /** só no render (o caminho rápido de `container/render/remotion.mjs`): desenha SÓ os cartões, sobre nada
+      (o quadro sai com alfa); a gravação, o fundo e as sobrepostas não são desenhados, e o som sai inteiro.
+      Quem junta os cartões com a gravação é o ffmpeg, que a corta e enquadra direto do arquivo. */
+  soCartoes?: boolean;
+  /** só no render, com `soCartoes`: a composição tem UM quadro por item, e o quadro i desenha o quadro
+      `quadros[i]` da peça (os quadros em que os cartões mudam: o caminho rápido não desenha os iguais) */
+  quadros?: number[];
+  /** só no render, com `soCartoes`: a composição é só este retângulo do quadro (px do quadro, pares): os
+      cartões de um corte ocupam uma faixa, e desenhar e sobrepor só ela custa uma fração do quadro inteiro.
+      Quem diz o retângulo é a passada sem foto (`Peca.tsx`, `Camada`: a caixa do que é pintado). */
+  faixa?: { x: number; y: number; l: number; a: number };
+  /** o render recusa um documento com erro (o player desenha o que dá e avisa) */
+  estrito?: boolean;
+};
+
+/** A caixa parada de um cartão ou de uma sobreposta: o centro e o tamanho, em % do quadro. */
+export type Caixa = { id: string; x: number; y: number; l: number; a: number };
+/** (peças, 2026-11-15) A peça de um cartão, como o player a mede PARADO: a caixa como está desenhada agora (com o que a
+    pessoa mudou nela), em % do quadro; `k` = quantos px do quadro vale 1 px do PAI dela (dx = Δ px do quadro / k);
+    `apagado`: a peça foi tirada (a caixa é um ponto: x, y, l = a = 0). `id` = "<cartão>:<caminho>". */
+export type CaixaDePedaco = Caixa & { k: number; apagado?: 1 };

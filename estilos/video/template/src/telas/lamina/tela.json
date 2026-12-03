@@ -1,0 +1,113 @@
+{
+  "id": "lamina",
+  "nome": "Lâmina de tela cheia",
+  "resumo": "A tela inteira com o fundo claro da marca, em corte seco a partir da pessoa e de volta (a voz continua): a prova (um fato, com um número grande que conta e pousa, o detalhe e a fonte), a oferta (o que a pessoa recebe, um item com check por linha) ou o método (etapas numeradas ligadas por uma linha que se desenha).",
+  "quando": "Num vídeo de vendas, quando a fala para de ser conversa e vira lista ou prova: \"funciona assim: primeiro… depois…\" (metodo), \"você recebe…\" (oferta), \"oito em cada dez…\" (prova). Toma o quadro inteiro: nada mais na tela enquanto ela está (o lugar e o tamanho do cartão não mudam nada). Poucas no vídeo: no máximo um terço do tempo. Só fatos, números e fontes que a fala ou um documento do cliente dá. Até 4 itens (5 no metodo), cada um com até 40 letras.",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "campos": {
+    "tipo": "\"prova\", \"oferta\" ou \"metodo\"",
+    "titulo": "o título da lâmina, curto (até 28 letras)",
+    "itens": "oferta e metodo: [{ texto, em }], cada item entra na palavra em que é dito",
+    "numero": "prova: o número, que conta de 0 (opcional: uma prova pode ser só o título, o detalhe e a fonte)",
+    "numeroEm": "prova: o segundo em que o número é dito: ele pousa aí, com o som do pouso. Sem ele, pousa 1,2 s depois de a lâmina entrar, sem som",
+    "casas": "prova: casas depois da vírgula (opcional, padrão 0)",
+    "prefixo": "prova: o que vem colado antes do número (\"R$ \", \"+\") (opcional)",
+    "sufixo": "prova: o que vem colado depois (\"%\", \" mil\") (opcional)",
+    "detalhe": "prova: a frase que diz o que o fato é (opcional)",
+    "fonte": "prova: de onde vem, escrito inteiro (\"Fonte: pesquisa com 212 clientes\")"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 4.5
+  },
+  "tipos": {
+    "tipo": { "tipo": "opcao", "opcoes": ["prova", "oferta", "metodo"], "rotulo": "Tipo" },
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "itens": { "tipo": "lista", "rotulo": "Itens", "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Item" },
+        "em": { "tipo": "tempo" }
+      } },
+    "numero": { "tipo": "numero", "rotulo": "Número" },
+    "numeroEm": { "tipo": "tempo" },
+    "casas": { "tipo": "numero", "rotulo": "Casas decimais" },
+    "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
+    "sufixo": { "tipo": "texto", "rotulo": "Sufixo" },
+    "detalhe": { "tipo": "texto", "rotulo": "Detalhe" },
+    "fonte": { "tipo": "texto", "rotulo": "Fonte" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "tipo": "oferta",
+    "titulo": "O que vem na caixa",
+    "itens": [
+      {
+        "texto": "3 vidros: suave, médio e forte",
+        "em": 1.2
+      },
+      {
+        "texto": "Cartão com 5 receitas",
+        "em": 2.4
+      },
+      {
+        "texto": "Frete para todo o Brasil",
+        "em": 3.6
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh",
+      "em": "entrada",
+      "ganho": 0.3,
+      "sobre": "corte para a lâmina"
+    },
+    {
+      "som": "pop",
+      "em": "cada:itens",
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "tipo",
+        "valores": [
+          "metodo"
+        ]
+      },
+      "sobre": "um passo do método entra"
+    },
+    {
+      "som": "chip",
+      "em": "cada:itens",
+      "atraso": 0.08,
+      "ganho": 0.22,
+      "sobre": "um item entra",
+      "seIgual": {
+        "campo": "tipo",
+        "valores": [
+          "oferta",
+          "prova"
+        ],
+        "ausente": true
+      }
+    },
+    {
+      "som": "knock",
+      "em": "campo:numeroEm",
+      "ganho": 0.35,
+      "se": "numero",
+      "sobre": "o número pousa",
+      "pedaco": "@numero"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "numeroEm"
+  ],
+  "pedacos": {
+    "titulo": {"nome": "Título", "tipo": "texto", "campo": "titulo", "cores": ["cor"], "fonte": true, "sombra": true},
+    "@numero": {"nome": "Número", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "detalhe": {"nome": "Detalhe", "tipo": "texto", "campo": "detalhe", "apagar": {"detalhe": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "fonte": {"nome": "Fonte", "tipo": "texto", "campo": "fonte", "apagar": {"fonte": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "itens[]": {"nome": "Item", "tipo": "texto", "campo": "itens[].texto", "apagar": "item"}
+  }
+}

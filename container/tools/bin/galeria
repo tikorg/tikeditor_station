@@ -1,0 +1,3 @@
+#!/bin/sh
+# galeria buscar <palavras> | galeria pegar <id>: the account's Galeria (pegar brings a file into /work/entrada/galeria)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/galeria.ts" "$@"

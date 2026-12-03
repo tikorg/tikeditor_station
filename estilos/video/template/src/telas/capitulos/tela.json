@@ -1,0 +1,91 @@
+{
+  "id": "capitulos",
+  "nome": "Capítulos do vídeo",
+  "resumo": "Para um vídeo longo: um trilho fino no alto com um segmento por capítulo (o atual enche com o tempo) e, quando um capítulo começa, uma pílula branca com o número e o título dele por um instante.",
+  "quando": "Um vídeo de 2 minutos ou mais com partes claras (o problema, a causa, a solução, a prova, a oferta). UM cartão só, do começo ao fim do vídeo, com 3 a 8 capítulos de título curto (até 20 letras). A pílula de um capítulo fica 1,7 s no lugar do cartão: ponha o primeiro cartão do capítulo depois dela. O capítulo que começa junto com o cartão não ganha pílula (ali está a abertura). O capítulo que abre com uma tela cheia (uma `lamina`, uma `cena`: ela entra junto com o capítulo ou enquanto a pílula ficaria) também não: a tela cheia abre o capítulo sozinha.",
+  "longa": true,
+  "campos": {
+    "itens": "os capítulos em ordem: [{ titulo, em }]; `em` = quando a fala entra nele (fala:\"aqui vem o problema\")",
+    "trilho": "false: sem o trilho no alto, só a pílula de cada capítulo (opcional)",
+    "segura": "quantos segundos a pílula de um capítulo fica (opcional, padrão 1,7)",
+    "marca": "true: o selo da conta no canto do painel, o vídeo todo (opcional, padrão sem: nada fica fixo na tela sem o pedido pedir; só existe no YouTube com gravação em pé, onde o capítulo atual fica no alto do painel e a pílula dele descansa no meio do painel quando não há cartão)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Capítulos",
+      "itens": {
+        "titulo": {
+          "tipo": "texto",
+          "rotulo": "Capítulo"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "trilho": {
+      "tipo": "simnao",
+      "rotulo": "Trilho"
+    },
+    "segura": {
+      "tipo": "numero",
+      "rotulo": "Duração"
+    },
+    "marca": {
+      "tipo": "simnao",
+      "rotulo": "Selo"
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 12,
+    "lado": "centro",
+    "itens": [
+      {
+        "titulo": "A pimenta",
+        "em": 0
+      },
+      {
+        "titulo": "O problema",
+        "em": 2.6
+      },
+      {
+        "titulo": "Como é feito",
+        "em": 6
+      },
+      {
+        "titulo": "O que vem na caixa",
+        "em": 9
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "cada:itens",
+      "minimo": 0.15,
+      "ganho": 0.22,
+      "sobre": "um capítulo começa"
+    },
+    {
+      "som": "pop",
+      "em": "cada:itens",
+      "atraso": 0.2,
+      "minimo": 0.15,
+      "ganho": 0.3,
+      "sobre": "a pílula do capítulo pousa"
+    }
+  ],
+  "tempos": [
+    "itens[].em"
+  ],
+  "pedacos": {
+    "itens[]": {"nome": "Capítulo", "tipo": "texto", "campo": "itens[].titulo", "apagar": "item"},
+    "marca": {"nome": "Selo da marca", "tipo": "imagem", "campo": "marca", "apagar": {"marca": false}}
+  }
+}

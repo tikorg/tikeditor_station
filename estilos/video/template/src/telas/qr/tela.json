@@ -1,0 +1,43 @@
+{
+  "id": "qr",
+  "nome": "QR code com título",
+  "resumo": "O QR code do cliente num cartão, com o que ele faz em cima e uma linha pequena embaixo.",
+  "quando": "O pedido manda pôr um QR code quando a pessoa fala de algo (agendar, entrar num grupo, comprar). Entra quando ela fala disso e fica 8 s ou mais, até dar tempo de apontar a câmera.",
+  "campos": {
+    "titulo": "o que o QR faz, curto (\"Agende sua consulta\")",
+    "imagem": "a imagem do QR do cliente copiada para public/ (\"anexos/qr-consulta.png\")",
+    "rodape": "a linha pequena embaixo (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2
+  },
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "imagem": { "tipo": "midia", "rotulo": "QR" },
+    "rodape": { "tipo": "texto", "rotulo": "Rodapé" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 10,
+    "lado": "esquerda",
+    "titulo": "Agende pelo WhatsApp",
+    "imagem": "telas-previa/qr.png",
+    "rodape": "Aponte a câmera do celular"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.22,
+      "sobre": "tela"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "titulo": {"nome": "Título", "tipo": "texto", "campo": "titulo", "cores": ["cor"], "fonte": true, "sombra": true},
+    "imagem": {"nome": "QR", "tipo": "imagem", "campo": "imagem"},
+    "rodape": {"nome": "Rodapé", "tipo": "texto", "campo": "rodape", "apagar": {"rodape": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

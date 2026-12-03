@@ -1,0 +1,260 @@
+{
+  "v": 1,
+  "rev": 13,
+  "midias": {
+    "g": {
+      "id": "g",
+      "tipo": "video",
+      "nome": "Gravação",
+      "duracao": 17.27,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-g.mp4"
+    },
+    "fabrica": {
+      "id": "fabrica",
+      "tipo": "imagem",
+      "nome": "fabrica.png",
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-fabrica.png"
+    },
+    "massa": {
+      "id": "massa",
+      "tipo": "imagem",
+      "nome": "massa.png",
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-massa.png"
+    },
+    "forno": {
+      "id": "forno",
+      "tipo": "imagem",
+      "nome": "forno.png",
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-forno.png"
+    },
+    "farinha": {
+      "id": "farinha",
+      "tipo": "imagem",
+      "nome": "farinha.png",
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-farinha.png"
+    }
+  },
+  "pecas": [
+    {
+      "id": "pao",
+      "tipo": "video",
+      "nome": "Pão",
+      "formato": "reels",
+      "fundo": "#111111",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "g",
+          "de": 0,
+          "ate": 17.27,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 5.67,
+          "ate": 9.72,
+          "tela": "numero",
+          "campos": {
+            "valor": 18,
+            "valorEm": 0.6,
+            "rotulo": "horas de descanso da massa",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 60.6,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer",
+          "escurece": true
+        },
+        {
+          "id": "c2",
+          "em": 11.18,
+          "ate": 13.37,
+          "tela": "chips",
+          "campos": {
+            "itens": [
+              {
+                "texto": "Farinha",
+                "em": 0.3
+              },
+              {
+                "texto": "Água",
+                "em": 0.88
+              },
+              {
+                "texto": "Sal",
+                "em": 1.54
+              }
+            ],
+            "lado": "embaixo"
+          },
+          "x": 24.8,
+          "y": 78.5,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c3",
+          "em": 13.57,
+          "ate": 17.27,
+          "tela": "fechamento",
+          "campos": {
+            "linhas": [
+              {
+                "texto": "Passa na padaria e prova",
+                "em": 0
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        }
+      ],
+      "sobre": [
+        {
+          "id": "s1",
+          "em": 0,
+          "ate": 4.53,
+          "midia": "fabrica",
+          "inicio": 0,
+          "x": 50,
+          "y": 50,
+          "tamanho": 294.5,
+          "entra": "corte",
+          "sai": "corte",
+          "filtro": "pb",
+          "aproxima": 7
+        },
+        {
+          "id": "s2",
+          "em": 4.53,
+          "ate": 7.25,
+          "midia": "massa",
+          "inicio": 0,
+          "x": 50,
+          "y": 50,
+          "tamanho": 294.5,
+          "entra": "clarao",
+          "sai": "corte"
+        },
+        {
+          "id": "s3",
+          "em": 7.25,
+          "ate": 9.92,
+          "midia": "forno",
+          "inicio": 0,
+          "x": 50,
+          "y": 50,
+          "tamanho": 294.5,
+          "entra": "corte",
+          "sai": "corte"
+        },
+        {
+          "id": "s4",
+          "em": 9.92,
+          "ate": 13.57,
+          "midia": "farinha",
+          "inicio": 0,
+          "x": 50,
+          "y": 50,
+          "tamanho": 294.5,
+          "entra": "soco",
+          "sai": "corte"
+        }
+      ],
+      "musicas": [],
+      "efeitos": [
+        {
+          "id": "e1",
+          "nome": "pop",
+          "grupo": "cartao:c1",
+          "em": 5.85,
+          "volume": 100
+        },
+        {
+          "id": "e2",
+          "nome": "rise",
+          "grupo": "cartao:c1",
+          "em": 5.96,
+          "volume": 80
+        },
+        {
+          "id": "e3",
+          "nome": "knock",
+          "grupo": "cartao:c1",
+          "em": 6.27,
+          "volume": 100
+        },
+        {
+          "id": "e4",
+          "nome": "pop",
+          "grupo": "cartao:c2",
+          "em": 11.21,
+          "volume": 67
+        },
+        {
+          "id": "e5",
+          "nome": "chip",
+          "grupo": "cartao:c2",
+          "em": 11.53,
+          "volume": 73
+        },
+        {
+          "id": "e6",
+          "nome": "chip",
+          "grupo": "cartao:c2",
+          "em": 12.11,
+          "volume": 73
+        },
+        {
+          "id": "e7",
+          "nome": "chip",
+          "grupo": "cartao:c2",
+          "em": 12.77,
+          "volume": 73
+        },
+        {
+          "id": "e8",
+          "nome": "whoosh",
+          "grupo": "cartao:c3",
+          "em": 13.57,
+          "volume": 100
+        },
+        {
+          "id": "e9",
+          "nome": "pop",
+          "grupo": "cartao:c3",
+          "em": 13.63,
+          "volume": 87
+        },
+        {
+          "id": "e10",
+          "nome": "pop",
+          "grupo": "cartao:c3",
+          "em": 13.77,
+          "volume": 100
+        }
+      ]
+    }
+  ]
+}

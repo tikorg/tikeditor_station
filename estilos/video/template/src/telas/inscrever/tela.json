@@ -1,0 +1,65 @@
+{
+  "id": "inscrever",
+  "nome": "Curtir e se inscrever, com cursor",
+  "resumo": "Os botões de curtir e se inscrever, pequenos no canto de baixo, com um cursor que clica nos dois.",
+  "quando": "O pedido manda pedir like e inscrição, ou a pessoa pede (\"se inscreve no canal\"): entra quando ela fala disso, ou nos primeiros segundos se o pedido mandar no início. 3 a 5 segundos.",
+  "campos": {
+    "curtir": "o texto do botão de curtir (padrão \"Gostei\")",
+    "inscrever": "o texto do botão de inscrição (padrão \"Inscreva-se\")",
+    "inscrito": "o texto depois do clique (padrão \"Inscrito\")",
+    "clique": "quantos segundos depois de entrar o cursor clica em curtir (padrão 0,9)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 1.4
+  },
+  "tipos": {
+    "curtir": { "tipo": "texto", "rotulo": "Curtir" },
+    "inscrever": { "tipo": "texto", "rotulo": "Inscrever" },
+    "inscrito": { "tipo": "texto", "rotulo": "Inscrito" },
+    "clique": { "tipo": "numero", "rotulo": "Clique" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 4.5,
+    "lado": "embaixo"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.18,
+      "sobre": "tela"
+    },
+    {
+      "som": "tap",
+      "em": "entrada",
+      "mais": {
+        "campo": "clique",
+        "padrao": 0.9,
+        "vezes": 1
+      },
+      "ganho": 0.26,
+      "sobre": "clique"
+    },
+    {
+      "som": "tap",
+      "em": "entrada",
+      "atraso": 0.9,
+      "mais": {
+        "campo": "clique",
+        "padrao": 0.9,
+        "vezes": 1
+      },
+      "ganho": 0.26,
+      "sobre": "clique"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "@logo": {"nome": "Logo", "tipo": "imagem"},
+    "curtir": {"nome": "Gostei", "tipo": "texto", "campo": "curtir", "cores": ["cor"], "fonte": true, "sombra": true},
+    "inscrever": {"nome": "Inscrever", "tipo": "texto", "campo": "inscrever", "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

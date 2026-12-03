@@ -1,0 +1,3 @@
+#!/bin/sh
+# imagem gerar "<descrição>" [--ref <arquivo>]… --saida <x.png>: one image from the station's generator (estilo Mascote)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/imagem.ts" "$@"

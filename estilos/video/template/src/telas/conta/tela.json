@@ -1,0 +1,93 @@
+{
+  "id": "conta",
+  "nome": "Conta com resultado",
+  "resumo": "Um cartão branco com uma soma: cada parcela entra quando é dita, um traço, e o total conta e pousa em verde, com o que ele é embaixo.",
+  "quando": "A fala faz uma conta em voz alta (\"quatro por dia, a trezentos cada, dá mil e duzentos\"). Os valores do cliente vão sem etiqueta; valores inventados para ilustrar levam a `etiqueta` (\"Exemplo\").",
+  "campos": {
+    "linhas": "[{ texto, em }]: cada parcela como se escreve (\"4 caixas × R$ 300\") e quando é dita (fala:\"palavras\"); até 4, curtas",
+    "resultado": "o total, um número",
+    "resultadoEm": "o segundo em que o total é dito (fala:\"mil e duzentos\")",
+    "prefixo": "a moeda antes do total (\"R$\", \"US$\"); sem ele, uma contagem (opcional)",
+    "casas": "casas depois da vírgula (opcional, padrão 0)",
+    "unidade": "o que o total é, embaixo (\"por dia\", \"por ano\") (opcional)",
+    "etiqueta": "uma etiqueta pequena em cima quando os valores não são do cliente (\"Exemplo\") (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 5
+  },
+  "tipos": {
+    "linhas": { "tipo": "lista", "rotulo": "Parcelas", "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Parcela" },
+        "em": { "tipo": "tempo" }
+      } },
+    "resultado": { "tipo": "numero", "rotulo": "Total" },
+    "resultadoEm": { "tipo": "tempo" },
+    "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
+    "casas": { "tipo": "numero", "rotulo": "Casas decimais" },
+    "unidade": { "tipo": "texto", "rotulo": "Unidade" },
+    "etiqueta": { "tipo": "texto", "rotulo": "Etiqueta" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 8,
+    "lado": "centro",
+    "etiqueta": "Exemplo",
+    "linhas": [
+      {
+        "texto": "4 encomendas por dia",
+        "em": 1
+      },
+      {
+        "texto": "× R$ 300 cada",
+        "em": 2.2
+      }
+    ],
+    "resultado": 1200,
+    "resultadoEm": 3.4,
+    "prefixo": "R$",
+    "unidade": "por dia"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.18,
+      "ganho": 0.3,
+      "sobre": "cartão"
+    },
+    {
+      "som": "chip",
+      "em": "cada:linhas",
+      "atraso": 0.02,
+      "ganho": 0.2,
+      "sobre": "parcela"
+    },
+    {
+      "som": "rise",
+      "em": "campo:resultadoEm",
+      "atraso": -0.07,
+      "ganho": 0.16,
+      "sobre": "a conta soma",
+      "pedaco": "@total"
+    },
+    {
+      "som": "success",
+      "em": "campo:resultadoEm",
+      "atraso": 0.5,
+      "ganho": 0.26,
+      "sobre": "o total pousa",
+      "pedaco": "@total"
+    }
+  ],
+  "tempos": [
+    "linhas[].em",
+    "resultadoEm"
+  ],
+  "pedacos": {
+    "etiqueta": {"nome": "Etiqueta", "tipo": "texto", "campo": "etiqueta", "apagar": {"etiqueta": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "linhas[]": {"nome": "Parcela", "tipo": "texto", "campo": "linhas[].texto", "apagar": "item"},
+    "@total": {"nome": "Total", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "unidade": {"nome": "Unidade", "tipo": "texto", "campo": "unidade", "apagar": {"unidade": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "id": "conversa",
+  "nome": "Conversa no celular",
+  "resumo": "Uma conversa de mensagens dentro de um celular grande: cada mensagem entra quando é dita, o fio rola sozinho, a pílula do dia e um aviso colorido que troca de texto, os três pontos de quem digita, o relógio que anda. Com `celular: false`, só as bolhas grandes sobre a imagem.",
+  "quando": "A fala conta uma troca de mensagens: o cliente que perguntou e ficou sem resposta, o pedido que chegou, a resposta que resolveu. As mensagens com palavras plausíveis de quem escreve, curtas. `app: \"whatsapp\"` só quando a fala diz WhatsApp. O celular é alto: ponha o cartão no meio do quadro (y perto de 50) e nada mais na tela enquanto ele está. Num vídeo que mostra um sistema (a conversa é uma estação, entre outras telas cheias), `forma: \"cheia\"`: ela toma o quadro com o chão claro da marca; outra tela cheia pode entrar NO MEIO dela (com `--entra viagem` e `--sai viagem` a câmera vai e volta) e a conversa continua de onde estava: um cartão só para a conversa inteira, nunca dois. Uma mensagem pode ser LEVADA para a tela que chega (a bolha \"Agendado!\" que voa e pousa na vaga da agenda): é o `--leva <este cartão>:mensagens.<índice>:<alvo>` do cartão que chega em viagem, numa tela que tenha o campo `leva`; a mensagem precisa ter entrado uns 0,6 s antes da viagem.",
+  "levaItens": ["mensagens"],
+  "campos": {
+    "app": "\"neutro\" (padrão): um aplicativo de mensagens qualquer, com a cor da marca; \"whatsapp\": o papel de parede e o verde dele, só quando a fala diz WhatsApp",
+    "nome": "o contato no alto da conversa (com quem o dono do celular fala)",
+    "status": "a linha pequena embaixo do nome (\"online\") (opcional)",
+    "relogio": "a hora no alto do celular: \"09:41\", ou [{ em, hora }] quando o tempo passa na conversa (a hora troca em cada `em`)",
+    "mensagens": "em ordem, cada uma com o `em` dela (fala:\"palavras\"): { de: \"eu\" | \"outro\", texto, em, hora? } (\"eu\" = o dono do celular, à direita; \"outro\" à esquerda) · { dia: \"Hoje\", em } (a pílula do dia) · { aviso: \"Sem resposta\", em, cor?, trocas?: [{ em, texto, cor? }] } (uma pílula colorida que troca de texto; cor: \"ruim\", \"marca\" ou \"bom\") · { digitando: true, em, ate } (os três pontos do outro lado). Cada item pode levar `som`: o som dele no lugar do balão (\"notify\" na mensagem que chega, \"success\" no \"Agendado!\", \"tick\" ou \"chip\" num aviso; qualquer som do kit) ou \"nenhum\" (os três pontos em silêncio)",
+    "rodape": "uma linha embaixo da conversa (\"lida às 18:06\", \"dentro do prazo\") (opcional)",
+    "rodapeEm": "o segundo em que o rodapé entra (com `rodape`)",
+    "titulo": "as frases grandes em cima do celular, uma depois da outra (opcional): [{ partes: [{ texto, em, cor? }], checkEm? }]: cada parte (uma a três palavras) cai no seu `em`, na cor \"ruim\", \"marca\" ou \"bom\"; `checkEm`: um check verde pousa no fim",
+    "celular": "false: sem o aparelho, só as bolhas grandes sobre a imagem (uma ou duas mensagens); padrão true",
+    "forma": "\"sobre\" (padrão): o aparelho sobre a imagem; \"cheia\": a conversa é a tela inteira, sobre o chão claro da marca, o aparelho grande saindo pelo pé do quadro (x, y e lado não a movem; `y` menor que 50 sobe a coluna sem encolher, para um anúncio)",
+    "passos": "só na forma cheia: [{ texto, em }], as etapas numa fila de pílulas acima do aparelho, cada uma cinza até a palavra dela e verde com o check depois (até 4, uma ou duas palavras cada) (opcional)",
+    "marca": "só na forma cheia: true põe o selo da conta no alto (o logo, ou um disco com as iniciais, e o nome) (opcional)",
+    "chamadas": "true: os ícones de vídeo e de ligação no cabeçalho da conversa, como num aplicativo de verdade (opcional; padrão sem eles, o cabeçalho limpo)"
+  },
+  "origem": "geral",
+  "lugar": {
+    "y": 50
+  },
+  "naFrente": true,
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "claro",
+  "previa": {
+    "quadro": 6
+  },
+  "tipos": {
+    "app": {
+      "tipo": "opcao",
+      "opcoes": [
+        "neutro",
+        "whatsapp"
+      ],
+      "rotulo": "Aplicativo"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Contato"
+    },
+    "status": {
+      "tipo": "texto",
+      "rotulo": "Status"
+    },
+    "relogio": {
+      "tipo": "texto",
+      "rotulo": "Relógio"
+    },
+    "mensagens": {
+      "tipo": "lista",
+      "rotulo": "Mensagens",
+      "itens": {
+        "de": {
+          "tipo": "opcao",
+          "opcoes": [
+            "eu",
+            "outro"
+          ],
+          "rotulo": "De"
+        },
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Mensagem"
+        },
+        "em": {
+          "tipo": "tempo"
+        },
+        "hora": {
+          "tipo": "texto",
+          "rotulo": "Hora"
+        },
+        "dia": {
+          "tipo": "texto",
+          "rotulo": "Dia"
+        },
+        "aviso": {
+          "tipo": "texto",
+          "rotulo": "Aviso"
+        },
+        "cor": {
+          "tipo": "opcao",
+          "opcoes": [
+            "ruim",
+            "marca",
+            "bom"
+          ],
+          "rotulo": "Cor"
+        },
+        "trocas": {
+          "tipo": "lista",
+          "rotulo": "Trocas",
+          "itens": {
+            "em": {
+              "tipo": "tempo"
+            },
+            "texto": {
+              "tipo": "texto",
+              "rotulo": "Aviso"
+            },
+            "cor": {
+              "tipo": "opcao",
+              "opcoes": [
+                "ruim",
+                "marca",
+                "bom"
+              ],
+              "rotulo": "Cor"
+            }
+          }
+        },
+        "digitando": {
+          "tipo": "simnao",
+          "rotulo": "Digitando"
+        },
+        "ate": {
+          "tipo": "tempo"
+        },
+        "som": {
+          "tipo": "opcao",
+          "opcoes": [
+            "pop",
+            "bubble",
+            "chip",
+            "tap",
+            "key",
+            "tick",
+            "notify",
+            "success",
+            "done",
+            "rise",
+            "open",
+            "switch",
+            "knock",
+            "stamp",
+            "whoosh",
+            "whoosh-soft",
+            "swish-out",
+            "fire",
+            "sparkle",
+            "impact",
+            "shutter",
+            "coins",
+            "wrong",
+            "heartbeat",
+            "clock",
+            "paper",
+            "write",
+            "applause",
+            "puff",
+            "swoosh",
+            "crackle",
+            "snap",
+            "air-hit",
+            "nenhum"
+          ],
+          "rotulo": "Som"
+        }
+      }
+    },
+    "rodape": {
+      "tipo": "texto",
+      "rotulo": "Rodapé"
+    },
+    "rodapeEm": {
+      "tipo": "tempo"
+    },
+    "titulo": {
+      "tipo": "lista",
+      "rotulo": "Frases",
+      "itens": {
+        "partes": {
+          "tipo": "lista",
+          "rotulo": "Partes",
+          "itens": {
+            "texto": {
+              "tipo": "texto",
+              "rotulo": "Palavras"
+            },
+            "em": {
+              "tipo": "tempo"
+            },
+            "cor": {
+              "tipo": "opcao",
+              "opcoes": [
+                "ruim",
+                "marca",
+                "bom"
+              ],
+              "rotulo": "Cor"
+            }
+          }
+        },
+        "checkEm": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "celular": {
+      "tipo": "simnao",
+      "rotulo": "Celular"
+    },
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "sobre",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "passos": {
+      "tipo": "lista",
+      "rotulo": "Passos",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Passo"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "marca": {
+      "tipo": "simnao",
+      "rotulo": "Marca"
+    },
+    "chamadas": {
+      "tipo": "simnao",
+      "rotulo": "Chamadas"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 9,
+    "lado": "centro",
+    "app": "neutro",
+    "nome": "Loja do Bairro",
+    "status": "online",
+    "relogio": "21:47",
+    "mensagens": [
+      {
+        "dia": "Hoje",
+        "em": 0.5
+      },
+      {
+        "de": "eu",
+        "texto": "Oi! Vocês entregam ainda hoje?",
+        "em": 1,
+        "hora": "21:47"
+      },
+      {
+        "digitando": true,
+        "em": 2,
+        "ate": 3.4
+      },
+      {
+        "de": "outro",
+        "texto": "Entregamos sim! Chega em 40 minutos.",
+        "em": 3.4,
+        "hora": "21:48"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.18,
+      "ganho": 0.3,
+      "sobre": "celular"
+    },
+    {
+      "som": "bubble",
+      "em": "cada:mensagens",
+      "doItem": "som",
+      "atraso": 0.02,
+      "ganho": 0.28,
+      "sobre": "mensagem"
+    },
+    {
+      "som": "swish-out",
+      "em": "campo:rodapeEm",
+      "atraso": 0.05,
+      "ganho": 0.24,
+      "se": "rodape",
+      "sobre": "rodapé",
+      "pedaco": "rodape"
+    }
+  ],
+  "duasFormas": ["relogio"],
+  "tempos": [
+    "mensagens[].em",
+    "mensagens[].ate",
+    "mensagens[].trocas[].em",
+    "relogio[].em",
+    "passos[].em",
+    "rodapeEm",
+    "titulo[].partes[].em",
+    "titulo[].checkEm"
+  ],
+  "pedacos": {
+    "marca": {"nome": "Selo da marca", "tipo": "imagem", "campo": "marca", "apagar": {"marca": false}},
+    "nome": {"nome": "Contato", "tipo": "texto", "campo": "nome", "cores": ["cor"], "fonte": true, "sombra": true},
+    "mensagens[]": {"nome": "Mensagem", "tipo": "texto", "campo": "mensagens[].texto", "apagar": "item"},
+    "rodape": {"nome": "Rodapé", "tipo": "texto", "campo": "rodape", "apagar": {"rodape": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "nome": "Cartão simples",
+  "resumo": "Uma frase curta num cartão escuro com um ponto na cor da marca. É o cartão que a pessoa põe à mão no editor (ela arrasta, muda o tamanho, escreve por cima).",
+  "quando": "um aviso curto, um nome, um lembrete: uma frase só, que não pede lista nem destaque",
+  "campos": {
+    "texto": "a frase (uma quebra de linha no texto vira uma linha nova)",
+    "lado": "onde fica sem o editor dizer (padrão \"embaixo\")"
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Texto" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "embaixo",
+    "texto": "Agende pelo link da bio"
+  },
+  "previa": {
+    "quadro": 2
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.18,
+      "sobre": "tela"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "@ponto": {"nome": "Ponto", "tipo": "imagem"},
+    "texto": {"nome": "Texto", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

@@ -1,0 +1,850 @@
+{
+  "v": 1,
+  "rev": 5,
+  "midias": {},
+  "pecas": [
+    {
+      "id": "planos",
+      "tipo": "slides",
+      "nome": "Planos",
+      "formato": "feed",
+      "unica": true,
+      "cores": {
+        "cor1": "#0f766e",
+        "texto": "#111111",
+        "suave": "#6b7280"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "#ffffff",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 8,
+              "y": 8,
+              "largura": 84,
+              "tipo": "texto",
+              "texto": "Planos de 2026",
+              "tamanho": 96,
+              "peso": 800,
+              "cor": "cor:texto"
+            },
+            {
+              "id": "b1-c1-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 8,
+              "largura": 26,
+              "altura": 24.93,
+              "fundo": "#ffffff",
+              "raio": 28,
+              "borda": {
+                "cor": "#e5e7eb",
+                "largura": 2
+              },
+              "y": 20.96
+            },
+            {
+              "id": "b1-c2-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 37,
+              "largura": 26,
+              "altura": 24.93,
+              "fundo": "#ffffff",
+              "raio": 28,
+              "borda": {
+                "cor": "#e5e7eb",
+                "largura": 2
+              },
+              "y": 20.96
+            },
+            {
+              "id": "b1-c3-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 66,
+              "largura": 26,
+              "altura": 24.93,
+              "fundo": "#ffffff",
+              "raio": 28,
+              "borda": {
+                "cor": "marca",
+                "largura": 4
+              },
+              "sombra": {
+                "x": 0,
+                "y": 10,
+                "borrao": 30,
+                "cor": "#00000022"
+              },
+              "y": 20.96
+            },
+            {
+              "id": "b1-c1-titulo",
+              "tipo": "texto",
+              "texto": "Mensal",
+              "x": 10.59,
+              "largura": 20.81,
+              "tamanho": 36,
+              "peso": 800,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 23.03
+            },
+            {
+              "id": "b1-c2-titulo",
+              "tipo": "texto",
+              "texto": "Trimestral",
+              "x": 39.59,
+              "largura": 20.81,
+              "tamanho": 36,
+              "peso": 800,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 23.03
+            },
+            {
+              "id": "b1-c3-titulo",
+              "tipo": "texto",
+              "texto": "Anual",
+              "x": 68.59,
+              "largura": 20.81,
+              "tamanho": 36,
+              "peso": 800,
+              "cor": "marca",
+              "espacamento": 0,
+              "y": 23.03
+            },
+            {
+              "id": "b1-c1-preco",
+              "tipo": "texto",
+              "texto": "R$ 129",
+              "x": 10.59,
+              "largura": 20.81,
+              "tamanho": 60,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 27.21
+            },
+            {
+              "id": "b1-c2-preco",
+              "tipo": "texto",
+              "texto": "R$ 109",
+              "x": 39.59,
+              "largura": 20.81,
+              "tamanho": 60,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 27.21
+            },
+            {
+              "id": "b1-c3-preco",
+              "tipo": "texto",
+              "texto": "R$ 89",
+              "x": 68.59,
+              "largura": 20.81,
+              "tamanho": 60,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 27.21
+            },
+            {
+              "id": "b1-c1-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 10.59,
+              "largura": 2.96,
+              "y": 33.28
+            },
+            {
+              "id": "b1-c1-l1",
+              "tipo": "texto",
+              "texto": "Matrícula R$ 50",
+              "x": 14.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 33.13
+            },
+            {
+              "id": "b1-c2-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 39.59,
+              "largura": 2.96,
+              "y": 33.28
+            },
+            {
+              "id": "b1-c2-l1",
+              "tipo": "texto",
+              "texto": "Matrícula grátis",
+              "x": 43.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 33.13
+            },
+            {
+              "id": "b1-c3-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "marca",
+              "x": 68.59,
+              "largura": 2.96,
+              "y": 33.28
+            },
+            {
+              "id": "b1-c3-l1",
+              "tipo": "texto",
+              "texto": "Matrícula grátis",
+              "x": 72.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 33.13
+            },
+            {
+              "id": "b1-c1-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 10.59,
+              "largura": 2.96,
+              "y": 39.18
+            },
+            {
+              "id": "b1-c1-l2",
+              "tipo": "texto",
+              "texto": "Musculação",
+              "x": 14.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 39.04
+            },
+            {
+              "id": "b1-c2-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 39.59,
+              "largura": 2.96,
+              "y": 39.18
+            },
+            {
+              "id": "b1-c2-l2",
+              "tipo": "texto",
+              "texto": "Musculação",
+              "x": 43.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 39.04
+            },
+            {
+              "id": "b1-c3-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "marca",
+              "x": 68.59,
+              "largura": 2.96,
+              "y": 39.18
+            },
+            {
+              "id": "b1-c3-l2",
+              "tipo": "texto",
+              "texto": "Musculação e aulas",
+              "x": 72.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 39.04
+            }
+          ]
+        }
+      ],
+      "grupo": "planos"
+    },
+    {
+      "id": "planos-stories",
+      "tipo": "slides",
+      "nome": "Planos · Stories",
+      "formato": "stories",
+      "unica": true,
+      "cores": {
+        "cor1": "#0f766e",
+        "texto": "#111111",
+        "suave": "#6b7280"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "#ffffff",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 8,
+              "y": 20.47,
+              "largura": 84,
+              "tipo": "texto",
+              "texto": "Planos de 2026",
+              "tamanho": 96,
+              "peso": 800,
+              "cor": "cor:texto"
+            },
+            {
+              "id": "b1-c1-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 8,
+              "largura": 26,
+              "altura": 17.53,
+              "fundo": "#ffffff",
+              "raio": 28,
+              "borda": {
+                "cor": "#e5e7eb",
+                "largura": 2
+              },
+              "y": 29.58
+            },
+            {
+              "id": "b1-c2-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 37,
+              "largura": 26,
+              "altura": 17.53,
+              "fundo": "#ffffff",
+              "raio": 28,
+              "borda": {
+                "cor": "#e5e7eb",
+                "largura": 2
+              },
+              "y": 29.58
+            },
+            {
+              "id": "b1-c3-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 66,
+              "largura": 26,
+              "altura": 17.53,
+              "fundo": "#ffffff",
+              "raio": 28,
+              "borda": {
+                "cor": "marca",
+                "largura": 4
+              },
+              "sombra": {
+                "x": 0,
+                "y": 10,
+                "borrao": 30,
+                "cor": "#00000022"
+              },
+              "y": 29.58
+            },
+            {
+              "id": "b1-c1-titulo",
+              "tipo": "texto",
+              "texto": "Mensal",
+              "x": 10.59,
+              "largura": 20.81,
+              "tamanho": 36,
+              "peso": 800,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 31.04
+            },
+            {
+              "id": "b1-c2-titulo",
+              "tipo": "texto",
+              "texto": "Trimestral",
+              "x": 39.59,
+              "largura": 20.81,
+              "tamanho": 36,
+              "peso": 800,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 31.04
+            },
+            {
+              "id": "b1-c3-titulo",
+              "tipo": "texto",
+              "texto": "Anual",
+              "x": 68.59,
+              "largura": 20.81,
+              "tamanho": 36,
+              "peso": 800,
+              "cor": "marca",
+              "espacamento": 0,
+              "y": 31.04
+            },
+            {
+              "id": "b1-c1-preco",
+              "tipo": "texto",
+              "texto": "R$ 129",
+              "x": 10.59,
+              "largura": 20.81,
+              "tamanho": 60,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 33.98
+            },
+            {
+              "id": "b1-c2-preco",
+              "tipo": "texto",
+              "texto": "R$ 109",
+              "x": 39.59,
+              "largura": 20.81,
+              "tamanho": 60,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 33.98
+            },
+            {
+              "id": "b1-c3-preco",
+              "tipo": "texto",
+              "texto": "R$ 89",
+              "x": 68.59,
+              "largura": 20.81,
+              "tamanho": 60,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 33.98
+            },
+            {
+              "id": "b1-c1-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 10.59,
+              "largura": 2.96,
+              "y": 38.24
+            },
+            {
+              "id": "b1-c1-l1",
+              "tipo": "texto",
+              "texto": "Matrícula R$ 50",
+              "x": 14.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 38.14
+            },
+            {
+              "id": "b1-c2-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 39.59,
+              "largura": 2.96,
+              "y": 38.24
+            },
+            {
+              "id": "b1-c2-l1",
+              "tipo": "texto",
+              "texto": "Matrícula grátis",
+              "x": 43.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 38.14
+            },
+            {
+              "id": "b1-c3-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "marca",
+              "x": 68.59,
+              "largura": 2.96,
+              "y": 38.24
+            },
+            {
+              "id": "b1-c3-l1",
+              "tipo": "texto",
+              "texto": "Matrícula grátis",
+              "x": 72.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 38.14
+            },
+            {
+              "id": "b1-c1-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 10.59,
+              "largura": 2.96,
+              "y": 42.39
+            },
+            {
+              "id": "b1-c1-l2",
+              "tipo": "texto",
+              "texto": "Musculação",
+              "x": 14.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 42.29
+            },
+            {
+              "id": "b1-c2-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 39.59,
+              "largura": 2.96,
+              "y": 42.39
+            },
+            {
+              "id": "b1-c2-l2",
+              "tipo": "texto",
+              "texto": "Musculação",
+              "x": 43.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 42.29
+            },
+            {
+              "id": "b1-c3-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "marca",
+              "x": 68.59,
+              "largura": 2.96,
+              "y": 42.39
+            },
+            {
+              "id": "b1-c3-l2",
+              "tipo": "texto",
+              "texto": "Musculação e aulas",
+              "x": 72.85,
+              "largura": 16.56,
+              "tamanho": 28.8,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 42.29
+            }
+          ]
+        }
+      ],
+      "grupo": "planos"
+    },
+    {
+      "id": "planos-quadrado",
+      "tipo": "slides",
+      "nome": "Planos · Quadrado",
+      "formato": "quadrado",
+      "unica": true,
+      "cores": {
+        "cor1": "#0f766e",
+        "texto": "#111111",
+        "suave": "#6b7280"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "#ffffff",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 16.4,
+              "y": 8,
+              "largura": 67.2,
+              "tipo": "texto",
+              "texto": "Planos de 2026",
+              "tamanho": 76.8,
+              "peso": 800,
+              "cor": "cor:texto"
+            },
+            {
+              "id": "b1-c1-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 16.4,
+              "largura": 20.8,
+              "altura": 24.93,
+              "fundo": "#ffffff",
+              "raio": 22.4,
+              "borda": {
+                "cor": "#e5e7eb",
+                "largura": 1.6
+              },
+              "y": 20.96
+            },
+            {
+              "id": "b1-c2-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 39.6,
+              "largura": 20.8,
+              "altura": 24.93,
+              "fundo": "#ffffff",
+              "raio": 22.4,
+              "borda": {
+                "cor": "#e5e7eb",
+                "largura": 1.6
+              },
+              "y": 20.96
+            },
+            {
+              "id": "b1-c3-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 62.8,
+              "largura": 20.8,
+              "altura": 24.93,
+              "fundo": "#ffffff",
+              "raio": 22.4,
+              "borda": {
+                "cor": "marca",
+                "largura": 3.2
+              },
+              "sombra": {
+                "x": 0,
+                "y": 8,
+                "borrao": 24,
+                "cor": "#00000022"
+              },
+              "y": 20.96
+            },
+            {
+              "id": "b1-c1-titulo",
+              "tipo": "texto",
+              "texto": "Mensal",
+              "x": 18.47,
+              "largura": 16.65,
+              "tamanho": 28.8,
+              "peso": 800,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 23.03
+            },
+            {
+              "id": "b1-c2-titulo",
+              "tipo": "texto",
+              "texto": "Trimestral",
+              "x": 41.67,
+              "largura": 16.65,
+              "tamanho": 28.8,
+              "peso": 800,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 23.03
+            },
+            {
+              "id": "b1-c3-titulo",
+              "tipo": "texto",
+              "texto": "Anual",
+              "x": 64.87,
+              "largura": 16.65,
+              "tamanho": 28.8,
+              "peso": 800,
+              "cor": "marca",
+              "espacamento": 0,
+              "y": 23.03
+            },
+            {
+              "id": "b1-c1-preco",
+              "tipo": "texto",
+              "texto": "R$ 129",
+              "x": 18.47,
+              "largura": 16.65,
+              "tamanho": 48,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 27.21
+            },
+            {
+              "id": "b1-c2-preco",
+              "tipo": "texto",
+              "texto": "R$ 109",
+              "x": 41.67,
+              "largura": 16.65,
+              "tamanho": 48,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 27.21
+            },
+            {
+              "id": "b1-c3-preco",
+              "tipo": "texto",
+              "texto": "R$ 89",
+              "x": 64.87,
+              "largura": 16.65,
+              "tamanho": 48,
+              "peso": 800,
+              "cor": "#111111",
+              "entrelinha": 1,
+              "y": 27.21
+            },
+            {
+              "id": "b1-c1-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 18.47,
+              "largura": 2.37,
+              "y": 33.28
+            },
+            {
+              "id": "b1-c1-l1",
+              "tipo": "texto",
+              "texto": "Matrícula R$ 50",
+              "x": 21.88,
+              "largura": 13.25,
+              "tamanho": 23,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 33.13
+            },
+            {
+              "id": "b1-c2-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 41.67,
+              "largura": 2.37,
+              "y": 33.28
+            },
+            {
+              "id": "b1-c2-l1",
+              "tipo": "texto",
+              "texto": "Matrícula grátis",
+              "x": 45.08,
+              "largura": 13.25,
+              "tamanho": 23,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 33.13
+            },
+            {
+              "id": "b1-c3-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "marca",
+              "x": 64.87,
+              "largura": 2.37,
+              "y": 33.28
+            },
+            {
+              "id": "b1-c3-l1",
+              "tipo": "texto",
+              "texto": "Matrícula grátis",
+              "x": 68.28,
+              "largura": 13.25,
+              "tamanho": 23,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 33.13
+            },
+            {
+              "id": "b1-c1-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 18.47,
+              "largura": 2.37,
+              "y": 39.18
+            },
+            {
+              "id": "b1-c1-l2",
+              "tipo": "texto",
+              "texto": "Musculação",
+              "x": 21.88,
+              "largura": 13.25,
+              "tamanho": 23,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 39.04
+            },
+            {
+              "id": "b1-c2-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "#6b7280",
+              "x": 41.67,
+              "largura": 2.37,
+              "y": 39.18
+            },
+            {
+              "id": "b1-c2-l2",
+              "tipo": "texto",
+              "texto": "Musculação",
+              "x": 45.08,
+              "largura": 13.25,
+              "tamanho": 23,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 39.04
+            },
+            {
+              "id": "b1-c3-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "marca",
+              "x": 64.87,
+              "largura": 2.37,
+              "y": 39.18
+            },
+            {
+              "id": "b1-c3-l2",
+              "tipo": "texto",
+              "texto": "Musculação e aulas",
+              "x": 68.28,
+              "largura": 13.25,
+              "tamanho": 23,
+              "peso": 500,
+              "cor": "#111111",
+              "espacamento": 0,
+              "y": 39.04
+            }
+          ]
+        }
+      ],
+      "grupo": "planos"
+    }
+  ]
+}

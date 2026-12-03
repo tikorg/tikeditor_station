@@ -1,0 +1,221 @@
+{
+  "id": "orbita",
+  "nome": "Marca no centro e ligações",
+  "resumo": "Sem cartão em volta: a marca da conta num disco no centro, com um brilho na cor dela, dois anéis que se traçam e de 3 a 6 discos com ícone em volta. Cada um se liga ao centro por um fio que se desenha no segundo dele. O cursor aperta um, ele acende e uma frase aparece no alto; no fim todos voltam para o centro, a marca vira um check e a frase fica embaixo.",
+  "quando": "A fala diz que o produto junta, liga ou centraliza várias coisas (\"tudo num lugar só\", \"conversa com o WhatsApp, a agenda e o pagamento\"). Cada item entra na palavra dele. Só ícones da biblioteca: nunca o logo de outra empresa. Para as partes do produto lado a lado, a `grade`. Varie a `casca`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele dos discos e das pílulas: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "saida": "como sai: \"recolher\", \"cair\", \"levado\" (padrão \"recolher\")",
+    "itens": "[{ icone, nome, em }]: de 3 a 6; `icone` da biblioteca; `nome` curto embaixo do disco (opcional); `em` = o segundo em que ele se liga (fala:\"...\")",
+    "apertado": "o item que o cursor aperta, contando de 1 (opcional, com `apertoEm`)",
+    "apertoEm": "o segundo em que o cursor aperta o item. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "rotulo": "a frase que aparece no alto quando o item acende (\"Confirma pelo WhatsApp\") (opcional)",
+    "feito": "a frase do fim (\"Tudo num lugar\") (opcional, com `feitoEm`)",
+    "feitoEm": "o segundo em que todos voltam para o centro"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 880,
+    "altura": 720
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.8
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Ligações",
+      "itens": {
+        "icone": {
+          "tipo": "opcao",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ],
+          "rotulo": "Ícone"
+        },
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "apertado": {
+      "tipo": "numero",
+      "rotulo": "Item apertado"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Frase"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    },
+    "feitoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "claro",
+    "itens": [
+      {
+        "icone": "message",
+        "nome": "WhatsApp",
+        "em": 1.0
+      },
+      {
+        "icone": "calendar",
+        "nome": "Agenda",
+        "em": 1.3
+      },
+      {
+        "icone": "wallet",
+        "nome": "Pix",
+        "em": 1.6
+      },
+      {
+        "icone": "file",
+        "nome": "Receita",
+        "em": 1.9
+      }
+    ],
+    "apertado": 2,
+    "apertoEm": 3.4,
+    "rotulo": "Confirma pelo WhatsApp",
+    "feito": "Tudo num lugar",
+    "feitoEm": 4.8
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "ganho": 0.26,
+      "sobre": "a marca aparece"
+    },
+    {
+      "som": "tick",
+      "em": "cada:itens",
+      "ganho": 0.22,
+      "sobre": "um item se liga"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "o item é apertado"
+    },
+    {
+      "som": "done",
+      "em": "campo:feitoEm",
+      "atraso": 0.4,
+      "ganho": 0.28,
+      "se": "feito",
+      "sobre": "tudo volta ao centro"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "apertoEm",
+    "feitoEm"
+  ],
+  "pedacos": {
+    "itens[]": {
+      "nome": "Ligação",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    }
+  }
+}

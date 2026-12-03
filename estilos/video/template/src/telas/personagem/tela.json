@@ -1,0 +1,205 @@
+{
+  "id": "personagem",
+  "nome": "Personagem que faz um gesto",
+  "resumo": "Um personagem (o mascote da conta, um personagem do cliente) parado no lugar fazendo um gesto: pisca, acena, agacha, pula, comemora. As poses são imagens de fundo transparente do projeto; o corpo respira, balança e pula com o pivô nos pés, com sombra, e pode soltar confete, poeira, traços, um coração ou brilhos. O cartão inteiro é UMA volta: termina como começou, então repete sem emenda.",
+  "quando": "O pedido é o personagem se mexendo: um GIF, uma figurinha (uma peça `quadrado`, `--saida gif`, `--fundo transparente`, com este cartão do segundo 0 ao fim, `--entra corte --sai corte`), ou o mascote que aparece num vídeo e reage ao que é dito. O gesto é o que o pedido diz, nada a mais; movimento que não diz nada sai. Nunca para uma pessoa real (uma foto recortada não tem poses).",
+  "campos": {
+    "poses": "as imagens: `{ \"base\": { \"midia\": \"<id da mídia>\" }, \"<nome>\": { \"midia\": … } }`. `base` é obrigatória. Uma pose com o tamanho de arquivo da base (feita com `colar`) fica pixel por pixel sobre ela, com ou sem `caixa`. Uma pose inteira nova (agachada, pulando) fica sobre os mesmos pés: dê `olhos` nela e na base para a cabeça sair do mesmo tamanho: os dois que `cabeca <base.png> <pose.png> --rosto x0,y0,x1,y1` mede (ele acha o rosto da base na pose; a distância entre os olhos lida a olho erra fácil); `dx`, `dy` ajustam o lugar, `escala` o tamanho de propósito; `inclina` (graus) inclina o corpo enquanto ela aparece; `caixa` [x0,y0,x1,y1] em px quando a imagem tem margem em volta do desenho: vale na base e na pose inteira nova (a que tem `olhos` ou outro tamanho de arquivo)",
+    "trocas": "`[{ \"em\": …, \"pose\": \"<nome>\" }]`: a partir desse segundo, essa pose. A primeira é a do segundo em que o cartão entra, com a pose em que a volta termina",
+    "movimentos": "`[{ \"tipo\", \"em\", \"ate\", \"forca\"?, \"vezes\"?, \"graus\"? }]`, somados: respirar, balancar, inclinar (ficam no lugar); agachar → subir → no_ar → descer → pousar (um pulo, nessa ordem, um colado no outro); assentar (um balanço depois de uma troca de pose); quicar (pulinhos, `vezes`); tremer (treme no lugar: um susto, um freeze); girar (dá a volta em torno dos próprios pés, `vezes` voltas). O último termina em repouso para a volta fechar",
+    "efeitos": "`[{ \"tipo\", \"em\", \"ate\"?, \"x\"?, \"y\"?, \"cores\"?, \"quantos\"?, \"tamanho\"?, \"frente\"? }]`: confete, tracos e poeira (na saída e no pouso de um pulo), coracao, brilhos. Nas cores da marca. Cada um some antes do `ate` dele",
+    "centro": "onde ficam os pés, na horizontal: 0 a 512, o palco é um quadrado de 512 (opcional, padrão 256)",
+    "pe": "onde o pé pisa, na vertical, 0 a 512 (opcional, padrão 470)",
+    "altura": "a altura do desenho da base, em unidades do palco (opcional, padrão 400). Deixe folga em cima para o pulo e dos lados para a pata: nada pode encostar na borda",
+    "pulo": "a altura de um pulo, em unidades do palco (opcional, padrão 60)",
+    "sombra": "false tira a sombra sob os pés (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2
+  },
+  "tipos": {
+    "poses": { "tipo": "grupo", "rotulo": "Imagens", "campos": {
+        "*": { "tipo": "grupo", "campos": {
+            "midia": { "tipo": "midia", "rotulo": "Imagem" },
+            "caixa": { "tipo": "lista", "rotulo": "Caixa", "itens": { "tipo": "numero", "rotulo": "Borda" } },
+            "olhos": { "tipo": "numero", "rotulo": "Olhos" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "dx": { "tipo": "numero", "rotulo": "Desvio X" },
+            "dy": { "tipo": "numero", "rotulo": "Desvio Y" },
+            "inclina": { "tipo": "numero", "rotulo": "Inclinação" }
+          } }
+      } },
+    "trocas": { "tipo": "lista", "rotulo": "Poses", "itens": {
+        "em": { "tipo": "tempo" },
+        "pose": { "tipo": "texto", "rotulo": "Pose" }
+      } },
+    "movimentos": { "tipo": "lista", "rotulo": "Movimentos", "itens": {
+        "tipo": { "tipo": "opcao", "opcoes": ["agachar", "assentar", "balancar", "descer", "girar", "inclinar", "no_ar", "pousar", "quicar", "respirar", "subir", "tremer"], "rotulo": "Tipo" },
+        "em": { "tipo": "tempo" },
+        "ate": { "tipo": "tempo" },
+        "forca": { "tipo": "numero", "rotulo": "Força" },
+        "vezes": { "tipo": "numero", "rotulo": "Vezes" },
+        "graus": { "tipo": "numero", "rotulo": "Graus" }
+      } },
+    "efeitos": { "tipo": "lista", "rotulo": "Efeitos", "itens": {
+        "tipo": { "tipo": "opcao", "opcoes": ["brilhos", "confete", "coracao", "poeira", "tracos"], "rotulo": "Tipo" },
+        "em": { "tipo": "tempo" },
+        "ate": { "tipo": "tempo" },
+        "x": { "tipo": "numero", "rotulo": "X" },
+        "y": { "tipo": "numero", "rotulo": "Y" },
+        "cores": { "tipo": "lista", "rotulo": "Cores", "itens": { "tipo": "cor", "rotulo": "Cor" } },
+        "quantos": { "tipo": "numero", "rotulo": "Quantos" },
+        "tamanho": { "tipo": "numero", "rotulo": "Tamanho" },
+        "frente": { "tipo": "simnao", "rotulo": "Na frente" }
+      } },
+    "centro": { "tipo": "numero", "rotulo": "Centro" },
+    "pe": { "tipo": "numero", "rotulo": "Pé" },
+    "altura": { "tipo": "numero", "rotulo": "Altura" },
+    "pulo": { "tipo": "numero", "rotulo": "Pulo" },
+    "sombra": { "tipo": "simnao", "rotulo": "Sombra" }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 3.6,
+    "lado": "centro",
+    "pe": 470,
+    "altura": 380,
+    "pulo": 64,
+    "poses": {
+      "base": {
+        "midia": "telas/personagem/base.png",
+        "caixa": [
+          282,
+          400,
+          743,
+          961
+        ],
+        "olhos": 188
+      },
+      "agachada": {
+        "midia": "telas/personagem/agachada.png",
+        "caixa": [
+          217,
+          408,
+          807,
+          961
+        ],
+        "olhos": 241
+      },
+      "comemorando": {
+        "midia": "telas/personagem/comemorando.png",
+        "caixa": [
+          158,
+          394,
+          867,
+          961
+        ],
+        "olhos": 190,
+        "escala": 0.95
+      }
+    },
+    "trocas": [
+      {
+        "em": 0.0,
+        "pose": "base"
+      },
+      {
+        "em": 1.2,
+        "pose": "agachada"
+      },
+      {
+        "em": 1.44,
+        "pose": "comemorando"
+      },
+      {
+        "em": 2.72,
+        "pose": "agachada"
+      },
+      {
+        "em": 2.88,
+        "pose": "base"
+      }
+    ],
+    "movimentos": [
+      {
+        "tipo": "respirar",
+        "em": 0.0,
+        "ate": 1.04
+      },
+      {
+        "tipo": "balancar",
+        "graus": 1.2,
+        "em": 0.0,
+        "ate": 1.04
+      },
+      {
+        "tipo": "agachar",
+        "em": 1.04,
+        "ate": 1.2
+      },
+      {
+        "tipo": "agachar",
+        "forca": 0.7,
+        "em": 1.2,
+        "ate": 1.44
+      },
+      {
+        "tipo": "subir",
+        "em": 1.44,
+        "ate": 1.76
+      },
+      {
+        "tipo": "no_ar",
+        "em": 1.76,
+        "ate": 2.4
+      },
+      {
+        "tipo": "descer",
+        "em": 2.4,
+        "ate": 2.72
+      },
+      {
+        "tipo": "pousar",
+        "forca": 0.8,
+        "em": 2.72,
+        "ate": 2.88
+      },
+      {
+        "tipo": "pousar",
+        "forca": 0.5,
+        "em": 2.88,
+        "ate": 3.6
+      }
+    ],
+    "efeitos": [
+      {
+        "tipo": "tracos",
+        "em": 1.44
+      },
+      {
+        "tipo": "poeira",
+        "em": 1.44
+      },
+      {
+        "tipo": "confete",
+        "em": 1.48,
+        "ate": 3.44
+      },
+      {
+        "tipo": "poeira",
+        "tamanho": 18,
+        "em": 2.72
+      }
+    ]
+  },
+  "sons": [],
+  "tempos": [
+    "trocas[].em",
+    "movimentos[].em",
+    "movimentos[].ate",
+    "efeitos[].em",
+    "efeitos[].ate"
+  ],
+  "pedacos": {}
+}

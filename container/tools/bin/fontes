@@ -1,0 +1,3 @@
+#!/bin/sh
+# fontes lista | grade | comparar | usar | conferir: the station font library (on this machine; nothing leaves it)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/fontes.ts" "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# som <video|audio>: measures a recording's sound and, when it has echo or noise, writes a clean copy (on this machine)
+exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$(dirname "$0")/../som.py" "$@"

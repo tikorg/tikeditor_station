@@ -1,0 +1,70 @@
+{
+  "id": "colunas",
+  "nome": "Colunas que enchem com a fala",
+  "resumo": "Duas ou três colunas com o título numa pílula colorida no alto, que ficam do começo ao fim; cada item é uma imagem (o produto sem fundo) que aparece grande perto da pessoa quando é dito e, na resposta, voa para a coluna dele e fica pequeno lá. No fim as colunas mostram todos.",
+  "quando": "Quase nunca: a série julgada uma por uma (\"compro / não compro\", \"pode / não pode\", \"mito / verdade\") vai em blocos separados, uma tela `pilula` por coluna e um por cima por item com o movimento dele (`sobre por --vai … --grupo …`), para o cliente trocar, mover e apagar cada um. Este cartão desenha tudo junto e o cliente não mexe item por item: só quando o pedido quer o quadro pronto de uma vez. Os itens são IMAGENS do projeto (o produto de verdade, recortado sem fundo), nunca um quadro cortado de outro vídeo. De 2 a 12 itens; um cartão só do primeiro item até o fim.",
+  "campos": {
+    "colunas": "[{ titulo, cor? }]: de 2 a 3 colunas, da esquerda para a direita. `titulo` curto, em maiúsculas na tela (\"NÃO COMPRO\"); `cor`: \"laranja\", \"verde\", \"vermelho\", \"azul\", \"marca\" ou \"cinza\" (padrão: laranja, verde, azul)",
+    "itens": "[{ midia, coluna, em, vaiEm }]: cada item, na ordem da fala. `midia`: o id de uma imagem do projeto (de fundo transparente); `coluna`: o número dela, a partir de 1 (1 = a da esquerda); `em`: quando o item é dito e aparece grande (fala:\"Parmalat\"); `vaiEm`: quando ele voa para a coluna, na resposta (fala:\"compro\")",
+    "lado": "de que lado da pessoa o item aparece grande: \"direita\" (padrão), \"esquerda\", \"centro\", \"embaixo\"; o rosto fica livre",
+    "altura": "até onde as imagens das colunas cabem sem diminuir, em % da altura do quadro (padrão 30 no celular, 42 no YouTube): acima do rosto da pessoa; com muitos itens elas encolhem para caber (opcional)",
+    "tamanhoDosItens": "o tamanho das imagens nas colunas, em % do que cabe (padrão 100, de 40 a 300), todas juntas: maiores, as colunas descem (opcional). O x e o y do cartão são o meio do alto das colunas: mova o cartão para tirá-las de cima do rosto"
+  },
+  "origem": "geral",
+  "longa": true,
+  "previa": {
+    "quadro": 6.6
+  },
+  "tipos": {
+    "colunas": {
+      "tipo": "lista",
+      "rotulo": "Colunas",
+      "itens": {
+        "titulo": { "tipo": "texto", "rotulo": "Título" },
+        "cor": { "tipo": "opcao", "opcoes": ["laranja", "verde", "vermelho", "azul", "marca", "cinza"], "rotulo": "Cor" }
+      }
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "midia": { "tipo": "midia", "rotulo": "Imagem" },
+        "coluna": { "tipo": "numero", "rotulo": "Coluna" },
+        "em": { "tipo": "tempo" },
+        "vaiEm": { "tipo": "tempo" }
+      }
+    },
+    "altura": { "tipo": "numero", "rotulo": "Altura" },
+    "tamanhoDosItens": { "tipo": "numero", "rotulo": "Tamanho" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 8,
+    "lado": "direita",
+    "colunas": [
+      { "titulo": "Evite", "cor": "laranja" },
+      { "titulo": "Pode", "cor": "verde" }
+    ],
+    "itens": [
+      { "midia": "telas/colunas/refrigerante.png", "coluna": 1, "em": 0.5, "vaiEm": 1.6 },
+      { "midia": "telas/colunas/maca.png", "coluna": 2, "em": 2.1, "vaiEm": 3.0 },
+      { "midia": "telas/colunas/rosquinha.png", "coluna": 1, "em": 3.4, "vaiEm": 4.3 },
+      { "midia": "telas/colunas/agua.png", "coluna": 2, "em": 4.7, "vaiEm": 5.5 },
+      { "midia": "telas/colunas/brocolis.png", "coluna": 2, "em": 5.9, "vaiEm": 7.0 }
+    ]
+  },
+  "sons": [
+    { "som": "pop", "em": "entrada", "atraso": 0.03, "ganho": 0.28, "sobre": "as colunas" },
+    { "som": "pop", "em": "cada:itens", "atraso": 0.03, "ganho": 0.26, "minimo": 0.15, "sobre": "o item aparece grande" },
+    { "som": "whoosh-soft", "em": "cada:itens", "no": "vaiEm", "ganho": 0.22, "sobre": "o item voa para a coluna" },
+    { "som": "tap", "em": "cada:itens", "no": "vaiEm", "atraso": 0.55, "ganho": 0.3, "sobre": "o item pousa na coluna" }
+  ],
+  "tempos": [
+    "itens[].em",
+    "itens[].vaiEm"
+  ],
+  "pedacos": {
+    "colunas[]": { "nome": "Coluna", "tipo": "texto", "campo": "colunas[].titulo" },
+    "itens[]": { "nome": "Item", "tipo": "imagem", "campo": "itens[].midia", "apagar": "item", "tamanho": "tamanhoDosItens" }
+  }
+}

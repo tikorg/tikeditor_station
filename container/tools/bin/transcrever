@@ -1,0 +1,5 @@
+#!/bin/sh
+# transcrever <video|audio> <saida.json> [--ate <s>] [--por-trechos]: the word times of a recording. Inside an order, heard
+# in the cloud through the station gateway with who says each word; --ate, --por-trechos, no order, or the cloud failing: on
+# this machine (transcrever.py, nothing leaves it)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/transcrever.ts" "$@"

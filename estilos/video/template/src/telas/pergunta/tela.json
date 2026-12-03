@@ -1,0 +1,36 @@
+{
+  "id": "pergunta",
+  "nome": "Pergunta que abre um trecho",
+  "resumo": "Um cartão com o selo de interrogação e a pergunta que a pessoa vai responder.",
+  "quando": "A pessoa faz uma pergunta e responde em seguida (\"E qual a vantagem disso?\"): marca a virada de assunto. Sai quando a resposta começa a ter tela própria.",
+  "campos": {
+    "pergunta": "a pergunta, com as palavras dela, curta"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2
+  },
+  "tipos": {
+    "pergunta": { "tipo": "texto", "rotulo": "Pergunta" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "esquerda",
+    "pergunta": "E qual a vantagem disso?"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.2,
+      "sobre": "tela"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "@selo": {"nome": "Selo", "tipo": "icone", "cores": ["cor", "fundo"]},
+    "pergunta": {"nome": "Pergunta", "tipo": "texto", "campo": "pergunta", "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

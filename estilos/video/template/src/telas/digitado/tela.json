@@ -1,0 +1,85 @@
+{
+  "id": "digitado",
+  "nome": "Texto digitado num campo",
+  "resumo": "Um texto que se digita, letra por letra, com o cursor de texto piscando, dentro de um campo da gravação de uma tela ou de um print: fica preso ao campo e acompanha o zoom.",
+  "quando": "Num vídeo que mostra uma tela, quando a fala diz o que se escreve num campo (\"você anota aqui a preferência do cliente\"). Ponha o cartão sobre o campo com `--segue imagem --x --y` (o centro do campo, em % da imagem) e dê a `largura` do campo; o cartão entra 0,3 s antes da palavra em que a digitação começa. Depois rode `projeto efeitos digitar <cartão>`: uma tecla por letra. Dê um zoom no campo antes (no celular o texto de uma tela inteira não se lê) e deixe o texto inteiro pelo menos 1 s. Com `fundo`, a caixa cobre o que estava escrito no campo.",
+  "sobreAImagem": true,
+  "campos": {
+    "texto": "o que é digitado, como apareceria na tela",
+    "digitar": "quantos segundos a digitação leva (opcional, padrão 1,2; perto de 12 letras por segundo)",
+    "largura": "a largura do campo, em % da largura da imagem (com --segue imagem) ou do quadro: o texto quebra nela",
+    "altura": "a altura do campo, em % da altura da imagem (opcional: sem ela, a do texto)",
+    "corpo": "a altura da letra, em % da altura da imagem (opcional, padrão 2,4: a letra de um campo num print de 900 px de altura)",
+    "cor": "a cor da letra, \"#rrggbb\" (opcional, padrão a tinta escura)",
+    "fundo": "a cor do fundo do campo, \"#rrggbb\": cobre o que estava escrito ali (opcional; sem ele, só as letras)",
+    "fonte": "uma família da biblioteca de fontes (opcional; padrão a fonte de texto da marca)",
+    "autor": "quem digita, numa etiqueta pequena colada no cursor de texto enquanto ele escreve: \"IA\", \"Você\" (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 1.4
+  },
+  "tipos": {
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Texto"
+    },
+    "digitar": {
+      "tipo": "numero",
+      "rotulo": "Digitação"
+    },
+    "largura": {
+      "tipo": "numero",
+      "rotulo": "Largura"
+    },
+    "altura": {
+      "tipo": "numero",
+      "rotulo": "Altura"
+    },
+    "corpo": {
+      "tipo": "numero",
+      "rotulo": "Letra"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor letra"
+    },
+    "fundo": {
+      "tipo": "cor",
+      "rotulo": "Cor fundo"
+    },
+    "fonte": {
+      "tipo": "opcao",
+      "opcoes": [
+        "Sora",
+        "Inter",
+        "Manrope",
+        "Playfair Display",
+        "Bebas Neue",
+        "Caveat",
+        "Montserrat",
+        "Space Mono",
+        "Anton",
+        "Archivo Black"
+      ],
+      "rotulo": "Fonte"
+    },
+    "autor": {
+      "tipo": "texto",
+      "rotulo": "Quem digita"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "texto": "Prefere retirar na loja às terças",
+    "digitar": 2.2,
+    "largura": 46,
+    "altura": 16,
+    "corpo": 4.4,
+    "fundo": "#ffffff"
+  },
+  "sons": [],
+  "tempos": [],
+  "pedacos": {}
+}

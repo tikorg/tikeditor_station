@@ -1,0 +1,485 @@
+# A customer's audio or photo made ready for a clone, inside the sandbox (the station process never
+# decodes a customer's file: the executor runs this in the order image with no network, as `frame`).
+#
+#   python3 midia.py audio --entrada <file> --saida <out.mp3> [--inicio s] [--fim s] [--max s] [--voz]
+#   python3 midia.py foto --entrada <file> --saida <out.jpg> [--lado 1024] [--vertical] [--qualidade 85]
+#   python3 midia.py jpeg --entrada <file.png> --saida <out.jpg> --max-bytes <n>
+#   python3 midia.py fala --entrada <file> --saida <out.mp3>
+#   python3 midia.py capa --entrada <still.png> --saida <out.jpg> [--largura 540] [--fundo #rrggbb]
+#   python3 midia.py video --entrada <file> --saida <out.mp4> [--lado 3840]
+#   python3 midia.py imagem --entrada <bytes from the web> --saida <out without extension> [--lado 2400]
+#
+# `audio`: any audio or video ffmpeg reads (webm/opus, m4a, mp4, mov, mp3, wav…) → mp3 mono 44.1 kHz
+# 192 kbps, bit-exact (the same stretch cut twice gives the same bytes: the face cache keys on them).
+# `--inicio/--fim` cut a stretch (the `rosto --de` dublagem); `--voz` is the voice clone's sample: a
+# 60 Hz high-pass only, never noise removal (cleaning changes the timbre the clone copies; apptake's
+# clone_voice.mjs), at most `--max` seconds. The source is copied (and hashed) before ffmpeg reads it,
+# so the answer's `sha256Entrada` is of the bytes that were cut.
+# `foto`: opened with Pillow, turned upright by its EXIF orientation, measured, and written as a JPEG
+# no larger than `--lado` (what the face check's vision call sees). `--vertical` (2026-11-19) first cuts
+# the upright picture to 9:16, what the face model gets (the face model answers the photo's own shape;
+# 5 of the 8 clone photos in production were 3:4, 2:3 or 4:5): a wider picture loses its sides evenly, a
+# taller one a third of the extra at the top and two thirds at the bottom (the head stays in).
+# `jpeg`: a rendered slide as a JPEG at its own size, the best quality that fits `--max-bytes` (a
+# Thumbnail's option: YouTube refuses a larger file). Never below quality 60: `grande` instead.
+#
+# `capa`: a still of a piece as the Galeria's picture (2026-11-15, `capas` in `baixar.ts`): what the still
+# leaves transparent painted with `--fundo` (white by default), at most `--largura` wide, a JPEG.
+#
+# `video` (2026-11-18): a paid bank's video as the station's other bank files are: H.264, yuv420p, no sound, the
+# longer side at most `--lado`, +faststart (Magnific hands the studio original: a 9,6 s clip was ProRes 4444
+# 4096×2160 with alpha and a timecode track, 150 MB; 12 MB here). Already H.264 yuv420p within the size: copied.
+#
+# `imagem` (2026-11-18, `pesquisa imagem`): a file the gateway downloaded from a web page, decoded HERE and
+# written again (PNG when it has transparency, else JPEG q92), upright, the longer side at most `--lado`, only
+# its first frame. Only JPEG, PNG, WebP, GIF and AVIF are read; a decompression bomb (past 60 MP) or anything
+# Pillow does not open is `ilegivel`. The station never decodes the web's bytes: only this re-encoding enters
+# `/work`. Answers the file written, its size, whether it kept an alpha channel, and the original's format.
+#
+# `fala`: the speech of a long recording for the cloud transcription (the Cortes style): mp3 mono 16 kHz 48 kbps,
+# ~22 MB per hour, read straight from the file (never copied: it may be tens of GB).
+#
+# One NDJSON line on stdout: {"tipo":"ok","resultado":{…}} (exit 0) or {"tipo":"erro","erro":{"codigo",
+# "mensagem"}} (exit 1). Codes: `ilegivel` (not a file ffmpeg or Pillow opens), `sem_som` (no audio
+# stream), `corte` (the stretch is outside the file).
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+AUDIO = ["-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "192k", "-map_metadata", "-1",
+         "-fflags", "+bitexact", "-flags:a", "+bitexact"]
+
+
+def answer(result):
+    print(json.dumps({"tipo": "ok", "resultado": result}))
+    return 0
+
+
+def fail(codigo, mensagem):
+    print(json.dumps({"tipo": "erro", "erro": {"codigo": codigo, "mensagem": mensagem[:500]}}))
+    return 1
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as source:
+        for chunk in iter(lambda: source.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def probe(path):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:format=duration", "-of", "json", path],
+        capture_output=True, text=True,
+    )
+    if out.returncode != 0:
+        return None
+    data = json.loads(out.stdout or "{}")
+    streams = [s.get("codec_type") for s in data.get("streams", [])]
+    try:
+        duration = float(data.get("format", {}).get("duration"))
+    except (TypeError, ValueError):
+        duration = None
+    return {"som": "audio" in streams, "segundos": duration}
+
+
+def volume(path):
+    report = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
+        capture_output=True, text=True,
+    ).stderr
+    mean = re.search(r"mean_volume:\s*(-?[\d.]+|-inf) dB", report)
+    peak = re.search(r"max_volume:\s*(-?[\d.]+|-inf) dB", report)
+    as_db = lambda m: None if not m else (-120.0 if m.group(1) == "-inf" else float(m.group(1)))
+    return as_db(mean), as_db(peak)
+
+
+def audio(args):
+    with tempfile.TemporaryDirectory() as tmp:
+        source = os.path.join(tmp, "fonte" + os.path.splitext(args.entrada)[1].lower()[:6])
+        shutil.copyfile(args.entrada, source)
+        entrada = sha256(source)
+        facts = probe(source)
+        if facts is None:
+            return fail("ilegivel", "o arquivo não abre como áudio ou vídeo")
+        if not facts["som"]:
+            return fail("sem_som", "o arquivo não tem som")
+
+        cut = []
+        if args.inicio is not None or args.fim is not None:
+            start = args.inicio or 0.0
+            end = args.fim
+            total = facts["segundos"]
+            if start < 0 or end is None or end <= start or (total is not None and start >= total):
+                return fail("corte", f"o trecho {start}–{end} s não está no arquivo ({total} s)")
+            cut = ["-ss", f"{start:.3f}", "-t", f"{end - start:.3f}"]
+        limit = ["-t", f"{args.max:.3f}"] if args.max and not cut else []
+        filters = ["-af", "highpass=f=60"] if args.voz else []
+
+        made = subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", *cut, "-i", source, *limit, "-vn", "-map", "0:a:0", *filters, *AUDIO,
+             args.saida],
+            capture_output=True, text=True,
+        )
+        if made.returncode != 0:
+            return fail("ilegivel", made.stderr.strip().splitlines()[-1] if made.stderr.strip() else "ffmpeg falhou")
+
+    out = probe(args.saida)
+    if out is None or not out["segundos"]:
+        return fail("ilegivel", "o áudio convertido saiu vazio")
+    mean, peak = volume(args.saida)
+    return answer({
+        "segundos": round(out["segundos"], 3),
+        "segundosEntrada": round(facts["segundos"], 3) if facts["segundos"] else None,
+        "volumeMedioDb": mean,
+        "volumePicoDb": peak,
+        "sha256Entrada": entrada,
+        "sha256": sha256(args.saida),
+    })
+
+
+def vertical(picture):
+    """The upright picture cut to 9:16 (`foto --vertical`); already 9:16 (within 0,5%) = as it is."""
+    width, height = picture.size
+    if abs(width / height - 9 / 16) <= 0.005 * 9 / 16:
+        return picture
+    if width / height > 9 / 16:  # wider: the sides go, evenly
+        new_width = max(2, int(height * 9 / 16) // 2 * 2)
+        left = (width - new_width) // 2
+        return picture.crop((left, 0, left + new_width, height))
+    new_height = max(2, int(width * 16 / 9) // 2 * 2)  # taller: a third of the extra on top
+    top = (height - new_height) // 3
+    return picture.crop((0, top, width, top + new_height))
+
+
+def foto(args):
+    from PIL import Image, ImageOps
+
+    try:
+        with Image.open(args.entrada) as image:
+            orientation = image.getexif().get(0x0112, 1)
+            upright = ImageOps.exif_transpose(image)
+            width, height = upright.size
+            if upright.mode in ("RGBA", "LA", "P"):
+                upright = upright.convert("RGBA")
+                ground = Image.new("RGB", upright.size, (255, 255, 255))
+                ground.paste(upright, mask=upright.split()[-1])
+                upright = ground
+            else:
+                upright = upright.convert("RGB")
+            if args.vertical:
+                upright = vertical(upright)
+            upright.thumbnail((args.lado, args.lado))
+            upright.save(args.saida, "JPEG", quality=args.qualidade)
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"a foto não abre: {type(error).__name__}")
+
+    return answer({
+        "largura": width,
+        "altura": height,
+        "girada": orientation not in (None, 1),
+        "saidaLargura": upright.size[0],
+        "saidaAltura": upright.size[1],
+    })
+
+
+def jpeg(args):
+    from PIL import Image
+
+    try:
+        with Image.open(args.entrada) as source:
+            picture = source.convert("RGB")
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"a imagem não abre: {type(error).__name__}")
+
+    for quality in (92, 88, 84, 80, 75, 70, 65, 60):
+        picture.save(args.saida, "JPEG", quality=quality, optimize=True, progressive=True, subsampling=0 if quality >= 88 else 2)
+        bytes_ = os.path.getsize(args.saida)
+        if bytes_ <= args.max_bytes:
+            return answer({"largura": picture.size[0], "altura": picture.size[1], "qualidade": quality, "bytes": bytes_})
+
+    os.remove(args.saida)
+    return fail("grande", f"a imagem não coube em {args.max_bytes} bytes")
+
+
+def capa(args):
+    from PIL import Image
+
+    fundo = args.fundo or "#ffffff"
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", fundo):
+        return fail("fundo", "--fundo: uma cor #rrggbb")
+
+    try:
+        with Image.open(args.entrada) as source:
+            picture = source.convert("RGBA")
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"a imagem não abre: {type(error).__name__}")
+
+    ground = Image.new("RGBA", picture.size, tuple(int(fundo[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
+    flat = Image.alpha_composite(ground, picture).convert("RGB")
+    if flat.size[0] > args.largura:
+        height = max(1, round(flat.size[1] * args.largura / flat.size[0]))
+        flat = flat.resize((args.largura, height), Image.LANCZOS)
+    flat.save(args.saida, "JPEG", quality=85, optimize=True, progressive=True)
+
+    return answer({"largura": flat.size[0], "altura": flat.size[1], "bytes": os.path.getsize(args.saida)})
+
+
+def fala(args):
+    facts = probe(args.entrada)
+    if facts is None:
+        return fail("ilegivel", "não consegui abrir este arquivo")
+    # --ate (2026-11-18): only the first seconds (`transcrever --ate` inside an order)
+    until = ["-t", str(args.ate)] if args.ate else []
+    done = subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", args.entrada, *until, "-map", "0:a:0", "-vn", "-ac", "1", "-ar", "16000",
+         "-c:a", "libmp3lame", "-b:a", "48k", args.saida],
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0:
+        return fail("sem_som", done.stderr[-400:] or "o arquivo não tem som")
+    out = probe(args.saida)
+    if out is None or not out["segundos"]:
+        return fail("sem_som", "o áudio saiu vazio")
+    return answer({"segundos": round(out["segundos"], 3)})
+
+
+def video(args):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=codec_name,pix_fmt,width,height:format=duration", "-of", "json", args.entrada],
+        capture_output=True, text=True,
+    )
+    data = json.loads(out.stdout or "{}") if out.returncode == 0 else {}
+    streams = data.get("streams") or []
+    if not streams:
+        return fail("ilegivel", "o arquivo não tem vídeo")
+    stream = streams[0]
+    width, height = int(stream.get("width") or 0), int(stream.get("height") or 0)
+    if not width or not height:
+        return fail("ilegivel", "o vídeo não diz o tamanho")
+    pronto = (stream.get("codec_name") == "h264" and stream.get("pix_fmt") == "yuv420p"
+              and max(width, height) <= args.lado)
+    if pronto:
+        cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", args.entrada, "-map", "0:v:0", "-an",
+               "-c:v", "copy", "-movflags", "+faststart", args.saida]
+    else:
+        scale = (f"scale='if(gte(iw,ih),min({args.lado},iw),-2)':'if(gte(iw,ih),-2,min({args.lado},ih))'"
+                 ":flags=lanczos,format=yuv420p")
+        cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", args.entrada, "-map", "0:v:0", "-an",
+               "-vf", scale, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+               "-movflags", "+faststart", args.saida]
+    done = subprocess.run(cmd, capture_output=True, text=True)
+    if done.returncode != 0:
+        return fail("ilegivel", done.stderr[-400:] or "o vídeo não converteu")
+    check = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height:format=duration", "-of", "json", args.saida],
+        capture_output=True, text=True,
+    )
+    made = json.loads(check.stdout or "{}") if check.returncode == 0 else {}
+    made_stream = (made.get("streams") or [{}])[0]
+    try:
+        seconds = round(float(made.get("format", {}).get("duration")), 3)
+    except (TypeError, ValueError):
+        seconds = None
+    if not made_stream.get("width") or not seconds:
+        return fail("ilegivel", "o vídeo saiu vazio")
+    return answer({
+        "largura": int(made_stream["width"]), "altura": int(made_stream["height"]), "segundos": seconds,
+        "bytes": os.path.getsize(args.saida), "convertido": not pronto,
+        "codecEntrada": stream.get("codec_name"), "larguraEntrada": width, "alturaEntrada": height,
+    })
+
+
+IMAGEM_FORMATOS = {"JPEG", "MPO", "PNG", "WEBP", "GIF", "AVIF"}
+
+
+def imagem(args):
+    import warnings
+
+    from PIL import Image, ImageOps
+
+    Image.MAX_IMAGE_PIXELS = 60_000_000
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(args.entrada) as source:
+                formato = source.format
+                if formato not in IMAGEM_FORMATOS:
+                    return fail("ilegivel", f"não é uma foto: {formato}")
+                source.seek(0)
+                source.load()
+                upright = ImageOps.exif_transpose(source)
+                alfa = upright.mode in ("RGBA", "LA", "PA") or (upright.mode == "P" and "transparency" in upright.info)
+                picture = upright.convert("RGBA" if alfa else "RGB")
+                if alfa and picture.getchannel("A").getextrema()[0] >= 250:
+                    # an alpha channel that hides nothing: a plain photo
+                    picture = picture.convert("RGB")
+                    alfa = False
+                picture.thumbnail((args.lado, args.lado), Image.LANCZOS)
+                saida = args.saida + (".png" if alfa else ".jpg")
+                if alfa:
+                    picture.save(saida, "PNG", optimize=True)
+                else:
+                    picture.save(saida, "JPEG", quality=92, optimize=True)
+    except Exception as error:  # Pillow raises many kinds (and the bomb warning, made an error)
+        return fail("ilegivel", f"a imagem não abre: {type(error).__name__}")
+
+    return answer({
+        "arquivo": os.path.basename(saida),
+        "largura": picture.size[0],
+        "altura": picture.size[1],
+        "alfa": alfa,
+        "formato": formato,
+        "bytes": os.path.getsize(saida),
+        "sha256": sha256(saida),
+    })
+
+
+def glb(args):
+    """A generated object's .glb: checked, and its painted texture (a huge PNG) written again as a JPEG.
+
+    The mesh is never touched. Measured on a car of 200 000 triangles: 20.6 MB → 6.9 MB, the same picture.
+    """
+    import io
+    import json
+    import struct
+
+    from PIL import Image
+
+    Image.MAX_IMAGE_PIXELS = 120_000_000
+    try:
+        data = open(args.entrada, "rb").read()
+        if len(data) < 28 or data[:4] != b"glTF":
+            return fail("ilegivel", "não é um arquivo .glb")
+        versao, total = struct.unpack("<II", data[4:12])
+        if versao != 2 or total != len(data):
+            return fail("ilegivel", "o .glb está cortado ou é de outra versão")
+        n, tipo = struct.unpack("<I4s", data[12:20])
+        if tipo != b"JSON" or 20 + n + 8 > len(data):
+            return fail("ilegivel", "o .glb não tem a descrição")
+        doc = json.loads(data[20:20 + n])
+        m, tipo = struct.unpack("<I4s", data[20 + n:28 + n])
+        if tipo != b"BIN\0" or 28 + n + m > len(data):
+            return fail("ilegivel", "o .glb não tem os dados")
+        corpo = data[28 + n:28 + n + m]
+        if len(doc.get("buffers", [])) != 1 or "uri" in doc["buffers"][0]:
+            return fail("ilegivel", "o .glb aponta para arquivos de fora")
+        if any("uri" in imagem for imagem in doc.get("images", [])):
+            return fail("ilegivel", "o .glb aponta para imagens de fora")
+        if not doc.get("meshes"):
+            return fail("ilegivel", "o .glb não tem nenhuma forma")
+        triangulos = 0
+        for malha in doc["meshes"]:
+            for parte in malha.get("primitives", []):
+                conta = doc["accessors"][parte["indices"] if "indices" in parte else parte["attributes"]["POSITION"]]
+                triangulos += int(conta["count"]) // 3
+        de_imagem = {imagem["bufferView"]: i for i, imagem in enumerate(doc.get("images", [])) if "bufferView" in imagem}
+        partes, vistas, onde = [], [], 0
+        for i, vista in enumerate(doc.get("bufferViews", [])):
+            inicio = int(vista.get("byteOffset", 0))
+            dado = corpo[inicio:inicio + int(vista["byteLength"])]
+            if len(dado) != int(vista["byteLength"]):
+                return fail("ilegivel", "o .glb está cortado")
+            if i in de_imagem:
+                with Image.open(io.BytesIO(dado)) as figura:
+                    if figura.format not in ("PNG", "JPEG", "WEBP"):
+                        return fail("ilegivel", f"textura que não é imagem: {figura.format}")
+                    figura.load()
+                    vazada = figura.mode in ("RGBA", "LA") and figura.getchannel("A").getextrema()[0] < 250
+                    if not vazada:
+                        pintura = figura.convert("RGB")
+                        pintura.thumbnail((args.lado, args.lado), Image.LANCZOS)
+                        saida = io.BytesIO()
+                        pintura.save(saida, "JPEG", quality=88, optimize=True)
+                        dado = saida.getvalue()
+                        doc["images"][de_imagem[i]]["mimeType"] = "image/jpeg"
+            vista = dict(vista)
+            vista["byteOffset"] = onde
+            vista["byteLength"] = len(dado)
+            vistas.append(vista)
+            partes.append(dado + b"\0" * ((4 - len(dado) % 4) % 4))
+            onde += len(partes[-1])
+        doc["bufferViews"] = vistas
+        doc["buffers"] = [{"byteLength": onde}]
+        texto = json.dumps(doc, separators=(",", ":")).encode()
+        texto += b" " * ((4 - len(texto) % 4) % 4)
+        binario = b"".join(partes)
+        saida = args.saida + ".glb"
+        with open(saida, "wb") as arquivo:
+            arquivo.write(b"glTF" + struct.pack("<II", 2, 12 + 8 + len(texto) + 8 + len(binario)))
+            arquivo.write(struct.pack("<I", len(texto)) + b"JSON" + texto)
+            arquivo.write(struct.pack("<I", len(binario)) + b"BIN\0" + binario)
+    except Exception as error:  # a broken file fails in many ways: none of them is ours
+        return fail("ilegivel", f"o .glb não abre: {type(error).__name__}")
+
+    return answer({
+        "arquivo": os.path.basename(saida),
+        "bytes": os.path.getsize(saida),
+        "antes": len(data),
+        "triangulos": triangulos,
+        "texturas": len(de_imagem),
+        "sha256": sha256(saida),
+    })
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="acao", required=True)
+    a = sub.add_parser("audio")
+    a.add_argument("--entrada", required=True)
+    a.add_argument("--saida", required=True)
+    a.add_argument("--inicio", type=float)
+    a.add_argument("--fim", type=float)
+    a.add_argument("--max", type=float)
+    a.add_argument("--voz", action="store_true")
+    f = sub.add_parser("foto")
+    f.add_argument("--entrada", required=True)
+    f.add_argument("--saida", required=True)
+    f.add_argument("--lado", type=int, default=1024)
+    f.add_argument("--vertical", action="store_true")
+    f.add_argument("--qualidade", type=int, default=85)
+    fl = sub.add_parser("fala")
+    fl.add_argument("--entrada", required=True)
+    fl.add_argument("--saida", required=True)
+    fl.add_argument("--ate", type=float, default=None)
+    j = sub.add_parser("jpeg")
+    j.add_argument("--entrada", required=True)
+    j.add_argument("--saida", required=True)
+    j.add_argument("--max-bytes", type=int, required=True)
+    c = sub.add_parser("capa")
+    c.add_argument("--entrada", required=True)
+    c.add_argument("--saida", required=True)
+    c.add_argument("--largura", type=int, default=540)
+    c.add_argument("--fundo")
+    v = sub.add_parser("video")
+    v.add_argument("--entrada", required=True)
+    v.add_argument("--saida", required=True)
+    v.add_argument("--lado", type=int, default=3840)
+    im = sub.add_parser("imagem")
+    im.add_argument("--entrada", required=True)
+    im.add_argument("--saida", required=True)
+    im.add_argument("--lado", type=int, default=2400)
+    g = sub.add_parser("glb")
+    g.add_argument("--entrada", required=True)
+    g.add_argument("--saida", required=True)
+    g.add_argument("--lado", type=int, default=2048)
+    args = parser.parse_args()
+
+    if not os.path.isfile(args.entrada):
+        return fail("ilegivel", "o arquivo não existe")
+    return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
+            "imagem": imagem, "glb": glb}[args.acao](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

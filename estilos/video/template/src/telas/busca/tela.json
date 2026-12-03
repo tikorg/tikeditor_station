@@ -1,0 +1,97 @@
+{
+  "id": "busca",
+  "nome": "Barra de busca",
+  "resumo": "Uma barra de busca branca que digita o termo, letra por letra, e mostra as sugestões caindo embaixo.",
+  "quando": "Quando a pessoa fala do que se procura ou do nome de algo (\"muita gente pesquisa…\", o nome de um remédio, de um exame, de uma técnica): o termo é digitado no momento em que é dito. Ao lado da pessoa ou sobre um apoio, nunca por cima do rosto. Uma vez ou duas no vídeo, não mais.",
+  "campos": {
+    "texto": "o que é digitado, como a pessoa diz (\"citrato de clomifeno\")",
+    "sugestoes": "2 a 4 sugestões que começam pelo termo, do que a pessoa fala depois (opcional)",
+    "digitar": "quanto tempo leva para digitar, em segundos (opcional, padrão 1,2)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2.6
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Busca" },
+    "sugestoes": { "tipo": "lista", "rotulo": "Sugestões", "itens": { "tipo": "texto", "rotulo": "Sugestão" } },
+    "digitar": { "tipo": "numero", "rotulo": "Digitação" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 5,
+    "lado": "esquerda",
+    "texto": "citrato de clomifeno",
+    "sugestoes": [
+      "citrato de clomifeno para homens",
+      "citrato de clomifeno efeitos",
+      "citrato de clomifeno quanto tempo usar"
+    ]
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.18,
+      "sobre": "tela"
+    },
+    {
+      "som": "key",
+      "em": "entrada",
+      "atraso": 0.3,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0
+      },
+      "ganho": 0.14,
+      "sobre": "digita",
+      "pedaco": "texto"
+    },
+    {
+      "som": "key",
+      "em": "entrada",
+      "atraso": 0.3,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.3333333333333333
+      },
+      "ganho": 0.14,
+      "sobre": "digita",
+      "pedaco": "texto"
+    },
+    {
+      "som": "key",
+      "em": "entrada",
+      "atraso": 0.3,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.6666666666666666
+      },
+      "ganho": 0.14,
+      "sobre": "digita",
+      "pedaco": "texto"
+    },
+    {
+      "som": "chip",
+      "em": "entrada",
+      "atraso": 0.42,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 1
+      },
+      "ganho": 0.16,
+      "se": "sugestoes",
+      "sobre": "sugestões"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "texto": {"nome": "Busca", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "sugestoes[]": {"nome": "Sugestão", "tipo": "texto", "campo": "sugestoes[]", "apagar": "item"}
+  }
+}

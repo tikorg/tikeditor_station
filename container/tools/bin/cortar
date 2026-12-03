@@ -1,0 +1,3 @@
+#!/bin/sh
+# cortar: lists the retakes and long silences of a recording and cuts the ones chosen (on this machine)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../cortar.mjs" "$@"

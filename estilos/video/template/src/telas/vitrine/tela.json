@@ -1,0 +1,190 @@
+{
+  "id": "vitrine",
+  "nome": "Foto com painel",
+  "resumo": "Um cartão alto de foto: a foto do cliente abre de cima para baixo como uma cortina, uma pílula pousa no alto e um painel embaixo se preenche em cascata (título, apoio, a nota com a estrela, um detalhe, o botão). O cursor aperta o botão e a cor da marca toma o cartão com o check e a frase.",
+  "quando": "A fala apresenta UMA coisa que se vê: um produto, um prato, um lugar, uma função nova com a imagem dela. A foto é do cliente (do projeto ou da Galeria): sem foto dele, pergunte se ele manda uma ou se fica sem; sem foto, o cartão sai na cor da marca. Nunca invente a nota: só a que o cliente dá. A `casca` é a pele do painel: \"vidro\" fica bem aqui, sobre a foto. Varie a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
+  "campos": {
+    "casca": "a pele do painel: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão \"virar\")",
+    "saida": "como sai: \"recolher\", \"cair\", \"levado\" (padrão \"recolher\")",
+    "foto": "a foto do cliente: o id de uma mídia do projeto (opcional; sem ela, a cor da marca)",
+    "selo": "a pílula no alto da foto (\"Novo\") (opcional)",
+    "titulo": "o nome do que se mostra",
+    "texto": "uma linha de apoio (opcional)",
+    "nota": "a nota com a estrela (\"4,9\"), só a que o cliente dá (opcional)",
+    "detalhe": "um detalhe curto ao lado da nota (\"Retira em 2h\") (opcional)",
+    "botao": "o botão (\"Encomendar\") (opcional)",
+    "apertoEm": "o segundo em que o cursor aperta o botão. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "feito": "a frase do resultado, que toma o cartão depois do aperto (\"Encomenda feita\") (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 660,
+    "altura": 850
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.6
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "foto": {
+      "tipo": "midia",
+      "rotulo": "Foto"
+    },
+    "selo": {
+      "tipo": "texto",
+      "rotulo": "Selo"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Apoio"
+    },
+    "nota": {
+      "tipo": "texto",
+      "rotulo": "Nota"
+    },
+    "detalhe": {
+      "tipo": "texto",
+      "rotulo": "Detalhe"
+    },
+    "botao": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "vidro",
+    "selo": "Fornada das 7h",
+    "titulo": "Pão de fermentação natural",
+    "texto": "Feito toda manhã. Encomende até as 18h.",
+    "nota": "4,8",
+    "detalhe": "Retira em 2h",
+    "botao": "Encomendar",
+    "apertoEm": 4.2,
+    "feito": "Encomenda feita"
+  },
+  "sons": [
+    {
+      "som": "open",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.28,
+      "sobre": "a foto abre"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "o botão é apertado",
+      "pedaco": "botao"
+    },
+    {
+      "som": "success",
+      "em": "campo:apertoEm",
+      "atraso": 0.6,
+      "ganho": 0.3,
+      "se": "feito",
+      "sobre": "o resultado"
+    }
+  ],
+  "tempos": [
+    "apertoEm"
+  ],
+  "pedacos": {
+    "selo": {
+      "nome": "Selo",
+      "tipo": "texto",
+      "campo": "selo",
+      "apagar": {
+        "selo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "texto": {
+      "nome": "Apoio",
+      "tipo": "texto",
+      "campo": "texto",
+      "apagar": {
+        "texto": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "botao": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "botao",
+      "apagar": {
+        "botao": null,
+        "apertoEm": null,
+        "feito": null
+      },
+      "cores": [
+        "cor",
+        "fundo"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

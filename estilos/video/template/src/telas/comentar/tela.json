@@ -1,0 +1,48 @@
+{
+  "id": "comentar",
+  "nome": "Comenta a palavra",
+  "resumo": "Um cartão branco com \"Comenta\" e um campo na cor da marca onde a palavra pedida se digita, letra por letra, quando é dita; com ela inteira, uma seta desce apontando os comentários.",
+  "quando": "A fala pede um comentário com uma palavra (\"comenta AGENDA que eu te mando o link\"). No fim do vídeo, uma vez. A palavra é a que a fala diz, em maiúsculas, até 12 letras. Só num vídeo que vai para uma rede com comentários (Reels, Feed, YouTube).",
+  "campos": {
+    "rotulo": "o que vem antes da palavra, como a fala diz (\"Comenta\", \"Escreve aqui embaixo\")",
+    "palavra": "a palavra pedida (\"AGENDA\")",
+    "digitarEm": "o segundo em que a palavra é dita: ela começa a se digitar aí (fala:\"agenda\"). Sem ele, 0,4 s depois de o cartão entrar",
+    "nota": "a linha embaixo, o que a pessoa ganha (\"que eu te mando o link\") (opcional)",
+    "notaEm": "quando a linha de baixo entra (opcional; sem ele, entra com o cartão)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "rotulo": { "tipo": "texto", "rotulo": "Chamada" },
+    "palavra": { "tipo": "texto", "rotulo": "Palavra" },
+    "digitarEm": { "tipo": "tempo" },
+    "nota": { "tipo": "texto", "rotulo": "Nota" },
+    "notaEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "centro",
+    "rotulo": "Comenta",
+    "palavra": "AGENDA",
+    "digitarEm": 1.2,
+    "nota": "que eu te mando o link",
+    "notaEm": 2.2
+  },
+  "sons": [
+    { "som": "pop", "em": "entrada", "atraso": 0.03, "ganho": 0.26, "sobre": "cartão" },
+    { "som": "key", "em": "letras:palavra", "de": "digitarEm", "padrao": 0.4, "passo": 0.085, "atraso": 0.04, "ganho": 0.14, "sobre": "cada letra da palavra", "pedaco": "palavra" }
+  ],
+  "tempos": [
+    "digitarEm",
+    "notaEm"
+  ],
+  "pedacos": {
+    "rotulo": {"nome": "Chamada", "tipo": "texto", "campo": "rotulo", "cores": ["cor"], "fonte": true, "sombra": true},
+    "palavra": {"nome": "Palavra", "tipo": "texto", "campo": "palavra", "cores": ["cor"], "fonte": true, "sombra": true},
+    "nota": {"nome": "Nota", "tipo": "texto", "campo": "nota", "apagar": {"nota": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "@seta": {"nome": "Seta", "tipo": "icone", "cores": ["cor", "fundo"]}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "faixa",
+  "nome": "Faixa do título",
+  "resumo": "Uma faixa de cor de lado a lado do quadro com um título em caixa alta, na letra mais pesada: o assunto do vídeo, de cara.",
+  "quando": "Os primeiros segundos de um corte ou de um vídeo curto (uns 3 s): o título que faz a pessoa ficar. Nunca em cima do rosto: a altura é a do cartão (`y`), abaixo do rosto e acima dos botões da rede. Enquanto ela está na tela, a legenda não está no mesmo lugar.",
+  "campos": {
+    "texto": "o título, curto (até umas 45 letras: duas linhas); sai em caixa alta",
+    "cor": "a cor da faixa (opcional, padrão vermelho #E8130F)",
+    "corTexto": "a cor do texto (opcional, padrão branco)"
+  },
+  "origem": "geral",
+  "lugar": {"x": 50, "y": 74, "soY": true},
+  "passagens": {"sai": "corte"},
+  "previa": {
+    "quadro": 2
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Título" },
+    "cor": { "tipo": "cor", "rotulo": "Cor faixa" },
+    "corTexto": { "tipo": "cor", "rotulo": "Cor texto" }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4,
+    "texto": "O erro que deixa todo degradê torto"
+  },
+  "sons": [],
+  "tempos": [],
+  "pedacos": {
+    "texto": {"nome": "Título", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

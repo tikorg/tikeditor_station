@@ -1,0 +1,33 @@
+{
+  "id": "pilula",
+  "nome": "Pílula de título",
+  "resumo": "Uma pílula de cor com um título curto em caixa alta, que pula quando entra: o rótulo de um lado (\"NÃO COMPRO\", \"COMPRO\", \"MITO\", \"VERDADE\").",
+  "quando": "Rótulos curtos que ficam na tela enquanto a fala julga coisas uma por uma: uma pílula por rótulo, cada uma um cartão com a hora dela (o \"COMPRO\" pode entrar só no primeiro \"compro\"). As coisas julgadas são imagens POR CIMA (projeto sobre por), uma por coisa, que aparecem grandes e vão pequenas para baixo da pílula com o movimento delas. O x e o y são o meio da pílula.",
+  "campos": {
+    "texto": "o título, curto (até umas 16 letras); sai em caixa alta, numa linha",
+    "cor": "a cor da pílula: \"laranja\" (padrão), \"verde\", \"vermelho\", \"azul\", \"marca\" ou \"cinza\""
+  },
+  "origem": "geral",
+  "lugar": {"x": 28, "y": 13},
+  "passagens": {"entra": "corte", "sai": "esmaecer"},
+  "previa": {
+    "quadro": 1.2
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Título" },
+    "cor": { "tipo": "opcao", "opcoes": ["laranja", "verde", "vermelho", "azul", "marca", "cinza"], "rotulo": "Cor" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 4,
+    "texto": "Não compro",
+    "cor": "laranja"
+  },
+  "sons": [
+    { "som": "pop", "em": "entrada", "atraso": 0.03, "ganho": 0.28, "sobre": "a pílula entra" }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "texto": {"nome": "Título", "tipo": "texto", "campo": "texto", "cores": ["cor", "fundo"], "fonte": true, "sombra": true}
+  }
+}

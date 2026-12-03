@@ -1,0 +1,639 @@
+/**
+ * perguntar <<'FIM'
+ * [{ "pergunta": "Qual história contar?", "opcoes": ["…", "…"] }]
+ * FIM
+ * · perguntar '<the same JSON as one argument>'
+ *
+ * The agent asks the customer when a decision would be a guess (owner,
+ * 2026-11-14; since 2026-12-02, CONTRATO_PEDIDOS 136, at any moment and as
+ * many times as the order needs: "quero deixar isso free").
+ * Local, like `fontes`: nothing leaves this machine and nothing is spent.
+ * It checks the card (1 to 4 questions, 2 to 4 options each, short texts,
+ * never an option that only opens the field), gives every question and
+ * option its id, writes `/work/PERGUNTA.json` and says what to do next:
+ * end the turn now with one short sentence. The station ends the job with
+ * the card (`FimRequest.pergunta`); the customer's answer is the order's
+ * next message.
+ *
+ * Accepting a card leaves a note in `dados/` (the folder that goes from one
+ * job of the order to the next): the order asked at least once (the
+ * gateway's hold before the duration card reads it). It limits nothing
+ * since 2026-12-02 (until then a second card was refused). A card that is
+ * refused for its shape writes nothing, so the agent may fix it and ask
+ * again.
+ *
+ * The VOICE question (owner, 2026-11-14, step 2) is one more item of the
+ * same card, written with no text and no options: `{ "voz": true }`. The
+ * agent does not know the account's voices; the API lists them when the
+ * customer reads the card (`WorkerQuestion.tipo: 'voz'`). At most one per
+ * card; it may be the card's only question.
+ *
+ * (2026-11-18, CONTRATO_PEDIDOS 75; owner: "deve ser possível usar quantas
+ * vozes forem necessárias") The voice of a ROLE: `{ "voz": true, "para":
+ * "quem pergunta" }` ("Qual voz para quem pergunta?"), one per person who
+ * speaks besides the one who narrates. Several roles in one card, each
+ * once (equal by `papelKey`); the one without `para` is still who
+ * narrates, at most one. A role empty or past `ROLE_MAX_CHARACTERS` is a
+ * usage error.
+ *
+ * The LOOK question (owner, 2026-11-15, step 3) is one more ready-made
+ * item: `{ "visual": true }` ("Quer ver o visual antes?"; the API shows
+ * "Sim, me mostra" and "Não, pode fazer"). At most one per card. The
+ * station drops it on an order that is not an illustrated video nor a
+ * carousel, or that has a recording (`conferencia.ts`). Answered yes, the
+ * next turn makes 2 or 3 looks and ends with `mostrar` (`mostrar.ts`).
+ * (2026-12-02, 136) No card in the turn that showed the looks
+ * (`VISUAIS.json` in the folder) nor in the turn of the customer's pick
+ * (`dados/mostrou.json` with `escolha`); a later turn asks like any other.
+ *
+ * (owner, 2026-11-18, CONTRATO_PEDIDOS 80) The LENGTH: `{ "duracao": [30,
+ * 60, 90] }`, 2 to 4 lengths in seconds the agent picks for the order; the
+ * title ("Quanto tempo, mais ou menos?") and each option's words ("Uns 30
+ * s") are this command's. When the station's mark `CARTAO.json` says the
+ * card owes it (a video whose words do not say its length), a card without
+ * it is refused. TICK BOXES: `"multipla": true` on an ordinary question
+ * ("Elementos do vídeo"); any number of its options may be ticked. The
+ * look question `{ "visual": true }` is refused (owner, 2026-11-18: the
+ * card never offers the looks; they are shown only when the request asks).
+ *
+ * (2026-11-26, CONTRATO_PEDIDOS 117) A post's LINK that did not download:
+ * `{ "link": "arq_…" }`, the `arq_` of a link the station's mark
+ * (`LINKS.json`, written from the job's `falhou` attachments) lists. The
+ * customer reads "O reel não baixou. Como seguimos?" with "Subir o vídeo",
+ * "Tentar o link de novo" and "Seguir sem o vídeo" (the API's words). One
+ * per link.
+ *
+ * The JSON comes on stdin (a heredoc: the shell quotes nothing inside it)
+ * or as ONE argument. The station reads the file with {@link lerPerguntas}
+ * too: one rule for what the agent wrote and for what the customer gets.
+ */
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+
+import type { WorkerQuestion } from '../../../src/contracts/worker.ts'
+
+import { papelKey, ROLE_MAX_CHARACTERS } from './contrato.ts'
+import { type Env, run, ToolError, UsageError, workDir } from './lib.ts'
+
+export const USAGE = [
+  "perguntar <<'FIM'",
+  '[{ "pergunta": "<até 60 caracteres>", "opcoes": ["<até 40>", "<até 40>"] }]',
+  'FIM',
+  '(1 a 4 perguntas numa chamada só, 2 a 4 opções em cada; em qualquer turno, quantas vezes o pedido precisar)',
+  'quanto tempo o vídeo tem, quando o pedido não diz: mais um item { "duracao": [30, 60, 90] } (2 a 4 durações em segundos)',
+  'caixinhas (várias respostas numa pergunta só): "multipla": true na pergunta; caixinha desmarcada = não',
+  'a caixinha "Música" (ou uma pergunta sobre a música) ganha "Subir a sua música" no cartão; outro nome: { "texto": "Trilha", "musica": true }',
+  'quem narra, se ninguém foi escolhido: mais um item { "voz": true } (sem texto e sem opções)',
+  'a voz de cada outra pessoa que fala (um papel): { "voz": true, "para": "<papel, até 40>" }, um item por papel',
+  'um link de post que não baixou (entrada/ANEXOS.md): { "link": "arq_…" }, um item por link'
+].join('\n     ')
+
+/** The card the runner reads at the end of the turn (root of the work folder). */
+export const PERGUNTA_ARQUIVO = 'PERGUNTA.json'
+/**
+ * The note that the order asked: in `dados/`, which every job of the order
+ * restores. `aberta` (the runner's) = the job before ended with the card.
+ */
+export const PERGUNTOU_ARQUIVO = 'dados/perguntou.json'
+
+/** The contract's limits (`WorkerQuestion`). */
+export const PERGUNTA_LIMITES = {
+  perguntas: 4,
+  opcoesMin: 2,
+  opcoesMax: 4,
+  texto: 60,
+  opcao: 40
+} as const
+
+/** The voice question's title: fixed, never the agent's words. */
+export const PERGUNTA_DE_VOZ = 'Qual voz?'
+
+/** (CONTRATO_PEDIDOS 117) The link question's title: the API writes the customer's (by the post's kind). */
+export const PERGUNTA_DE_LINK = 'O link não baixou. Como seguimos?'
+
+/**
+ * (117) The station's mark at the root of the work folder: the links of
+ * this job that did not download (`work.ts`, `marcarLinks`), the only
+ * `arq_` a link item may name: `{ "naoBaixaram": [{ "arquivo", … }] }`.
+ */
+export const LINKS_ARQUIVO = 'LINKS.json'
+
+const ARQUIVO_ID = /^arq_[A-Za-z0-9_-]{1,80}$/
+
+/** The link item, as the agent writes it (`{link: 'arq_…'}`) or as the card keeps it (`{tipo: 'link'}`). */
+const pedeLink = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  ((item as { link?: unknown }).link !== undefined ||
+    (item as { tipo?: unknown }).tipo === 'link')
+
+/** (117) The links of this job that did not download (`LINKS.json`), by their `arq_`. */
+export function linksQueNaoBaixaram(dir: string): string[] {
+  try {
+    const lido = JSON.parse(readFileSync(path.join(dir, LINKS_ARQUIVO), 'utf8'))
+
+    return (Array.isArray(lido?.naoBaixaram) ? lido.naoBaixaram : [])
+      .map((link: { arquivo?: unknown }) => link?.arquivo)
+      .filter(
+        (id: unknown): id is string =>
+          typeof id === 'string' && ARQUIVO_ID.test(id)
+      )
+  } catch {
+    return []
+  }
+}
+
+/** (2026-11-18) The title of a role's voice question: only the role is the agent's. */
+export const perguntaDeVozPara = (papel: string) => `Qual voz para ${papel}?`
+
+/** The voice item, as the agent writes it (`{voz: true}`) or as the card keeps it (`{tipo: 'voz'}`). */
+const pedeVoz = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  ((item as { voz?: unknown }).voz === true ||
+    (item as { tipo?: unknown }).tipo === 'voz')
+
+/** The look question's title: fixed, never the agent's words. */
+export const PERGUNTA_DE_VISUAL = 'Quer ver o visual antes?'
+
+/** (CONTRATO_PEDIDOS 80) The duration question's title: fixed, never the agent's words. */
+export const PERGUNTA_DE_DURACAO = 'Quanto tempo, mais ou menos?'
+
+/** (CONTRATO_PEDIDOS 80) The lengths a duration option may say, seconds (the API's `DURATION_LIMITS`). */
+export const DURACAO_LIMITES = { min: 5, max: 3600 } as const
+
+/**
+ * (CONTRATO_PEDIDOS 80) The station's mark at the root of the work folder:
+ * `{ "duracao": true }` = this turn's card owes the duration question
+ * (`src/runner/pergunta.ts` writes it before the agent starts; the gateway
+ * holds every building call until the card is asked).
+ */
+export const CARTAO_ARQUIVO = 'CARTAO.json'
+
+/** A duration option's words, as the API writes them in Portuguese (`durationLabel`). */
+export function rotuloDeDuracao(segundos: number) {
+  return segundos >= 120 && segundos % 60 === 0
+    ? `Uns ${segundos / 60} min`
+    : `Uns ${segundos} s`
+}
+
+/** The duration item, as the agent writes it (`{duracao: [30, 60]}`) or as the card keeps it (`{tipo: 'duracao'}`). */
+const pedeDuracao = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  (Array.isArray((item as { duracao?: unknown }).duracao) ||
+    (item as { tipo?: unknown }).tipo === 'duracao')
+
+/** The seconds of a duration item: the agent's list, or the kept card's options. */
+const segundosDoItem = (item: unknown): unknown[] => {
+  const campos = item as { duracao?: unknown; opcoes?: unknown }
+
+  if (Array.isArray(campos.duracao)) return campos.duracao
+
+  return Array.isArray(campos.opcoes)
+    ? campos.opcoes.map(opcao => (opcao as { segundos?: unknown })?.segundos)
+    : []
+}
+
+/** The look item, as the agent writes it (`{visual: true}`) or as the card keeps it (`{tipo: 'visual'}`). */
+const pedeVisual = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  ((item as { visual?: unknown }).visual === true ||
+    (item as { tipo?: unknown }).tipo === 'visual')
+
+/** The note of the round of looks (`mostrar.ts` writes it; the runner leaves `escolha` on the pick's turn). */
+export const MOSTROU_ARQUIVO = 'dados/mostrou.json'
+
+/** The looks the runner reads at the end of the turn (`mostrar.ts`; root of the work folder: one turn's). */
+export const VISUAIS_ARQUIVO = 'VISUAIS.json'
+
+/** (2026-12-02, 136) The two turns of the looks ask nothing: the one that showed them and the pick's. */
+export const JA_MOSTROU =
+  'Neste turno não há perguntas: ele mostra os visuais, ou monta a peça em cima do visual que o cliente escolheu. Decida com o que tem e faça.'
+
+/** (136) This turn showed the looks (`VISUAIS.json`) or builds on the customer's pick (`mostrou.json` `escolha`). */
+export function turnoDosVisuais(dir: string) {
+  if (existsSync(path.join(dir, VISUAIS_ARQUIVO))) return true
+
+  try {
+    return (
+      JSON.parse(
+        readFileSync(path.join(dir, ...MOSTROU_ARQUIVO.split('/')), 'utf8')
+      )?.escolha === true
+    )
+  } catch {
+    return false
+  }
+}
+
+const SEM_LISTA = 'mande uma lista: [{ "pergunta": "…", "opcoes": ["…", "…"] }]'
+
+/**
+ * (owner, 2026-11-18, CONTRATO_PEDIDOS 82) The box of a question of tick
+ * boxes that is the music, by its words (folded), and a question about the
+ * music. Either one gets "Subir a sua música" on the card.
+ */
+const OPCAO_DE_MUSICA =
+  /^(musica|music|trilha|trilha sonora|musica de fundo|musica de fondo|background music)$/
+const PERGUNTA_DE_MUSICA = /(^|\W)(musica|music|trilha)(\W|$)/
+
+/** How long a stdin that sends nothing is waited for. */
+const STDIN_MS = 5000
+
+const fold = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+
+/**
+ * An option that answers nothing and only opens the field ("Outro",
+ * "Nenhuma das opções"): the card always has "Outra resposta" and "Pular".
+ * "Outros médicos" is a real answer.
+ */
+const SO_ABRE_O_CAMPO =
+  /^(?:outr[oa]s?|nenhum(?:a|as|es)?|n d a|nda|nao sei|tanto faz|voce decide)(?: (?:coisa|opcao|resposta|das? (?:opcoes|alternativas|anteriores|acima)|dessas|destas|delas|deles))?$/
+
+const umaLinha = (valor: unknown) =>
+  typeof valor === 'string' ? valor.replace(/\s+/g, ' ').trim() : ''
+
+/**
+ * The card from what the agent wrote (a list, or `{perguntas: […]}`; a
+ * question's text as `pergunta` or `texto`; an option as a string or
+ * `{texto}`), with the ids this command gives: `q1…`, and `a1…` inside
+ * each question. Throws a {@link UsageError} saying what to fix.
+ */
+export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
+  const L = PERGUNTA_LIMITES
+  const lista = Array.isArray(entrada)
+    ? entrada
+    : entrada && typeof entrada === 'object'
+      ? (entrada as { perguntas?: unknown }).perguntas
+      : null
+
+  if (!Array.isArray(lista)) throw new UsageError(SEM_LISTA)
+
+  if (lista.length < 1 || lista.length > L.perguntas)
+    throw new UsageError(
+      `são de 1 a ${L.perguntas} perguntas numa chamada só; vieram ${lista.length}. Fique com as que mudam a peça e decida o resto`
+    )
+
+  const vistas = new Set<string>()
+  const papeis = new Set<string>()
+  const links = new Set<string>()
+  let voz = false
+  let visual = false
+  let duracao = false
+
+  return lista.map((item, i): WorkerQuestion => {
+    const onde = `pergunta ${i + 1}`
+
+    // who narrates: no words and no options of the agent's (the account's
+    // voices are listed for the customer by the API)
+    if (pedeVoz(item)) {
+      const campos = item as { para?: unknown; papel?: unknown }
+      const dito = campos.para ?? campos.papel
+
+      // (2026-11-18) the voice of a role: one per person who speaks
+      if (dito !== undefined) {
+        const papel = umaLinha(dito)
+
+        if (!papel)
+          throw new UsageError(
+            `${onde}: "para" é o papel de quem fala, em palavras ("para": "quem pergunta")`
+          )
+
+        if (papel.length > ROLE_MAX_CHARACTERS)
+          throw new UsageError(
+            `${onde}: o papel tem ${papel.length} caracteres, o máximo é ${ROLE_MAX_CHARACTERS}. Encurte: "${papel}"`
+          )
+
+        if (papeis.has(papelKey(papel)))
+          throw new UsageError(
+            `${onde}: o papel "${papel}" já tem a pergunta de voz neste cartão`
+          )
+
+        papeis.add(papelKey(papel))
+
+        return {
+          id: `q${i + 1}`,
+          texto: perguntaDeVozPara(papel),
+          opcoes: [],
+          tipo: 'voz',
+          papel
+        }
+      }
+
+      if (voz)
+        throw new UsageError(
+          `${onde}: a pergunta de voz só entra uma vez no cartão`
+        )
+
+      voz = true
+
+      return {
+        id: `q${i + 1}`,
+        texto: PERGUNTA_DE_VOZ,
+        opcoes: [],
+        tipo: 'voz'
+      }
+    }
+
+    // (117) a post's link that did not download: the API writes the question
+    if (pedeLink(item)) {
+      const campos = item as { link?: unknown; arquivo?: unknown }
+      const arquivo = umaLinha(
+        typeof campos.link === 'string' ? campos.link : campos.arquivo
+      )
+
+      if (!ARQUIVO_ID.test(arquivo))
+        throw new UsageError(
+          `${onde}: o link é o arq_ do link que não baixou, como está no entrada/ANEXOS.md ({ "link": "arq_…" })`
+        )
+
+      if (links.has(arquivo))
+        throw new UsageError(`${onde}: esse link já está no cartão`)
+
+      links.add(arquivo)
+
+      return {
+        id: `q${i + 1}`,
+        texto: PERGUNTA_DE_LINK,
+        opcoes: [],
+        tipo: 'link',
+        arquivo
+      }
+    }
+
+    // the looks before the piece: a fixed question too (the API shows yes / no)
+    if (pedeVisual(item)) {
+      if (visual)
+        throw new UsageError(
+          `${onde}: a pergunta do visual só entra uma vez no cartão`
+        )
+
+      visual = true
+
+      return {
+        id: `q${i + 1}`,
+        texto: PERGUNTA_DE_VISUAL,
+        opcoes: [],
+        tipo: 'visual'
+      }
+    }
+
+    // (CONTRATO_PEDIDOS 80) the length: the agent picks the seconds, the
+    // words are this command's
+    if (pedeDuracao(item)) {
+      if (duracao)
+        throw new UsageError(
+          `${onde}: a pergunta da duração só entra uma vez no cartão`
+        )
+
+      duracao = true
+
+      const lista = segundosDoItem(item)
+
+      if (lista.length < L.opcoesMin || lista.length > L.opcoesMax)
+        throw new UsageError(
+          `${onde}: são de ${L.opcoesMin} a ${L.opcoesMax} durações, em segundos ("duracao": [30, 60, 90]); vieram ${lista.length}`
+        )
+
+      const segundos = lista.map(valor => Number(valor))
+
+      for (const valor of segundos)
+        if (
+          !Number.isInteger(valor) ||
+          valor < DURACAO_LIMITES.min ||
+          valor > DURACAO_LIMITES.max
+        )
+          throw new UsageError(
+            `${onde}: cada duração é um número inteiro de segundos, de ${DURACAO_LIMITES.min} a ${DURACAO_LIMITES.max} (3 minutos = 180)`
+          )
+
+      if (new Set(segundos).size !== segundos.length)
+        throw new UsageError(`${onde}: durações repetidas`)
+
+      return {
+        id: `q${i + 1}`,
+        texto: PERGUNTA_DE_DURACAO,
+        opcoes: [...segundos]
+          .sort((a, b) => a - b)
+          .map((valor, k) => ({
+            id: `a${k + 1}`,
+            texto: rotuloDeDuracao(valor),
+            segundos: valor
+          })),
+        tipo: 'duracao'
+      }
+    }
+
+    const campos = (item ?? {}) as Record<string, unknown>
+    const texto = umaLinha(
+      typeof item === 'string' ? '' : (campos.pergunta ?? campos.texto)
+    )
+
+    if (!texto) throw new UsageError(`${onde}: sem texto ("pergunta": "…")`)
+
+    if (texto.length > L.texto)
+      throw new UsageError(
+        `${onde}: ${texto.length} caracteres, o máximo é ${L.texto}. Encurte: "${texto}"`
+      )
+
+    if (vistas.has(fold(texto)))
+      throw new UsageError(`${onde}: repete outra pergunta ("${texto}")`)
+
+    vistas.add(fold(texto))
+
+    const opcoes = Array.isArray(campos.opcoes) ? campos.opcoes : []
+
+    if (opcoes.length < L.opcoesMin || opcoes.length > L.opcoesMax)
+      throw new UsageError(
+        `${onde}: são de ${L.opcoesMin} a ${L.opcoesMax} opções ("opcoes": ["…", "…"]); vieram ${opcoes.length}`
+      )
+
+    const ditas = new Set<string>()
+
+    return {
+      id: `q${i + 1}`,
+      texto,
+      opcoes: opcoes.map((opcao, k) => {
+        const lugar = `${onde}, opção ${k + 1}`
+        const dito = umaLinha(
+          typeof opcao === 'string'
+            ? opcao
+            : (opcao as { texto?: unknown } | null)?.texto
+        )
+
+        if (!dito) throw new UsageError(`${lugar}: sem texto`)
+
+        if (dito.length > L.opcao)
+          throw new UsageError(
+            `${lugar}: ${dito.length} caracteres, o máximo é ${L.opcao}. Encurte: "${dito}"`
+          )
+
+        if (SO_ABRE_O_CAMPO.test(fold(dito)))
+          throw new UsageError(
+            `${lugar}: tire "${dito}". O cartão já tem "Observação" e "Pular"; cada opção é uma resposta de verdade`
+          )
+
+        if (ditas.has(fold(dito)))
+          throw new UsageError(`${onde}: opções iguais ("${dito}")`)
+
+        ditas.add(fold(dito))
+
+        // (CONTRATO_PEDIDOS 82) the box that is the music: by its word, or
+        // marked ({ "texto": "Trilha", "musica": true }); the card offers
+        // to upload one
+        const musica =
+          campos.multipla === true &&
+          ((opcao as { musica?: unknown } | null)?.musica === true ||
+            OPCAO_DE_MUSICA.test(fold(dito)))
+
+        return {
+          id: `a${k + 1}`,
+          texto: dito,
+          ...(musica ? { musica: true as const } : {})
+        }
+      }),
+      // (CONTRATO_PEDIDOS 80) tick boxes: any number of the options
+      ...(campos.multipla === true ? { multipla: true as const } : {}),
+      // (CONTRATO_PEDIDOS 82) a question about the music offers the upload
+      ...(campos.multipla !== true &&
+      (campos.musica === true || PERGUNTA_DE_MUSICA.test(fold(texto)))
+        ? { musica: true as const }
+        : {})
+    }
+  })
+}
+
+/** (CONTRATO_PEDIDOS 80) Whether the station's mark says this turn's card owes the duration question. */
+export function devePerguntarDuracao(dir: string) {
+  try {
+    return (
+      JSON.parse(readFileSync(path.join(dir, CARTAO_ARQUIVO), 'utf8'))
+        ?.duracao === true
+    )
+  } catch {
+    return false
+  }
+}
+
+/** What stdin brings, or '' when it brings nothing in {@link STDIN_MS} (never a command that hangs). */
+async function lerStdin(): Promise<string> {
+  if (process.stdin.isTTY) return ''
+
+  return new Promise(resolve => {
+    let texto = ''
+    const fim = () => {
+      clearTimeout(prazo)
+      process.stdin.pause()
+      resolve(texto)
+    }
+    const prazo = setTimeout(fim, STDIN_MS)
+
+    process.stdin.setEncoding('utf8')
+    process.stdin.on('data', pedaco => {
+      texto += pedaco
+      // what came is being read: the wait is only for a stdin that sends nothing
+      clearTimeout(prazo)
+    })
+    process.stdin.on('end', fim)
+    process.stdin.on('error', fim)
+  })
+}
+
+if (import.meta.main) {
+  await run('perguntar', USAGE, async (argv: string[], env: Env) => {
+    const dir = workDir(env)
+    const nota = path.join(dir, ...PERGUNTOU_ARQUIVO.split('/'))
+
+    if (turnoDosVisuais(dir)) throw new ToolError('ja_mostrou', JA_MOSTROU)
+
+    const texto = (argv.length ? argv.join(' ') : await lerStdin()).trim()
+
+    if (!texto) throw new UsageError(SEM_LISTA)
+
+    let entrada: unknown
+
+    try {
+      entrada = JSON.parse(texto)
+    } catch (error) {
+      throw new UsageError(
+        `as perguntas não são um JSON válido (${(error as Error).message}). ${SEM_LISTA[0]!.toUpperCase()}${SEM_LISTA.slice(1)}`
+      )
+    }
+
+    // (2026-12-02, CONTRATO_PEDIDOS 136) no limit of rounds: an order may
+    // ask at any turn, as many times as it needs
+    const perguntas = lerPerguntas(entrada)
+    const podem = linksQueNaoBaixaram(dir)
+
+    for (const p of perguntas)
+      if (p.tipo === 'link' && !podem.includes(p.arquivo ?? ''))
+        throw new UsageError(
+          podem.length
+            ? `${p.arquivo} não é um link deste pedido que não baixou. Os que não baixaram: ${podem.join(', ')}`
+            : 'nenhum link deste pedido deixou de baixar: tire o item { "link": … }'
+        )
+
+    // (owner, 2026-11-18) the card never offers the looks: they are shown
+    // only when the request asks to see options first
+    if (perguntas.some(p => p.tipo === 'visual'))
+      throw new UsageError(
+        'O cartão não oferece ver o visual antes: os visuais só aparecem quando o pedido pede para ver opções. Tire o { "visual": true }.'
+      )
+
+    // (CONTRATO_PEDIDOS 80) the station's mark: this card owes the length
+    if (devePerguntarDuracao(dir) && !perguntas.some(p => p.tipo === 'duracao'))
+      throw new UsageError(
+        perguntas.length >= PERGUNTA_LIMITES.perguntas
+          ? 'Falta a pergunta da duração (o pedido não diz quanto tempo o vídeo tem) e o cartão já tem 4 perguntas: tire a que menos muda a peça e inclua { "duracao": [30, 60, 90] }, com 2 a 4 durações em segundos que façam sentido para este pedido.'
+          : 'Falta a pergunta da duração: o pedido não diz quanto tempo o vídeo tem. Inclua { "duracao": [30, 60, 90] } no cartão, com 2 a 4 durações em segundos que façam sentido para este pedido (um Reels: 30, 60, 90; um vídeo para o YouTube: 60, 180, 300).'
+      )
+
+    mkdirSync(path.dirname(nota), { recursive: true })
+    writeFileSync(
+      path.join(dir, PERGUNTA_ARQUIVO),
+      JSON.stringify({ perguntas }, null, 1)
+    )
+    // the order asked (the gateway's hold before the duration card lifts)
+    writeFileSync(nota, JSON.stringify({ em: new Date().toISOString() }))
+
+    console.log(
+      [
+        `${perguntas.length} ${perguntas.length === 1 ? 'pergunta anotada' : 'perguntas anotadas'}: o cliente recebe ${perguntas.length === 1 ? 'ela' : 'elas'} num cartão quando este turno terminar.`,
+        ...(perguntas.some(p => p.tipo === 'voz' && !p.papel)
+          ? [
+              'A pergunta de voz mostra a ele as vozes da conta; a que ele escolher já vem pronta no próximo turno (`voz` fala com ela).'
+            ]
+          : []),
+        ...(perguntas.some(p => p.tipo === 'voz' && p.papel)
+          ? [
+              'Cada pergunta de voz de um papel mostra a ele as vozes para aquele papel; a que ele escolher vem no próximo turno no PEDIDO.md ("As vozes deste pedido"), e `voz "<frase>" --quem "<papel>"` fala com ela.'
+            ]
+          : []),
+        ...(perguntas.some(p => p.tipo === 'duracao')
+          ? [
+              'A duração que ele escolher vem no próximo turno como a duração pedida (PEDIDO.md).'
+            ]
+          : []),
+        ...(perguntas.some(p => p.tipo === 'link')
+          ? [
+              'O cartão do link oferece a ele subir o arquivo, tentar o link de novo ou seguir sem: o arquivo que chegar vem no próximo turno com a mesma etiqueta (entrada/ANEXOS.md).'
+            ]
+          : []),
+        'Termine o turno AGORA: não rode mais nenhuma ferramenta e não monte nada.',
+        'Responda com UMA frase curta, sem repetir as perguntas (ex.: "Antes de seguir, preciso saber duas coisas.").',
+        'A resposta dele chega como a próxima mensagem deste pedido, nesta mesma conversa.'
+      ].join('\n')
+    )
+  })
+
+  // stdin may still be open (a pipe nobody closes): the command is done
+  process.exit()
+}

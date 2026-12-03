@@ -1,0 +1,9 @@
+#!/bin/sh
+# alinhar: measures where a voice starts inside a face clip (WP6)
+# Registered ahead (ARQUITETURA_UNICA 6.2): until its package lands the script is not here.
+script="$(dirname "$0")/../alinhar.py"
+if [ ! -f "$script" ]; then
+  echo "alinhar: este comando ainda não existe nesta estação" >&2
+  exit 2
+fi
+exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$script" "$@"

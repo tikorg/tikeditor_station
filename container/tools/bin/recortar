@@ -1,0 +1,4 @@
+#!/bin/sh
+# recortar <foto> --saida <recorte.png>: a person or an object out of its background, the rest of the photo untouched (on this machine)
+# recortar <gravação> --fundo <imagem> --saida <novo.mp4> [--previa]: the person of a recording over another ground
+exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$(dirname "$0")/../recortar.py" "$@"

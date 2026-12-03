@@ -1,0 +1,126 @@
+{
+  "id": "destaque",
+  "nome": "Ideia-chave marcada",
+  "resumo": "Um cartão com a ideia principal marcada na cor da marca, uma linha pequena antes e uma frase de apoio depois.",
+  "quando": "A frase que a pessoa quer que fique: um conceito, uma regra, uma conclusão (\"Existe um limite\", \"Dobrar a dose não dobra o resultado\"). Uma por vez, poucas no vídeo.",
+  "campos": {
+    "rotulo": "a linha pequena antes (opcional)",
+    "frase": "a ideia, curta (2 a 5 palavras)",
+    "texto": "a frase de apoio embaixo (opcional)",
+    "fraseEm": "o segundo em que a ideia é dita: a marca passa por ela nesse momento (opcional)",
+    "palavras": "true: as palavras da frase entram uma a uma, cada uma quando é DITA (a ferramenta acha os segundos na fala e guarda em `palavrasEm`); um trecho entre asteriscos (\"só arde e *não tem gosto*\") é o que a marca pinta, o resto fica em branco (opcional)",
+    "fraseFimEm": "com `palavras` e SEM fala que diga a frase: o segundo em que a última palavra entra; as palavras se espalham por igual de `fraseEm` até ele. Sem ele, entram a cada 0,17 s (opcional)",
+    "tom": "sem dizer, o cartão segue o CHÃO: claro sobre uma tela clara (conversa, lâmina, tela de sistema) e no painel claro do YouTube em pé; sobre a gravação, o da casa (escuro, letra branca). \"claro\": o cartão branco com letra escura também sobre a pessoa, que pesa menos (num vídeo de vendas e num vídeo em que a pessoa fala para a câmera, todos os cartões no mesmo tom); \"escuro\": o da casa sempre (opcional)",
+    "marca": "true: a marca da conta (o logo dela, ou um disco na cor da marca com as iniciais) na frente da frase, dentro do cartão: a pílula de abertura de um vídeo em que a pessoa fala para a câmera. Com `palavras` (e sem `rotulo` nem `texto`), no vídeo em pé, a frase sai numa pílula de UMA linha: a letra encolhe até caber na largura segura (opcional)",
+    "palavrasEm": "com `palavras`: o segundo em que CADA palavra da frase entra, na ordem ([{ \"em\": fala:\"…\" }, …], uma por palavra). Sem ele a ferramenta preenche sozinha pelas palavras da fala (cada palavra escrita entra quando é dita; a 1ª com o cartão; a frase inteira em até 2 s); só escreva para mudar isso (opcional)"
+  },
+  "origem": "geral",
+  "lugarSe": {"campo": "marca", "valores": [true], "onde": "coluna"},
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "frase": {
+      "tipo": "texto",
+      "rotulo": "Frase"
+    },
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Apoio"
+    },
+    "fraseEm": {
+      "tipo": "tempo"
+    },
+    "palavras": {
+      "tipo": "simnao",
+      "rotulo": "Por palavra"
+    },
+    "fraseFimEm": {
+      "tipo": "tempo"
+    },
+    "tom": {
+      "tipo": "opcao",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ],
+      "rotulo": "Tom"
+    },
+    "marca": {
+      "tipo": "simnao",
+      "rotulo": "Marca"
+    },
+    "palavrasEm": {
+      "tipo": "lista",
+      "rotulo": "Palavras",
+      "itens": {
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 8,
+    "lado": "esquerda",
+    "rotulo": "Existe um",
+    "frase": "limite do corpo",
+    "texto": "Mais não é sempre melhor.",
+    "fraseEm": 1
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.27,
+      "sobre": "tela"
+    },
+    {
+      "som": "knock",
+      "em": "campo:fraseEm",
+      "atraso": 0.1,
+      "ganho": 0.3,
+      "seNao": "palavras",
+      "sobre": "frase",
+      "pedaco": "frase"
+    },
+    {
+      "som": "knock",
+      "em": "palavra:frase",
+      "de": "fraseEm",
+      "ate": "fraseFimEm",
+      "atraso": 0.13,
+      "ganho": 0.3,
+      "se": "palavras",
+      "sobre": "a palavra marcada pousa",
+      "nos": "palavrasEm",
+      "varre": 0.3,
+      "pedaco": "frase"
+    }
+  ],
+  "tempos": [
+    "fraseEm",
+    "fraseFimEm",
+    "palavrasEm[].em"
+  ],
+  "ditas": {
+    "texto": "frase",
+    "campo": "palavrasEm",
+    "se": "palavras",
+    "de": "fraseEm",
+    "seNao": "fraseFimEm",
+    "completaEm": 2
+  },
+  "pedacos": {
+    "rotulo": {"nome": "Rótulo", "tipo": "texto", "campo": "rotulo", "apagar": {"rotulo": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "marca": {"nome": "Marca", "tipo": "imagem", "campo": "marca", "apagar": {"marca": false}},
+    "frase": {"nome": "Frase", "tipo": "texto", "campo": "frase", "fala": true, "cores": ["cor"], "fonte": true, "sombra": true},
+    "texto": {"nome": "Apoio", "tipo": "texto", "campo": "texto", "apagar": {"texto": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

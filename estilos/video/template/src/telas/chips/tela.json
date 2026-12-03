@@ -1,0 +1,71 @@
+{
+  "id": "chips",
+  "nome": "Pílulas que entram com a fala",
+  "resumo": "Pílulas empilhadas, sem cartão em volta, cada uma entrando quando é dita.",
+  "quando": "Dados soltos que vão se somando: os números de um estudo, as características de algo, o passo a passo de como algo age. Mais leve que a lista.",
+  "campos": {
+    "titulo": "a etiqueta pequena em cima (opcional)",
+    "itens": "[{ texto, em, icone? }]: o texto curto e o segundo em que é dito",
+    "icone": "\"ponto\" (padrão), \"numero\", \"check\", \"x\", \"alerta\"",
+    "tom": "sem dizer, segue o CHÃO: sobre a gravação as pílulas soltas, empilhadas, escuras (\"escuro\"); sobre uma tela clara e no painel claro do YouTube em pé, o cartão branco (\"claro\"). \"claro\": UM cartão branco com o `titulo` grande no meio e as pílulas lado a lado, cada uma com um check na cor da marca (o cartão dos vídeos de vendas: o nome do produto e o que ele tem) (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 5
+  },
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "itens": { "tipo": "lista", "rotulo": "Itens", "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Item" },
+        "em": { "tipo": "tempo" },
+        "icone": { "tipo": "opcao", "opcoes": ["numero", "check", "x", "ponto", "pergunta", "alerta"], "rotulo": "Selo" }
+      } },
+    "icone": { "tipo": "opcao", "opcoes": ["numero", "check", "x", "ponto", "pergunta", "alerta"], "rotulo": "Selo" },
+    "tom": { "tipo": "opcao", "opcoes": ["escuro", "claro"], "rotulo": "Tom" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 9,
+    "lado": "esquerda",
+    "titulo": "O estudo",
+    "itens": [
+      {
+        "texto": "400 participantes",
+        "em": 0.8
+      },
+      {
+        "texto": "6 meses de acompanhamento",
+        "em": 2
+      },
+      {
+        "texto": "Resultado: -15%",
+        "em": 3.2,
+        "icone": "check"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "sobre": "tela"
+    },
+    {
+      "som": "chip",
+      "em": "cada:itens",
+      "atraso": 0.05,
+      "ganho": 0.18,
+      "minimo": 0.15,
+      "sobre": "item"
+    }
+  ],
+  "tempos": [
+    "itens[].em"
+  ],
+  "pedacos": {
+    "titulo": {"nome": "Título", "tipo": "texto", "campo": "titulo", "apagar": {"titulo": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "itens[]": {"nome": "Item", "tipo": "texto", "campo": "itens[].texto", "apagar": "item"}
+  }
+}

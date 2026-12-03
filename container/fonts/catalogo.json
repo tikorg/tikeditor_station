@@ -1,0 +1,1108 @@
+{
+  "sobre": "A biblioteca de fontes da estação (SIL OFL 1.1, Google Fonts). `fontes lista` mostra esta tabela ao agente; `fontes usar` copia os arquivos para o projeto e escreve o @font-face. `arquivos` e `licenca` saem de scripts/fontes_catalogo.py (lê o nome interno de cada arquivo); o resto é escrito à mão.",
+  "familias": [
+    {
+      "familia": "Inter",
+      "pasta": "inter",
+      "categoria": "sem serifa",
+      "parece": "grotesca neutra de interface, letras abertas, miolo alto",
+      "uso": "texto pequeno, rótulos, números de painel",
+      "substitui": [
+        "Helvetica",
+        "Arial",
+        "SF Pro"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "Inter.ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/inter/OFL.txt"
+    },
+    {
+      "familia": "Manrope",
+      "pasta": "manrope",
+      "categoria": "sem serifa",
+      "parece": "geométrica moderna, meio arredondada, limpa",
+      "uso": "o título da casa (800) no Carrossel e na Imagem única",
+      "substitui": [
+        "Gilroy",
+        "Product Sans"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "Manrope.ttf",
+          "pesos": "200 800",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/manrope/OFL.txt"
+    },
+    {
+      "familia": "Sora",
+      "pasta": "sora",
+      "categoria": "sem serifa",
+      "parece": "geométrica larga, letras redondas, ar de tecnologia",
+      "uso": "títulos curtos e números grandes nos vídeos",
+      "substitui": [
+        "Satoshi",
+        "Clash Grotesk"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "Sora.ttf",
+          "pesos": "100 800",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/sora/OFL.txt"
+    },
+    {
+      "familia": "Montserrat",
+      "pasta": "montserrat",
+      "categoria": "sem serifa",
+      "parece": "geométrica larga de placa de rua, caixa alta forte, M bem aberto",
+      "uso": "títulos e subtítulos de post, marca de clínica",
+      "substitui": [
+        "Gotham",
+        "Proxima Nova"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/montserrat/Montserrat[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/montserrat/Montserrat-Italic[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "italic"
+        }
+      ],
+      "licenca": "biblioteca/montserrat/OFL.txt"
+    },
+    {
+      "familia": "Poppins",
+      "pasta": "poppins",
+      "categoria": "sem serifa",
+      "parece": "geométrica de formas redondas, traço uniforme",
+      "uso": "posts e apresentações, a fonte mais vista no Canva",
+      "substitui": [
+        "Futura moderna",
+        "Avant Garde"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/poppins/Poppins-Light.ttf",
+          "pesos": "300",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/poppins/Poppins-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/poppins/Poppins-Medium.ttf",
+          "pesos": "500",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/poppins/Poppins-SemiBold.ttf",
+          "pesos": "600",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/poppins/Poppins-Bold.ttf",
+          "pesos": "700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/poppins/Poppins-ExtraBold.ttf",
+          "pesos": "800",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/poppins/Poppins-Black.ttf",
+          "pesos": "900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/poppins/OFL.txt"
+    },
+    {
+      "familia": "Roboto",
+      "pasta": "roboto",
+      "categoria": "sem serifa",
+      "parece": "grotesca neutra do Android; o eixo de largura vai de 75% a 100%",
+      "uso": "texto corrido e interfaces",
+      "substitui": [
+        "Helvetica",
+        "Arial"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/roboto/Roboto[wdth,wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal",
+          "largura": "75% 100%"
+        }
+      ],
+      "licenca": "biblioteca/roboto/OFL.txt"
+    },
+    {
+      "familia": "Open Sans",
+      "pasta": "opensans",
+      "categoria": "sem serifa",
+      "parece": "humanista neutra, muito legível; largura de 75% a 100%",
+      "uso": "texto corrido, legendas",
+      "substitui": [
+        "Segoe UI",
+        "Frutiger"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/opensans/OpenSans[wdth,wght].ttf",
+          "pesos": "300 800",
+          "estilo": "normal",
+          "largura": "75% 100%"
+        }
+      ],
+      "licenca": "biblioteca/opensans/OFL.txt"
+    },
+    {
+      "familia": "Lato",
+      "pasta": "lato",
+      "categoria": "sem serifa",
+      "parece": "humanista quente, levemente arredondada",
+      "uso": "texto corrido e subtítulos",
+      "substitui": [
+        "Myriad",
+        "Avenir"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/lato/Lato-Light.ttf",
+          "pesos": "300",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/lato/Lato-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/lato/Lato-Bold.ttf",
+          "pesos": "700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/lato/Lato-Black.ttf",
+          "pesos": "900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/lato/OFL.txt"
+    },
+    {
+      "familia": "Raleway",
+      "pasta": "raleway",
+      "categoria": "sem serifa",
+      "parece": "elegante e fina, W cruzado; números antigos (use font-variant-numeric: lining-nums para números alinhados)",
+      "uso": "títulos finos e chiques, estética",
+      "substitui": [
+        "Gotham fina",
+        "Didact"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/raleway/Raleway[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/raleway/OFL.txt"
+    },
+    {
+      "familia": "Nunito",
+      "pasta": "nunito",
+      "categoria": "sem serifa",
+      "parece": "arredondada, pontas redondas, amigável",
+      "uso": "tom leve: pediatria, nutrição, odontologia",
+      "substitui": [
+        "VAG Rounded",
+        "Arial Rounded"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/nunito/Nunito[wght].ttf",
+          "pesos": "200 1000",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/nunito/OFL.txt"
+    },
+    {
+      "familia": "DM Sans",
+      "pasta": "dmsans",
+      "categoria": "sem serifa",
+      "parece": "geométrica compacta de baixo contraste, moderna",
+      "uso": "texto e títulos de marca moderna",
+      "substitui": [
+        "Circular",
+        "Gilroy"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/dmsans/DMSans[opsz,wght].ttf",
+          "pesos": "100 1000",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/dmsans/OFL.txt"
+    },
+    {
+      "familia": "Space Grotesk",
+      "pasta": "spacegrotesk",
+      "categoria": "sem serifa",
+      "parece": "grotesca com detalhes peculiares (G, a, t), ar tech e editorial",
+      "uso": "títulos de tecnologia, números",
+      "substitui": [
+        "Founders Grotesk",
+        "Neue Machina"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/spacegrotesk/SpaceGrotesk[wght].ttf",
+          "pesos": "300 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/spacegrotesk/OFL.txt"
+    },
+    {
+      "familia": "Outfit",
+      "pasta": "outfit",
+      "categoria": "sem serifa",
+      "parece": "geométrica limpa e redonda, moderna",
+      "uso": "títulos e texto de marca jovem",
+      "substitui": [
+        "Futura moderna",
+        "Gilroy"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/outfit/Outfit[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/outfit/OFL.txt"
+    },
+    {
+      "familia": "Plus Jakarta Sans",
+      "pasta": "plusjakartasans",
+      "categoria": "sem serifa",
+      "parece": "geométrica moderna de miolo alto, elegante nos pesos médios",
+      "uso": "títulos e texto de marca premium",
+      "substitui": [
+        "Gilroy",
+        "Circular",
+        "Sofia Pro"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/plusjakartasans/PlusJakartaSans[wght].ttf",
+          "pesos": "200 800",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/plusjakartasans/OFL.txt"
+    },
+    {
+      "familia": "Work Sans",
+      "pasta": "worksans",
+      "categoria": "sem serifa",
+      "parece": "grotesca um pouco larga, boa nos pesos extremos",
+      "uso": "títulos grossos ou finos, texto",
+      "substitui": [
+        "Akzidenz",
+        "Franklin Gothic"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/worksans/WorkSans[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/worksans/OFL.txt"
+    },
+    {
+      "familia": "Rubik",
+      "pasta": "rubik",
+      "categoria": "sem serifa",
+      "parece": "levemente arredondada nos cantos, encorpada",
+      "uso": "títulos amigáveis, botões",
+      "substitui": [
+        "Gibson",
+        "Museo Sans"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/rubik/Rubik[wght].ttf",
+          "pesos": "300 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/rubik/OFL.txt"
+    },
+    {
+      "familia": "Josefin Sans",
+      "pasta": "josefinsans",
+      "categoria": "sem serifa",
+      "parece": "geométrica vintage (anos 20), miolo baixo, elegante",
+      "uso": "títulos de estética, caixa alta espaçada",
+      "substitui": [
+        "Futura",
+        "Brandon Grotesque"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/josefinsans/JosefinSans[wght].ttf",
+          "pesos": "100 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/josefinsans/OFL.txt"
+    },
+    {
+      "familia": "Lexend",
+      "pasta": "lexend",
+      "categoria": "sem serifa",
+      "parece": "larga e aberta, feita para leitura fácil",
+      "uso": "texto que precisa ser lido rápido",
+      "substitui": [
+        "Avenir larga"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/lexend/Lexend[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/lexend/OFL.txt"
+    },
+    {
+      "familia": "Figtree",
+      "pasta": "figtree",
+      "categoria": "sem serifa",
+      "parece": "geométrica amigável e limpa",
+      "uso": "texto e títulos de marca leve",
+      "substitui": [
+        "Avenir",
+        "Circular"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/figtree/Figtree[wght].ttf",
+          "pesos": "300 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/figtree/OFL.txt"
+    },
+    {
+      "familia": "Urbanist",
+      "pasta": "urbanist",
+      "categoria": "sem serifa",
+      "parece": "geométrica moderna de formas quadradas e redondas",
+      "uso": "títulos modernos, números",
+      "substitui": [
+        "Gilroy",
+        "Eina"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/urbanist/Urbanist[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/urbanist/OFL.txt"
+    },
+    {
+      "familia": "League Spartan",
+      "pasta": "leaguespartan",
+      "categoria": "sem serifa",
+      "parece": "geométrica forte tipo Futura Bold",
+      "uso": "títulos de post, muito usada no Canva",
+      "substitui": [
+        "Futura Bold",
+        "Spartan"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/leaguespartan/LeagueSpartan[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/leaguespartan/OFL.txt"
+    },
+    {
+      "familia": "Quicksand",
+      "pasta": "quicksand",
+      "categoria": "sem serifa",
+      "parece": "arredondada, fina e delicada",
+      "uso": "estética leve: nutrição, estética, bem-estar",
+      "substitui": [
+        "Comfortaa",
+        "VAG fina"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/quicksand/Quicksand[wght].ttf",
+          "pesos": "300 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/quicksand/OFL.txt"
+    },
+    {
+      "familia": "Barlow",
+      "pasta": "barlow",
+      "categoria": "sem serifa",
+      "parece": "grotesca levemente arredondada de placa de estrada, lembra a DIN",
+      "uso": "texto e subtítulos de posts de saúde e fitness",
+      "substitui": [
+        "DIN",
+        "D-DIN"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/barlow/Barlow-Light.ttf",
+          "pesos": "300",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlow/Barlow-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlow/Barlow-Medium.ttf",
+          "pesos": "500",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlow/Barlow-SemiBold.ttf",
+          "pesos": "600",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlow/Barlow-Bold.ttf",
+          "pesos": "700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlow/Barlow-ExtraBold.ttf",
+          "pesos": "800",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlow/Barlow-Black.ttf",
+          "pesos": "900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/barlow/OFL.txt"
+    },
+    {
+      "familia": "Kanit",
+      "pasta": "kanit",
+      "categoria": "sem serifa",
+      "parece": "grotesca quadrada de cantos chanfrados, pesada",
+      "uso": "títulos de academia e esporte",
+      "substitui": [
+        "Eurostile",
+        "Industry"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/kanit/Kanit-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/kanit/Kanit-Medium.ttf",
+          "pesos": "500",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/kanit/Kanit-SemiBold.ttf",
+          "pesos": "600",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/kanit/Kanit-Bold.ttf",
+          "pesos": "700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/kanit/Kanit-ExtraBold.ttf",
+          "pesos": "800",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/kanit/Kanit-Black.ttf",
+          "pesos": "900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/kanit/OFL.txt"
+    },
+    {
+      "familia": "Archivo",
+      "pasta": "archivo",
+      "categoria": "sem serifa",
+      "parece": "grotesca com eixo de largura de 62% (estreita) a 125% (larga) e peso 100 a 900",
+      "uso": "quando a arte pede uma grotesca estreita ou larga que nenhuma outra cobre",
+      "substitui": [
+        "Helvetica Condensed",
+        "Helvetica Extended",
+        "Univers"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/archivo/Archivo[wdth,wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal",
+          "largura": "62% 125%"
+        }
+      ],
+      "licenca": "biblioteca/archivo/OFL.txt"
+    },
+    {
+      "familia": "Barlow Condensed",
+      "pasta": "barlowcondensed",
+      "categoria": "condensada",
+      "parece": "a Barlow estreita; 800 e 900 em caixa alta fazem títulos altos e compactos",
+      "uso": "títulos em caixa alta de posts de saúde, fitness e nutrição",
+      "substitui": [
+        "DIN Condensed",
+        "Tungsten"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/barlowcondensed/BarlowCondensed-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowcondensed/BarlowCondensed-Medium.ttf",
+          "pesos": "500",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowcondensed/BarlowCondensed-SemiBold.ttf",
+          "pesos": "600",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowcondensed/BarlowCondensed-Bold.ttf",
+          "pesos": "700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowcondensed/BarlowCondensed-ExtraBold.ttf",
+          "pesos": "800",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowcondensed/BarlowCondensed-Black.ttf",
+          "pesos": "900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/barlowcondensed/OFL.txt"
+    },
+    {
+      "familia": "Barlow Semi Condensed",
+      "pasta": "barlowsemicondensed",
+      "categoria": "condensada",
+      "parece": "entre a Barlow e a Barlow Condensed",
+      "uso": "subtítulos e títulos médios",
+      "substitui": [
+        "DIN Semi Condensed"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/barlowsemicondensed/BarlowSemiCondensed-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowsemicondensed/BarlowSemiCondensed-Medium.ttf",
+          "pesos": "500",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowsemicondensed/BarlowSemiCondensed-SemiBold.ttf",
+          "pesos": "600",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowsemicondensed/BarlowSemiCondensed-Bold.ttf",
+          "pesos": "700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowsemicondensed/BarlowSemiCondensed-ExtraBold.ttf",
+          "pesos": "800",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/barlowsemicondensed/BarlowSemiCondensed-Black.ttf",
+          "pesos": "900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/barlowsemicondensed/OFL.txt"
+    },
+    {
+      "familia": "Roboto Condensed",
+      "pasta": "robotocondensed",
+      "categoria": "condensada",
+      "parece": "estreita neutra",
+      "uso": "subtítulos, tabelas, rótulos apertados",
+      "substitui": [
+        "Helvetica Condensed",
+        "Arial Narrow"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/robotocondensed/RobotoCondensed[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/robotocondensed/OFL.txt"
+    },
+    {
+      "familia": "Oswald",
+      "pasta": "oswald",
+      "categoria": "condensada",
+      "parece": "estreita alta de manchete de jornal",
+      "uso": "títulos de impacto em caixa alta",
+      "substitui": [
+        "Alternate Gothic",
+        "Franklin Gothic Condensed"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/oswald/Oswald[wght].ttf",
+          "pesos": "200 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/oswald/OFL.txt"
+    },
+    {
+      "familia": "Anton",
+      "pasta": "anton",
+      "categoria": "condensada",
+      "parece": "muito estreita e muito pesada, um peso só",
+      "uso": "títulos curtos de impacto",
+      "substitui": [
+        "Impact",
+        "Haettenschweiler"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/anton/Anton-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/anton/OFL.txt"
+    },
+    {
+      "familia": "Bebas Neue",
+      "pasta": "bebasneue",
+      "categoria": "condensada",
+      "parece": "estreita, um peso só, SÓ MAIÚSCULAS (minúscula sai maiúscula)",
+      "uso": "títulos e números em caixa alta",
+      "substitui": [
+        "Bebas",
+        "DIN Condensed Bold"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/bebasneue/BebasNeue-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/bebasneue/OFL.txt"
+    },
+    {
+      "familia": "League Gothic",
+      "pasta": "leaguegothic",
+      "categoria": "condensada",
+      "parece": "estreitíssima e alta, um peso; largura de 75% a 100%",
+      "uso": "títulos altos de cartaz",
+      "substitui": [
+        "Alternate Gothic No.1",
+        "News Gothic Condensed"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/leaguegothic/LeagueGothic[wdth].ttf",
+          "pesos": "400",
+          "estilo": "normal",
+          "largura": "75% 100%"
+        }
+      ],
+      "licenca": "biblioteca/leaguegothic/OFL.txt"
+    },
+    {
+      "familia": "Archivo Narrow",
+      "pasta": "archivonarrow",
+      "categoria": "condensada",
+      "parece": "estreita neutra, 400 a 700",
+      "uso": "texto e subtítulos apertados",
+      "substitui": [
+        "Arial Narrow",
+        "Helvetica Narrow"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/archivonarrow/ArchivoNarrow[wght].ttf",
+          "pesos": "400 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/archivonarrow/OFL.txt"
+    },
+    {
+      "familia": "Teko",
+      "pasta": "teko",
+      "categoria": "condensada",
+      "parece": "muito estreita e quadrada, técnica e esportiva",
+      "uso": "números grandes, placares, títulos de esporte",
+      "substitui": [
+        "Eurostile Condensed",
+        "Saira Condensed"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/teko/Teko[wght].ttf",
+          "pesos": "300 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/teko/OFL.txt"
+    },
+    {
+      "familia": "Big Shoulders Display",
+      "pasta": "bigshouldersdisplay",
+      "categoria": "condensada",
+      "parece": "condensada alta e geométrica, de 100 a 900",
+      "uso": "títulos enormes em caixa alta",
+      "substitui": [
+        "Knockout",
+        "Druk",
+        "Tungsten"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/bigshouldersdisplay/BigShouldersDisplay[wght].ttf",
+          "pesos": "100 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/bigshouldersdisplay/OFL.txt"
+    },
+    {
+      "familia": "Archivo Black",
+      "pasta": "archivoblack",
+      "categoria": "display",
+      "parece": "grotesca larga e pesadíssima, um peso só",
+      "uso": "títulos curtos muito pesados",
+      "substitui": [
+        "Helvetica Black",
+        "Arial Black"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/archivoblack/ArchivoBlack-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/archivoblack/OFL.txt"
+    },
+    {
+      "familia": "Abril Fatface",
+      "pasta": "abrilfatface",
+      "categoria": "display",
+      "parece": "didone gorda de cartaz, alto contraste, um peso só",
+      "uso": "títulos de revista e de estética",
+      "substitui": [
+        "Bodoni Poster",
+        "Didot Black"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/abrilfatface/AbrilFatface-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/abrilfatface/OFL.txt"
+    },
+    {
+      "familia": "DM Serif Display",
+      "pasta": "dmserifdisplay",
+      "categoria": "serifa",
+      "parece": "didone de título, pesada e de alto contraste; tem itálico",
+      "uso": "títulos de luxo, estética, odontologia premium",
+      "substitui": [
+        "Didot",
+        "Recoleta"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/dmserifdisplay/DMSerifDisplay-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/dmserifdisplay/DMSerifDisplay-Italic.ttf",
+          "pesos": "400",
+          "estilo": "italic"
+        }
+      ],
+      "licenca": "biblioteca/dmserifdisplay/OFL.txt"
+    },
+    {
+      "familia": "Playfair Display",
+      "pasta": "playfairdisplay",
+      "categoria": "serifa",
+      "parece": "didone de alto contraste (fios finos e grossos), elegante; itálico bonito",
+      "uso": "títulos elegantes, frases de destaque em itálico",
+      "substitui": [
+        "Didot",
+        "Bodoni"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/playfairdisplay/PlayfairDisplay[wght].ttf",
+          "pesos": "400 900",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/playfairdisplay/PlayfairDisplay-Italic[wght].ttf",
+          "pesos": "400 900",
+          "estilo": "italic"
+        }
+      ],
+      "licenca": "biblioteca/playfairdisplay/OFL.txt"
+    },
+    {
+      "familia": "Lora",
+      "pasta": "lora",
+      "categoria": "serifa",
+      "parece": "serifa de texto contemporânea, caligráfica suave; tem itálico",
+      "uso": "texto elegante, citações",
+      "substitui": [
+        "Georgia",
+        "Minion"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/lora/Lora[wght].ttf",
+          "pesos": "400 700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/lora/Lora-Italic[wght].ttf",
+          "pesos": "400 700",
+          "estilo": "italic"
+        }
+      ],
+      "licenca": "biblioteca/lora/OFL.txt"
+    },
+    {
+      "familia": "Merriweather",
+      "pasta": "merriweather",
+      "categoria": "serifa",
+      "parece": "serifa robusta de tela, miolo alto; largura de 87% a 112%",
+      "uso": "texto corrido com serifa",
+      "substitui": [
+        "Georgia",
+        "Times New Roman"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/merriweather/Merriweather[opsz,wdth,wght].ttf",
+          "pesos": "300 900",
+          "estilo": "normal",
+          "largura": "87% 112%"
+        }
+      ],
+      "licenca": "biblioteca/merriweather/OFL.txt"
+    },
+    {
+      "familia": "Cormorant Garamond",
+      "pasta": "cormorantgaramond",
+      "categoria": "serifa",
+      "parece": "garamond de título, muito fina e elegante; tem itálico",
+      "uso": "títulos de estética e luxo, convites",
+      "substitui": [
+        "Garamond",
+        "Adobe Garamond"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/cormorantgaramond/CormorantGaramond[wght].ttf",
+          "pesos": "300 700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/cormorantgaramond/CormorantGaramond-Italic[wght].ttf",
+          "pesos": "300 700",
+          "estilo": "italic"
+        }
+      ],
+      "licenca": "biblioteca/cormorantgaramond/OFL.txt"
+    },
+    {
+      "familia": "Libre Baskerville",
+      "pasta": "librebaskerville",
+      "categoria": "serifa",
+      "parece": "baskerville clássica para tela; tem itálico",
+      "uso": "texto e títulos clássicos",
+      "substitui": [
+        "Baskerville",
+        "Times New Roman"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/librebaskerville/LibreBaskerville[wght].ttf",
+          "pesos": "400 700",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/librebaskerville/LibreBaskerville-Italic[wght].ttf",
+          "pesos": "400 700",
+          "estilo": "italic"
+        }
+      ],
+      "licenca": "biblioteca/librebaskerville/OFL.txt"
+    },
+    {
+      "familia": "Dancing Script",
+      "pasta": "dancingscript",
+      "categoria": "manuscrita",
+      "parece": "manuscrita casual com letras ligadas, alegre",
+      "uso": "uma palavra ou assinatura em destaque",
+      "substitui": [
+        "Brush Script"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/dancingscript/DancingScript[wght].ttf",
+          "pesos": "400 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/dancingscript/OFL.txt"
+    },
+    {
+      "familia": "Great Vibes",
+      "pasta": "greatvibes",
+      "categoria": "manuscrita",
+      "parece": "caligráfica formal e fina",
+      "uso": "assinatura, convite, uma palavra elegante",
+      "substitui": [
+        "Edwardian Script",
+        "Allura"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/greatvibes/GreatVibes-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/greatvibes/OFL.txt"
+    },
+    {
+      "familia": "Pacifico",
+      "pasta": "pacifico",
+      "categoria": "manuscrita",
+      "parece": "pincel retrô arredondado, grosso",
+      "uso": "marca descontraída, uma palavra",
+      "substitui": [
+        "Lobster",
+        "Cooper script"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/pacifico/Pacifico-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/pacifico/OFL.txt"
+    },
+    {
+      "familia": "Caveat",
+      "pasta": "caveat",
+      "categoria": "manuscrita",
+      "parece": "escrita à mão de caneta, informal",
+      "uso": "anotações e setas desenhadas",
+      "substitui": [
+        "Shadows Into Light",
+        "letra de mão"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/caveat/Caveat[wght].ttf",
+          "pesos": "400 700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/caveat/OFL.txt"
+    },
+    {
+      "familia": "Space Mono",
+      "pasta": "spacemono",
+      "categoria": "mono",
+      "parece": "monoespaçada geométrica retrô",
+      "uso": "códigos, números de ficha, ar editorial",
+      "substitui": [
+        "Courier",
+        "IBM Plex Mono"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/spacemono/SpaceMono-Regular.ttf",
+          "pesos": "400",
+          "estilo": "normal"
+        },
+        {
+          "arquivo": "biblioteca/spacemono/SpaceMono-Bold.ttf",
+          "pesos": "700",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/spacemono/OFL.txt"
+    }
+  ]
+}

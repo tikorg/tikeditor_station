@@ -1,0 +1,4 @@
+#!/bin/sh
+# tela <vídeo>: reads a screen recording frame by frame (each key typed, each click, each new screen, each wait), on this machine
+# tela <vídeo> --quadro <s>: that second at full size with a grid every 100 px, to read where something is
+exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$(dirname "$0")/../tela.py" "$@"

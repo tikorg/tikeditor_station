@@ -1,0 +1,45 @@
+{
+  "id": "perfil",
+  "nome": "@ numa pílula",
+  "resumo": "O @ ou o site do cliente numa pílula pequena com o ícone da rede, no canto de baixo.",
+  "quando": "Só quando o pedido manda mostrar o @, o canal ou o site, no momento em que ele pediu (no começo, quando a pessoa cita). Nunca o vídeo inteiro.",
+  "campos": {
+    "texto": "o @ ou o endereço como o cliente escreveu, no pedido, num anexo ou em conta/CONTEXTO.md (## Redes); sem ele em nenhum desses, não invente",
+    "rede": "\"instagram\" (padrão), \"youtube\", \"tiktok\", \"whatsapp\", \"site\"",
+    "nota": "uma linha pequena embaixo da pílula, quando o vídeo precisa de um aviso (\"valores ilustrativos\") (opcional)",
+    "monograma": "true: sem logo na marca da conta, um disco na cor da marca com as iniciais do nome dela vem na frente (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Perfil" },
+    "rede": { "tipo": "opcao", "opcoes": ["instagram", "youtube", "tiktok", "whatsapp", "site"], "rotulo": "Rede" },
+    "nota": { "tipo": "texto", "rotulo": "Nota" },
+    "monograma": { "tipo": "simnao", "rotulo": "Monograma" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "embaixo",
+    "texto": "@seuperfil",
+    "rede": "instagram"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.16,
+      "sobre": "tela"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "@logo": {"nome": "Logo", "tipo": "imagem"},
+    "@rede": {"nome": "Rede", "tipo": "icone", "cores": ["cor"]},
+    "texto": {"nome": "Perfil", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "nota": {"nome": "Nota", "tipo": "texto", "campo": "nota", "apagar": {"nota": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

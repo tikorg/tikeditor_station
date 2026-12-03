@@ -1,0 +1,3 @@
+#!/bin/sh
+# frame [--peca <id>] --segundos 1,5,9 | --folha | --bloco <id>: stills of a piece of the project, in /work/quadros
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/frame.ts" "$@"

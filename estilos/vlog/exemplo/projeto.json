@@ -1,0 +1,1338 @@
+{
+  "v": 1,
+  "rev": 0,
+  "midias": {
+    "c1": {
+      "id": "c1",
+      "tipo": "video",
+      "nome": "Clipe 1",
+      "duracao": 247.104,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-c1.mp4"
+    },
+    "c2": {
+      "id": "c2",
+      "tipo": "video",
+      "nome": "Clipe 2",
+      "duracao": 115.733,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-c2.mp4"
+    },
+    "c3": {
+      "id": "c3",
+      "tipo": "video",
+      "nome": "Clipe 3",
+      "duracao": 347.05,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-c3.mp4"
+    },
+    "c4": {
+      "id": "c4",
+      "tipo": "video",
+      "nome": "Clipe 4",
+      "duracao": 312.5,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-c4.mp4"
+    },
+    "c5": {
+      "id": "c5",
+      "tipo": "video",
+      "nome": "Clipe 5",
+      "duracao": 80.192,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-c5.mp4"
+    },
+    "mus1": {
+      "id": "mus1",
+      "tipo": "audio",
+      "nome": "Música do banco",
+      "duracao": 159.53,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-mus1.mp3"
+    }
+  },
+  "pecas": [
+    {
+      "id": "vlog",
+      "tipo": "video",
+      "nome": "Vlog do dia",
+      "formato": "youtube",
+      "fundo": "#111111",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "c3",
+          "de": 104,
+          "ate": 105.7,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t2",
+          "midia": "c2",
+          "de": 74,
+          "ate": 75.7,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t3",
+          "midia": "c4",
+          "de": 186,
+          "ate": 187.7,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t4",
+          "midia": "c1",
+          "de": 80,
+          "ate": 81.7,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t5",
+          "midia": "c5",
+          "de": 52,
+          "ate": 53.7,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t6",
+          "midia": "c4",
+          "de": 149.5,
+          "ate": 151.2,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t7",
+          "midia": "c1",
+          "de": 0,
+          "ate": 3,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t8",
+          "midia": "c1",
+          "de": 32.6,
+          "ate": 39.2,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t9",
+          "midia": "c1",
+          "de": 166.7,
+          "ate": 168.5,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t10",
+          "midia": "c1",
+          "de": 186.7,
+          "ate": 191.42,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t11",
+          "midia": "c1",
+          "de": 205.12,
+          "ate": 213.3,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t12",
+          "midia": "c2",
+          "de": 2.5,
+          "ate": 8.7,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t13",
+          "midia": "c2",
+          "de": 20,
+          "ate": 24,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t14",
+          "midia": "c2",
+          "de": 30,
+          "ate": 33,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t15",
+          "midia": "c2",
+          "de": 40,
+          "ate": 43,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t16",
+          "midia": "c2",
+          "de": 57.5,
+          "ate": 60,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t17",
+          "midia": "c3",
+          "de": 2.2,
+          "ate": 9.6,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t18",
+          "midia": "c3",
+          "de": 20.1,
+          "ate": 23.6,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t19",
+          "midia": "c3",
+          "de": 52.7,
+          "ate": 57.4,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t20",
+          "midia": "c3",
+          "de": 60.3,
+          "ate": 63.1,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t21",
+          "midia": "c3",
+          "de": 96,
+          "ate": 101,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t22",
+          "midia": "c3",
+          "de": 177.7,
+          "ate": 184.56,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t23",
+          "midia": "c4",
+          "de": 16.06,
+          "ate": 25.08,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t24",
+          "midia": "c4",
+          "de": 45.1,
+          "ate": 51.62,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t25",
+          "midia": "c4",
+          "de": 133.26,
+          "ate": 141.94,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t26",
+          "midia": "c4",
+          "de": 172,
+          "ate": 176.8,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t27",
+          "midia": "c4",
+          "de": 226,
+          "ate": 231,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t28",
+          "midia": "c4",
+          "de": 258.96,
+          "ate": 273.76,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t29",
+          "midia": "c4",
+          "de": 279.64,
+          "ate": 290.68,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t30",
+          "midia": "c5",
+          "de": 3.06,
+          "ate": 17.54,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t31",
+          "midia": "c5",
+          "de": 17.4,
+          "ate": 21,
+          "velocidade": 1,
+          "volume": 0
+        }
+      ],
+      "zooms": [
+        {
+          "id": "z1",
+          "nome": "corte",
+          "em": 1.7,
+          "ate": 3.4,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z2",
+          "nome": "corte",
+          "em": 5.1,
+          "ate": 6.8,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z3",
+          "nome": "corte",
+          "em": 8.5,
+          "ate": 10.2,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z4",
+          "nome": "corte",
+          "em": 13.2,
+          "ate": 19.8,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z5",
+          "nome": "corte",
+          "em": 21.6,
+          "ate": 26.32,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z6",
+          "nome": "corte",
+          "em": 34.5,
+          "ate": 40.7,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z7",
+          "nome": "corte",
+          "em": 44.7,
+          "ate": 47.7,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z8",
+          "nome": "corte",
+          "em": 50.7,
+          "ate": 53.2,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z9",
+          "nome": "corte",
+          "em": 60.6,
+          "ate": 64.1,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z10",
+          "nome": "corte",
+          "em": 68.8,
+          "ate": 71.6,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z11",
+          "nome": "corte",
+          "em": 76.6,
+          "ate": 83.46,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z12",
+          "nome": "corte",
+          "em": 92.48,
+          "ate": 99,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z13",
+          "nome": "corte",
+          "em": 107.68,
+          "ate": 112.48,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z14",
+          "nome": "corte",
+          "em": 117.48,
+          "ate": 132.28,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        },
+        {
+          "id": "z15",
+          "nome": "corte",
+          "em": 143.32,
+          "ate": 157.8,
+          "escala": 1.1,
+          "x": 50,
+          "y": 38,
+          "chegada": 0
+        }
+      ],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0.3,
+          "ate": 10,
+          "tela": "titulo",
+          "campos": {
+            "texto": "No vídeo de hoje",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 25.5,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c21",
+          "em": 10.6,
+          "ate": 14.6,
+          "tela": "inscrever",
+          "campos": {
+            "inscrever": "Inscreva-se",
+            "lado": "embaixo"
+          },
+          "x": 14.6,
+          "y": 81.5,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c4",
+          "em": 13.2,
+          "ate": 34.5,
+          "tela": "legenda",
+          "campos": {
+            "palavras": [
+              {
+                "w": "e",
+                "s": 0.8,
+                "e": 1.32,
+                "f": "B"
+              },
+              {
+                "w": "lá",
+                "s": 1.4,
+                "e": 1.92,
+                "f": "B"
+              },
+              {
+                "w": "tem",
+                "s": 2.06,
+                "e": 2.84,
+                "f": "B"
+              },
+              {
+                "w": "a",
+                "s": 7.2,
+                "e": 7.36,
+                "f": "C"
+              },
+              {
+                "w": "praia",
+                "s": 7.42,
+                "e": 7.44,
+                "f": "C"
+              },
+              {
+                "w": "aqui",
+                "s": 7.46,
+                "e": 7.52,
+                "f": "C"
+              },
+              {
+                "w": "é",
+                "s": 7.58,
+                "e": 7.88,
+                "f": "C"
+              },
+              {
+                "w": "pequena",
+                "s": 7.9,
+                "e": 7.96,
+                "f": "C"
+              },
+              {
+                "w": "mas",
+                "s": 8,
+                "e": 8.4,
+                "f": "C"
+              },
+              {
+                "w": "praia",
+                "s": 8.58,
+                "e": 8.68,
+                "f": "C"
+              },
+              {
+                "w": "aqui",
+                "s": 8.76,
+                "e": 8.92,
+                "f": "C"
+              },
+              {
+                "w": "é",
+                "s": 8.98,
+                "e": 9.04,
+                "f": "C"
+              },
+              {
+                "w": "pequena",
+                "s": 9.08,
+                "e": 9.4,
+                "f": "C"
+              },
+              {
+                "w": "mas",
+                "s": 9.46,
+                "e": 9.64,
+                "f": "C"
+              },
+              {
+                "w": "tem",
+                "s": 9.68,
+                "e": 9.92,
+                "f": "C"
+              },
+              {
+                "w": "muita",
+                "s": 9.94,
+                "e": 9.96,
+                "f": "C"
+              },
+              {
+                "w": "coisa",
+                "s": 9.98,
+                "e": 10.06,
+                "f": "C"
+              },
+              {
+                "w": "pra",
+                "s": 10.12,
+                "e": 10.3,
+                "f": "C"
+              },
+              {
+                "w": "fazer",
+                "s": 10.32,
+                "e": 10.4,
+                "f": "C"
+              },
+              {
+                "w": "a",
+                "s": 10.44,
+                "e": 10.48,
+                "f": "C"
+              },
+              {
+                "w": "praia",
+                "s": 10.54,
+                "e": 10.58,
+                "f": "C"
+              },
+              {
+                "w": "aqui",
+                "s": 10.62,
+                "e": 10.78,
+                "f": "C"
+              },
+              {
+                "w": "é",
+                "s": 10.82,
+                "e": 10.94,
+                "f": "C"
+              },
+              {
+                "w": "pequena",
+                "s": 11.02,
+                "e": 11.26,
+                "f": "C"
+              },
+              {
+                "w": "mas",
+                "s": 12.52,
+                "e": 12.6,
+                "f": "C"
+              },
+              {
+                "w": "tem",
+                "s": 12.64,
+                "e": 13.06,
+                "f": "C"
+              },
+              {
+                "w": "tem",
+                "s": 13.64,
+                "e": 14.2,
+                "f": "C"
+              },
+              {
+                "w": "muita",
+                "s": 14.42,
+                "e": 14.44,
+                "f": "C"
+              },
+              {
+                "w": "coisa",
+                "s": 14.44,
+                "e": 14.44,
+                "f": "C"
+              },
+              {
+                "w": "e",
+                "s": 14.44,
+                "e": 14.44,
+                "f": "B"
+              },
+              {
+                "w": "lá",
+                "s": 14.44,
+                "e": 14.46,
+                "f": "B"
+              },
+              {
+                "w": "tem",
+                "s": 14.46,
+                "e": 15.02,
+                "f": "B"
+              },
+              {
+                "w": "almoço",
+                "s": 15.1,
+                "e": 15.16,
+                "f": "B"
+              },
+              {
+                "w": "também",
+                "s": 15.2,
+                "e": 15.22,
+                "f": "B"
+              },
+              {
+                "w": "pra",
+                "s": 15.28,
+                "e": 16.8,
+                "f": "C"
+              },
+              {
+                "w": "fazer",
+                "s": 16.86,
+                "e": 17.26,
+                "f": "C"
+              },
+              {
+                "w": "a",
+                "s": 17.28,
+                "e": 17.28,
+                "f": "C"
+              },
+              {
+                "w": "praia",
+                "s": 17.28,
+                "e": 17.36,
+                "f": "C"
+              },
+              {
+                "w": "aqui",
+                "s": 17.66,
+                "e": 17.92,
+                "f": "C"
+              },
+              {
+                "w": "é",
+                "s": 17.96,
+                "e": 18.62,
+                "f": "C"
+              },
+              {
+                "w": "pequena",
+                "s": 19.9,
+                "e": 19.94,
+                "f": "C"
+              },
+              {
+                "w": "mas",
+                "s": 20.06,
+                "e": 20.78,
+                "f": "C"
+              },
+              {
+                "w": "tem",
+                "s": 20.86,
+                "e": 20.96,
+                "f": "C"
+              },
+              {
+                "w": "muita",
+                "s": 21.02,
+                "e": 21.3,
+                "f": "C"
+              }
+            ],
+            "vozes": {
+              "C": {
+                "quem": "motorista",
+                "cor": "#FFD84D"
+              },
+              "B": {
+                "quem": "esposa",
+                "cor": "#FF8FC8"
+              }
+            }
+          },
+          "x": 50,
+          "y": 79.2,
+          "tamanho": 100,
+          "entra": "corte",
+          "sai": "corte"
+        },
+        {
+          "id": "c22",
+          "em": 34.8,
+          "ate": 37.3,
+          "tela": "titulo",
+          "campos": {
+            "texto": "Na praia",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 18,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c5",
+          "em": 53.2,
+          "ate": 83.5,
+          "tela": "legenda",
+          "campos": {
+            "palavras": [
+              {
+                "w": "nome",
+                "s": 0.08,
+                "e": 0.4,
+                "f": "A"
+              },
+              {
+                "w": "de",
+                "s": 0.5,
+                "e": 0.58,
+                "f": "A"
+              },
+              {
+                "w": "vocês",
+                "s": 0.62,
+                "e": 0.9,
+                "f": "A"
+              },
+              {
+                "w": "e",
+                "s": 0.9,
+                "e": 1.18,
+                "f": "A"
+              },
+              {
+                "w": "faço",
+                "s": 1.22,
+                "e": 1.42,
+                "f": "A"
+              },
+              {
+                "w": "desconto",
+                "s": 1.42,
+                "e": 1.44,
+                "f": "A"
+              },
+              {
+                "w": "eu",
+                "s": 1.48,
+                "e": 1.58,
+                "f": "A"
+              },
+              {
+                "w": "pinto",
+                "s": 1.62,
+                "e": 1.92,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 1.98,
+                "e": 2.06,
+                "f": "A"
+              },
+              {
+                "w": "quadro",
+                "s": 2.1,
+                "e": 2.44,
+                "f": "A"
+              },
+              {
+                "w": "com",
+                "s": 2.46,
+                "e": 2.54,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 2.58,
+                "e": 2.98,
+                "f": "A"
+              },
+              {
+                "w": "nome",
+                "s": 3.88,
+                "e": 4.04,
+                "f": "A"
+              },
+              {
+                "w": "de",
+                "s": 4.1,
+                "e": 4.52,
+                "f": "A"
+              },
+              {
+                "w": "vocês",
+                "s": 4.6,
+                "e": 4.7,
+                "f": "A"
+              },
+              {
+                "w": "e",
+                "s": 4.72,
+                "e": 5.28,
+                "f": "A"
+              },
+              {
+                "w": "faço",
+                "s": 5.42,
+                "e": 5.56,
+                "f": "A"
+              },
+              {
+                "w": "desconto",
+                "s": 5.6,
+                "e": 5.64,
+                "f": "A"
+              },
+              {
+                "w": "eu",
+                "s": 5.68,
+                "e": 5.9,
+                "f": "A"
+              },
+              {
+                "w": "pinto",
+                "s": 5.94,
+                "e": 6,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 6.04,
+                "e": 6.26,
+                "f": "A"
+              },
+              {
+                "w": "quadro",
+                "s": 6.3,
+                "e": 6.38,
+                "f": "A"
+              },
+              {
+                "w": "com",
+                "s": 6.4,
+                "e": 6.52,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 6.56,
+                "e": 6.7,
+                "f": "A"
+              },
+              {
+                "w": "nome",
+                "s": 6.72,
+                "e": 6.76,
+                "f": "A"
+              },
+              {
+                "w": "de",
+                "s": 6.76,
+                "e": 7.38,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 7.5,
+                "e": 7.78,
+                "f": "A"
+              },
+              {
+                "w": "nome",
+                "s": 7.94,
+                "e": 8.02,
+                "f": "A"
+              },
+              {
+                "w": "de",
+                "s": 8.06,
+                "e": 8.12,
+                "f": "A"
+              },
+              {
+                "w": "vocês",
+                "s": 8.18,
+                "e": 8.52,
+                "f": "A"
+              },
+              {
+                "w": "e",
+                "s": 8.64,
+                "e": 8.84,
+                "f": "A"
+              },
+              {
+                "w": "faço",
+                "s": 8.88,
+                "e": 8.96,
+                "f": "A"
+              },
+              {
+                "w": "desconto",
+                "s": 9.04,
+                "e": 9.18,
+                "f": "A"
+              },
+              {
+                "w": "eu",
+                "s": 9.22,
+                "e": 9.28,
+                "f": "A"
+              },
+              {
+                "w": "pinto",
+                "s": 9.34,
+                "e": 9.78,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 9.82,
+                "e": 9.9,
+                "f": "A"
+              },
+              {
+                "w": "quadro",
+                "s": 9.98,
+                "e": 10.18,
+                "f": "A"
+              },
+              {
+                "w": "com",
+                "s": 10.28,
+                "e": 10.36,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 10.38,
+                "e": 10.68,
+                "f": "A"
+              },
+              {
+                "w": "nome",
+                "s": 10.76,
+                "e": 10.9,
+                "f": "A"
+              },
+              {
+                "w": "faço",
+                "s": 10.98,
+                "e": 11.14,
+                "f": "A"
+              },
+              {
+                "w": "desconto",
+                "s": 11.2,
+                "e": 11.44,
+                "f": "A"
+              },
+              {
+                "w": "eu",
+                "s": 11.48,
+                "e": 11.68,
+                "f": "A"
+              },
+              {
+                "w": "pinto",
+                "s": 11.78,
+                "e": 11.88,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 11.92,
+                "e": 12.12,
+                "f": "A"
+              },
+              {
+                "w": "quadro",
+                "s": 12.14,
+                "e": 12.24,
+                "f": "A"
+              },
+              {
+                "w": "com",
+                "s": 12.26,
+                "e": 12.4,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 12.46,
+                "e": 12.54,
+                "f": "A"
+              },
+              {
+                "w": "nome",
+                "s": 12.6,
+                "e": 13.04,
+                "f": "A"
+              },
+              {
+                "w": "de",
+                "s": 13.12,
+                "e": 13.2,
+                "f": "A"
+              },
+              {
+                "w": "vocês",
+                "s": 13.26,
+                "e": 13.3,
+                "f": "A"
+              },
+              {
+                "w": "e",
+                "s": 13.34,
+                "e": 13.44,
+                "f": "A"
+              },
+              {
+                "w": "faço",
+                "s": 13.5,
+                "e": 14.06,
+                "f": "A"
+              },
+              {
+                "w": "desconto",
+                "s": 16.5,
+                "e": 16.66,
+                "f": "A"
+              },
+              {
+                "w": "eu",
+                "s": 16.68,
+                "e": 16.74,
+                "f": "A"
+              },
+              {
+                "w": "pinto",
+                "s": 16.84,
+                "e": 17,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 17.18,
+                "e": 17.28,
+                "f": "A"
+              },
+              {
+                "w": "quadro",
+                "s": 17.36,
+                "e": 17.44,
+                "f": "A"
+              },
+              {
+                "w": "com",
+                "s": 17.46,
+                "e": 17.5,
+                "f": "A"
+              },
+              {
+                "w": "o",
+                "s": 17.52,
+                "e": 17.7,
+                "f": "A"
+              },
+              {
+                "w": "nome",
+                "s": 17.72,
+                "e": 17.8,
+                "f": "A"
+              },
+              {
+                "w": "de",
+                "s": 17.84,
+                "e": 18.14,
+                "f": "A"
+              },
+              {
+                "w": "vocês",
+                "s": 18.18,
+                "e": 18.4,
+                "f": "A"
+              },
+              {
+                "w": "com",
+                "s": 23.14,
+                "e": 23.4,
+                "f": "A"
+              }
+            ],
+            "vozes": {
+              "A": {
+                "quem": "pintor",
+                "cor": "#7CC8FF"
+              }
+            }
+          },
+          "x": 50,
+          "y": 79.2,
+          "tamanho": 100,
+          "entra": "corte",
+          "sai": "corte"
+        }
+      ],
+      "sobre": [],
+      "musicas": [
+        {
+          "id": "m1",
+          "em": 0,
+          "ate": 10.83,
+          "midia": "mus1",
+          "inicio": 0,
+          "volume": 60
+        },
+        {
+          "id": "m2",
+          "em": 10.83,
+          "ate": 40.9,
+          "midia": "mus1",
+          "inicio": 10.83,
+          "volume": 7
+        },
+        {
+          "id": "m3",
+          "em": 40.9,
+          "ate": 50.67,
+          "midia": "mus1",
+          "inicio": 40.9,
+          "volume": 60
+        },
+        {
+          "id": "m4",
+          "em": 50.67,
+          "ate": 71.86,
+          "midia": "mus1",
+          "inicio": 50.67,
+          "volume": 7
+        },
+        {
+          "id": "m5",
+          "em": 71.86,
+          "ate": 76.43,
+          "midia": "mus1",
+          "inicio": 71.86,
+          "volume": 60
+        },
+        {
+          "id": "m6",
+          "em": 76.43,
+          "ate": 112.78,
+          "midia": "mus1",
+          "inicio": 76.43,
+          "volume": 7
+        },
+        {
+          "id": "m7",
+          "em": 112.78,
+          "ate": 117.31,
+          "midia": "mus1",
+          "inicio": 112.78,
+          "volume": 60
+        },
+        {
+          "id": "m8",
+          "em": 117.31,
+          "ate": 123.4,
+          "midia": "mus1",
+          "inicio": 117.31,
+          "volume": 7
+        },
+        {
+          "id": "m9",
+          "em": 123.4,
+          "ate": 125.05,
+          "midia": "mus1",
+          "inicio": 123.4,
+          "volume": 60
+        },
+        {
+          "id": "m10",
+          "em": 125.05,
+          "ate": 157.98,
+          "midia": "mus1",
+          "inicio": 125.05,
+          "volume": 7
+        },
+        {
+          "id": "m11",
+          "em": 157.98,
+          "ate": 161.4,
+          "midia": "mus1",
+          "inicio": 157.98,
+          "volume": 60
+        }
+      ],
+      "efeitos": [
+        {
+          "id": "e1",
+          "nome": "pop",
+          "grupo": "cartao:c1",
+          "em": 0.33,
+          "volume": 67
+        },
+        {
+          "id": "e2",
+          "nome": "pop",
+          "grupo": "cartao:c21",
+          "em": 10.63,
+          "volume": 60
+        },
+        {
+          "id": "e3",
+          "nome": "tap",
+          "grupo": "cartao:c21",
+          "em": 11.5,
+          "volume": 84
+        },
+        {
+          "id": "e4",
+          "nome": "tap",
+          "grupo": "cartao:c21",
+          "em": 12.4,
+          "volume": 84
+        },
+        {
+          "id": "e5",
+          "nome": "pop",
+          "grupo": "cartao:c22",
+          "em": 34.83,
+          "volume": 67
+        }
+      ]
+    }
+  ]
+}

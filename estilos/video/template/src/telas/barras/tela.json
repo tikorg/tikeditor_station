@@ -1,0 +1,80 @@
+{
+  "id": "barras",
+  "nome": "Barras que crescem com a fala",
+  "resumo": "Um cartão branco com um título e uma barra por valor: cada uma cresce quando a pessoa diz o valor dela. Em \"linhas\" as barras se medem pela maior; em \"colunas\" todas numa escala de 0 a 100, com a que importa na cor da marca.",
+  "quando": "A fala dá dois a quatro valores da mesma coisa: uma evolução (120 em janeiro, 480 em março) ou uma comparação (85% contra 20%). Só valores que a fala ou um documento do cliente dá, todos na mesma unidade.",
+  "campos": {
+    "titulo": "o que as barras medem, curto (sai em caixa alta)",
+    "itens": "[{ texto, valor, em, destaque? }]: o nome curto da barra, o valor dela e quando é dito (fala:\"palavras\"); `destaque: true` (só em \"colunas\") põe a barra na cor da marca",
+    "orientacao": "\"linhas\" (padrão): uma sequência, cada barra em proporção ao maior valor, o número salta na palavra. \"colunas\": uma comparação de 0 a 100 (porcentagens), a barra cresce contando até o valor",
+    "prefixo": "o que vem antes de cada valor (\"R$ \") (opcional)",
+    "sufixo": "o que vem depois de cada valor (\" mil\"; em \"colunas\" o padrão é \"%\") (opcional)",
+    "casas": "casas depois da vírgula, as mesmas em todos os valores: 1 escreve 7,0 e 7,3 (opcional; sem ele cada valor sai como é, 7 e 7,3)",
+    "fonte": "de onde os valores vêm, com as palavras do cliente (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 5
+  },
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "itens": { "tipo": "lista", "rotulo": "Barras", "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Nome" },
+        "valor": { "tipo": "numero", "rotulo": "Valor" },
+        "em": { "tipo": "tempo" },
+        "destaque": { "tipo": "simnao", "rotulo": "Destaque" }
+      } },
+    "orientacao": { "tipo": "opcao", "opcoes": ["linhas", "colunas"], "rotulo": "Orientação" },
+    "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
+    "sufixo": { "tipo": "texto", "rotulo": "Sufixo" },
+    "casas": { "tipo": "numero", "rotulo": "Casas decimais" },
+    "fonte": { "tipo": "texto", "rotulo": "Fonte" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 8,
+    "lado": "centro",
+    "titulo": "Pedidos pelo aplicativo",
+    "itens": [
+      {
+        "texto": "Janeiro",
+        "valor": 120,
+        "em": 1.2
+      },
+      {
+        "texto": "Fevereiro",
+        "valor": 260,
+        "em": 2.4
+      },
+      {
+        "texto": "Março",
+        "valor": 480,
+        "em": 3.6
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.18,
+      "ganho": 0.3,
+      "sobre": "cartão"
+    },
+    {
+      "som": "tick",
+      "em": "cada:itens",
+      "atraso": 0.12,
+      "ganho": 0.22,
+      "sobre": "barra"
+    }
+  ],
+  "tempos": [
+    "itens[].em"
+  ],
+  "pedacos": {
+    "titulo": {"nome": "Título", "tipo": "texto", "campo": "titulo", "cores": ["cor"], "fonte": true, "sombra": true},
+    "itens[]": {"nome": "Barra", "tipo": "texto", "campo": "itens[].texto", "apagar": "item"},
+    "fonte": {"nome": "Fonte", "tipo": "texto", "campo": "fonte", "apagar": {"fonte": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

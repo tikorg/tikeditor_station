@@ -1,0 +1,211 @@
+{
+  "id": "avisos",
+  "nome": "Avisos que caem e empilham",
+  "resumo": "Notificações soltas, sem cartão em volta: cada uma cai no seu segundo e empurra as outras para baixo. O cursor aperta a de cima, todas ganham o check em fila e a pilha vira um anel com o check e uma frase (\"Tudo em dia\").",
+  "quando": "A fala conta várias coisas que chegam ou cobram ao mesmo tempo (a dor: mensagens sem resposta, pedidos, cobranças) ou várias coisas que o produto resolveu sozinho (o resultado: pagamento recebido, consulta confirmada). De 2 a 5 avisos curtos, com os textos que a fala ou a tela do cliente dá. Para UMA mensagem com história, a `mensagem`. `lidoEm` e `resumo` só quando a fala diz que foi resolvido. Varie a `casca` entre os cartões do vídeo. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "saida": "como a pilha sai: \"recolher\" (padrão), \"cair\", \"levado\"",
+    "itens": "[{ titulo, texto, icone, em }]: do primeiro que chega ao último; `em` = o segundo em que cai (fala:\"...\"); `icone` da biblioteca (padrão: bell)",
+    "lidoEm": "o segundo em que o cursor aperta o de cima: os avisos ganham o check, um depois do outro (opcional). O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "resumo": "a frase que fica no lugar da pilha quando tudo foi resolvido (opcional, com `resumoEm`)",
+    "resumoEm": "o segundo em que a pilha vira o anel com o check e a frase"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 760,
+    "altura": 660
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.6
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Avisos",
+      "itens": {
+        "titulo": {
+          "tipo": "texto",
+          "rotulo": "Título"
+        },
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "icone": {
+          "tipo": "opcao",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ],
+          "rotulo": "Ícone"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "lidoEm": {
+      "tipo": "tempo"
+    },
+    "resumo": {
+      "tipo": "texto",
+      "rotulo": "Resumo"
+    },
+    "resumoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "claro",
+    "itens": [
+      {
+        "titulo": "Encomenda nova",
+        "texto": "2 tortas de limão",
+        "icone": "sacola",
+        "em": 0.4
+      },
+      {
+        "titulo": "Saiu para entrega",
+        "texto": "Rua das Flores, 120",
+        "icone": "pacote",
+        "em": 1.0
+      },
+      {
+        "titulo": "Pix recebido",
+        "texto": "R$ 96,00 da Carla",
+        "icone": "dinheiro",
+        "em": 1.6
+      },
+      {
+        "titulo": "Avaliação nova",
+        "texto": "5 estrelas do Paulo",
+        "icone": "estrela",
+        "em": 2.2
+      }
+    ],
+    "lidoEm": 3.4,
+    "resumo": "Manhã resolvida",
+    "resumoEm": 4.6
+  },
+  "sons": [
+    {
+      "som": "notify",
+      "em": "cada:itens",
+      "ganho": 0.3,
+      "sobre": "um aviso cai"
+    },
+    {
+      "som": "tap",
+      "em": "campo:lidoEm",
+      "ganho": 0.4,
+      "sobre": "o cursor aperta"
+    },
+    {
+      "som": "success",
+      "em": "campo:resumoEm",
+      "atraso": 0.5,
+      "ganho": 0.3,
+      "se": "resumo",
+      "sobre": "tudo resolvido"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "lidoEm",
+    "resumoEm"
+  ],
+  "pedacos": {
+    "itens[]": {
+      "nome": "Aviso",
+      "tipo": "texto",
+      "campo": "itens[].titulo",
+      "apagar": "item"
+    }
+  }
+}

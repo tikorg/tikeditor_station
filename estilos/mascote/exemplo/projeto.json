@@ -1,0 +1,92 @@
+{
+  "v": 1,
+  "rev": 7,
+  "midias": {
+    "base": {
+      "id": "base",
+      "tipo": "imagem",
+      "nome": "Base",
+      "largura": 1024,
+      "altura": 1024,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-base.png"
+    },
+    "comemorando": {
+      "id": "comemorando",
+      "tipo": "imagem",
+      "nome": "comemorando.png",
+      "largura": 1024,
+      "altura": 1024,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-comemorando.png"
+    },
+    "acenando": {
+      "id": "acenando",
+      "tipo": "imagem",
+      "nome": "acenando.png",
+      "largura": 1024,
+      "altura": 1024,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-acenando.png"
+    }
+  },
+  "pecas": [
+    {
+      "id": "mascote",
+      "tipo": "slides",
+      "nome": "Mascote",
+      "formato": "quadrado",
+      "papel": "mascote",
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "transparente",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 10,
+              "y": 5,
+              "largura": 80,
+              "tipo": "imagem",
+              "midia": "base",
+              "altura": 90,
+              "encaixe": "conter"
+            }
+          ],
+          "nome": "base"
+        },
+        {
+          "id": "sl2",
+          "fundo": "transparente",
+          "nome": "acenando",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 10,
+              "y": 5,
+              "largura": 80,
+              "tipo": "imagem",
+              "midia": "acenando",
+              "altura": 90,
+              "encaixe": "conter"
+            }
+          ]
+        },
+        {
+          "id": "sl3",
+          "fundo": "transparente",
+          "nome": "comemorando",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 10,
+              "y": 5,
+              "largura": 80,
+              "tipo": "imagem",
+              "midia": "comemorando",
+              "altura": 90,
+              "encaixe": "conter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { continueRender, delayRender, Freeze, useCurrentFrame } from "remotion";
+import { TELAS } from "..";
+import { F, SPRINGS, spr } from "../../take";
+import { fonteDaMarca, type FonteDaMarca } from "../../fonts";
+import { c, fonts, FPS, useLayout } from "../../theme";
+import { BlocoCtx, marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
+import { camposNoTempo, cheiaDe, longaDe, SAIDA_DO_CARTAO } from "../../peca/linha";
+import type { Cartao } from "../../peca/tipos";
+import { useEscala, type TelaBase } from "../base";
+import { faixaDaLegenda } from "../estacao";
+import { agrupar, agruparComFortes, desviar, palavrasDaLegenda, presenca, type Faixa, type Palavra } from "./regras";
+
+export { agrupar, palavrasDaLegenda };
+export type { Palavra };
+
+const plain = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFC")
+    .replace(/[*.,:;?!"“”()…¿¡]/g, "")
+    .trim();
+
+export type LegendaProps = TelaBase & {
+  /** as palavras do assunto que saem na cor de destaque, como são ditas ("suplemento") */
+  destaques?: string[];
+  /** (2026-11-21) as frases fortes, como são ditas, até 3 palavras cada ("não resolvem", "lipedema"): na hora em
+      que a fala diz uma, ela toma a legenda sozinha, GRANDE (a palavra gigante de um reel de autoridade) */
+  fortes?: string[];
+  /** a cor da frase forte; padrão a cor do texto */
+  corForte?: string;
+  /** (2026-11-21) as frases fortes de IMPACTO (a dor, o problema, o alerta: "inflamada"): grandes como as fortes, na
+      cor de alerta. Poucas: 1 a 3 no vídeo */
+  impacto?: string[];
+  /** a cor da frase de impacto; padrão o vermelho do reel medido */
+  corImpacto?: string;
+  /** a cor do texto (o pixel da legenda da referência); padrão branco */
+  cor?: string;
+  /** a cor das palavras em destaque (o pixel da referência); padrão a cor da marca */
+  corDestaque?: string;
+  /** quantas palavras ficam juntas na tela (padrão 3) */
+  porVez?: number;
+  /** a palavra que está sendo dita também na cor de destaque (padrão não) */
+  acende?: boolean;
+  /** tudo em caixa alta (padrão não) */
+  caixaAlta?: boolean;
+  /** o tamanho da letra no YouTube, em px de desenho (padrão 54) */
+  tamanho?: number;
+  /** um texto no lugar da fala, espalhado entre em e ate (a prévia, ou um trecho sem fala) */
+  texto?: string;
+  /** as palavras da fala neste trecho, cada uma com o segundo em que começa e termina (`projeto cartao
+      legenda` põe as da gravação; no documento elas contam do `em` da legenda, como todo tempo de um cartão) */
+  palavras?: Palavra[];
+  /** onde fica o meio da legenda, na altura do quadro: 0 = no alto, 1 = embaixo (padrão: embaixo no
+      YouTube, 0,62 no celular); para tirar a legenda de cima da boca ou do logo da camisa */
+  altura?: number;
+  /** como a fala vira grupos: "pontuacao" (fecha na vírgula ou no ponto com 2+ palavras, e em 24 letras) ou
+      "pausa" (fecha numa pausa de 0,5 s ou no fim da frase); sem ele, numa pausa ou numa pontuação qualquer */
+  quebra?: "pontuacao" | "pausa";
+  /** "escuro": letras escuras sem contorno, sobre um fundo claro; "claro": letras claras. Sem ele, a legenda
+      lê o chão da tela cheia que está por baixo (o papel claro de uma `cena`, o `fechamento`: letra escura) e,
+      sobre a gravação, sai clara */
+  tom?: "claro" | "escuro";
+  /** a grossura do traço preto em volta de cada letra, em px de desenho do YouTube (padrão 1,25: um fio);
+      5,4 = o traço grosso da legenda dos cortes, que se lê em qualquer fundo */
+  contorno?: number;
+  /** como o grupo de palavras aparece: "inteiro" = o grupo todo de uma vez, parado no lugar, só a cor muda
+      (com `acende`, a palavra dita acende); "fixo" = cada palavra aparece quando é dita, já no lugar final
+      (a linha não anda); sem ele, o grupo cresce palavra a palavra e se recentra */
+  grupo?: "inteiro" | "fixo";
+  /** "acompanha": a letra de texto, o que já foi dito em cinza, a palavra de agora forte */
+  estilo?: "acompanha";
+  /** (2026-11-20) a legenda de vozes escolhidas (`projeto cartao legenda --vozes`): cada letra da transcrição
+      (`f` de cada palavra) com quem ela é e a cor dela; a palavra sai na cor da voz que a diz */
+  vozes?: Record<string, { quem: string; cor: string }>;
+  /** "maior": a palavra mais comprida de cada grupo sai na cor de destaque */
+  pintar?: "maior";
+  /** a família da letra, uma da biblioteca; padrão a dos títulos */
+  fonte?: FonteDaMarca;
+  /** true: uma sombra escura e macia em volta de cada letra clara (2026-11-17: era uma faixa de lado a lado); sem dizer, sobre uma foto ou um vídeo de apoio */
+  sombra?: boolean;
+};
+
+/** Um cartão solto desenhado escondido, parado no fim dele (inteiro, sem entrada nem saída), só para a
+    legenda medir a caixa dele: ela decide por PÁGINA para onde vai, e um cartão que entra no meio da
+    página ainda não está no quadro quando a página começa. A caixa dele leva um id próprio (`~…`): é por ele
+    que a legenda a acha, e quem mede o quadro para o editor (peca/Peca.tsx) pula os ids que começam com `~`. */
+export const FANTASMA = "~legenda:";
+/** (2026-11-21) Onde fica o meio da legenda da emenda num trecho em tela cheia da tela dividida, em % da altura: o
+    peito, abaixo do queixo de uma selfie (no reel de autoridade medido, a legenda da tela cheia fica em ~82% e o
+    rosto vai até 63%). */
+export const NO_PEITO = 80;
+/** Quantas vezes a letra da legenda a frase forte tem (no reel medido, "NÃO RESOLVEM." tem ~1,8× a legenda). */
+export const FORTE_VEZES = 1.75;
+/** O vermelho da palavra de impacto do reel medido (o pixel de "INFLAMADA,"). */
+export const COR_IMPACTO = "#EC1018";
+const Fantasma: React.FC<{ c: Cartao; aoMontar: (id: string, no: HTMLDivElement | null) => void }> = ({ c: cartao, aoMontar }) => {
+  const Tela = (TELAS as unknown as Record<string, { Tela: React.FC<Record<string, unknown>> } | undefined>)[cartao.tela]?.Tela;
+  const campos = useMemo(() => camposNoTempo(cartao.campos, cartao.em), [cartao.campos, cartao.em]);
+  const bloco = useMemo(() => ({ id: FANTASMA + cartao.id, x: cartao.x, y: cartao.y, tamanho: cartao.tamanho, entra: "corte" as const, sai: "corte" as const }), [cartao.id, cartao.x, cartao.y, cartao.tamanho]);
+  if (!Tela) return null;
+  return (
+    <div ref={no => aoMontar(cartao.id, no)} style={{ position: "absolute", inset: 0 }}>
+      <Freeze frame={Math.max(F(cartao.em), F(cartao.ate) - 1)}>
+        <BlocoCtx.Provider value={bloco}>
+          <Tela {...campos} em={cartao.em} ate={cartao.ate} />
+        </BlocoCtx.Provider>
+      </Freeze>
+    </div>
+  );
+};
+
+/** Os segundos em que a CENA muda por baixo da legenda: uma tela cheia entra, uma imagem ou vídeo por cima
+    passa a encher o quadro, ou começa um trecho de OUTRA mídia (um corte dentro da mesma gravação não é cena nova). */
+const cortesDeCena = (linha: NonNullable<ReturnType<typeof useLinha>>): number[] => [
+  ...linha.cheias.map(o => o.em),
+  ...linha.sobre.filter(o => o.cobre).map(o => o.em),
+  ...linha.trechos.flatMap((o, i) => (i > 0 && (o.midia !== linha.trechos[i - 1]!.midia || o.imagem !== linha.trechos[i - 1]!.imagem) ? [o.f0 / FPS] : [])),
+];
+
+/** A legenda palavra por palavra, só quando o pedido pede legenda: no estilo da referência, quando há uma. */
+export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], fortes = [], corForte, impacto = [], corImpacto = COR_IMPACTO, cor = "#ffffff", corDestaque = c.accent, porVez = 3, acende = false, caixaAlta = false, tamanho = 54, texto, palavras, altura, quebra, tom, contorno, grupo: modo, estilo, pintar, fonte, sombra: sombraDita, vozes }) => {
+  const frame = useCurrentFrame();
+  const s = useEscala();
+  const layout = useLayout();
+  const linha = useLinha();
+  const bloco = useBloco();
+  // (2026-11-20, o dono: "acelerou o vídeo aqui, aumentou a música e continuou colocando a legenda") a palavra de
+  // um trecho MUDO (uma gravação ou um áudio com volume 0: a música cheia por cima) não é ouvida, então não é
+  // escrita (um trecho sem mídia, só o fundo, não tem som para calar)
+  const grupos = useMemo(() => {
+    const ditas = palavrasDaLegenda(em, ate, texto, palavras);
+    const trechos = linha?.trechos ?? [];
+    const mudo = (s: number) => {
+      const f = F(s);
+      const tr = trechos.find(x => f >= x.f0 && f < x.f0 + x.n);
+      return !!tr && tr.volume === 0 && (tr.tipo === "video" || tr.tipo === "audio");
+    };
+    return agruparComFortes(texto ? ditas : ditas.filter(p => !mudo(p.s)), Math.max(1, porVez), quebra, fortes, impacto);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [em, ate, texto, palavras, porVez, quebra, linha, fortes.join("|"), impacto.join("|")]);
+  const chaves = useMemo(() => new Set(destaques.flatMap(d => [d, ...d.split(/\s+/)]).map(plain)), [destaques]);
+  const t = frame / FPS;
+  const visivel = t >= em && t < ate + 0.2;
+  // (H2) a página não atravessa um corte de cena: depois da última palavra dela (os 0,6 s em que fica à espera
+  // da seguinte), uma tela cheia que entra, uma imagem que passa a encher o quadro ou outro trecho que começa
+  // tiram a legenda da frase anterior (ficava "o prejuízo" sobre o clarão da virada e sobre o fechamento)
+  const cortes = useMemo(() => (linha ? cortesDeCena(linha) : []), [linha]);
+  const grupo = visivel
+    ? grupos.find(g => {
+        if (!(t >= g.de - 0.05 && t < g.ate)) return false;
+        const dita = g.palavras[g.palavras.length - 1]!.e;
+        return !cortes.some(c => c > dita - 0.02 && c <= t + 1e-6 && c < g.ate);
+      })
+    : undefined;
+
+  /* Um cartão na faixa da legenda: ela sai INTEIRA de baixo dele (desce, ou sobe quando embaixo não cabe na
+     margem do formato) e é desenhada por cima de todo cartão. A decisão é da PÁGINA (o grupo de palavras):
+     vale todo cartão solto que divide algum instante com ela, medido parado (`Fantasma`), então a legenda
+     nunca pula no meio de uma página (o `y()` do Documentário antigo, agora com a caixa de verdade). Uma
+     tela cheia é chão e uma tela `longa` (o trilho dos capítulos) fica o vídeo todo: nenhuma das duas empurra. */
+  const telas = TELAS as unknown as Record<string, { cheia?: boolean; cheiaSe?: unknown; sobreAImagem?: boolean; longa?: boolean } | undefined>;
+  const de = grupo?.de, fim = grupo?.ate;
+  const vizinhos = useMemo(
+    () =>
+      de === undefined || fim === undefined || !linha
+        ? []
+        : linha.cartoes.filter(o => o.id !== bloco?.id && o.tela !== "legenda" && o.segue !== "imagem" && !cheiaDe(o, telas) && !longaDe(o, telas) && o.em < Math.min(fim, de + 30) && o.ate + SAIDA_DO_CARTAO > de),
+    // (`telas` é o registro: não muda)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [linha, bloco?.id, de, fim],
+  );
+  const palco = useRef<HTMLDivElement | null>(null);
+  const caixa = useRef<HTMLDivElement | null>(null);
+  const fantasmas = useRef(new Map<string, HTMLDivElement>());
+  // `alvo`: para onde a página iria com todos os cartões dela na tela (medido); `desvio`: o de AGORA, que só
+  // vale enquanto um deles está lá (`presenca`: desliza em 0,3 s, nunca pula; sem cartão, o lugar dela)
+  const [alvo, setDesvio] = useState(0);
+  const desvio = Math.round(alvo * presenca(t, vizinhos, 0.15));
+  useLayoutEffect(() => {
+    /** true = mediu (ou não há o que medir); false = o quadro ainda não tem tamanho */
+    const medir = () => {
+      const quadro = palco.current?.getBoundingClientRect();
+      const minha = caixa.current?.getBoundingClientRect();
+      if (!vizinhos.length || !caixa.current) {
+        setDesvio(d => (d === 0 ? d : 0));
+        return true;
+      }
+      if (!quadro || !minha || !quadro.height) return false;
+      // tudo em px do desenho (o player do editor mostra o quadro em outra escala)
+      const k = quadro.height / layout.height;
+      const faixa = (r: DOMRect): Faixa => ({ top: (r.top - quadro.top) / k, bottom: (r.bottom - quadro.top) / k });
+      const eu = faixa(minha);
+      const cartoes: Faixa[] = [];
+      for (const o of vizinhos) {
+        const no = fantasmas.current.get(o.id);
+        // a caixa marcada do cartão (a de verdade: base.tsx ancora um cartão alto pelo pé); sem marca, o que a tela desenhou
+        const r = (no?.querySelector(`[data-bloco="${FANTASMA}${o.id}"]`) ?? no?.firstElementChild)?.getBoundingClientRect();
+        // sem caixa (a tela não desenhou nada), sem largura em comum com a legenda, ou o quadro quase todo (é chão)
+        if (!r || !r.height || r.right <= minha.left || r.left >= minha.right || r.height >= quadro.height * 0.85) continue;
+        cartoes.push(faixa(r));
+      }
+      // (o lugar dela sem o desvio de agora: a conta não depende de onde ela já está)
+      const atual = Number(caixa.current.dataset.desvio) || 0;
+      const novo = Math.round(desviar({ top: eu.top - atual, bottom: eu.bottom - atual }, cartoes, layout.margem.top, layout.height - layout.margem.bottom, s(14)));
+      setDesvio(d => (Math.abs(novo - d) >= 1 ? novo : d));
+      return true;
+    };
+    if (!vizinhos.length) {
+      medir();
+      return;
+    }
+    // O Remotion monta a composição sem tamanho e só depois a põe no quadro, e a altura de um cartão depende
+    // da fonte: mede agora (o caso de sempre, um quadro depois do outro) e de novo com o quadro no lugar e as
+    // fontes chegadas; o render espera por essa medida.
+    const mediu = medir();
+    const espera = delayRender("a legenda mede os cartões");
+    let vivo = true;
+    let id = 0;
+    let tentativas = 0;
+    const solta = () => {
+      if (vivo) continueRender(espera);
+      vivo = false;
+    };
+    // (`flushSync`: a legenda já está no lugar quando quem mede o quadro, no mesmo quadro do navegador, olha)
+    const olhar = () => {
+      if (!vivo) return;
+      let ok = false;
+      flushSync(() => {
+        ok = medir();
+      });
+      if (!ok && tentativas++ < 120) {
+        id = requestAnimationFrame(olhar);
+        return;
+      }
+      const fontes = typeof document === "undefined" ? undefined : document.fonts;
+      if (!fontes || fontes.status === "loaded") return solta();
+      // as fontes ainda chegando: mais uma medida com elas
+      void fontes.ready
+        .catch(() => undefined)
+        .then(() => {
+          if (!vivo) return;
+          flushSync(() => void medir());
+          solta();
+        });
+    };
+    if (mediu && (typeof document === "undefined" || !document.fonts || document.fonts.status === "loaded")) solta();
+    else id = requestAnimationFrame(olhar);
+    return () => {
+      cancelAnimationFrame(id);
+      solta();
+    };
+  });
+  // (2026-11-21, CONTRATO_PEDIDOS 96; o reel de um editor humano: a palavra gigante TOMA o lugar da legenda) com uma
+  // `titulo` grande no quadro, a legenda sai daqueles segundos
+  const gigante = !!linha?.cartoes.some(o => o.tela === "titulo" && !(o.campos as { forma?: unknown } | undefined)?.forma && !o.off && t >= o.em && t < o.ate);
+  if (!visivel || !grupo || gigante) return null;
+
+  const youtube = layout.id === "youtube";
+  // (CONTRATO_PEDIDOS 96, a tela dividida) a gravação numa caixa do quadro: a legenda que não diz a altura fica na
+  // EMENDA (a beira da caixa do lado da parte livre), como nos reels de autoridade; na tela cheia, onde sempre ficou
+  const q = !youtube ? linha?.trechoEm(t)?.quadro : undefined;
+  const emenda = q
+    ? (() => {
+        const topo = ((q.y - q.a / 2) / 100) * layout.height;
+        const pe = ((q.y + q.a / 2) / 100) * layout.height;
+        return topo >= layout.height - pe ? topo : pe;
+      })()
+    : null;
+  // no YouTube embaixo, acima dos controles do player (e acima dos botões quando eles estão lá); no
+  // celular, no meio de baixo, ou acima da faixa das telas quando um cartão está aberto
+  const posto = bloco && bloco.x !== undefined && bloco.y !== undefined;
+  const k = (bloco?.tamanho ?? 100) / 100;
+  // No YouTube com a gravação em pé (a pessoa numa coluna, o painel dos cartões ao lado: `layout.painel`), a
+  // legenda que ficaria no meio do quadro cairia na borda entre os dois: ela fica no meio da PESSOA, que é
+  // quem fala (e por cima da gravação a letra é clara, seja qual for o chão do painel).
+  const naPessoa = !!layout.painel && (!posto || Math.abs(bloco.x! - 50) < 1);
+  const meioDaPessoa = ((layout.pessoa.left + layout.pessoa.width / 2) / layout.width) * 100;
+  // (2026-11-21, o reel de autoridade) numa peça de tela dividida, a legenda posta na emenda (o `y` dela na beira de
+  // uma caixa de trecho, em %) desce para o peito nos trechos em tela cheia, como o editor humano medido fez: na
+  // emenda ela cairia na boca. Posta em qualquer outro lugar, fica onde está.
+  const emendaDe = (b: { y: number; a: number }) => (b.y - b.a / 2 >= 100 - (b.y + b.a / 2) ? b.y - b.a / 2 : b.y + b.a / 2);
+  const naAlgumaEmenda = posto && !youtube && !!linha?.trechos.some(o => o.quadro && Math.abs(emendaDe(o.quadro) - bloco.y!) <= 2);
+  const peito = naAlgumaEmenda && !q;
+  // (2026-11-27, o reel do Cliente A: a faixa da gravação subiu para a cabeça caber e a legenda ficou na emenda
+  // velha, por cima da testa) a legenda posta numa emenda acompanha a emenda do trecho que toca: cada trecho
+  // dividido pode ter a sua
+  const naEmenda = naAlgumaEmenda && !!q && emenda !== null;
+  // (2026-11-24) sobre a `conversa` em tela cheia (a de cima nesse segundo) a legenda fica na faixa que o fio
+  // guarda para ela no pé da área livre, esteja onde estiver no resto do vídeo: em qualquer outra altura ela
+  // cobre as mensagens, que são o que se lê ali
+  const cheiaDeCima = youtube ? undefined : linha?.cheias.filter(o => t >= o.em && t < o.ate).sort((a, b) => b.em - a.em)[0];
+  const naConversa = !!cheiaDeCima && linha?.cartoes.find(o => o.id === cheiaDeCima.id)?.tela === "conversa";
+  const pos: React.CSSProperties = naConversa
+    ? { top: layout.height - layout.margem.bottom - faixaDaLegenda(layout.height) / 2 + desvio, transform: "translateY(-50%)" }
+    : posto
+    ? // num cartão com x e y no documento (o editor), o meio da legenda fica ali
+      { left: `${naPessoa ? meioDaPessoa : bloco.x}%`, right: "auto", top: `calc(${peito ? NO_PEITO : naEmenda ? (emenda! / layout.height) * 100 : bloco.y}% + ${desvio}px)`, width: "max-content", translate: "-50% -50%", scale: String(k) }
+    : altura !== undefined
+      ? { top: Math.round(layout.height * Math.min(1, Math.max(0, altura))) + desvio, transform: "translateY(-50%)" }
+      : youtube
+        ? { bottom: layout.margem.bottom + (linha?.embaixoEm(t) ? s(110) : 0) - desvio }
+        : emenda !== null
+          ? { top: Math.round(emenda) + desvio, transform: "translateY(-50%)" }
+          : { top: (linha?.cartaoEm(t) ? layout.coluna.top - s(150) : Math.round(layout.height * 0.62)) + desvio };
+
+  // a tinta: a que o cartão diz; sem dizer, a do que está por baixo em `t` (`linha.tomEm`: a tela cheia de
+  // cima pelo `tomDoChao` dela, a gravação = escuro, senão a cor do fundo da peça): chão claro = letra escura
+  // (2026-11-23, o reels do Cliente A: com `contorno` 3 a legenda ficou de letra ESCURA dentro do anel PRETO
+  // sobre a `conversa` clara, "nem dá pra ler") uma letra com anel já lê em qualquer chão: ela fica com a cor
+  // dela; só a letra sem anel escurece sozinha no chão claro. Pedida escura com anel, o anel fica claro.
+  const comAnel = contorno !== undefined && Number.isFinite(contorno) && contorno >= 1;
+  const escuro = (tom ?? (!comAnel && !naPessoa && linha?.tomEm(t) === "claro" ? "escuro" : "claro")) === "escuro";
+  const corDoAnel = escuro ? "#ffffff" : "#000000";
+  const acompanha = estilo === "acompanha";
+  // (K8) a sombra escura da letra: a que o cartão diz (`sombra: true` ou `false`); sem dizer, ela existe
+  // sobre uma FOTO ou um vídeo de apoio (ninguém sabe se a imagem é clara: o filme antigo de só voz escurecia a
+  // metade de baixo de toda imagem, e sem isso a letra branca some num plano claro). Sobre a gravação de quem
+  // fala e com o traço grosso dos cortes (que se lê sobre qualquer fundo) não há faixa
+  const sombra = sombraDita ?? (!(contorno !== undefined && contorno >= 2) && !acompanha && !!linha?.apoioEm(t));
+  // ("inteiro": o grupo numa linha só enquanto couber na largura do quadro, com 60 px de cada lado no celular)
+  const inteiro = modo === "inteiro";
+  // a palavra que ainda não foi dita guarda o lugar dela (a linha não anda)
+  const guarda = acompanha || inteiro || modo === "fixo";
+  const familia = (fonte && fonteDaMarca(fonte)) || (acompanha ? fonts.text : fonts.display);
+  // a palavra mais comprida do grupo (a primeira delas, num empate)
+  const maior = pintar === "maior" ? grupo.palavras.reduce((m, p, i) => (plain(p.w).length > plain(grupo.palavras[m]!.w).length ? i : m), 0) : -1;
+  const agora = grupo.palavras.reduce((n, p, i) => (t >= p.s - 0.03 ? i : n), -1);
+  // o traço: `contorno` é o anel que se vê em volta da letra; o traço do navegador é centrado na borda dela
+  // (metade fica atrás do preenchimento), por isso o dobro
+  const traco = contorno !== undefined && Number.isFinite(contorno) && contorno >= 0 ? { largura: s(contorno * 2), cor: corDoAnel } : { largura: s(2.5), cor: "rgba(8,10,20,.85)" };
+  // Um anel GROSSO (`contorno` de 2 px ou mais) é feito de cópias da letra em volta dela, num círculo: a
+  // quina sai redonda, como a do contorno do ASS dos cortes antigos. O traço do navegador faz a junção em
+  // ponta e, grosso, solta farpas em cada quina de letra (M, N, V, A).
+  const raio = contorno !== undefined && Number.isFinite(contorno) && contorno >= 2 ? s(contorno) : 0;
+  const voltas = Math.min(48, Math.max(16, Math.ceil((2 * Math.PI * raio) / 1.5)));
+  const anel = raio ? Array.from({ length: voltas }, (_, i) => `${(raio * Math.cos((2 * Math.PI * i) / voltas)).toFixed(2)}px ${(raio * Math.sin((2 * Math.PI * i) / voltas)).toFixed(2)}px 0 ${corDoAnel}`).join(", ") : "";
+  return (
+    <>
+      <div ref={palco} aria-hidden style={{ position: "absolute", inset: 0, visibility: "hidden", pointerEvents: "none" }}>
+        {vizinhos.map(o => (
+          <Fantasma
+            key={o.id}
+            c={o}
+            aoMontar={(id, no) => {
+              if (no) fantasmas.current.set(id, no);
+              else fantasmas.current.delete(id);
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: "absolute", ...(naPessoa ? { left: layout.pessoa.left, right: layout.width - layout.pessoa.left - layout.pessoa.width } : { left: 0, right: 0 }), ...pos, zIndex: 2, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+        {/* (2026-11-17, o dono: "a legenda ficou com uma sombra bem estranha") a sombra é da LETRA clara
+            (`emVolta`, abaixo), nunca mais uma faixa escura de lado a lado do quadro */}
+        <div ref={caixa} data-desvio={desvio} {...(posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: Math.round((bloco.y! + (desvio / layout.height) * 100) * 10) / 10 }) : marcaDaCaixa(bloco?.id))} style={{ display: "block", textAlign: "center", textWrap: "balance", margin: `0 ${-s(8)}px`, maxWidth: naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(inteiro || grupo.forte ? 46 : 140) }}>
+          {grupo.palavras.map((p, i) => {
+            if (t < p.s - 0.03 && !guarda) return null;
+            // "inteiro": o grupo já está lá, parado, do primeiro ao último quadro dele (a legenda dos cortes: nada
+            // se mexe entre um grupo e o outro, só a cor)
+            const forte = !!grupo.forte;
+            const e = inteiro ? 1 : spr(frame, F(p.s - 0.03), SPRINGS.pop);
+            const dita = acende && t >= p.s && t < p.e;
+            // (uma troca de duas palavras, "7 dias", é uma palavra só da legenda: pinta inteira)
+            const partes = p.w.split(/\s+/).map(plain).filter(Boolean);
+            const destaque = dita || chaves.has(plain(p.w)) || (partes.length > 1 && partes.every(x => chaves.has(x))) || i === maior;
+            const daVoz = p.f ? vozes?.[p.f]?.cor : undefined;
+            const corBase = daVoz ?? (escuro ? c.ink : cor);
+            const corDela = grupo.impacto ? corImpacto : forte ? (corForte ?? corBase) : destaque ? corDestaque : acompanha && i !== agora ? (escuro ? "#9a9184" : "rgba(255,255,255,.62)") : corBase;
+            // "pontuacao": a vírgula e os dois-pontos do meio da frase ficam; só o ponto final não é escrito
+            const palavra = quebra === "pontuacao" ? p.w.replace(/\.$/, "") : p.w.replace(/[.,;:]+$/, "");
+            const escondida = !inteiro && t < p.s - 0.03;
+            // a sombra pedida (ou a de sobre uma imagem): escura e macia em volta de cada letra clara, colada nela
+            const emVolta = sombra && !escuro ? `, 0 ${s(2)}px ${s(3)}px rgba(8,10,20,.9), 0 0 ${s(22)}px rgba(8,10,20,.65)` : "";
+            return (
+              <span
+                key={`${p.s}-${i}`}
+                style={{
+                  position: "relative",
+                  fontFamily: familia,
+                  fontWeight: acompanha && !destaque && i !== agora ? 600 : 800,
+                  fontSize: s((youtube ? tamanho : tamanho * 1.1) * (forte ? FORTE_VEZES : 1)),
+                  lineHeight: forte ? 1.02 : 1.18,
+                  color: corDela,
+                  textTransform: caixaAlta ? "uppercase" : "none",
+                  ...(escuro && contorno === undefined ? {} : acompanha && contorno === undefined ? { textShadow: `0 ${s(2)}px ${s(10)}px rgba(0,0,0,.6)${emVolta}` } : anel ? { textShadow: `${anel}, 0 ${s(4)}px ${s(16)}px rgba(0,0,0,.55)${emVolta}` } : { WebkitTextStroke: `${traco.largura}px ${traco.cor}`, paintOrder: "stroke fill", textShadow: `0 ${s(4)}px ${s(16)}px rgba(0,0,0,.55)${emVolta}` }),
+                  opacity: escondida ? 0 : Math.min(1, e * 1.8),
+                  // a frase forte chega de perto e borrada e assenta (como a do reel medido)
+                  transform: acompanha ? `translateY(${(1 - e) * s(12)}px)` : forte ? `scale(${1.28 - 0.28 * e})` : `scale(${0.86 + 0.14 * e})`,
+                  ...(forte && e < 0.98 ? { filter: `blur(${((1 - e) * s(7)).toFixed(2)}px)` } : null),
+                  display: "inline-block",
+                  // (H2) o vão entre as palavras é da palavra: a caixa é um parágrafo centrado com as linhas
+                  // PARELHAS (`text-wrap: balance`; em flex a 2ª linha ficava com uma palavra órfã)
+                  margin: `0 ${s(8)}px`,
+                }}
+              >
+                {palavra}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+};

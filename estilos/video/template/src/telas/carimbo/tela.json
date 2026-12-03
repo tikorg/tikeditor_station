@@ -1,0 +1,61 @@
+{
+  "id": "carimbo",
+  "nome": "Carimbo num papel",
+  "resumo": "Um papel branco com um rótulo pequeno e um texto; na palavra dita, um risco passa pelo texto (quando pedido) e um carimbo cai e bate nele, com o som do carimbo: REMOVIDO, APROVADO, PROIBIDO, MITO, VERDADE.",
+  "quando": "A fala diz que uma coisa MUDOU DE ESTADO por uma decisão ou um veredito: um órgão tirou um aviso da bula, uma lei proibiu, um produto foi aprovado, um mito caiu, um estoque esgotou (\"o FDA tirou da bula\", \"foi aprovado pela Anvisa\", \"isso é mito\"). Não é a garantia do negócio (essa é a `selo`) nem uma ideia-chave da fala (a `destaque`). Só o que a fala ou um documento do cliente dá: nunca invente o órgão nem a decisão. O texto até 40 letras, o carimbo até 12.",
+  "campos": {
+    "rotulo": "a linha pequena em cima, o que o papel é (\"Bula da testosterona · FDA\") (opcional)",
+    "texto": "o que recebe o carimbo, com as palavras da fala (\"Risco de infarto\")",
+    "carimbo": "a palavra do carimbo, curta (\"Removido\", \"Aprovado\", \"Mito\"; sai em caixa alta)",
+    "cor": "\"vermelho\" (padrão: o que caiu, foi proibido ou removido), \"verde\" (aprovado, verdade), \"marca\" ou \"cinza\" (opcional)",
+    "riscar": "true: um risco passa pelo texto antes de o carimbo bater (o que deixou de valer) (opcional)",
+    "carimboEm": "o segundo em que a pessoa diz a mudança: o carimbo bate aí, com o som (fala:\"tirou\"). Sempre: sem ele bate 1 s depois de o papel entrar"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+    "texto": { "tipo": "texto", "rotulo": "Texto" },
+    "carimbo": { "tipo": "texto", "rotulo": "Carimbo" },
+    "cor": { "tipo": "opcao", "opcoes": ["vermelho", "verde", "marca", "cinza"], "rotulo": "Cor" },
+    "riscar": { "tipo": "simnao", "rotulo": "Riscar" },
+    "carimboEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 5,
+    "lado": "centro",
+    "rotulo": "Bula do produto · Anvisa",
+    "texto": "Uso proibido em crianças",
+    "carimbo": "Removido",
+    "cor": "vermelho",
+    "riscar": true,
+    "carimboEm": 1.6
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "sobre": "o papel"
+    },
+    {
+      "som": "stamp",
+      "em": "campo:carimboEm",
+      "ganho": 0.34,
+      "sobre": "o carimbo bate",
+      "pedaco": "carimbo"
+    }
+  ],
+  "tempos": [
+    "carimboEm"
+  ],
+  "pedacos": {
+    "rotulo": {"nome": "Rótulo", "tipo": "texto", "campo": "rotulo", "apagar": {"rotulo": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "texto": {"nome": "Texto", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "carimbo": {"nome": "Carimbo", "tipo": "texto", "campo": "carimbo", "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "controle",
+  "nome": "Controle da interface, sozinho e grande",
+  "resumo": "Uma linha só de um sistema, tirada da tela e posta grande: um ponto de estado, o que está rodando, o relógio que corre e um botão. O cursor aperta o botão e o estado muda (\"Gravando\" vira \"Resumo pronto\").",
+  "quando": "A fala (ou a cena de um filme de lançamento) mostra UMA ação do produto: gravar, enviar, publicar, aprovar. O texto é o da tela de verdade do cliente (o print, o documento): nunca invente o estado nem o botão. Com o `cursor` no mesmo segundo do `apertoEm`. Varie a `casca` e a `entrada` entre os cartões do mesmo vídeo e entre os vídeos da conta. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\" (tom claro da marca), \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como sai: \"recolher\" (padrão), \"cair\", \"levado\"",
+    "rotulo": "a linha pequena de cima: o que este controle é (\"Gravação\") (opcional)",
+    "estado": "o estado enquanto roda (\"Gravando\")",
+    "estadoDepois": "o estado depois do aperto (\"Resumo pronto\") (opcional)",
+    "relogio": "o relógio que corre enquanto roda, de onde parte: \"mm:ss\" (opcional)",
+    "ondas": "true: ondas de atividade enquanto roda; param no aperto (opcional)",
+    "botao": "o botão (\"Parar\") (opcional)",
+    "botaoDepois": "o botão depois do aperto (\"Abrir\") (opcional)",
+    "apertoEm": "o segundo em que o cursor aperta: o botão afunda e o estado muda (fala:\"...\"). O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 880,
+    "altura": 130
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.2
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "estado": {
+      "tipo": "texto",
+      "rotulo": "Estado"
+    },
+    "estadoDepois": {
+      "tipo": "texto",
+      "rotulo": "Estado depois"
+    },
+    "relogio": {
+      "tipo": "texto",
+      "rotulo": "Relógio"
+    },
+    "ondas": {
+      "tipo": "simnao",
+      "rotulo": "Ondas"
+    },
+    "botao": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "botaoDepois": {
+      "tipo": "texto",
+      "rotulo": "Botão depois"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "centro",
+    "casca": "claro",
+    "entrada": "desdobrar",
+    "rotulo": "Gravação",
+    "estado": "Gravando",
+    "estadoDepois": "Resumo pronto",
+    "relogio": "36:13",
+    "ondas": true,
+    "botao": "Parar",
+    "botaoDepois": "Abrir",
+    "apertoEm": 3.4
+  },
+  "sons": [
+    {
+      "som": "open",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.3,
+      "sobre": "o controle abre"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "o botão é apertado",
+      "pedaco": "botao"
+    },
+    {
+      "som": "done",
+      "em": "campo:apertoEm",
+      "atraso": 0.18,
+      "ganho": 0.28,
+      "se": "estadoDepois",
+      "sobre": "o estado muda",
+      "pedaco": "estado"
+    }
+  ],
+  "tempos": [
+    "apertoEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "estado": {
+      "nome": "Estado",
+      "tipo": "texto",
+      "campo": "estado",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "relogio": {
+      "nome": "Relógio",
+      "tipo": "texto",
+      "campo": "relogio",
+      "apagar": {
+        "relogio": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "botao": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "botao",
+      "apagar": {
+        "botao": null
+      },
+      "cores": [
+        "cor",
+        "fundo"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

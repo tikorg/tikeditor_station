@@ -1,0 +1,166 @@
+{
+  "v": 1,
+  "rev": 8,
+  "midias": {
+    "g": {
+      "id": "g",
+      "tipo": "video",
+      "nome": "Gravação",
+      "duracao": 23.4,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-g.mp4"
+    },
+    "pimenta": {
+      "id": "pimenta",
+      "tipo": "imagem",
+      "nome": "Pimenta em conserva",
+      "largura": 1280,
+      "altura": 720,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-pimenta.png"
+    },
+    "trilha": {
+      "id": "trilha",
+      "tipo": "audio",
+      "nome": "Trilha",
+      "duracao": 45.113,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-trilha.mp3"
+    }
+  },
+  "pecas": [
+    {
+      "id": "pimenta",
+      "tipo": "video",
+      "nome": "Pimenta",
+      "formato": "youtube",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "g",
+          "de": 0,
+          "ate": 23.4,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 5.73,
+          "ate": 18.25,
+          "tela": "lista",
+          "campos": {
+            "titulo": "Três cuidados",
+            "itens": [
+              {
+                "texto": "Vidro esterilizado",
+                "em": 0
+              },
+              {
+                "texto": "Coberta pelo vinagre",
+                "em": 3.56
+              },
+              {
+                "texto": "15 dias fechado",
+                "em": 7.8
+              }
+            ],
+            "lado": "esquerda"
+          },
+          "x": 22.4,
+          "y": 26.6,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c2",
+          "em": 17.75,
+          "ate": 23.4,
+          "tela": "fechamento",
+          "campos": {
+            "forma": "sobre",
+            "botao": "Salva e manda para um amigo",
+            "botaoEm": 0.8,
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        }
+      ],
+      "sobre": [
+        {
+          "id": "s1",
+          "em": 10.36,
+          "ate": 13.32,
+          "midia": "pimenta",
+          "inicio": 0,
+          "x": 72,
+          "y": 40,
+          "tamanho": 40,
+          "entra": "esmaecer",
+          "sai": "esmaecer",
+          "solta": true
+        }
+      ],
+      "musicas": [
+        {
+          "id": "m1",
+          "em": 0,
+          "ate": 23.4,
+          "midia": "trilha",
+          "inicio": 0,
+          "volume": 5
+        }
+      ],
+      "efeitos": [
+        {
+          "id": "e1",
+          "nome": "pop",
+          "grupo": "cartao:c1",
+          "em": 5.76,
+          "volume": 67
+        },
+        {
+          "id": "e2",
+          "nome": "chip",
+          "grupo": "cartao:c1",
+          "em": 9.34,
+          "volume": 73
+        },
+        {
+          "id": "e3",
+          "nome": "chip",
+          "grupo": "cartao:c1",
+          "em": 13.58,
+          "volume": 73
+        },
+        {
+          "id": "e4",
+          "nome": "whoosh",
+          "grupo": "cartao:c2",
+          "em": 17.75,
+          "volume": 100
+        },
+        {
+          "id": "e5",
+          "nome": "pop",
+          "grupo": "cartao:c2",
+          "em": 17.95,
+          "volume": 100
+        },
+        {
+          "id": "e6",
+          "nome": "chip",
+          "grupo": "cartao:c2",
+          "em": 18.61,
+          "volume": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1158 @@
+{
+  "id": "cena",
+  "nome": "Cena desenhada",
+  "resumo": "Um palco de tela cheia e, nele, peças desenhadas em código, num de cinco jeitos de desenhar (objetos com volume e luz, papel recortado, traço de caneta, letreiros de neon, cartaz de blocos de cor): uma fachada, um celular com conversa, um painel, um número, um funil, moedas… Cada peça entra na palavra que a diz e continua viva (flutua, pisca, gira). Um vídeo inteiro de cenas desenhadas é uma fila destes cartões, um por ideia.",
+  "quando": "A fala explica uma ideia que não tem imagem real (um processo, um antes e depois, uma conta, uma conversa) ou o pedido pede desenho. Uma ideia por cena, de 3 a 7 s; o tom segue a fala (um alerta, um peso, a noite: \"escuro\"; o dia, a solução: \"claro\"). Duas cenas coladas (uma acaba onde a outra começa) passam sozinhas: o mesmo tom funde, tom diferente corta, `mergulho` voa para dentro de um ponto. Todo número, preço ou nome nas peças vem da fala ou do pedido; um valor que não é do cliente pede o aviso de valores ilustrativos (tela `perfil`, campo `nota`). O `jeito` é do VÍDEO, não da cena: escolha um antes da primeira cena, pelo assunto e pela marca, e escreva o mesmo em todas (cenas com jeitos diferentes são ERRO do `projeto conferir`; o vídeo sai inteiro no da primeira). Antes de desenhar, `node src/telas/cena/cenas.mjs <projeto.json>` lista cada peça com a caixa dela e avisa do que não cabe.",
+  "campos": {
+    "jeito": "o jeito de desenhar do vídeo inteiro, o mesmo em todas as cenas. As peças, os campos e os lugares são os mesmos em todos; muda o material, o traço, o fundo, a letra e como cada peça entra. \"estudio\": objetos com volume, luz e sombra, num estúdio (a noite com um cone de luz e poeira, ou o papel com uma grade); sóbrio, de produto. \"recorte\": papel recortado; cada peça é um recorte com a borda branca do papel, sobre morros de cartolina nas cores da marca, com sol ou lua; as peças caem e assentam em poses, como animação de mesa; acolhedor, artesanal. \"traco\": desenho de caneta; contorno preto grosso que treme, cores chapadas, sombra dura na cor da marca, papel com retícula; as peças saltam com um tranco; direto, bem-humorado. \"neon\": a noite de uma rua; parede de tijolo, peças escuras com um tubo de luz em volta nas duas cores da marca, letras que são letreiros; as peças acendem piscando; noturno, de bar, de show, de tecnologia. \"chapado\": um cartaz; o fundo é a cor da marca com formas geométricas grandes, as peças são blocos de cor sem degradê com uma sombra reta e longa; entram deslizando de lado; forte, gráfico, de campanha. Sem o campo, \"estudio\"",
+    "tom": "\"escuro\" (a noite) ou \"claro\" (o dia), o padrão é \"escuro\". Cada jeito tem o seu fundo para cada um: no \"estudio\", o cone de luz quente com poeira ou o papel com uma grade clara; no \"recorte\", o céu de noite com lua ou a cartolina clara com sol; no \"traco\", o papel escuro ou o claro; no \"chapado\", a cor da marca escurecida ou clareada; no \"neon\" os dois são a parede à noite",
+    "pecas": "as peças, cada uma { tipo, x, y, em, … }: x e y são o centro dela no palco de 1000 × 1000 unidades (0,0 = alto à esquerda; deixe a caixa entre y 40 e 960); `em` é a palavra que a diz. Toda peça aceita ainda `escala` (1 = o tamanho dela), `saiEm` (sai antes do fim da cena), `parado` (true: não flutua), `mudo` (true: sem o som dela) e `doCliente` (true: o número que ela mostra é do cliente). Os tipos e os campos de cada um estão em `pecas` deste tela.json",
+    "chao": "onde fica o chão no palco escuro (a poça de luz), em unidades (opcional, padrão 860)",
+    "foco": "para onde a câmera aproxima devagar durante a cena: { x, y } (opcional, padrão o meio do palco)",
+    "mergulho": "no fim a câmera mergulha neste ponto ({ x, y }: uma etiqueta, um número) e a cena seguinte, colada e do mesmo tom, abre dele (opcional)",
+    "capa": "true: a primeira peça já está pousada no primeiro quadro da cena. Na primeira cena de um vídeo, para o quadro 0 (a capa) nunca ser um palco vazio (opcional)"
+  },
+  "origem": "ilustrado",
+  "cheia": true,
+  "tomDoChao": { "campo": "tom", "padrao": "escuro", "escuroSe": { "campo": "jeito", "valores": ["neon"] } },
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "jeito": { "tipo": "opcao", "opcoes": ["estudio", "recorte", "traco", "neon", "chapado"], "rotulo": "Jeito" },
+    "tom": { "tipo": "opcao", "opcoes": ["escuro", "claro"], "rotulo": "Tom" },
+    "chao": { "tipo": "numero", "rotulo": "Chão" },
+    "foco": { "tipo": "grupo", "rotulo": "Foco", "campos": {
+        "x": { "tipo": "numero", "rotulo": "X" },
+        "y": { "tipo": "numero", "rotulo": "Y" }
+      } },
+    "mergulho": { "tipo": "grupo", "rotulo": "Mergulho", "campos": {
+        "x": { "tipo": "numero", "rotulo": "X" },
+        "y": { "tipo": "numero", "rotulo": "Y" }
+      } },
+    "capa": { "tipo": "simnao", "rotulo": "Capa" },
+    "pecas": { "tipo": "lista", "rotulo": "Peças", "itens": {
+        "por": "tipo",
+        "variantes": {
+          "barras": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "barras": { "tipo": "lista", "rotulo": "Barras", "itens": {
+                "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+                "valor": { "tipo": "numero", "rotulo": "Valor" },
+                "em": { "tipo": "tempo" },
+                "destaque": { "tipo": "simnao", "rotulo": "Destaque" }
+              } },
+            "titulo": { "tipo": "texto", "rotulo": "Título" },
+            "unidade": { "tipo": "texto", "rotulo": "Unidade" },
+            "max": { "tipo": "numero", "rotulo": "Máximo" },
+            "largura": { "tipo": "numero", "rotulo": "Largura" },
+            "altura": { "tipo": "numero", "rotulo": "Altura" }
+          },
+          "caixa": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "largura": { "tipo": "numero", "rotulo": "Largura" },
+            "altura": { "tipo": "numero", "rotulo": "Altura" },
+            "fundo": { "tipo": "numero", "rotulo": "Fundo" },
+            "cor": { "tipo": "cor", "rotulo": "Cor" },
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+            "icone": { "tipo": "texto", "rotulo": "Ícone" }
+          },
+          "calendario": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "paginas": { "tipo": "lista", "rotulo": "Páginas", "itens": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" }
+              } },
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+            "angulo": { "tipo": "numero", "rotulo": "Ângulo" }
+          },
+          "carimbo": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "cor": { "tipo": "opcao", "opcoes": ["vermelho", "verde", "marca"], "rotulo": "Cor" },
+            "angulo": { "tipo": "numero", "rotulo": "Ângulo" }
+          },
+          "cartao": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "forma": { "tipo": "opcao", "opcoes": ["linha", "coluna"], "rotulo": "Forma" },
+            "largura": { "tipo": "numero", "rotulo": "Largura" },
+            "selo": { "tipo": "texto", "rotulo": "Selo" },
+            "etiqueta": { "tipo": "texto", "rotulo": "Etiqueta" },
+            "icone": { "tipo": "texto", "rotulo": "Ícone" },
+            "corIcone": { "tipo": "cor", "rotulo": "Cor ícone" },
+            "titulo": { "tipo": "texto", "rotulo": "Título" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "nota": { "tipo": "grupo", "rotulo": "Nota", "campos": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "cor": { "tipo": "opcao", "opcoes": ["vermelho", "verde", "marca"], "rotulo": "Cor" }
+              } },
+            "check": { "tipo": "simnao", "rotulo": "Marcado" },
+            "checkEm": { "tipo": "tempo" },
+            "chip": { "tipo": "grupo", "rotulo": "Chip", "campos": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" },
+                "cor": { "tipo": "opcao", "opcoes": ["vermelho", "verde", "marca"], "rotulo": "Cor" }
+              } },
+            "destaqueEm": { "tipo": "tempo" },
+            "apagaEm": { "tipo": "tempo" }
+          },
+          "celular": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "contato": { "tipo": "texto", "rotulo": "Contato" },
+            "status": { "tipo": "texto", "rotulo": "Status" },
+            "digitando": { "tipo": "texto", "rotulo": "Digitando" },
+            "hora": { "tipo": "texto", "rotulo": "Hora" },
+            "mensagens": { "tipo": "lista", "rotulo": "Mensagens", "itens": {
+                "de": { "tipo": "opcao", "opcoes": ["outro", "eu"], "rotulo": "De" },
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" },
+                "hora": { "tipo": "texto", "rotulo": "Hora" }
+              } },
+            "muda": { "tipo": "grupo", "rotulo": "Troca", "campos": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" },
+                "apaga": { "tipo": "simnao", "rotulo": "Apaga" }
+              } },
+            "rodape": { "tipo": "grupo", "rotulo": "Rodapé", "campos": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" },
+                "nota": { "tipo": "texto", "rotulo": "Nota" }
+              } }
+          },
+          "chamado": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "linhas": { "tipo": "lista", "rotulo": "Linhas", "itens": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" },
+                "botao": { "tipo": "simnao", "rotulo": "Botão" }
+              } },
+            "nome": { "tipo": "texto", "rotulo": "Nome" }
+          },
+          "chip": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "cor": { "tipo": "opcao", "opcoes": ["neutro", "vermelho", "verde", "marca"], "rotulo": "Cor" },
+            "ponto": { "tipo": "simnao", "rotulo": "Ponto" },
+            "icone": { "tipo": "texto", "rotulo": "Ícone" },
+            "tamanho": { "tipo": "numero", "rotulo": "Tamanho" }
+          },
+          "contadores": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "titulo": { "tipo": "texto", "rotulo": "Título" },
+            "itens": { "tipo": "lista", "rotulo": "Itens", "itens": {
+                "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+                "valor": { "tipo": "texto", "rotulo": "Valor" }
+              } },
+            "pousaEm": { "tipo": "tempo" }
+          },
+          "etiqueta": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "topo": { "tipo": "texto", "rotulo": "Topo" },
+            "cor": { "tipo": "opcao", "opcoes": ["vermelho", "verde", "marca"], "rotulo": "Cor" },
+            "corda": { "tipo": "numero", "rotulo": "Corda" }
+          },
+          "fachada": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "placa": { "tipo": "texto", "rotulo": "Placa" },
+            "acendeEm": { "tipo": "tempo" },
+            "piscaEm": { "tipo": "tempo" }
+          },
+          "funil": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "niveis": { "tipo": "lista", "rotulo": "Níveis", "itens": { "tipo": "texto", "rotulo": "Nível" } },
+            "entram": { "tipo": "simnao", "rotulo": "Entram" },
+            "vazam": { "tipo": "simnao", "rotulo": "Vazam" },
+            "simbolo": { "tipo": "texto", "rotulo": "Símbolo" }
+          },
+          "lanterna": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "para": { "tipo": "grupo", "rotulo": "Para", "campos": {
+                "x": { "tipo": "numero", "rotulo": "X" },
+                "y": { "tipo": "numero", "rotulo": "Y" }
+              } },
+            "ligaEm": { "tipo": "tempo" },
+            "varreEm": { "tipo": "tempo" },
+            "abreEm": { "tipo": "tempo" },
+            "raio": { "tipo": "numero", "rotulo": "Raio" }
+          },
+          "medalha": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "cor": { "tipo": "opcao", "opcoes": ["marca", "ouro"], "rotulo": "Cor" }
+          },
+          "mensagem": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "lado": { "tipo": "opcao", "opcoes": ["outro", "eu"], "rotulo": "Lado" },
+            "vem": { "tipo": "grupo", "rotulo": "Origem", "campos": {
+                "x": { "tipo": "numero", "rotulo": "X" },
+                "y": { "tipo": "numero", "rotulo": "Y" }
+              } },
+            "voo": { "tipo": "numero", "rotulo": "Voo" },
+            "largura": { "tipo": "numero", "rotulo": "Largura" }
+          },
+          "moedas": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "n": { "tipo": "numero", "rotulo": "Quantas" },
+            "direcao": { "tipo": "opcao", "opcoes": ["cima", "esquerda", "direita", "chuva"], "rotulo": "Direção" },
+            "forca": { "tipo": "numero", "rotulo": "Força" },
+            "cadencia": { "tipo": "numero", "rotulo": "Cadência" },
+            "chao": { "tipo": "numero", "rotulo": "Chão" },
+            "simbolo": { "tipo": "texto", "rotulo": "Símbolo" }
+          },
+          "numero": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "valor": { "tipo": "texto", "rotulo": "Valor" },
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+            "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
+            "sufixo": { "tipo": "texto", "rotulo": "Sufixo" },
+            "casas": { "tipo": "numero", "rotulo": "Casas" },
+            "pousaEm": { "tipo": "tempo" },
+            "rola": { "tipo": "simnao", "rotulo": "Rola" },
+            "tamanho": { "tipo": "numero", "rotulo": "Tamanho" },
+            "cor": { "tipo": "opcao", "opcoes": ["marca", "tinta", "vermelho", "verde"], "rotulo": "Cor" }
+          },
+          "painel": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "titulo": { "tipo": "texto", "rotulo": "Título" },
+            "barra": { "tipo": "texto", "rotulo": "Barra" },
+            "chip": { "tipo": "grupo", "rotulo": "Chip", "campos": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" }
+              } },
+            "linhas": { "tipo": "lista", "rotulo": "Linhas", "itens": {
+                "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+                "sub": { "tipo": "texto", "rotulo": "Apoio" },
+                "icone": { "tipo": "texto", "rotulo": "Ícone" },
+                "cor": { "tipo": "cor", "rotulo": "Cor" },
+                "valor": { "tipo": "texto", "rotulo": "Valor" },
+                "em": { "tipo": "tempo" },
+                "pousaEm": { "tipo": "tempo" }
+              } },
+            "rodape": { "tipo": "grupo", "rotulo": "Rodapé", "campos": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" },
+                "cor": { "tipo": "opcao", "opcoes": ["vermelho", "verde", "marca"], "rotulo": "Cor" }
+              } },
+            "largura": { "tipo": "numero", "rotulo": "Largura" }
+          },
+          "pessoa": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "nome": { "tipo": "texto", "rotulo": "Nome" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "forma": { "tipo": "opcao", "opcoes": ["cartao", "figura"], "rotulo": "Forma" },
+            "cor": { "tipo": "cor", "rotulo": "Cor" },
+            "selo": { "tipo": "grupo", "rotulo": "Selo", "campos": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" },
+                "saiEm": { "tipo": "tempo" }
+              } },
+            "apagaEm": { "tipo": "tempo" }
+          },
+          "receita": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "titulo": { "tipo": "texto", "rotulo": "Título" },
+            "cabecalho": { "tipo": "texto", "rotulo": "Cabeçalho" },
+            "linhas": { "tipo": "lista", "rotulo": "Linhas", "itens": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" }
+              } },
+            "assinaEm": { "tipo": "tempo" }
+          },
+          "relogio": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "hora": { "tipo": "texto", "rotulo": "Hora" },
+            "para": { "tipo": "texto", "rotulo": "Para" },
+            "giraEm": { "tipo": "tempo" },
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" }
+          },
+          "seta": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "para": { "tipo": "grupo", "rotulo": "Para", "campos": {
+                "x": { "tipo": "numero", "rotulo": "X" },
+                "y": { "tipo": "numero", "rotulo": "Y" }
+              } },
+            "curva": { "tipo": "numero", "rotulo": "Curva" },
+            "duracao": { "tipo": "numero", "rotulo": "Duração" },
+            "ponta": { "tipo": "simnao", "rotulo": "Ponta" },
+            "cor": { "tipo": "opcao", "opcoes": ["marca", "tinta", "vermelho", "verde"], "rotulo": "Cor" },
+            "tracejada": { "tipo": "simnao", "rotulo": "Tracejada" },
+            "espessura": { "tipo": "numero", "rotulo": "Espessura" }
+          },
+          "texto": {
+            "x": { "tipo": "numero", "rotulo": "X" },
+            "y": { "tipo": "numero", "rotulo": "Y" },
+            "em": { "tipo": "tempo" },
+            "escala": { "tipo": "numero", "rotulo": "Escala" },
+            "saiEm": { "tipo": "tempo" },
+            "parado": { "tipo": "simnao", "rotulo": "Parado" },
+            "mudo": { "tipo": "simnao", "rotulo": "Mudo" },
+            "doCliente": { "tipo": "simnao", "rotulo": "Do cliente" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "tamanho": { "tipo": "numero", "rotulo": "Tamanho" },
+            "fonte": { "tipo": "opcao", "opcoes": ["titulo", "texto", "mono"], "rotulo": "Fonte" },
+            "cor": { "tipo": "opcao", "opcoes": ["tinta", "marca", "vermelho", "verde", "cinza"], "rotulo": "Cor" },
+            "largura": { "tipo": "numero", "rotulo": "Largura" },
+            "linhas": { "tipo": "numero", "rotulo": "Linhas" }
+          }
+        }
+      } }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 5,
+    "tom": "escuro",
+    "capa": true,
+    "pecas": [
+      {
+        "tipo": "fachada",
+        "x": 400,
+        "y": 470,
+        "escala": 0.8,
+        "em": 0,
+        "placa": "PADARIA",
+        "acendeEm": 0.4
+      },
+      {
+        "tipo": "calendario",
+        "x": 790,
+        "y": 690,
+        "em": 1,
+        "paginas": [
+          {
+            "texto": "SEG"
+          },
+          {
+            "texto": "SEX",
+            "em": 1.8
+          }
+        ],
+        "rotulo": "até sexta"
+      },
+      {
+        "tipo": "etiqueta",
+        "x": 300,
+        "y": 392,
+        "escala": 0.9,
+        "em": 2.4,
+        "topo": "LOTE",
+        "texto": "01",
+        "cor": "marca"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 0.06,
+      "ganho": 0.29,
+      "sobre": "a cena entra"
+    }
+  ],
+  "sonsDasPecas": "Os sons de cada peça (o neon que acende, a página que vira, o carimbo que bate…) e o do mergulho não cabem nesta tabela (ela não alcança `pecas[]`): `node src/telas/cena/cenas.mjs <projeto.json> --json` dá os efeitos de cada cartão, na forma de um efeito do projeto.",
+  "tempos": [
+    "pecas[].em",
+    "pecas[].saiEm",
+    "pecas[].acendeEm",
+    "pecas[].piscaEm",
+    "pecas[].pousaEm",
+    "pecas[].ligaEm",
+    "pecas[].varreEm",
+    "pecas[].abreEm",
+    "pecas[].giraEm",
+    "pecas[].checkEm",
+    "pecas[].destaqueEm",
+    "pecas[].apagaEm",
+    "pecas[].assinaEm",
+    "pecas[].paginas[].em",
+    "pecas[].barras[].em",
+    "pecas[].linhas[].em",
+    "pecas[].linhas[].pousaEm",
+    "pecas[].mensagens[].em",
+    "pecas[].muda.em",
+    "pecas[].rodape.em",
+    "pecas[].chip.em",
+    "pecas[].selo.em",
+    "pecas[].selo.saiEm"
+  ],
+  "palco": {
+    "youtube": {
+      "palco": {
+        "left": 570,
+        "top": 186,
+        "escala": 0.78
+      },
+      "faixa": {
+        "top": 164,
+        "bottom": 986
+      }
+    },
+    "reels": {
+      "palco": {
+        "left": 50,
+        "top": 428,
+        "escala": 0.98
+      },
+      "faixa": {
+        "top": 404,
+        "bottom": 1440
+      }
+    },
+    "feed": {
+      "palco": {
+        "left": 50,
+        "top": 196,
+        "escala": 0.98
+      },
+      "faixa": {
+        "top": 172,
+        "bottom": 1200
+      }
+    },
+    "quadrado": {
+      "palco": {
+        "left": 160,
+        "top": 172,
+        "escala": 0.76
+      },
+      "faixa": {
+        "top": 150,
+        "bottom": 954
+      }
+    }
+  },
+  "pecas": {
+    "barras": {
+      "nome": "Barras que crescem",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 760,
+        "h": 694
+      },
+      "campos": {
+        "barras": "as barras: [{ rotulo, valor, em (a palavra em que ela cresce), destaque (true: na cor da marca) }]",
+        "titulo": "o título em cima (opcional)",
+        "unidade": "o que vem depois de cada valor: \"%\", \" mil\" (opcional)",
+        "max": "o valor de uma barra de altura cheia (opcional, padrão o maior valor)",
+        "largura": "largura do gráfico, em unidades (opcional, padrão 760)",
+        "altura": "altura do gráfico (opcional, padrão 560)"
+      },
+      "exemplo": {
+        "titulo": "Pedidos por dia",
+        "barras": [
+          {
+            "rotulo": "seg",
+            "valor": 12,
+            "em": 0.4
+          },
+          {
+            "rotulo": "sex",
+            "valor": 31,
+            "em": 1.2,
+            "destaque": true
+          }
+        ]
+      }
+    },
+    "caixa": {
+      "nome": "Caixa sólida que cai e pousa",
+      "camada": "base",
+      "entrada": "cai",
+      "tamanho": {
+        "w": 356,
+        "h": 286
+      },
+      "campos": {
+        "largura": "largura da frente (opcional, padrão 300)",
+        "altura": "altura da frente (opcional, padrão 220)",
+        "fundo": "profundidade (opcional, padrão 80)",
+        "cor": "a cor, #rrggbb (opcional, padrão a da marca)",
+        "rotulo": "uma palavra na frente (opcional)",
+        "icone": "um ícone da biblioteca na frente (opcional)"
+      },
+      "exemplo": {
+        "rotulo": "LOTE 14",
+        "icone": "pacote"
+      }
+    },
+    "calendario": {
+      "nome": "Calendário de mesa que vira a página",
+      "camada": "base",
+      "entrada": "pop",
+      "tamanho": {
+        "w": 220,
+        "h": 250
+      },
+      "campos": {
+        "paginas": "as páginas em ordem: [{ texto: \"OUT\" }, { texto: \"NOV\", em }]. A primeira já está à mostra; cada uma das outras tem a palavra (`em`) em que a anterior vira. Até 6 letras por página",
+        "rotulo": "a linha pequena embaixo da palavra grande, até ~20 letras (opcional)",
+        "angulo": "inclinação em graus (opcional, padrão 4)"
+      },
+      "exemplo": {
+        "paginas": [
+          {
+            "texto": "SEG"
+          },
+          {
+            "texto": "SEX",
+            "em": 1.2
+          }
+        ],
+        "rotulo": "até sexta"
+      }
+    },
+    "carimbo": {
+      "nome": "Carimbo que bate por cima",
+      "camada": "cima",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 430,
+        "h": 150
+      },
+      "campos": {
+        "texto": "\"PAGO\", \"APROVADO\", \"ESGOTADO\"",
+        "cor": "\"vermelho\" (padrão), \"verde\" ou \"marca\"",
+        "angulo": "inclinação em graus (opcional, padrão -8)"
+      },
+      "exemplo": {
+        "texto": "APROVADO",
+        "cor": "verde"
+      }
+    },
+    "cartao": {
+      "nome": "Cartão de uma coisa: uma tarefa, um item, um aviso",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 720,
+        "h": 212
+      },
+      "campos": {
+        "forma": "\"linha\" (padrão: ícone à esquerda, título e uma linha ao lado) ou \"coluna\" (ícone grande em cima, tudo centrado)",
+        "largura": "em unidades (opcional, padrão 720 em linha, 400 em coluna)",
+        "selo": "o rótulo pequeno em caixa alta no alto (opcional)",
+        "etiqueta": "um chip na cor da marca no canto de cima (opcional)",
+        "icone": "um ícone da biblioteca (opcional)",
+        "corIcone": "a cor do ladrilho do ícone, #rrggbb (opcional, padrão a da marca)",
+        "titulo": "uma linha (encolhe para caber, nunca abaixo de 30)",
+        "texto": "uma linha cinza embaixo do título (opcional)",
+        "nota": "uma linha colorida no pé: { texto, cor: \"marca\" | \"verde\" | \"vermelho\" } (opcional)",
+        "check": "true: uma caixa de marcar antes do título (opcional)",
+        "checkEm": "a palavra em que a caixa é marcada (opcional)",
+        "chip": "um chip que salta no pé na palavra dele: { texto, em, cor } (opcional)",
+        "destaqueEm": "a palavra em que ele vence: anel na cor da marca, sobe um pouco (opcional)",
+        "apagaEm": "a palavra em que ele perde: cinza e apagado (opcional)"
+      },
+      "exemplo": {
+        "selo": "ENCOMENDA",
+        "icone": "sacola",
+        "titulo": "Bolo de cenoura",
+        "texto": "retirada no sábado",
+        "check": true,
+        "checkEm": 1.4
+      }
+    },
+    "celular": {
+      "nome": "Celular com uma conversa",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 540,
+        "h": 940
+      },
+      "campos": {
+        "contato": "o nome da outra pessoa, no alto",
+        "status": "a linha embaixo do nome (\"online\") (opcional)",
+        "digitando": "o que o status diz nos 0,7 s antes de cada mensagem da outra pessoa (\"digitando…\") (opcional)",
+        "hora": "o relógio do celular (\"14:02\") (opcional)",
+        "mensagens": "de 3 a 5: [{ de: \"outro\" (a outra pessoa, à esquerda) | \"eu\" (quem fala no vídeo, à direita), texto, em, hora }]",
+        "muda": "numa palavra o status vira outro texto: { texto, em, apaga (true: a conversa também fica cinza) } (opcional)",
+        "rodape": "um chip embaixo da última mensagem, na palavra dele: { texto, em, nota } (opcional)"
+      },
+      "exemplo": {
+        "contato": "Rui",
+        "status": "online",
+        "hora": "14:02",
+        "mensagens": [
+          {
+            "de": "outro",
+            "texto": "Tem para hoje?",
+            "em": 0.6,
+            "hora": "14:01"
+          },
+          {
+            "de": "eu",
+            "texto": "Tem, sai às 16h",
+            "em": 1.6,
+            "hora": "14:02"
+          },
+          {
+            "de": "outro",
+            "texto": "Fechado!",
+            "em": 2.6,
+            "hora": "14:02"
+          }
+        ]
+      }
+    },
+    "chamado": {
+      "nome": "O fecho: a marca da conta e o que a fala pede",
+      "camada": "base",
+      "entrada": "pop",
+      "tamanho": {
+        "w": 820,
+        "h": 508
+      },
+      "campos": {
+        "linhas": "cada linha na palavra em que é dita: [{ texto, em, botao (true: um botão) }]",
+        "nome": "o nome embaixo do logo (opcional, padrão o nome da marca da conta)"
+      },
+      "exemplo": {
+        "linhas": [
+          {
+            "texto": "Peça pelo site",
+            "em": 0.8
+          },
+          {
+            "texto": "Pedir agora",
+            "em": 1.6,
+            "botao": true
+          }
+        ]
+      }
+    },
+    "chip": {
+      "nome": "Pílula com um texto curto",
+      "camada": "base",
+      "entrada": "pop",
+      "tamanho": {
+        "w": 308,
+        "h": 62
+      },
+      "campos": {
+        "texto": "\"entrega hoje\", \"sai gelada\"",
+        "cor": "\"neutro\" (padrão), \"vermelho\", \"verde\", \"marca\"",
+        "ponto": "true: um ponto antes do texto (padrão: sim em vermelho e verde)",
+        "icone": "um ícone da biblioteca no lugar do ponto (opcional)",
+        "tamanho": "o tamanho da letra (opcional, padrão 30; nunca abaixo de 28)"
+      },
+      "exemplo": {
+        "texto": "entrega hoje",
+        "cor": "verde"
+      }
+    },
+    "contadores": {
+      "nome": "Contadores que rolam e pousam",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 470,
+        "h": 306
+      },
+      "campos": {
+        "titulo": "o rótulo em caixa alta em cima (opcional)",
+        "itens": "cada contador: [{ rotulo, valor (um número ou um texto) }]",
+        "pousaEm": "a palavra em que pousam, um depois do outro (opcional, padrão 0,6 s depois de entrar)"
+      },
+      "exemplo": {
+        "titulo": "FORNADA DE HOJE",
+        "itens": [
+          {
+            "rotulo": "pães",
+            "valor": 240
+          },
+          {
+            "rotulo": "horas",
+            "valor": 6
+          }
+        ],
+        "pousaEm": 1.6
+      }
+    },
+    "etiqueta": {
+      "nome": "Etiqueta pendurada num barbante",
+      "camada": "cima",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 150,
+        "h": 256
+      },
+      "campos": {
+        "texto": "o texto grande: \"01\", \"14\"",
+        "topo": "o cabeçalho: \"ETAPA\", \"LOTE\" (opcional)",
+        "cor": "a cor do cabeçalho: \"vermelho\" (padrão), \"marca\", \"verde\"",
+        "corda": "o comprimento do barbante, em unidades (opcional, padrão 60)"
+      },
+      "exemplo": {
+        "topo": "ETAPA",
+        "texto": "01",
+        "cor": "marca"
+      }
+    },
+    "fachada": {
+      "nome": "Fachada de um negócio com letreiro de neon",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 640,
+        "h": 760
+      },
+      "campos": {
+        "placa": "o letreiro, até ~12 letras: \"PADARIA\", \"OFICINA\"",
+        "acendeEm": "a palavra em que o neon acende (opcional, padrão 0,3 s depois de entrar)",
+        "piscaEm": "uma palavra em que o letreiro pisca de novo (opcional)"
+      },
+      "exemplo": {
+        "placa": "PADARIA",
+        "acendeEm": 0.5
+      }
+    },
+    "funil": {
+      "nome": "Funil de 2 a 4 níveis",
+      "camada": "base",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 700,
+        "h": 900
+      },
+      "campos": {
+        "niveis": "o rótulo de cada nível, de cima para baixo",
+        "entram": "true: moedas caindo dentro, em cima (opcional)",
+        "vazam": "true: moedas vazando entre os níveis (opcional)",
+        "simbolo": "o que vem cunhado em cada moeda: \"R$\", \"$\" (opcional)"
+      },
+      "exemplo": {
+        "niveis": [
+          "VISITAS",
+          "PEDIDOS",
+          "PAGOS"
+        ]
+      }
+    },
+    "lanterna": {
+      "nome": "Lanterna no escuro: o palco apaga e um círculo de luz varre",
+      "camada": "inteira",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 2,
+        "h": 2
+      },
+      "campos": {
+        "para": "onde a varredura acaba: { x, y }; (x, y) é onde ela começa",
+        "ligaEm": "a palavra em que a lanterna liga (opcional, padrão ao entrar)",
+        "varreEm": "a palavra em que a luz chega em `para` (opcional, padrão 1 s depois de ligar)",
+        "abreEm": "a palavra em que a luz abre sobre tudo (opcional: sem ela, fica a lanterna)",
+        "raio": "o raio da luz, em unidades (opcional, padrão 190)"
+      },
+      "exemplo": {
+        "para": {
+          "x": 700,
+          "y": 600
+        },
+        "ligaEm": 0.4,
+        "varreEm": 1.6,
+        "abreEm": 2.4
+      }
+    },
+    "medalha": {
+      "nome": "Medalha com fita",
+      "camada": "cima",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 170,
+        "h": 210
+      },
+      "campos": {
+        "texto": "\"1º\", \"TOP\"",
+        "cor": "\"marca\" (padrão) ou \"ouro\""
+      },
+      "exemplo": {
+        "texto": "1º",
+        "cor": "ouro"
+      }
+    },
+    "mensagem": {
+      "nome": "Bolha de mensagem que voa até o lugar",
+      "camada": "base",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 460,
+        "h": 108
+      },
+      "campos": {
+        "texto": "a mensagem",
+        "lado": "\"eu\" (quem fala no vídeo, na cor clara da marca; padrão) ou \"outro\" (branca)",
+        "vem": "de onde ela voa: { x, y } (opcional, padrão 300 unidades abaixo)",
+        "voo": "segundos do voo (opcional, padrão 0,45)",
+        "largura": "em unidades (opcional, padrão 460)"
+      },
+      "exemplo": {
+        "texto": "Seu pedido saiu para entrega",
+        "lado": "eu"
+      }
+    },
+    "moedas": {
+      "nome": "Moedas lançadas",
+      "camada": "cima",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 140,
+        "h": 140
+      },
+      "campos": {
+        "n": "quantas (opcional, padrão 16)",
+        "direcao": "\"cima\" (para os dois lados, padrão), \"esquerda\", \"direita\", \"chuva\" (caindo de cima)",
+        "forca": "a força do lance (opcional, padrão 1)",
+        "cadencia": "quadros entre duas moedas (opcional, padrão 4)",
+        "chao": "o y do palco em que somem (opcional, padrão 980)",
+        "simbolo": "o que vem cunhado em cada moeda: \"R$\", \"$\", \"€\" (opcional)"
+      },
+      "exemplo": {
+        "direcao": "cima",
+        "n": 12
+      }
+    },
+    "numero": {
+      "nome": "Número grande que rola e pousa",
+      "camada": "base",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 482,
+        "h": 302
+      },
+      "campos": {
+        "valor": "83 (um número: conta como valor na tela) ou \"01\" (um texto: um passo, um rótulo)",
+        "rotulo": "caixa alta pequena em cima: \"PASSO\", \"KM\" (opcional)",
+        "prefixo": "(opcional)",
+        "sufixo": "(opcional)",
+        "casas": "casas depois da vírgula (opcional, padrão 0)",
+        "pousaEm": "a palavra em que pousa (opcional: 0,6 s depois de entrar quando rola, 0,2 s quando não)",
+        "rola": "os algarismos rolam antes de pousar (padrão: sim para número, não para texto)",
+        "tamanho": "a altura dos algarismos, em unidades (opcional, padrão 300)",
+        "cor": "\"marca\" (padrão), \"tinta\", \"vermelho\", \"verde\""
+      },
+      "exemplo": {
+        "valor": 83,
+        "sufixo": "%",
+        "rotulo": "NO PRAZO",
+        "pousaEm": 1.4,
+        "tamanho": 220
+      }
+    },
+    "painel": {
+      "nome": "Tela desenhada de um sistema inventado: linhas com rótulo e valor",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 860,
+        "h": 406
+      },
+      "campos": {
+        "titulo": "(opcional)",
+        "barra": "a legenda cinza da barra da janela: \"app · cozinha\" (opcional)",
+        "chip": "um chip à direita da barra, na palavra dele: { texto, em } (opcional)",
+        "linhas": "cada linha entra na palavra dela: [{ rotulo, sub (linha cinza), icone, cor (#rrggbb do ladrilho), valor (texto, número ou \"?\"), em, pousaEm (um número pousa aqui; padrão 0,5 s depois) }]",
+        "rodape": "uma linha embaixo, na palavra dela: { texto, em, cor: \"marca\" | \"verde\" | \"vermelho\" } (opcional)",
+        "largura": "em unidades (opcional, padrão 860)"
+      },
+      "exemplo": {
+        "barra": "pedidos · hoje",
+        "linhas": [
+          {
+            "rotulo": "Recebidos",
+            "sub": "até agora",
+            "icone": "sacola",
+            "valor": 48,
+            "em": 0.6,
+            "pousaEm": 1.2
+          },
+          {
+            "rotulo": "Entregues",
+            "icone": "ok",
+            "valor": "todos",
+            "em": 1.8
+          }
+        ]
+      }
+    },
+    "pessoa": {
+      "nome": "Uma pessoa (nunca uma pessoa real)",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 520,
+        "h": 186
+      },
+      "campos": {
+        "nome": "o nome",
+        "texto": "uma linha cinza embaixo do nome, só na forma cartão (opcional)",
+        "forma": "\"cartao\" (padrão: avatar com a inicial, nome e linha) ou \"figura\" (um busto simples com o nome embaixo)",
+        "cor": "a cor da roupa / do avatar, #rrggbb (opcional, padrão a da marca)",
+        "selo": "um selo que salta no canto de cima na palavra dele e sai em `saiEm`: { texto, em, saiEm } (opcional)",
+        "apagaEm": "a palavra em que ela fica cinza (opcional)"
+      },
+      "exemplo": {
+        "nome": "Marta",
+        "texto": "cliente desde 2019",
+        "selo": {
+          "texto": "3",
+          "em": 1.2
+        }
+      }
+    },
+    "receita": {
+      "nome": "Folha de papel escrita linha a linha",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 560,
+        "h": 720
+      },
+      "campos": {
+        "titulo": "\"Orçamento\", \"Pedido\", \"Plano de treino\": uma linha, até ~26 letras (opcional)",
+        "cabecalho": "o nome no alto da folha (opcional, padrão o nome da marca da conta)",
+        "linhas": "até 7, cada uma escrita na palavra dela: [{ texto (até ~32 letras), em }]",
+        "assinaEm": "a palavra em que é assinada (opcional)"
+      },
+      "exemplo": {
+        "titulo": "Orçamento",
+        "linhas": [
+          {
+            "texto": "2 portas de correr",
+            "em": 0.6
+          },
+          {
+            "texto": "instalação inclusa",
+            "em": 1.4
+          }
+        ],
+        "assinaEm": 2.4
+      }
+    },
+    "relogio": {
+      "nome": "Relógio de parede cujos ponteiros correm",
+      "camada": "base",
+      "entrada": "pop",
+      "tamanho": {
+        "w": 280,
+        "h": 340
+      },
+      "campos": {
+        "hora": "a hora ao entrar (opcional, padrão \"09:00\")",
+        "para": "para onde os ponteiros vão: \"18:00\" (opcional)",
+        "giraEm": "a palavra em que chegam lá (opcional, padrão 1,2 s depois de entrar)",
+        "rotulo": "uma linha embaixo (opcional)"
+      },
+      "exemplo": {
+        "hora": "09:00",
+        "para": "18:00",
+        "giraEm": 1.6,
+        "rotulo": "o dia inteiro"
+      }
+    },
+    "seta": {
+      "nome": "Seta que se desenha de um ponto a outro",
+      "camada": "cima",
+      "entrada": "propria",
+      "tamanho": {
+        "w": 340,
+        "h": 160
+      },
+      "campos": {
+        "para": "onde ela acaba: { x, y }; (x, y) é onde começa",
+        "curva": "a curva, em unidades: 0 = reta (padrão)",
+        "duracao": "segundos para se desenhar (opcional, padrão 0,5)",
+        "ponta": "false: sem a ponta (opcional)",
+        "cor": "\"marca\" (padrão), \"tinta\", \"vermelho\", \"verde\"",
+        "tracejada": "true (opcional)",
+        "espessura": "em unidades (opcional, padrão 10)"
+      },
+      "exemplo": {
+        "para": {
+          "x": 760,
+          "y": 420
+        },
+        "curva": 60
+      }
+    },
+    "texto": {
+      "nome": "Texto solto no palco",
+      "camada": "base",
+      "entrada": "sobe",
+      "tamanho": {
+        "w": 302,
+        "h": 83
+      },
+      "campos": {
+        "texto": "uma palavra grande, um rótulo",
+        "tamanho": "o tamanho da letra, em unidades (opcional, padrão 72)",
+        "fonte": "\"titulo\" (padrão), \"texto\" ou \"mono\" (rótulos em caixa alta)",
+        "cor": "\"tinta\" (padrão), \"marca\", \"vermelho\", \"verde\", \"cinza\"",
+        "largura": "a largura em que quebra, em unidades (opcional: sem ela, uma linha só)",
+        "linhas": "quantas linhas ocupa quando quebra (opcional, padrão 1)"
+      },
+      "exemplo": {
+        "texto": "sem fila",
+        "cor": "marca"
+      }
+    }
+  },
+  "pedacos": {}
+}

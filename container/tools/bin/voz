@@ -1,0 +1,3 @@
+#!/bin/sh
+# voz "<uma frase>" [--quem "<papel>" [--voz <id>]] [--trecho]: one sentence in the job's voice (or a role's), as an audio media of the project (station gateway)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/voz.ts" "$@"

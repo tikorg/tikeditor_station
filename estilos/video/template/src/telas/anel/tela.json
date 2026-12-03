@@ -1,0 +1,163 @@
+{
+  "id": "anel",
+  "nome": "Anel de porcentagem",
+  "resumo": "Um anel que enche enquanto o número conta: os dois pousam juntos na palavra em que o número é dito, com o que ele é uma parte escrito junto.",
+  "quando": "A fala dá uma PARTE DE UM TODO: uma porcentagem DE um grupo (\"73% dos pacientes\", \"2% das visitas\") ou uma fração (\"9 em cada 10\": `valor` 9, `total` 10). Uma porcentagem de MUDANÇA (um aumento, uma queda, um desconto: \"cresceu 12%\", \"40% a menos\", \"15% de desconto\") não é parte de um todo, e o anel a desenharia como se fosse: vai na tela `numero`. Uma quantidade solta (\"4.800 vendidos\") também vai na `numero`; um dado que mora num objeto (uma hora, um ano, um prazo) vai na `objeto`. Um por vez. Só um número que a fala ou um documento do cliente dá; nunca invente o número nem a fonte. Há três visuais e a tela cheia: varie de um anel para o outro no mesmo vídeo e de um vídeo para o outro. Sobre a pessoa, \"medidor\" é o que menos cobre. `forma: \"cheia\"` quando o número é a ideia da frase inteira e nada mais precisa aparecer.",
+  "campos": {
+    "valor": "a parte: uma porcentagem de 0 a 100 (o anel enche até ela); com `total`, a parte desse total (9, com `total` 10)",
+    "total": "o todo, quando o número não é porcentagem (\"9 em cada 10\": `valor` 9, `total` 10); o anel enche valor ÷ total (opcional)",
+    "valorEm": "o segundo em que o número é dito: o anel e a contagem pousam aí, com o som do pouso (fala:\"setenta e três\"). Sempre: sem ele pousam 1 s depois de entrar, sem som",
+    "casas": "casas depois da vírgula (opcional, padrão 0)",
+    "sufixo": "o que vem colado depois do número (padrão \"%\"; com `total`, nada: escreva \" em 10\") (opcional)",
+    "rotulo": "do que o número é uma parte, numa frase curta (\"dos pacientes voltam\")",
+    "detalhe": "uma segunda linha curta na cor da marca, que entra depois do pouso: quanto essa parte dá em unidades, com as palavras da fala (\"200 vendas\") (opcional)",
+    "fonte": "de onde vem, com as palavras do cliente (opcional; escreva inteiro: \"Fonte: pesquisa de 2025\")",
+    "visual": "\"folha\" (padrão): o cartão branco das telas de dados, o anel na cor da marca. \"solto\": sem cartão, um disco escuro com o anel, direto sobre a imagem. \"medidor\": meia-lua num cartão branco baixo, que cobre menos a pessoa (opcional)",
+    "forma": "\"sobre\" (padrão): um cartão sobre a imagem; \"cheia\": o anel grande toma o quadro, sobre o chão claro da marca, com o rótulo em letra grande embaixo (x, y e lado não a movem). Num vídeo sem gravação nem imagem por baixo (só o fundo da peça), use \"cheia\": um cartão pequeno num quadro vazio fica perdido (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "valor": {
+      "tipo": "numero",
+      "rotulo": "Número"
+    },
+    "total": {
+      "tipo": "numero",
+      "rotulo": "Total"
+    },
+    "valorEm": {
+      "tipo": "tempo"
+    },
+    "casas": {
+      "tipo": "numero",
+      "rotulo": "Casas decimais"
+    },
+    "sufixo": {
+      "tipo": "texto",
+      "rotulo": "Sufixo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "detalhe": {
+      "tipo": "texto",
+      "rotulo": "Detalhe"
+    },
+    "fonte": {
+      "tipo": "texto",
+      "rotulo": "Fonte"
+    },
+    "visual": {
+      "tipo": "opcao",
+      "opcoes": [
+        "folha",
+        "solto",
+        "medidor"
+      ],
+      "rotulo": "Visual"
+    },
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "sobre",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    }
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "claro",
+  "vazioPedeCheia": true,
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "centro",
+    "valor": 73,
+    "valorEm": 1.8,
+    "rotulo": "dos pacientes voltam no retorno",
+    "detalhe": "quase 3 em cada 4"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "sobre": "cartão"
+    },
+    {
+      "som": "rise",
+      "em": "campo:valorEm",
+      "atraso": -0.37,
+      "ganho": 0.08,
+      "sobre": "o anel enche",
+      "pedaco": "@numero"
+    },
+    {
+      "som": "knock",
+      "em": "campo:valorEm",
+      "ganho": 0.35,
+      "sobre": "o anel pousa",
+      "pedaco": "@numero"
+    }
+  ],
+  "tempos": [
+    "valorEm"
+  ],
+  "pedacos": {
+    "@numero": {
+      "nome": "Número",
+      "tipo": "texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "detalhe": {
+      "nome": "Detalhe",
+      "tipo": "texto",
+      "campo": "detalhe",
+      "apagar": {
+        "detalhe": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "fonte": {
+      "nome": "Fonte",
+      "tipo": "texto",
+      "campo": "fonte",
+      "apagar": {
+        "fonte": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

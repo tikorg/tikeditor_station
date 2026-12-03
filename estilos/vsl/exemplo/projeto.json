@@ -1,0 +1,348 @@
+{
+  "v": 1,
+  "rev": 9,
+  "midias": {
+    "g": {
+      "id": "g",
+      "tipo": "video",
+      "nome": "Gravação",
+      "duracao": 35.12,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-g.mp4"
+    }
+  },
+  "pecas": [
+    {
+      "id": "venda",
+      "tipo": "video",
+      "nome": "Venda",
+      "formato": "reels",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "g",
+          "de": 0,
+          "ate": 35.12,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 35.12,
+          "tela": "capitulos",
+          "campos": {
+            "itens": [
+              {
+                "titulo": "O problema",
+                "em": 0
+              },
+              {
+                "titulo": "A prova",
+                "em": 7.92
+              },
+              {
+                "titulo": "A solução",
+                "em": 12.86
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 60.6,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c2",
+          "em": 0.3,
+          "ate": 4.41,
+          "tela": "destaque",
+          "campos": {
+            "frase": "Você perde cliente *toda semana*",
+            "palavras": true,
+            "fraseEm": 0,
+            "fraseFimEm": 2.21,
+            "lado": "esquerda"
+          },
+          "x": 50,
+          "y": 60.6,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c3",
+          "em": 7.72,
+          "ate": 12.95,
+          "tela": "lamina",
+          "campos": {
+            "tipo": "prova",
+            "titulo": "Quem responde primeiro vende",
+            "numero": 8,
+            "sufixo": " em 10",
+            "numeroEm": 2.24,
+            "detalhe": "clientes compram de quem responde primeiro",
+            "fonte": "Fonte: dito pelo cliente no vídeo",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "corte"
+        },
+        {
+          "id": "c4",
+          "em": 14.56,
+          "ate": 22.52,
+          "tela": "lista",
+          "campos": {
+            "umPorVez": true,
+            "marca": "numero",
+            "itens": [
+              {
+                "texto": "Organiza o atendimento",
+                "em": 0.66
+              },
+              {
+                "texto": "Treina a equipe",
+                "em": 2.62
+              },
+              {
+                "texto": "Acompanha os resultados",
+                "em": 5.02
+              }
+            ],
+            "lado": "esquerda"
+          },
+          "x": 50,
+          "y": 60.6,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c5",
+          "em": 23.11,
+          "ate": 27.95,
+          "tela": "lamina",
+          "campos": {
+            "tipo": "oferta",
+            "titulo": "O que você recebe",
+            "itens": [
+              {
+                "texto": "O plano de atendimento",
+                "em": 0.3
+              },
+              {
+                "texto": "O treinamento da equipe",
+                "em": 1.06
+              },
+              {
+                "texto": "30 dias de acompanhamento",
+                "em": 2.3
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "corte"
+        },
+        {
+          "id": "c6",
+          "em": 27.96,
+          "ate": 30.3,
+          "tela": "selo",
+          "campos": {
+            "texto": "7 dias de garantia",
+            "icone": "check",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 60.6,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c7",
+          "em": 30.5,
+          "ate": 35.12,
+          "tela": "fechamento",
+          "campos": {
+            "forma": "sobre",
+            "botao": "Fala com a gente",
+            "botaoEm": 0,
+            "toqueEm": 1.46,
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": [
+        {
+          "id": "e5",
+          "nome": "pop",
+          "grupo": "cartao:c2",
+          "em": 0.33,
+          "volume": 67
+        },
+        {
+          "id": "e6",
+          "nome": "knock",
+          "grupo": "cartao:c2",
+          "em": 0.4,
+          "volume": 63
+        },
+        {
+          "id": "e7",
+          "nome": "whoosh",
+          "grupo": "cartao:c3",
+          "em": 7.72,
+          "volume": 75
+        },
+        {
+          "id": "e1",
+          "nome": "whoosh-soft",
+          "grupo": "cartao:c1",
+          "em": 7.92,
+          "volume": 76
+        },
+        {
+          "id": "e2",
+          "nome": "pop",
+          "grupo": "cartao:c1",
+          "em": 8.12,
+          "volume": 100
+        },
+        {
+          "id": "e8",
+          "nome": "knock",
+          "grupo": "cartao:c3",
+          "em": 9.96,
+          "volume": 100
+        },
+        {
+          "id": "e3",
+          "nome": "whoosh-soft",
+          "grupo": "cartao:c1",
+          "em": 12.86,
+          "volume": 76
+        },
+        {
+          "id": "e4",
+          "nome": "pop",
+          "grupo": "cartao:c1",
+          "em": 13.06,
+          "volume": 100
+        },
+        {
+          "id": "e9",
+          "nome": "pop",
+          "grupo": "cartao:c4",
+          "em": 14.59,
+          "volume": 67
+        },
+        {
+          "id": "e10",
+          "nome": "chip",
+          "grupo": "cartao:c4",
+          "em": 15.27,
+          "volume": 73
+        },
+        {
+          "id": "e11",
+          "nome": "chip",
+          "grupo": "cartao:c4",
+          "em": 17.23,
+          "volume": 73
+        },
+        {
+          "id": "e12",
+          "nome": "chip",
+          "grupo": "cartao:c4",
+          "em": 19.63,
+          "volume": 73
+        },
+        {
+          "id": "e13",
+          "nome": "whoosh",
+          "grupo": "cartao:c5",
+          "em": 23.11,
+          "volume": 75
+        },
+        {
+          "id": "e14",
+          "nome": "chip",
+          "grupo": "cartao:c5",
+          "em": 23.49,
+          "volume": 100
+        },
+        {
+          "id": "e15",
+          "nome": "chip",
+          "grupo": "cartao:c5",
+          "em": 24.25,
+          "volume": 100
+        },
+        {
+          "id": "e16",
+          "nome": "chip",
+          "grupo": "cartao:c5",
+          "em": 25.49,
+          "volume": 100
+        },
+        {
+          "id": "e17",
+          "nome": "stamp",
+          "grupo": "cartao:c6",
+          "em": 28.06,
+          "volume": 67
+        },
+        {
+          "id": "e18",
+          "nome": "whoosh",
+          "grupo": "cartao:c7",
+          "em": 30.5,
+          "volume": 100
+        },
+        {
+          "id": "e19",
+          "nome": "chip",
+          "grupo": "cartao:c7",
+          "em": 30.56,
+          "volume": 100
+        },
+        {
+          "id": "e20",
+          "nome": "pop",
+          "grupo": "cartao:c7",
+          "em": 30.7,
+          "volume": 100
+        },
+        {
+          "id": "e21",
+          "nome": "tap",
+          "grupo": "cartao:c7",
+          "em": 31.96,
+          "volume": 100
+        }
+      ]
+    }
+  ]
+}

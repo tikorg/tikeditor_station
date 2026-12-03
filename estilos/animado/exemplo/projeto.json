@@ -1,0 +1,512 @@
+{
+  "v": 1,
+  "rev": 0,
+  "midias": {
+    "trilha": {
+      "id": "trilha",
+      "tipo": "audio",
+      "nome": "Trilha",
+      "duracao": 64
+    }
+  },
+  "pecas": [
+    {
+      "id": "lancamento",
+      "tipo": "video",
+      "nome": "Encomendas",
+      "formato": "reels",
+      "fundo": "#14213d",
+      "trechos": [
+        {
+          "id": "t1",
+          "de": 0,
+          "ate": 30,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 4,
+          "tela": "digitado",
+          "campos": {
+            "texto": "Quero 20 pães de queijo pra sexta",
+            "digitar": 2.2,
+            "largura": 80,
+            "corpo": 4.4,
+            "fundo": "#ffffff",
+            "lado": "centro"
+          },
+          "x": 47.2,
+          "y": 71.1,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c2",
+          "em": 4,
+          "ate": 8,
+          "tela": "destaque",
+          "campos": {
+            "rotulo": "Apresentando",
+            "frase": "Encomendas no *WhatsApp*",
+            "palavras": true,
+            "fraseEm": 0.4,
+            "fraseFimEm": 1.6,
+            "lado": "centro"
+          },
+          "x": 47.2,
+          "y": 71.1,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c3",
+          "em": 8,
+          "ate": 15,
+          "tela": "conversa",
+          "campos": {
+            "app": "neutro",
+            "nome": "Padaria Bom Grão",
+            "status": "online",
+            "relogio": "07:42",
+            "forma": "cheia",
+            "mensagens": [
+              {
+                "dia": "Hoje",
+                "em": 0.2
+              },
+              {
+                "de": "eu",
+                "texto": "Quero 20 pães de queijo pra sexta",
+                "em": 0.6,
+                "hora": "07:42"
+              },
+              {
+                "digitando": true,
+                "em": 1.6,
+                "ate": 2.6
+              },
+              {
+                "de": "outro",
+                "texto": "Anotado! Fica R$ 48,00. Te mando o Pix?",
+                "em": 2.8,
+                "hora": "07:42"
+              },
+              {
+                "de": "eu",
+                "texto": "Pode mandar",
+                "em": 4,
+                "hora": "07:43"
+              },
+              {
+                "de": "outro",
+                "texto": "Pago! Retire sexta às 8h",
+                "em": 5.4,
+                "hora": "07:43",
+                "som": "success"
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c4",
+          "em": 15,
+          "ate": 21,
+          "tela": "numero",
+          "campos": {
+            "valor": 48,
+            "prefixo": "R$",
+            "valorEm": 1.2,
+            "rotulo": "recebidos antes de assar",
+            "sublinha": true,
+            "lado": "centro"
+          },
+          "x": 47.2,
+          "y": 71.1,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c5",
+          "em": 21,
+          "ate": 26,
+          "tela": "destaque",
+          "campos": {
+            "frase": "Pedido feito. *Pão garantido.*",
+            "palavras": true,
+            "fraseEm": 0.3,
+            "fraseFimEm": 1.6,
+            "lado": "centro"
+          },
+          "x": 47.2,
+          "y": 71.1,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c6",
+          "em": 26,
+          "ate": 30,
+          "tela": "fechamento",
+          "campos": {
+            "linhas": [
+              {
+                "texto": "Encomende pelo WhatsApp",
+                "em": 0.6
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        }
+      ],
+      "sobre": [],
+      "musicas": [
+        {
+          "id": "m1",
+          "em": 0,
+          "ate": 13.4,
+          "midia": "trilha",
+          "inicio": 0,
+          "volume": 40
+        },
+        {
+          "id": "m2",
+          "em": 13.4,
+          "ate": 30,
+          "midia": "trilha",
+          "inicio": 0,
+          "volume": 55
+        }
+      ],
+      "efeitos": [
+        {
+          "id": "e1",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.3,
+          "volume": 93
+        },
+        {
+          "id": "e2",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.369,
+          "volume": 100
+        },
+        {
+          "id": "e3",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.438,
+          "volume": 107
+        },
+        {
+          "id": "e4",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.506,
+          "volume": 114
+        },
+        {
+          "id": "e5",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.575,
+          "volume": 86
+        },
+        {
+          "id": "e6",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.713,
+          "volume": 93
+        },
+        {
+          "id": "e7",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.781,
+          "volume": 100
+        },
+        {
+          "id": "e8",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.919,
+          "volume": 107
+        },
+        {
+          "id": "e9",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 0.988,
+          "volume": 114
+        },
+        {
+          "id": "e10",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.056,
+          "volume": 86
+        },
+        {
+          "id": "e11",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.125,
+          "volume": 93
+        },
+        {
+          "id": "e12",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.263,
+          "volume": 100
+        },
+        {
+          "id": "e13",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.331,
+          "volume": 107
+        },
+        {
+          "id": "e14",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.469,
+          "volume": 114
+        },
+        {
+          "id": "e15",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.538,
+          "volume": 86
+        },
+        {
+          "id": "e16",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.606,
+          "volume": 93
+        },
+        {
+          "id": "e17",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.675,
+          "volume": 100
+        },
+        {
+          "id": "e18",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.744,
+          "volume": 107
+        },
+        {
+          "id": "e19",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.813,
+          "volume": 114
+        },
+        {
+          "id": "e20",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 1.95,
+          "volume": 86
+        },
+        {
+          "id": "e21",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 2.019,
+          "volume": 93
+        },
+        {
+          "id": "e22",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 2.088,
+          "volume": 100
+        },
+        {
+          "id": "e23",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 2.225,
+          "volume": 107
+        },
+        {
+          "id": "e24",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 2.294,
+          "volume": 114
+        },
+        {
+          "id": "e25",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 2.363,
+          "volume": 86
+        },
+        {
+          "id": "e26",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 2.431,
+          "volume": 93
+        },
+        {
+          "id": "e27",
+          "nome": "key",
+          "grupo": "digitar:c1",
+          "em": 2.5,
+          "volume": 100
+        },
+        {
+          "id": "e28",
+          "nome": "pop",
+          "grupo": "cartao:c2",
+          "em": 4.03,
+          "volume": 90
+        },
+        {
+          "id": "e29",
+          "nome": "knock",
+          "grupo": "cartao:c2",
+          "em": 5.73,
+          "volume": 86
+        },
+        {
+          "id": "e30",
+          "nome": "pop",
+          "grupo": "cartao:c3",
+          "em": 8.18,
+          "volume": 100
+        },
+        {
+          "id": "e31",
+          "nome": "bubble",
+          "grupo": "cartao:c3",
+          "em": 8.28,
+          "volume": 100
+        },
+        {
+          "id": "e32",
+          "nome": "bubble",
+          "grupo": "cartao:c3",
+          "em": 8.62,
+          "volume": 100
+        },
+        {
+          "id": "e33",
+          "nome": "bubble",
+          "grupo": "cartao:c3",
+          "em": 9.62,
+          "volume": 100
+        },
+        {
+          "id": "e34",
+          "nome": "bubble",
+          "grupo": "cartao:c3",
+          "em": 10.82,
+          "volume": 100
+        },
+        {
+          "id": "e35",
+          "nome": "bubble",
+          "grupo": "cartao:c3",
+          "em": 12.02,
+          "volume": 100
+        },
+        {
+          "id": "e36",
+          "nome": "success",
+          "grupo": "cartao:c3",
+          "em": 13.42,
+          "volume": 100
+        },
+        {
+          "id": "e37",
+          "nome": "pop",
+          "grupo": "cartao:c4",
+          "em": 15.03,
+          "volume": 100
+        },
+        {
+          "id": "e38",
+          "nome": "rise",
+          "grupo": "cartao:c4",
+          "em": 15.83,
+          "volume": 40
+        },
+        {
+          "id": "e39",
+          "nome": "knock",
+          "grupo": "cartao:c4",
+          "em": 16.2,
+          "volume": 100
+        },
+        {
+          "id": "e40",
+          "nome": "pop",
+          "grupo": "cartao:c5",
+          "em": 21.03,
+          "volume": 90
+        },
+        {
+          "id": "e41",
+          "nome": "knock",
+          "grupo": "cartao:c5",
+          "em": 22.73,
+          "volume": 86
+        },
+        {
+          "id": "e42",
+          "nome": "whoosh",
+          "grupo": "cartao:c6",
+          "em": 26,
+          "volume": 100
+        },
+        {
+          "id": "e43",
+          "nome": "pop",
+          "grupo": "cartao:c6",
+          "em": 26.2,
+          "volume": 100
+        },
+        {
+          "id": "e44",
+          "nome": "pop",
+          "grupo": "cartao:c6",
+          "em": 26.6,
+          "volume": 87
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "id": "escolha",
+  "nome": "Opções com seleção e total",
+  "resumo": "Um cartão alto: o título sobre um degradê na cor da marca, de 2 a 4 opções em linhas (ícone, nome, apoio, bolinha de seleção), o total grande e um botão na cor da marca. O cursor escolhe outra opção, a seleção muda de linha e o total conta até o valor novo; apertado o botão, a cor da marca toma o cartão com o check e a frase.",
+  "quando": "A fala mostra uma escolha que o cliente do negócio faz e o que ela muda: a forma de pagar, o plano, o tamanho, o dia. Os nomes e os valores vêm da fala, do documento ou da tela do cliente: nunca invente preço. Sem valores, o total não aparece e fica só a escolha. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como sai: \"recolher\" (padrão), \"cair\", \"levado\"",
+    "titulo": "o que se escolhe (\"Encomenda\", \"Plano\")",
+    "selo": "a pílula embaixo do título (\"SÁBADO 8:00\") (opcional)",
+    "opcoes": "[{ nome, texto, icone, valor }]: de 2 a 4; `valor` = o total que essa opção dá (opcional)",
+    "marcada": "a opção que já vem marcada, contando de 1 (padrão 1)",
+    "escolhida": "a opção que o cursor escolhe, contando de 1 (opcional, com `escolhaEm`)",
+    "escolhaEm": "o segundo em que o cursor escolhe a outra opção. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "total": "o nome do total (\"TOTAL\") (opcional)",
+    "prefixo": "o que vem antes do número (\"R$ \") (opcional)",
+    "casas": "casas depois da vírgula do total (padrão 2)",
+    "botao": "o botão (\"Pagar\"); com valores, o total vai junto (opcional)",
+    "apertoEm": "o segundo em que o cursor aperta o botão. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "feito": "a frase do resultado, que toma o cartão depois do aperto (\"Pago!\") (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 700,
+    "altura": 900
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "selo": {
+      "tipo": "texto",
+      "rotulo": "Selo"
+    },
+    "opcoes": {
+      "tipo": "lista",
+      "rotulo": "Opções",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Apoio"
+        },
+        "icone": {
+          "tipo": "opcao",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ],
+          "rotulo": "Ícone"
+        },
+        "valor": {
+          "tipo": "numero",
+          "rotulo": "Valor"
+        }
+      }
+    },
+    "marcada": {
+      "tipo": "numero",
+      "rotulo": "Marcada"
+    },
+    "escolhida": {
+      "tipo": "numero",
+      "rotulo": "Escolhida"
+    },
+    "escolhaEm": {
+      "tipo": "tempo"
+    },
+    "total": {
+      "tipo": "texto",
+      "rotulo": "Total"
+    },
+    "prefixo": {
+      "tipo": "texto",
+      "rotulo": "Prefixo"
+    },
+    "casas": {
+      "tipo": "numero",
+      "rotulo": "Casas decimais"
+    },
+    "botao": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7.5,
+    "lado": "centro",
+    "casca": "claro",
+    "entrada": "pousar",
+    "titulo": "Encomenda",
+    "selo": "SÁBADO 8:00",
+    "opcoes": [
+      {
+        "nome": "Pix",
+        "texto": "na hora",
+        "icone": "zap",
+        "valor": 96
+      },
+      {
+        "nome": "Cartão",
+        "texto": "na retirada",
+        "icone": "wallet",
+        "valor": 99
+      },
+      {
+        "nome": "Fiado",
+        "texto": "só clientes da casa",
+        "icone": "file"
+      }
+    ],
+    "marcada": 1,
+    "escolhida": 2,
+    "escolhaEm": 3.2,
+    "total": "TOTAL",
+    "prefixo": "R$ ",
+    "botao": "Pagar",
+    "apertoEm": 4.6,
+    "feito": "Pago!"
+  },
+  "sons": [
+    {
+      "som": "knock",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.3,
+      "sobre": "o cartão pousa"
+    },
+    {
+      "som": "switch",
+      "em": "campo:escolhaEm",
+      "ganho": 0.35,
+      "sobre": "a escolha muda"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "o botão é apertado",
+      "pedaco": "botao"
+    },
+    {
+      "som": "success",
+      "em": "campo:apertoEm",
+      "atraso": 0.6,
+      "ganho": 0.3,
+      "se": "feito",
+      "sobre": "o resultado"
+    }
+  ],
+  "tempos": [
+    "escolhaEm",
+    "apertoEm"
+  ],
+  "pedacos": {
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "selo": {
+      "nome": "Selo",
+      "tipo": "texto",
+      "campo": "selo",
+      "apagar": {
+        "selo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@total": {
+      "nome": "Total",
+      "tipo": "texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "botao": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "botao",
+      "apagar": {
+        "botao": null,
+        "apertoEm": null,
+        "feito": null
+      },
+      "cores": [
+        "cor",
+        "fundo"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "opcoes[]": {
+      "nome": "Opção",
+      "tipo": "texto",
+      "campo": "opcoes[].nome",
+      "apagar": "item"
+    }
+  }
+}

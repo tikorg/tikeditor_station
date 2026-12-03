@@ -1,0 +1,212 @@
+{
+  "v": 1,
+  "rev": 5,
+  "midias": {
+    "g": {
+      "id": "g",
+      "tipo": "video",
+      "nome": "Gravação",
+      "duracao": 10.28,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-g.mp4"
+    }
+  },
+  "pecas": [
+    {
+      "id": "lote",
+      "tipo": "video",
+      "nome": "Lote",
+      "formato": "reels",
+      "fundo": "#14110f",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "g",
+          "de": 0,
+          "ate": 10.28,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 3.33,
+          "tela": "cena",
+          "campos": {
+            "jeito": "chapado",
+            "tom": "escuro",
+            "capa": true,
+            "pecas": [
+              {
+                "tipo": "fachada",
+                "x": 500,
+                "y": 500,
+                "escala": 0.9,
+                "em": 0,
+                "placa": "PADARIA",
+                "acendeEm": 2.04
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c2",
+          "em": 3.33,
+          "ate": 5.96,
+          "tela": "cena",
+          "campos": {
+            "jeito": "chapado",
+            "tom": "escuro",
+            "pecas": [
+              {
+                "tipo": "celular",
+                "x": 500,
+                "y": 500,
+                "escala": 0.85,
+                "em": 0,
+                "contato": "Padaria",
+                "mensagens": [
+                  {
+                    "de": "outro",
+                    "texto": "Bom dia!",
+                    "em": 0
+                  },
+                  {
+                    "de": "outro",
+                    "texto": "Quero 20 pães para sexta",
+                    "em": 0.75
+                  },
+                  {
+                    "de": "eu",
+                    "texto": "Anotado!",
+                    "em": 1.6
+                  }
+                ]
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        },
+        {
+          "id": "c3",
+          "em": 5.96,
+          "ate": 10.28,
+          "tela": "cena",
+          "campos": {
+            "jeito": "chapado",
+            "tom": "claro",
+            "pecas": [
+              {
+                "tipo": "calendario",
+                "x": 330,
+                "y": 500,
+                "escala": 2.4,
+                "em": 0,
+                "paginas": [
+                  {
+                    "texto": "SEG"
+                  },
+                  {
+                    "texto": "SEX",
+                    "em": 0.62
+                  }
+                ]
+              },
+              {
+                "tipo": "etiqueta",
+                "x": 790,
+                "y": 500,
+                "escala": 1.8,
+                "em": 1.07,
+                "topo": "LOTE",
+                "texto": "01",
+                "cor": "marca"
+              }
+            ],
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": [
+        {
+          "id": "e1",
+          "nome": "whoosh-soft",
+          "grupo": "cartao:c1",
+          "em": 0.08,
+          "volume": 100
+        },
+        {
+          "id": "e2",
+          "nome": "switch",
+          "grupo": "cartao:c1",
+          "em": 2.04,
+          "volume": 100
+        },
+        {
+          "id": "e3",
+          "nome": "bubble",
+          "grupo": "cartao:c2",
+          "em": 3.35,
+          "volume": 100
+        },
+        {
+          "id": "e4",
+          "nome": "bubble",
+          "grupo": "cartao:c2",
+          "em": 4.1,
+          "volume": 100
+        },
+        {
+          "id": "e5",
+          "nome": "bubble",
+          "grupo": "cartao:c2",
+          "em": 4.95,
+          "volume": 100
+        },
+        {
+          "id": "e6",
+          "nome": "whoosh-soft",
+          "grupo": "cartao:c3",
+          "em": 6.02,
+          "volume": 100
+        },
+        {
+          "id": "e7",
+          "nome": "switch",
+          "grupo": "cartao:c3",
+          "em": 6.58,
+          "volume": 100
+        },
+        {
+          "id": "e8",
+          "nome": "chip",
+          "grupo": "cartao:c3",
+          "em": 7.21,
+          "volume": 100
+        }
+      ]
+    }
+  ]
+}

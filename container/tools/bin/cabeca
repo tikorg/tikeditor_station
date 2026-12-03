@@ -1,0 +1,3 @@
+#!/bin/sh
+# cabeca: how big a whole new pose draws the head, against the base (the base's face found in the pose)
+exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$(dirname "$0")/../cabeca.py" "$@"

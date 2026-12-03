@@ -1,0 +1,66 @@
+{
+  "id": "citacao",
+  "nome": "Citação entre aspas",
+  "resumo": "Um cartão branco com as aspas na cor da marca, o que a pessoa disse em letra serifada (um trecho pode ser pintado pelo marca-texto), e embaixo quem disse, o que é e onde disse.",
+  "quando": "A fala cita o que outra pessoa disse (um especialista, um cliente, uma autoridade). As palavras dela como estão no documento ou na fala do cliente, com o nome; nunca a foto, nunca uma frase inventada.",
+  "campos": {
+    "texto": "o que a pessoa disse (até o trecho marcado, quando há um)",
+    "marcado": "o trecho que o marca-texto pinta (opcional)",
+    "depois": "o resto da frase depois do trecho marcado (opcional)",
+    "marcadoEm": "o segundo em que o trecho é citado: o marca-texto passa aí (opcional; sem ele o trecho não é pintado)",
+    "nome": "quem disse",
+    "cargo": "o que a pessoa é (\"Presidente da associação\") (opcional)",
+    "fonte": "onde ou quando disse (\"em entrevista, 2025\") (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Citação" },
+    "marcado": { "tipo": "texto", "rotulo": "Trecho marcado" },
+    "depois": { "tipo": "texto", "rotulo": "Depois" },
+    "marcadoEm": { "tipo": "tempo" },
+    "nome": { "tipo": "texto", "rotulo": "Nome" },
+    "cargo": { "tipo": "texto", "rotulo": "Cargo" },
+    "fonte": { "tipo": "texto", "rotulo": "Fonte" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "texto": "Quem responde no mesmo dia",
+    "marcado": "vende o dobro",
+    "depois": "de quem deixa para depois.",
+    "marcadoEm": 1.6,
+    "nome": "Marina Duarte",
+    "cargo": "Presidente da associação",
+    "fonte": "em entrevista, 2025"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.18,
+      "ganho": 0.3,
+      "sobre": "cartão"
+    },
+    {
+      "som": "tick",
+      "em": "campo:marcadoEm",
+      "atraso": 0.05,
+      "ganho": 0.2,
+      "sobre": "marca-texto",
+      "pedaco": "@citacao"
+    }
+  ],
+  "tempos": [
+    "marcadoEm"
+  ],
+  "pedacos": {
+    "@aspas": {"nome": "Aspas", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "@citacao": {"nome": "Citação", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "nome": {"nome": "Nome", "tipo": "texto", "campo": "nome", "cores": ["cor"], "fonte": true, "sombra": true},
+    "@quem": {"nome": "Cargo e fonte", "tipo": "texto", "apagar": {"cargo": null, "fonte": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

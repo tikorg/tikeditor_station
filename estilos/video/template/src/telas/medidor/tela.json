@@ -1,0 +1,300 @@
+{
+  "id": "medidor",
+  "nome": "Número com o período em barras",
+  "resumo": "Um cartão com o nome do que se mede, um número grande que conta até o valor e, ao lado, as barras do período (os dias da semana, os meses) crescendo uma a uma. O cursor aponta uma barra: as outras se apagam e uma pílula diz o valor dela.",
+  "quando": "A fala dá um número E como ele se distribui num período (a semana, os últimos meses): consultas da semana com o dia mais cheio, vendas do mês, treinos. Só números que a fala, um documento ou a tela do cliente dá: nunca invente as barras. Um número solto é a `numero`; uma comparação entre coisas é a `barras`; parte de um todo é o `anel`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como sai: \"recolher\" (padrão), \"cair\", \"levado\"",
+    "icone": "um ícone da biblioteca para o que se mede (padrão: activity) (opcional)",
+    "titulo": "o que se mede (\"Encomendas da semana\")",
+    "quando": "o que vai no canto (\"Hoje\") (opcional)",
+    "valor": "o número grande (conta de 0 até ele)",
+    "casas": "casas depois da vírgula (opcional, padrão 0)",
+    "unidade": "a unidade, pequena, depois do número (\"pedidos\", \"km\") (opcional)",
+    "valorEm": "o segundo em que o número é dito (fala:\"...\")",
+    "rotulo": "a linha de baixo do número (opcional)",
+    "barras": "[{ rotulo, valor }]: de 2 a 7 barras do período; `rotulo` curto (\"S\", \"Jan\")",
+    "destaque": "a barra que o cursor aponta, contando de 1 (opcional, com `destaqueEm`)",
+    "destaqueEm": "o segundo em que o cursor aponta a barra",
+    "dica": "o que a pílula diz sobre a barra apontada (\"31 no sábado\") (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 880,
+    "altura": 420
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 4
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "icone": {
+      "tipo": "opcao",
+      "opcoes": [
+        "chat",
+        "agenda",
+        "ok",
+        "x",
+        "predio",
+        "pessoa",
+        "dinheiro",
+        "alerta",
+        "relogio",
+        "documento",
+        "estrela",
+        "telefone",
+        "grafico",
+        "coracao",
+        "pacote",
+        "sacola",
+        "xicara",
+        "garrafa",
+        "talheres",
+        "tesoura",
+        "balanca",
+        "livro",
+        "presente",
+        "local",
+        "fogo",
+        "mic",
+        "check",
+        "sparkles",
+        "clock",
+        "arrow-up",
+        "arrow-down",
+        "trending",
+        "pin",
+        "calendar",
+        "link",
+        "file",
+        "pill",
+        "bell",
+        "rotate",
+        "video",
+        "activity",
+        "utensils",
+        "repeat",
+        "chevron-left",
+        "zap",
+        "plus",
+        "shirt",
+        "square",
+        "image",
+        "message",
+        "tag",
+        "star",
+        "wallet",
+        "arrow",
+        "sliders",
+        "spark",
+        "wheat",
+        "sun",
+        "snow",
+        "flame",
+        "bag",
+        "layers",
+        "seta-mao",
+        "circulo-mao"
+      ],
+      "rotulo": "Ícone"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "quando": {
+      "tipo": "texto",
+      "rotulo": "Canto"
+    },
+    "valor": {
+      "tipo": "numero",
+      "rotulo": "Número"
+    },
+    "casas": {
+      "tipo": "numero",
+      "rotulo": "Casas decimais"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "valorEm": {
+      "tipo": "tempo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "barras": {
+      "tipo": "lista",
+      "rotulo": "Barras",
+      "itens": {
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        },
+        "valor": {
+          "tipo": "numero",
+          "rotulo": "Valor"
+        }
+      }
+    },
+    "destaque": {
+      "tipo": "numero",
+      "rotulo": "Barra apontada"
+    },
+    "destaqueEm": {
+      "tipo": "tempo"
+    },
+    "dica": {
+      "tipo": "texto",
+      "rotulo": "Dica"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "casca": "escuro",
+    "entrada": "pousar",
+    "icone": "grafico",
+    "titulo": "Encomendas da semana",
+    "quando": "Hoje",
+    "valor": 126,
+    "unidade": "pedidos",
+    "valorEm": 1.2,
+    "rotulo": "Sábado é o dia mais cheio",
+    "barras": [
+      {
+        "rotulo": "S",
+        "valor": 11
+      },
+      {
+        "rotulo": "T",
+        "valor": 13
+      },
+      {
+        "rotulo": "Q",
+        "valor": 15
+      },
+      {
+        "rotulo": "Q",
+        "valor": 19
+      },
+      {
+        "rotulo": "S",
+        "valor": 24
+      },
+      {
+        "rotulo": "S",
+        "valor": 31
+      },
+      {
+        "rotulo": "D",
+        "valor": 13
+      }
+    ],
+    "destaque": 6,
+    "destaqueEm": 3.4,
+    "dica": "31 no sábado"
+  },
+  "sons": [
+    {
+      "som": "knock",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.3,
+      "sobre": "o cartão pousa"
+    },
+    {
+      "som": "rise",
+      "em": "campo:valorEm",
+      "ganho": 0.1,
+      "sobre": "o número conta",
+      "pedaco": "@numero"
+    },
+    {
+      "som": "tick",
+      "em": "campo:destaqueEm",
+      "ganho": 0.3,
+      "sobre": "o cursor aponta a barra"
+    }
+  ],
+  "tempos": [
+    "valorEm",
+    "destaqueEm"
+  ],
+  "pedacos": {
+    "icone": {
+      "nome": "Ícone",
+      "tipo": "icone",
+      "campo": "icone",
+      "cores": [
+        "cor"
+      ]
+    },
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@numero": {
+      "nome": "Número",
+      "tipo": "texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

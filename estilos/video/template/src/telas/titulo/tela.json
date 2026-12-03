@@ -1,0 +1,65 @@
+{
+  "id": "titulo",
+  "nome": "Palavra-chave grande sobre o apoio",
+  "resumo": "A palavra-chave em caixa alta, grande, no alto da tela, com um traço na cor da marca embaixo.",
+  "quando": "Por cima de uma imagem de apoio em tela cheia, para nomear o que ela mostra na palavra em que é dita (\"NOVO SUPLEMENTO\"). Entra com o apoio e some antes de ele sair (o conferir recusa o que passa: some por cima da testa). Nunca por cima do rosto. Também é a palavra gigante de um reel de autoridade: na tela cheia da frase forte, abaixo do rosto (`--y 80 --tamanho 150`), na palavra dita; a legenda sai enquanto ela está no quadro.",
+  "campos": {
+    "texto": "a palavra-chave, curta (1 a 4 palavras)",
+    "partes": "no lugar de `texto`: [{ texto, em, cor? }], o título em partes (uma a três palavras cada), cada uma caindo na palavra em que é dita (fala:\"…\"); `cor`: \"ruim\", \"marca\" ou \"bom\" pinta a parte (opcional); uma parte por linha: comece o texto dela com uma quebra (\"\\nKLOW\")",
+    "cor": "a cor da palavra inteira, sem `forma` (\"#FFD400\", ou \"ruim\", \"marca\", \"bom\"; opcional, padrão branca)",
+    "traco": "false tira o traço da marca embaixo da palavra (opcional): a palavra gigante sozinha",
+    "forma": "\"pilula\": o título numa placa branca à esquerda, no alto, com a letra escura e sem caixa alta (lê-se sobre qualquer foto ou vídeo; o corpo encolhe para caber numa linha). Sem `forma`: a caixa alta branca com o traço"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Título" },
+    "partes": { "tipo": "lista", "rotulo": "Partes", "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Palavras" },
+        "em": { "tipo": "tempo" },
+        "cor": { "tipo": "opcao", "opcoes": ["ruim", "marca", "bom"], "rotulo": "Cor" }
+      } },
+    "cor": { "tipo": "cor", "rotulo": "Cor" },
+    "traco": { "tipo": "simnao", "rotulo": "Traço" },
+    "forma": { "tipo": "opcao", "opcoes": ["pilula"], "rotulo": "Forma" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 4,
+    "lado": "centro",
+    "texto": "Novo suplemento"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.2,
+      "sobre": "tela"
+    },
+    {
+      "som": "knock",
+      "em": "cada:partes",
+      "atraso": 0.15,
+      "minimo": 0.15,
+      "ganho": 0.25,
+      "sobre": "a segunda parte pousa"
+    }
+  ],
+  "tempos": [
+    "partes[].em"
+  ],
+  "lugarProprioSe": {
+    "campo": "forma",
+    "valores": [
+      "pilula"
+    ]
+  },
+  "pedacos": {
+    "texto": {"nome": "Título", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "partes[]": {"nome": "Parte", "tipo": "texto", "campo": "partes[].texto", "apagar": "item"},
+    "@traco": {"nome": "Traço", "tipo": "imagem"}
+  }
+}

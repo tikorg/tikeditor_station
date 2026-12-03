@@ -1,0 +1,201 @@
+# Vídeo
+
+## Quando usar
+
+Ajuda em qualquer pedido de vídeo: como um editor monta a linha do tempo de uma peça (os trechos da
+gravação, os cortes, os cartões na palavra, as imagens de apoio, o zoom, a música, a legenda quando o
+pedido pede), em qualquer formato e duração.
+
+## Como um editor trabalha
+
+1. **Ouve tudo antes de mexer.** `projeto falas` imprime a fala com os segundos. Leia inteira. Uma parte
+   que chegou sem a fala: `transcrever entrada/<parte> out/<parte>.json` e `projeto falas --midia <id> --de
+   out/<parte>.json`.
+2. **Acha as partes**: a abertura, cada assunto, o fim. Um vídeo de 2 minutos tem 3 a 6 partes. Escreva a
+   lista delas (15 a 25 s cada) antes de pôr qualquer coisa: para cada uma, o que entra (um cartão, um
+   apoio, ou nada) e por quê.
+3. **Limpa a gravação** quando o pedido pede (ou diz só "edita"): `cortar` e `projeto trechos --de-cortes`
+   (`AGENTS.md`, "Cortar uma gravação").
+4. **Decide o que entra na tela, parte por parte.** Só onde a fala precisa: uma lista que ela enumera, um
+   número que prova, uma comparação, um nome difícil, um chamado. Entre uma coisa e outra, a pessoa
+   sozinha.
+5. **Olha a folha** (`frame --peca <id> --folha`) e corrige o que não se lê, o que cobre o rosto, o que
+   entra na hora errada.
+
+## Cada cartão, item a item
+
+- Entra quando a fala chega no assunto. Sai quando o assunto acaba (`--ate 'fim:"…"+1.5'`), não antes.
+- Cada item acende na palavra em que é dito: o `em` do item é `fala:"palavras do item"`.
+- O que o pedido pede (o @, um QR, os botões) entra onde e quando ele pediu. Ele não disse como:
+  `referencias/chamadas.md`.
+- O vídeo que ele mandou seguir tem uma barra de busca: a tela `busca`, como a dele.
+- Toda tela já escreve com a fonte e as cores da marca. As telas `perfil` e `inscrever` já mostram o logo.
+- O logo solto só quando o pedido pede: `projeto logo por --em <t> --ate <t>`. Ele sai pequeno, no canto
+  de cima à direita; `--x`, `--y` e `--tamanho` mudam. Olhe o quadro. Sem pedido, sem logo.
+- Uma imagem de apoio a cada 15 a 30 s, de 2 a 5 s, em tela cheia; a voz continua e o cartão aberto
+  continua por cima (`referencias/apoio.md`). Imagem de banco é vídeo (o padrão do `banco buscar`): vídeo
+  se mexe sozinho. Foto só quando ela é a coisa certa, nunca parada numa caixa sobre o fundo.
+- **As passagens.** Dentro de uma ideia, corte seco. Quando a ideia ou a seção muda, a troca ganha uma
+  passagem que diz algo (`--entra`/`--sai` no `projeto sobre por` e no cartão): `viagem` ou `descida` (o
+  swipe, energia), `dissolver` (uma coisa vira a outra), `queimado` (filme queimando), `luz` (luz vazando),
+  `clarao` (a virada, a boa notícia), `preto` (fim de capítulo), `soco` (a palavra forte). Um Reels de 30 a
+  60 s tem de 2 a 4, escolhidas pelo tom; nunca o vídeo inteiro só de corte seco, nunca uma a cada corte.
+  Como e onde: `referencias/transicoes.md`.
+- **A música.** Um Reels, um anúncio, um vídeo curto narrado: uma música baixa por baixo da voz, do começo ao
+  fim (`banco buscar "<clima>" --tipo musica`; `referencias/som.md`). Sem ela, cada respiro entre duas
+  frases é silêncio. O pedido manda: "sem música" vale.
+
+## O tamanho das coisas (o que mais se erra)
+
+A ferramenta põe cada cartão no lugar certo, no tamanho padrão (`tamanho` 100). O padrão é o mínimo, não
+o alvo: na folha, um cartão que parece um selo perdido no quadro está pequeno.
+
+- **Em pé (Reels, Stories)**: um cartão com texto (`destaque`, `lista`, `numero`, `chips`) ocupa de 60% a
+  86% da largura do quadro (uma frase de 3 a 5 palavras no padrão dá 60% a 80%). Menos de 60%: `projeto
+  mudar <cartão> tamanho=120` (até 140). Nunca abaixo de 100.
+- **Deitado (YouTube)**: no padrão um cartão ao lado da pessoa sai com uns 36% da largura do quadro, e com
+  pouco texto ele some na tela grande. A frase-chave e a lista ocupam perto da metade da largura (45% a
+  55%): `tamanho=130` a `150`, do lado em que a pessoa não está.
+- **O texto do cartão** se lê no celular com o vídeo pequeno: a linha principal com 3,5% da altura do
+  quadro ou mais (no Reels, uns 65 px). Texto que só se lê ampliando a folha está pequeno.
+- **A logo no fechamento** é a peça principal daquela tela: de 25% a 40% da largura do quadro, no meio.
+  Uma logo miúda num cartão branco quase vazio é fechamento fraco: aumente o cartão (`tamanho=130`) ou
+  use o `fechamento` "cheia".
+- **Tela, print ou gravação de tela**: o campo ou o botão de que a fala trata tem de se ler. O print
+  inteiro num quadro deixa o texto minúsculo: um `projeto zoom por --caixa x,y,largura,altura` em cada
+  campo citado, chegando na palavra (`--chegada 0.6`), e de volta ao print inteiro entre um e outro. Um
+  tutorial de prints sem nenhum zoom está errado. O zoom mira o TEXTO que a fala cita, não o campo
+  inteiro (um campo largo e vazio vira área branca com letra minúscula): `--caixa <a caixa do texto>
+  --letra <altura da letra em px do print>` aproxima até a letra ficar com 3% da altura do quadro ou
+  mais e mostra o começo do texto; a resposta diz os px na tela. Nunca recorte o print por fora (um
+  programa seu, o `ffmpeg`) para fazer as vezes do zoom. O print e a gravação do cliente entram como
+  vieram: nunca esconda, borre nem cubra um nome ou um dado deles, a não ser que o pedido peça. Num corte em pé de uma tela deitada, o zoom vai na
+  parte da tela que importa, nunca o meio dela com as linhas cortadas dos dois lados.
+- **Nada encosta em nada**: 4% do quadro de vão entre a legenda e um cartão, entre dois cartões, entre um
+  cartão e a borda segura. A legenda pedida num vídeo com cartões embaixo sobe para `altura` 0.5 a 0.55
+  (o cartão de baixo começa perto de 60%): olhe um quadro em que os dois estão na tela
+  (`referencias/legenda.md`).
+
+## Vídeo narrado, sem ninguém na câmera
+
+- **Cada segundo tem uma imagem**: uma cena desenhada (tela `cena`), uma imagem de apoio, uma tela cheia
+  ou um print. Um trecho de narração só com o fundo liso e um cartão pequeno é buraco, não respiro: some
+  os trechos sem nada por baixo (`projeto ver`) e feche cada um.
+- Os 3 a 5 s finais também: a última cena, ou o `fechamento` "cheia", vai até o `fim`.
+- Cenas desenhadas (tela `cena`): 3 a 5 peças por cena, a principal grande (peça pequena, como
+  `mensagem`, `relogio` ou `calendario`, com `escala` 1,3 ou mais; `cartao` 1,25; `celular` 0,88 a 0,93;
+  `fachada` 0,95 a 1,05; `painel` 1,0), o palco de 1000 × 1000 ocupado de y 150 a y 850 (não tudo no alto), e numa
+  lista cada item com o seu número (a peça `etiqueta` "01", "02", "03"). Um boneco ou um chip sozinho no
+  alto do quadro é cena vazia. As cenas de um vídeo têm todas o mesmo `jeito` de desenhar (o catálogo, tela
+  `cena`, descreve os cinco; escolha pelo assunto e pela marca). A 1ª e a 2ª peça entram no primeiro segundo da cena (o `projeto conferir`
+  mede o que já está na tela 1,2 s depois de ela abrir e na metade dela, não a cena completa); em pé o
+  palco é um quadrado no meio do quadro, então a peça de baixo desce até perto de y 850. A skill das cenas desenhadas, quando o pedido a traz, tem a tabela das peças
+  e dois exemplos medidos.
+- Imagens de banco: `referencias/apoio.md`.
+
+## Antes de responder, olhe
+
+- Nada cobre o rosto. Nada cortado na borda.
+- O texto certo, sem erro de nome. Cada tela no momento dela.
+- O que se mexe (um cartão entrando, um zoom chegando): `frame --peca <id> --bloco <id> --tira`.
+- Outro formato (`projeto peca copiar`): abra a folha dele também. No celular os cartões vão para a faixa
+  de baixo e o rosto fica no meio; ajuste o que saiu do lugar. A cópia mantém o `tamanho` de cada cartão
+  (a resposta dela diz qual): o que sai do quadro em pé diminui só até caber (a folha diz o tamanho), e
+  nenhum cartão em pé fica abaixo de 60% da largura; uma imagem de apoio pequena vira tela cheia ou
+  metade da largura.
+- Mudou algo que se vê? Olhe de novo só o que mudou.
+
+## A fala faz isto → a tela mostra aquilo
+
+| A pessoa… | Tela (o catálogo tem os campos) |
+| --- | --- |
+| conta coisas chegando uma a uma (mensagens no WhatsApp, pedidos, pacientes chamando; a troca de pergunta e resposta é a `conversa`) | `avisos` (caem e empilham); do mesmo tipo, em profundidade: `pilha` |
+| diz o que o produto ou o sistema faz (as funções, os serviços) | `grade` (cada função com o ícone, uma em destaque), em vez de `lista` ou `chips`; o que ele liga em volta da marca: `orbita` |
+| acompanha um trabalho que anda e termina | `andamento` (a barra enche e o cursor aperta), `tarefa` (o cursor marca) |
+| dá o total de um período com os dias dele (a semana, o mês, "o dia mais cheio") | `medidor` |
+| oferece uma coisa com preço, data e botão | `oferta` (o preço vai nela, nunca num `numero` solto); a escolha entre opções: `escolha` |
+| fala de uma coisa que se vê (o produto, o lugar) ou de uma pessoa atendida | `vitrine`, `fila` (várias, parando em uma); `ficha` |
+| enumera ("são três coisas", "primeiro… segundo…") | `lista` (acende item por item) ou `chips` (mais leve) |
+| dá um número solto que prova (um total, uma contagem, um aumento) | `numero`; dois a quatro valores da mesma coisa: `barras` |
+| dá uma parte de um todo (uma porcentagem de um grupo, "73% dos pacientes", "9 em cada 10"; um aumento ou uma queda, "40% a menos", é da `numero`) | `anel` (três visuais e a tela cheia: varie) |
+| dá um dado que mora num objeto (uma hora ou um tanto de horas, um ano, uma data, um prazo em dias, um peso, uma dose, uma nota, uma distância) | `objeto`, com o `tipo` pelo que o dado é (20 objetos: varie); é a tela desse dado em qualquer vídeo, antes da `numero` |
+| faz uma conta em voz alta | `conta` |
+| diz a frase que tem que ficar | `destaque` |
+| faz uma pergunta e responde | `pergunta` |
+| fala do que as pessoas procuram, ou de um nome difícil | `busca` |
+| conta uma troca de mensagens | `conversa`; uma mensagem só: `mensagem` |
+| cita uma notícia que o cliente mandou | `manchete`; o que alguém disse: `citacao` |
+| dá uma condição ou garantia | `selo` |
+| pede like, inscrição, comentário | `inscrever`, `comentar` |
+| manda para o @, o site, um QR | `perfil`, `qr` (só quando o pedido manda) |
+| faz o chamado no fim | `fechamento` |
+| mostra algo que existe (um lugar, um produto, um gesto) | uma imagem de apoio: `projeto sobre por`; a palavra por cima dela: `titulo` |
+| mostra a foto e, em seguida, os dados dela (o produto e o preço, o prato e os ingredientes) | a foto em tela cheia e depois uma `tela_sistema` com a mesma foto num bloco `imagem`, chegando em `--entra viagem` no segundo em que a imagem acaba, com `--leva <id da imagem>:imagem:blocos.<índice do bloco>`: a foto voa da tela cheia para a moldura da tela, em vez de sumir e reaparecer. Vale sempre que há uma foto do cliente e, logo depois dela, uma tela com a foto dentro. Os dados da tela são os que a fala dá ou os do print do sistema que o cliente anexou (a `tela_sistema` refaz o print com os textos dele); sem um nem outro, só a foto, e a resposta diz o que faltou |
+
+Os cartões das seis primeiras linhas têm `casca` e movimento (`entrada`, `saida`): num vídeo a casca é uma só
+("claro" ou "escuro"; outra só para um cartão se destacar), e dois seguidos não repetem o tipo com a mesma
+entrada. O cursor de um aperto já vem dentro do cartão. Quando um deles é o assunto da frase (as funções do
+sistema, as mensagens chegando, o pedido que anda, a oferta), dê o quadro a ele: `--escurece --lado centro`,
+tamanho 100 a 115. A gravação escurece embaixo e o cartão fica no meio, grande, enquanto a pessoa fala; a
+legenda desce para o pé ou sai nesses segundos (confira no quadro). Num vídeo que apresenta um produto ou um
+sistema, cada coisa dita que cabe numa dessas linhas ganha o cartão dela: não use um só no vídeo inteiro.
+
+Nenhuma dessas é obrigatória. Um vídeo bom de 10 minutos pode ter três cartões. Num vídeo curto (até
+uns 90 s) é o contrário: 8 s seguidos só com a pessoa no quadro são um buraco, e o
+`projeto conferir` avisa ("só a pessoa na tela"). Um corte de uma gravação longa fica fora disso: é a
+fala como foi dita, e só ganha cartão quando o pedido pede. E o primeiro cartão não espera a segunda frase: algo
+entra já na primeira (a frase de abertura escrita na primeira palavra, `destaque` com `palavras: true`,
+ou a palavra forte dela): `referencias/abertura-e-fechamento.md`.
+
+## Muitos cortes
+
+Um corte na mesma imagem dá um salto. `projeto zoom alternar` põe dois enquadramentos, um em cada lado
+   dos cortes, e o salto parece de propósito. Com 5 cortes ou mais e nenhum zoom pedido, use: o `projeto
+   conferir` lembra. Fora isso, zoom só com motivo: uma virada, uma frase forte, um ponto da tela.
+
+## Quando a biblioteca não tem a tela
+
+- **Um dado da fala nunca vira desenho parado.** Um número, uma porcentagem, valores comparados, um estudo,
+  uma decisão (aprovado, removido, proibido) são cartões do catálogo (`numero`, `anel`, `barras`, `objeto`,
+  `carimbo`): contam, enchem, crescem e batem na palavra dita, e o cliente edita no próprio vídeo. Na tela
+  dividida eles nascem no meio da parte livre (`referencias/enquadramento.md`, forma 6).
+- **Um desenho parado que nenhuma tela faz** (fotos de antes e depois lado a lado, uma linha do tempo simples,
+  um aviso com a cara da marca): uma peça de imagem, mostrada por cima do vídeo. O cliente edita a imagem e o
+  vídeo muda junto.
+
+```
+projeto peca nova --tipo slides --formato quadrado --nome "Antes e depois" --unica --fundo "#101820"
+projeto elemento por --peca antes-e-depois --texto "Antes" --x 8 --y 10 --largura 40 --tamanho 72 --cor "#ffffff"
+projeto sobre por --slides antes-e-depois --em 'fala:"antes e depois"' --ate 'fim:"o resultado"+1' --entra esmaecer --sai esmaecer
+```
+
+- Uma logo que você precisou fazer para o vídeo entra do mesmo jeito, com `--papel logo` na peça.
+- Um texto dessa peça com `--fonte marca` sai na fonte da conta.
+- **Um desenho que se mexe com a fala**: `referencias/tela-nova.md`. É o caso raro.
+
+## O que abrir para cada assunto
+
+O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, o pedido manda.
+
+| Arquivo | Quando abrir |
+| --- | --- |
+| `referencias/ordem-do-trabalho.md` | ao começar um vídeo sobre a gravação do cliente: o caminho inteiro, passo a passo, com o que conferir em cada um |
+| `referencias/ritmo.md` | sempre, para a lista dos trechos: os capítulos, o que monta, a cada quanto tempo |
+| `referencias/abertura-e-fechamento.md` | sempre: os primeiros segundos e o fim |
+| `referencias/texto-na-tela.md` | ao escrever o texto de uma tela: encurtar, o tempo de ler, o que a tela pode afirmar |
+| `referencias/apoio.md` | as imagens de apoio: o que mostrar, onde não, achar no banco |
+| `referencias/transicoes.md` | sempre que uma seção muda: o respiro (`voz --pausa`), os três tempos (imagem, voz, cartão), as passagens (corte, dissolver, viagem, queimado, luz, preto…) e quando um efeito quer dizer algo |
+| `referencias/enquadramento.md` | uma tela disputa o quadro com a pessoa; aproximar, abrir espaço; numa gravação de tela, mirar o campo ou o botão |
+| `referencias/chamadas.md` | o pedido pede o @, os botões, um QR |
+| `referencias/som.md` | música (pedida ou não), os efeitos, o que não pode ser ouvido (o bipe), o silêncio |
+| `referencias/legenda.md` | só quando o pedido pede legenda |
+| `referencias/cor.md` | partes com cor diferente, um apoio que destoa, um pedido de cor |
+| `referencias/fundo.md` | o pedido pede outro fundo atrás da pessoa, ou a referência tem outro fundo |
+| `referencias/tela-nova.md` | a fala precisa de algo que se mexe com ela e nenhuma tela do catálogo faz |
+| `referencias/cartao-da-marca.md` | o `CONTEXTO.md` diz "Cartões da marca": os cartões saem com o desenho do produto da conta |
+| `referencias/gravacao-de-tela.md` | a gravação é alguém usando um sistema, um site ou um app: os trechos pelos momentos do `tela`, o zoom na caixa, as teclas |
+
+## Exemplo
+
+`exemplo/projeto.json`: um vídeo deitado sobre uma gravação, com uma lista que acende na fala, uma foto
+pequena ao lado, o chamado no fim e música. `exemplo/LEIA.md` diz como foi montado.

@@ -1,0 +1,3 @@
+#!/bin/sh
+# rostos <vídeo|foto>… [--saida midias/rostos]: the best frames of a face in the customer's files, facing the camera first (on this machine)
+exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$(dirname "$0")/../rostos.py" "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# enquadrar: where the crop of each cut of cortes.json goes (the people in each shot), and a sheet of frames per cut to check it (on this machine)
+exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$(dirname "$0")/../enquadrar.py" "$@"

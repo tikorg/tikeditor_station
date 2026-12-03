@@ -1,0 +1,3 @@
+#!/bin/sh
+# banco buscar "<termos>" [--tipo video|foto|musica] | banco pegar <n|id>: free stock media through the station (estilo Documentário)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/banco.ts" "$@"

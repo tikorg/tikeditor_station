@@ -1,0 +1,289 @@
+{
+  "id": "mundo",
+  "nome": "Mundo do carrossel",
+  "resumo": "Os slides de um carrossel do pedido passam um por um dentro de um mundo (o elevador, o projetor, a revelação), na tela inteira: o gancho, a virada, cada slide causado pelo mundo, e a marca.",
+  "quando": "Quando um carrossel (ou uma lista em slides) vira vídeo sem ninguém na câmera e sem narração, num trecho de qualquer vídeo ou no vídeo todo. Registre com `projeto tela nova mundo --de estilos/carrossel_animado/recursos/telas/mundo`. Um cartão só, do gancho à marca.",
+  "cheia": true,
+  "campos": {
+    "mundo": "\"elevador\" (o dedo chama, o andar sobe, a porta abre em cada slide), \"projetor\" (sala escura, o slide cai na parede e entra em foco) ou \"revelacao\" (a câmera dispara, a foto sai, revela e vai para a pilha)",
+    "peca": "o id da peça de slides deste pedido (o carrossel) de onde os slides vêm",
+    "gancho": "a pergunta que abre, curta; o trecho entre *asteriscos* sai na cor da marca",
+    "virada": "a frase curta que vira a pergunta em promessa (2 a 4 palavras; aceita *asteriscos*) (opcional)",
+    "viradaEm": "quando a virada começa, em segundos do vídeo (opcional, padrão 2,3 s depois do cartão)",
+    "slides": "[{ slide, em }]: o id de cada slide da peça que passa, em ordem, e quando entra (segundos do vídeo)",
+    "marcaEm": "quando a marca entra, em segundos do vídeo; sem ele o mundo acaba no último slide (opcional)",
+    "assinatura": "o que vai embaixo do nome da conta no cartão da marca: o @ ou o site (opcional)",
+    "tom": "\"escuro\" (padrão) ou \"claro\": o chão do mundo, o que combina com os slides (opcional)",
+    "cor": "a cor de destaque do mundo, #rrggbb, quando o carrossel não usa a da marca (opcional, padrão a da marca)",
+    "cor2": "a cor de fundo forte do mundo (a moldura, o cartão da marca), #rrggbb (opcional)"
+  },
+  "origem": "Carrossel animado",
+  "previa": {
+    "quadro": 5.2
+  },
+  "tipos": {
+    "mundo": {
+      "tipo": "opcao",
+      "opcoes": [
+        "elevador",
+        "projetor",
+        "revelacao"
+      ],
+      "rotulo": "Mundo"
+    },
+    "gancho": {
+      "tipo": "texto",
+      "rotulo": "Gancho"
+    },
+    "virada": {
+      "tipo": "texto",
+      "rotulo": "Virada"
+    },
+    "viradaEm": {
+      "tipo": "tempo"
+    },
+    "marcaEm": {
+      "tipo": "tempo"
+    },
+    "assinatura": {
+      "tipo": "texto",
+      "rotulo": "Assinatura"
+    },
+    "tom": {
+      "tipo": "opcao",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ],
+      "rotulo": "Tom"
+    },
+    "cor": {
+      "tipo": "texto",
+      "rotulo": "Cor"
+    },
+    "cor2": {
+      "tipo": "texto",
+      "rotulo": "Cor de fundo"
+    }
+  },
+  "textos": [
+    "gancho",
+    "virada",
+    "assinatura"
+  ],
+  "tempos": [
+    "viradaEm",
+    "slides[].em",
+    "marcaEm"
+  ],
+  "exemplo": {
+    "em": 0,
+    "ate": 8,
+    "mundo": "elevador",
+    "gancho": "Seu pão endurece *no dia seguinte?*",
+    "virada": "3 cuidados *simples.*",
+    "viradaEm": 2.3,
+    "slides": [
+      {
+        "slide": "sl1",
+        "em": 3.9
+      },
+      {
+        "slide": "sl2",
+        "em": 6
+      }
+    ],
+    "assinatura": "@suaconta",
+    "tom": "claro"
+  },
+  "sons": [
+    {
+      "som": "tap",
+      "em": "campo:viradaEm",
+      "padrao": 2.3,
+      "atraso": 0.38,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "elevador"
+        ],
+        "ausente": true
+      },
+      "sobre": "o dedo chama o elevador"
+    },
+    {
+      "som": "notify",
+      "em": "cada:slides",
+      "atraso": 0.1,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "elevador"
+        ],
+        "ausente": true
+      },
+      "sobre": "o elevador chega num andar"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "cada:slides",
+      "atraso": 0.2,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "elevador"
+        ],
+        "ausente": true
+      },
+      "sobre": "as portas abrem"
+    },
+    {
+      "som": "notify",
+      "em": "campo:marcaEm",
+      "atraso": 0.1,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "elevador"
+        ],
+        "ausente": true
+      },
+      "sobre": "o último andar"
+    },
+    {
+      "som": "whoosh",
+      "em": "campo:marcaEm",
+      "atraso": 0.7,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "elevador"
+        ],
+        "ausente": true
+      },
+      "sobre": "a câmera atravessa a porta"
+    },
+    {
+      "som": "switch",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "projetor"
+        ]
+      },
+      "sobre": "o projetor liga"
+    },
+    {
+      "som": "knock",
+      "em": "campo:viradaEm",
+      "padrao": 2.3,
+      "ganho": 0.32,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "projetor"
+        ]
+      },
+      "sobre": "o carrossel gira para a virada"
+    },
+    {
+      "som": "knock",
+      "em": "cada:slides",
+      "ganho": 0.32,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "projetor"
+        ]
+      },
+      "sobre": "o carrossel gira um slide"
+    },
+    {
+      "som": "knock",
+      "em": "campo:marcaEm",
+      "ganho": 0.32,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "projetor"
+        ]
+      },
+      "sobre": "o carrossel gira para a marca"
+    },
+    {
+      "som": "whoosh",
+      "em": "campo:marcaEm",
+      "atraso": 1.35,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "projetor"
+        ]
+      },
+      "sobre": "a câmera entra na projeção"
+    },
+    {
+      "som": "switch",
+      "em": "campo:viradaEm",
+      "padrao": 2.3,
+      "atraso": 0.36,
+      "ganho": 0.34,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "revelacao"
+        ]
+      },
+      "sobre": "o primeiro disparo"
+    },
+    {
+      "som": "switch",
+      "em": "cada:slides",
+      "atraso": 0.02,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "revelacao"
+        ]
+      },
+      "sobre": "a câmera dispara"
+    },
+    {
+      "som": "swish-out",
+      "em": "cada:slides",
+      "atraso": 0.14,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "revelacao"
+        ]
+      },
+      "sobre": "a foto sai"
+    },
+    {
+      "som": "switch",
+      "em": "campo:marcaEm",
+      "atraso": 0.1,
+      "ganho": 0.36,
+      "seIgual": {
+        "campo": "mundo",
+        "valores": [
+          "revelacao"
+        ]
+      },
+      "sobre": "o clarão da marca"
+    }
+  ],
+  "pedacos": {}
+}

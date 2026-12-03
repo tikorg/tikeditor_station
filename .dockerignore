@@ -1,0 +1,20 @@
+.git
+**/node_modules
+**/out
+**/.cache
+**/.DS_Store
+**/.env
+**/.env.*
+estilos/*/template/public/keys.wav
+estilos/*/template/public/fala/*
+!estilos/*/template/public/fala/.gitkeep
+# (2026-12-02, slice 3) the styles' integration notes are for the API's team (prices, model names): never in an image
+estilos/*/INTEGRACAO.md
+tests
+evals
+scripts
+CLAUDE.md
+CONTRATO_PEDIDOS.md
+
+container/tools/modelos/isnet-general-use.onnx
+container/tools/modelos/u2net_human_seg.onnx

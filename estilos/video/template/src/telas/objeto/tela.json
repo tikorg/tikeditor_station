@@ -1,0 +1,139 @@
+{
+  "id": "objeto",
+  "nome": "Objeto com o dado da fala",
+  "resumo": "Um objeto desenhado que carrega o dado da fala: um calendário com o ano, um relógio com a hora, uma etiqueta com o preço, uma balança com o peso, um frasco com a dose, um troféu com a posição… (20 objetos). Ele entra na palavra do assunto e o movimento dele termina na palavra do dado.",
+  "quando": "A fala dá um dado que MORA num objeto do mundo: uma data, uma hora ou um tanto de horas, um prazo, um preço, um peso, uma medida, uma dose, uma nota, uma posição, uma distância. Vale em qualquer vídeo, mesmo quando o pedido não fala em dados: é a tela desse dado, antes da `numero`. Escolha o objeto pelo que o dado É (a lista está no campo `tipo`), nunca pelo assunto do vídeo. Um dado que não mora em nenhum deles vai na tela `numero` (uma quantidade solta) ou `anel` (uma parte de um todo). Um por vez. Só um dado que a fala ou um documento do cliente dá. Há 20 objetos, dois visuais e a tela cheia: num vídeo com vários dados, varie o objeto e o visual de um para o outro.",
+  "campos": {
+    "tipo": "o objeto, pelo que o dado é. TEMPO: \"calendario\" (um ano, um mês, um dia: a folha vira), \"relogio\" (uma hora do dia ou um tanto de horas, \"às 19h\", \"12 h\", \"o dia todo\": os ponteiros param nela), \"ampulheta\" (um prazo que corre ou acaba: a areia desce), \"cronometro\" (uma duração curta, segundos ou minutos: o ponteiro varre e para). DINHEIRO: \"etiqueta\" (o preço de uma coisa: balança no barbante), \"moeda\" (um valor pequeno ou por unidade: gira e para), \"cofrinho\" (uma economia, um valor guardado: a moeda cai), \"carrinho\" (itens ou o total de uma compra: chega e freia), \"recibo\" (o total de uma conta: imprime linha a linha). CORPO E SAÚDE: \"balanca\" (um peso: a agulha para), \"fita\" (uma medida em cm ou m: a fita corre), \"termometro\" (uma temperatura: a coluna sobe), \"seringa\" (uma dose em ml ou UI: enche até a dose), \"frasco\" (uma dose em mg ou comprimidos: no rótulo), \"coracao\" (batimentos ou pressão: bate), \"gota\" (uma medida do sangue ou de líquido, glicemia, ml: cai e assenta). RESULTADO: \"trofeu\" (uma posição, um lugar: \"1º\"), \"estrela\" (uma nota ou avaliação: \"4,9\"), \"celular\" (quantas mensagens, ligações ou avisos chegaram: vibra e mostra a conta), \"alfinete\" (um lugar ou uma distância: cai no mapa)",
+    "texto": "o dado como vai escrito no objeto, curto (até umas 6 letras): \"1997\", \"14\", \"7h30\", \"R$ 89\", \"72 kg\", \"38,5°\"",
+    "dadoEm": "o segundo em que o dado é dito: o movimento do objeto termina aí e o dado aparece, com o som (fala:\"mil novecentos\"). Sempre: sem ele o dado aparece 0,8 s depois de entrar, sem som",
+    "topo": "uma palavra curta na cabeça do objeto: o mês do calendário (\"março\"), o \"por\" ou \"de\" da etiqueta, o nome curto no rótulo do frasco (opcional; os outros objetos não mostram)",
+    "rotulo": "o que o dado é, numa linha curta embaixo do objeto (opcional)",
+    "nivel": "só nos objetos que enchem ou apontam (termômetro, balança, seringa, cronômetro): até onde vai, de 0 a 100 (padrão 70) (opcional)",
+    "ponteiros": "só no relógio: onde os ponteiros param, \"HH:MM\" (\"07:30\"); para uma duração (\"24h\", \"15 min\") deixe sem (opcional, padrão 10:10)",
+    "visual": "\"solto\" (padrão): o objeto sozinho sobre a imagem, com o rótulo numa pílula embaixo. \"folha\": dentro do cartão branco das telas de dados, sobre um disco no tom claro da marca (opcional)",
+    "forma": "\"sobre\" (padrão): sobre a imagem; \"cheia\": o objeto grande toma o quadro, sobre o chão claro da marca, com o rótulo em letra grande embaixo (x, y e lado não a movem). Num vídeo sem gravação nem imagem por baixo (só o fundo da peça), use \"cheia\": um cartão pequeno num quadro vazio fica perdido (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "tipo": {
+      "tipo": "opcao",
+      "opcoes": [
+        "calendario",
+        "relogio",
+        "ampulheta",
+        "cronometro",
+        "etiqueta",
+        "moeda",
+        "cofrinho",
+        "carrinho",
+        "recibo",
+        "balanca",
+        "fita",
+        "termometro",
+        "seringa",
+        "frasco",
+        "coracao",
+        "gota",
+        "trofeu",
+        "estrela",
+        "celular",
+        "alfinete"
+      ],
+      "rotulo": "Objeto"
+    },
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Dado"
+    },
+    "dadoEm": {
+      "tipo": "tempo"
+    },
+    "topo": {
+      "tipo": "texto",
+      "rotulo": "Topo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "nivel": {
+      "tipo": "numero",
+      "rotulo": "Nível"
+    },
+    "ponteiros": {
+      "tipo": "texto",
+      "rotulo": "Ponteiros"
+    },
+    "visual": {
+      "tipo": "opcao",
+      "opcoes": [
+        "solto",
+        "folha"
+      ],
+      "rotulo": "Visual"
+    },
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "sobre",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    }
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "claro",
+  "vazioPedeCheia": true,
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "centro",
+    "tipo": "calendario",
+    "texto": "2019",
+    "topo": "desde",
+    "dadoEm": 1.6,
+    "rotulo": "o ano em que a clínica abriu"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "sobre": "o objeto entra"
+    },
+    {
+      "som": "switch",
+      "em": "campo:dadoEm",
+      "ganho": 0.3,
+      "sobre": "o dado pousa"
+    }
+  ],
+  "tempos": [
+    "dadoEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

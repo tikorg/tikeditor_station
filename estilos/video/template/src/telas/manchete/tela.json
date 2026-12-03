@@ -1,0 +1,66 @@
+{
+  "id": "manchete",
+  "nome": "Manchete de jornal",
+  "resumo": "Um cartão branco como um recorte de jornal: o veículo e a data em cima, o chapéu em vermelho, o título em letra serifada com um trecho que o marca-texto pinta na cor da marca.",
+  "quando": "A fala cita uma notícia. Só de um documento que o cliente mandou (o veículo, a data e as palavras como estão impressos): nunca invente veículo, data nem título.",
+  "campos": {
+    "veiculo": "o nome do veículo, como está impresso",
+    "data": "a data da publicação, como está impressa (opcional)",
+    "chapeu": "a linha pequena em cima do título (\"Economia\") (opcional)",
+    "antes": "o título até o trecho marcado (opcional)",
+    "marcado": "o trecho do título que o marca-texto pinta",
+    "depois": "o resto do título (opcional)",
+    "marcadoEm": "o segundo em que a pessoa cita o trecho: o marca-texto passa aí (opcional; sem ele, quando o cartão entra)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "veiculo": { "tipo": "texto", "rotulo": "Veículo" },
+    "data": { "tipo": "texto", "rotulo": "Data" },
+    "chapeu": { "tipo": "texto", "rotulo": "Chapéu" },
+    "antes": { "tipo": "texto", "rotulo": "Antes" },
+    "marcado": { "tipo": "texto", "rotulo": "Trecho marcado" },
+    "depois": { "tipo": "texto", "rotulo": "Depois" },
+    "marcadoEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "veiculo": "Diário da Cidade",
+    "data": "12 de março de 2026",
+    "chapeu": "Economia",
+    "antes": "Vendas pela internet",
+    "marcado": "crescem pelo terceiro ano",
+    "depois": "no comércio local",
+    "marcadoEm": 1.6
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.18,
+      "ganho": 0.3,
+      "sobre": "cartão"
+    },
+    {
+      "som": "tick",
+      "em": "campo:marcadoEm",
+      "atraso": 0.05,
+      "ganho": 0.2,
+      "sobre": "marca-texto",
+      "pedaco": "@titulo"
+    }
+  ],
+  "tempos": [
+    "marcadoEm"
+  ],
+  "pedacos": {
+    "veiculo": {"nome": "Veículo", "tipo": "texto", "campo": "veiculo", "cores": ["cor"], "fonte": true, "sombra": true},
+    "data": {"nome": "Data", "tipo": "texto", "campo": "data", "apagar": {"data": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "chapeu": {"nome": "Chapéu", "tipo": "texto", "campo": "chapeu", "apagar": {"chapeu": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "@titulo": {"nome": "Título", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

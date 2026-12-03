@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "rev": 0,
+  "midias": {},
+  "pecas": [
+    {
+      "id": "por-dentro",
+      "tipo": "video",
+      "nome": "Adrenalina por dentro",
+      "formato": "reels",
+      "fundo": "#06070f",
+      "trechos": [
+        {
+          "id": "t1",
+          "de": 0,
+          "ate": 5,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 5,
+          "tela": "cena3d",
+          "campos": {
+            "falas": true,
+            "escala": 0.5,
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "corte",
+          "sai": "corte"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": [],
+      "pacote": "3d0d1e2f3a4b"
+    }
+  ],
+  "pacotes": {
+    "3d0d1e2f3a4b": {
+      "id": "3d0d1e2f3a4b",
+      "telas": {
+        "cena3d": {
+          "nome": "Cena 3D",
+          "campos": [
+            "falas",
+            "escala",
+            "cena"
+          ],
+          "textos": []
+        }
+      },
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/pacote-3d0d1e2f3a4b.tar.gz"
+    }
+  }
+}

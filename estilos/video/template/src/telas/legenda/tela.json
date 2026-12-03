@@ -1,0 +1,82 @@
+{
+  "id": "legenda",
+  "nome": "Legenda palavra por palavra",
+  "resumo": "A fala em grupos de poucas palavras, cada palavra entrando quando é dita, com as palavras do assunto na cor de destaque. Embaixo no YouTube (acima dos botões quando eles estão lá), no meio de baixo no celular. Fica sempre por cima dos cartões, e sai inteira de baixo de um cartão que esteja no lugar dela (desce, ou sobe quando embaixo não cabe).",
+  "quando": "Só quando o pedido pede legenda com palavras (mandar seguir um vídeo que tem legenda não é pedir): aí ela vai do começo ao fim da fala; se o cliente mandou seguir um vídeo com legenda, no estilo dela (a cor do texto e a do destaque tiradas do pixel dela, caixa alta se ela usa, quantas palavras por vez). Sem pedido, nenhum vídeo tem legenda, a não ser no trecho que a skill do estilo manda legendar (no vlog, a fala de quem está difícil de ouvir): aí só ali (`--em`/`--ate`) e só as vozes difíceis (`--vozes`).",
+  "campos": {
+    "destaques": "as palavras do assunto que saem na cor de destaque (opcional)",
+    "fortes": "as frases fortes, como são ditas, até 3 palavras cada (\"não resolvem\", \"lipedema\", o nome de cada coisa de que o vídeo fala): na hora em que a fala diz uma, ela toma a legenda sozinha, GRANDE (a palavra gigante de um reel; opcional)",
+    "corForte": "a cor da frase forte (opcional, padrão a cor do texto)",
+    "impacto": "as frases fortes de IMPACTO, como são ditas, até 3 palavras cada: a dor, o problema ou o alerta da fala (\"inflamada\", \"não é normal\"). Saem grandes como as fortes e VERMELHAS. Poucas: 1 a 3 no vídeo (opcional)",
+    "corImpacto": "a cor da frase de impacto (opcional, padrão vermelho #EC1018)",
+    "cor": "a cor do texto, do pixel da referência (opcional, padrão branco)",
+    "corDestaque": "a cor das palavras em destaque, do pixel da referência (opcional, padrão a cor da marca)",
+    "porVez": "quantas palavras ficam juntas na tela (opcional, padrão 3)",
+    "acende": "true: a palavra que está sendo dita também na cor de destaque (opcional)",
+    "caixaAlta": "true: tudo em caixa alta (opcional)",
+    "tamanho": "o tamanho da letra no YouTube, em px (opcional, padrão 54)",
+    "altura": "onde fica o meio da legenda, de 0 (no alto) a 1 (embaixo) (opcional; padrão embaixo no YouTube, 0,62 no celular): para tirá-la de cima da boca ou do logo da camisa",
+    "quebra": "como a fala vira grupos (o ponto final fecha sempre o grupo): \"pontuacao\" fecha também na vírgula (com 2 palavras ou mais) e em 24 letras; \"pausa\" fecha numa pausa de 0,5 s ou no fim da frase; sem ele, numa pausa ou numa pontuação qualquer (opcional)",
+    "tom": "\"escuro\": letras escuras sem contorno; \"claro\": letras claras. Sem ele a legenda escolhe sozinha: letra escura sobre uma tela cheia de chão claro (o papel de uma `cena`, o `fechamento`), clara sobre a gravação e sobre a noite (opcional)",
+    "contorno": "a grossura do traço preto em volta de cada letra, em px (opcional, padrão 1.25: um fio); 5.4 é o traço grosso da legenda dos cortes, que se lê sobre qualquer fundo",
+    "grupo": "como o grupo de palavras aparece: \"inteiro\" = o grupo todo de uma vez, parado, só a cor muda (a legenda dos cortes); \"fixo\" = cada palavra aparece quando é dita, já no lugar final (a linha não anda); sem ele o grupo cresce palavra a palavra e se recentra (opcional)",
+    "estilo": "\"acompanha\": a letra de texto, as palavras já ditas em cinza e a que está sendo dita forte; para uma legenda no alto que se lê como uma frase (opcional)",
+    "pintar": "\"maior\": a palavra mais comprida de cada grupo sai na cor de destaque (opcional)",
+    "fonte": "a família da letra, uma da biblioteca (\"Montserrat\", \"Anton\", \"Bebas Neue\"…); padrão a dos títulos (opcional)",
+    "sombra": "uma sombra escura e macia em volta de cada letra clara (nunca uma faixa de lado a lado), para ela se ler sobre uma imagem clara ou agitada. Sem dizer, a legenda a põe sozinha sobre uma foto ou um vídeo de apoio (a imagem que enche o quadro, o print sob a narração) e não põe sobre a gravação de quem fala; true: sempre; false: nunca (opcional)",
+    "texto": "um texto no lugar da fala, espalhado entre o começo e o fim do cartão: só para um trecho sem fala (opcional)",
+    "vozes": "quem é cada voz e a cor dela, {\"C\":{\"quem\":\"motorista\",\"cor\":\"#FFD84D\"}}; cada palavra diz a voz dela em `f` (opcional: `projeto cartao legenda --vozes` põe as duas coisas)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 1.5
+  },
+  "tipos": {
+    "destaques": { "tipo": "lista", "rotulo": "Destaques", "itens": { "tipo": "texto", "rotulo": "Palavra" } },
+    "fortes": { "tipo": "lista", "rotulo": "Frases fortes", "itens": { "tipo": "texto", "rotulo": "Frase" } },
+    "corForte": { "tipo": "cor", "rotulo": "Cor forte" },
+    "impacto": { "tipo": "lista", "rotulo": "Impacto", "itens": { "tipo": "texto", "rotulo": "Frase" } },
+    "corImpacto": { "tipo": "cor", "rotulo": "Cor impacto" },
+    "cor": { "tipo": "cor", "rotulo": "Cor" },
+    "corDestaque": { "tipo": "cor", "rotulo": "Cor destaque" },
+    "porVez": { "tipo": "numero", "rotulo": "Por vez" },
+    "acende": { "tipo": "simnao", "rotulo": "Acende" },
+    "caixaAlta": { "tipo": "simnao", "rotulo": "Maiúsculas" },
+    "tamanho": { "tipo": "numero", "rotulo": "Tamanho" },
+    "texto": { "tipo": "texto", "rotulo": "Texto fixo" },
+    "palavras": { "tipo": "lista", "rotulo": "Palavras", "itens": {
+        "w": { "tipo": "texto", "rotulo": "Palavra" },
+        "s": { "tipo": "tempo" },
+        "e": { "tipo": "tempo" },
+        "f": { "tipo": "texto", "rotulo": "Voz" }
+      } },
+    "altura": { "tipo": "numero", "rotulo": "Posição" },
+    "quebra": { "tipo": "opcao", "opcoes": ["pontuacao", "pausa"], "rotulo": "Quebra" },
+    "tom": { "tipo": "opcao", "opcoes": ["claro", "escuro"], "rotulo": "Tom" },
+    "contorno": { "tipo": "numero", "rotulo": "Contorno" },
+    "grupo": { "tipo": "opcao", "opcoes": ["inteiro", "fixo"], "rotulo": "Grupo" },
+    "estilo": { "tipo": "opcao", "opcoes": ["acompanha"], "rotulo": "Estilo" },
+    "pintar": { "tipo": "opcao", "opcoes": ["maior"], "rotulo": "Pintar" },
+    "fonte": { "tipo": "opcao", "opcoes": ["Sora", "Inter", "Manrope", "Playfair Display", "Bebas Neue", "Caveat", "Montserrat", "Space Mono", "Anton", "Archivo Black"], "rotulo": "Fonte" },
+    "sombra": { "tipo": "simnao", "rotulo": "Sombra" },
+    "vozes": { "tipo": "grupo", "rotulo": "Vozes", "campos": { "*": { "tipo": "grupo", "campos": {
+        "quem": { "tipo": "texto", "rotulo": "Quem" },
+        "cor": { "tipo": "cor", "rotulo": "Cor" }
+      } } } }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4,
+    "texto": "um novo suplemento para a sua saúde",
+    "destaques": [
+      "suplemento"
+    ],
+    "corDestaque": "#4aa8ff"
+  },
+  "sons": [],
+  "tempos": [
+    "palavras[].s",
+    "palavras[].e"
+  ],
+  "pedacos": {}
+}

@@ -1,0 +1,225 @@
+{
+  "id": "tela_sistema",
+  "nome": "Tela de sistema montada com blocos",
+  "resumo": "A tela inteira com o fundo claro da marca: frases grandes em cima e UM cartão branco com cabeçalho e blocos em fila, que mudam na fala (uma linha que fica verde com o selo \"Pronto\", um campo que se escreve, um número que conta, barras, uma assinatura). É a tela do sistema ou do aplicativo de que a fala trata, reconstruída em vez de filmada.",
+  "quando": "A fala mostra como algo funciona num sistema, num aplicativo ou numa lista que o negócio mantém (os pedidos do dia, a ficha de um cliente, as vendas do mês, um contrato) e não há gravação da tela, ou a gravação não se lê num celular. Toma o quadro inteiro; o `y` do cartão diz a altura do meio dela dentro da área livre (padrão: o meio) e o `tamanho` a encolhe (um anúncio, em que a plataforma cobre mais: `--y 40 --tamanho 85`). Duas seguidas, a segunda com `--entra viagem` no segundo em que a primeira acaba, viajam de uma para a outra. O conteúdo é sempre real e plausível (nomes, itens, valores do assunto do cliente): nunca linha cinza, nunca \"exemplo\". Até 5 blocos altos: a coluna encolhe para caber.",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "campos": {
+    "titulo": "as frases grandes em cima, uma depois da outra: [{ partes: [{ texto, em, cor }], checkEm }]. Cada parte tem 1 a 3 palavras e cai na palavra dita; `cor`: \"ruim\" (vermelho), \"marca\", \"bom\" (verde); `checkEm`: um check verde pousa (opcional)",
+    "cabecalho": "o título do cartão (\"Pedidos de hoje\", \"Quinta, 15 de outubro\") (opcional)",
+    "pilula": "a pílula cinza à direita do cabeçalho (\"Outubro\", o nome da loja) (opcional)",
+    "blocos": "os blocos do cartão, em ordem. Cada um tem `tipo`: linha { rotulo, texto, detalhe, valor, valorEm, etiqueta, cor, icone, em, feitoEm, selo, livre, destaqueEm } · imagem { midia, altura, em, som } · pessoa { nome, detalhe } · abas { itens, em, icone } · campo { rotulo, valor, em, destaque } · onda { rotulo, feito, em, ate } · numero { valor, prefixo, sufixo, casas, rotulo, em, ate } · barras { valores, rotulos, em } · selo { texto, em } · acao { texto, em } · assinatura { nome, em, ate } · passos { itens: [{ texto, em }] }. Na linha: `em` = entra deslizando; `feitoEm` = fica verde com o `selo`; `livre` = o texto de uma vaga tracejada até `feitoEm`; `destaqueEm` = um anel na cor da marca; `valorEm` = o `valor` (um preço, um total) só aparece e bate quando é DITO (fala:\"dezoito reais\"): nunca mostre um valor antes de a fala dizer. `imagem` = a foto do assunto DENTRO da tela (`midia`: o id de uma imagem do projeto; `altura` em px do desenho, padrão 300): como primeiro bloco ela fica acima do cartão, do tamanho da coluna (a foto do produto sobre a tabela de preços dele); com `em` ela pousa naquele segundo, e `som` diz o som de ela pousar (\"pop\"; sem ele, o dos outros blocos; \"nenhum\" = calada). Quando a foto já está na tela cheia logo antes (uma imagem por cima) ela VOA para cá: o campo `leva`",
+    "leva": "{ cartao, item, alvo }: a FOTO que voa. A imagem em tela cheia que está no quadro quando este cartão chega em viagem (`--entra viagem` ou `descida`) sai de lá e pousa no bloco `imagem` deste cartão, durante a viagem: `--leva <id da imagem por cima>:imagem:blocos.<índice do bloco, do zero>`. O bloco mostra a mesma mídia e não leva `em` (a foto pousa 0,47 s depois de o cartão chegar). A imagem por cima acaba no segundo em que o cartão chega (o `ate` dela = o `em` dele) (opcional)",
+    "aviso": "um aviso que cai embaixo do cartão: { icone, rotulo, valor, detalhe } (\"Pagamento recebido\", \"R$ 350,00\") (opcional, com `avisoEm`)",
+    "avisoEm": "o segundo em que o aviso cai",
+    "marca": "true: o selo da conta no alto da tela (o logo, ou um disco com as iniciais, e o nome) (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 5
+  },
+  "tipos": {
+    "titulo": { "tipo": "lista", "rotulo": "Frases", "itens": {
+        "partes": { "tipo": "lista", "rotulo": "Partes", "itens": {
+            "texto": { "tipo": "texto", "rotulo": "Palavras" },
+            "em": { "tipo": "tempo" },
+            "cor": { "tipo": "opcao", "opcoes": ["ruim", "marca", "bom"], "rotulo": "Cor" }
+          } },
+        "checkEm": { "tipo": "tempo" }
+      } },
+    "cabecalho": { "tipo": "texto", "rotulo": "Cabeçalho" },
+    "pilula": { "tipo": "texto", "rotulo": "Pílula" },
+    "blocos": { "tipo": "lista", "rotulo": "Blocos", "itens": {
+        "por": "tipo",
+        "variantes": {
+          "linha": {
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "detalhe": { "tipo": "texto", "rotulo": "Detalhe" },
+            "valor": { "tipo": "texto", "rotulo": "Valor" },
+            "valorEm": { "tipo": "tempo" },
+            "etiqueta": { "tipo": "texto", "rotulo": "Etiqueta" },
+            "cor": { "tipo": "opcao", "opcoes": ["ruim", "marca", "bom"], "rotulo": "Cor" },
+            "icone": { "tipo": "texto", "rotulo": "Ícone" },
+            "em": { "tipo": "tempo" },
+            "feitoEm": { "tipo": "tempo" },
+            "selo": { "tipo": "texto", "rotulo": "Selo" },
+            "livre": { "tipo": "texto", "rotulo": "Livre" },
+            "destaqueEm": { "tipo": "tempo" }
+          },
+          "imagem": {
+            "midia": { "tipo": "midia", "rotulo": "Imagem" },
+            "altura": { "tipo": "numero", "rotulo": "Altura" },
+            "em": { "tipo": "tempo" },
+            "som": { "tipo": "opcao", "opcoes": ["pop", "chip", "tap", "nenhum"], "rotulo": "Som" }
+          },
+          "pessoa": {
+            "nome": { "tipo": "texto", "rotulo": "Nome" },
+            "detalhe": { "tipo": "texto", "rotulo": "Detalhe" }
+          },
+          "abas": {
+            "itens": { "tipo": "lista", "rotulo": "Itens", "itens": { "tipo": "texto", "rotulo": "Aba" } },
+            "em": { "tipo": "tempo" },
+            "icone": { "tipo": "texto", "rotulo": "Ícone" }
+          },
+          "campo": {
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+            "valor": { "tipo": "texto", "rotulo": "Valor" },
+            "em": { "tipo": "tempo" },
+            "destaque": { "tipo": "simnao", "rotulo": "Destaque" }
+          },
+          "onda": {
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+            "feito": { "tipo": "texto", "rotulo": "Feito" },
+            "em": { "tipo": "tempo" },
+            "ate": { "tipo": "tempo" }
+          },
+          "numero": {
+            "valor": { "tipo": "numero", "rotulo": "Valor" },
+            "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
+            "sufixo": { "tipo": "texto", "rotulo": "Sufixo" },
+            "casas": { "tipo": "numero", "rotulo": "Casas" },
+            "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+            "em": { "tipo": "tempo" },
+            "ate": { "tipo": "tempo" }
+          },
+          "barras": {
+            "valores": { "tipo": "lista", "rotulo": "Valores", "itens": { "tipo": "numero", "rotulo": "Valor" } },
+            "rotulos": { "tipo": "lista", "rotulo": "Rótulos", "itens": { "tipo": "texto", "rotulo": "Rótulo" } },
+            "em": { "tipo": "tempo" }
+          },
+          "selo": {
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "em": { "tipo": "tempo" }
+          },
+          "acao": {
+            "texto": { "tipo": "texto", "rotulo": "Texto" },
+            "em": { "tipo": "tempo" }
+          },
+          "assinatura": {
+            "nome": { "tipo": "texto", "rotulo": "Nome" },
+            "em": { "tipo": "tempo" },
+            "ate": { "tipo": "tempo" }
+          },
+          "passos": {
+            "itens": { "tipo": "lista", "rotulo": "Itens", "itens": {
+                "texto": { "tipo": "texto", "rotulo": "Texto" },
+                "em": { "tipo": "tempo" }
+              } }
+          }
+        }
+      } },
+    "aviso": { "tipo": "grupo", "rotulo": "Aviso", "campos": {
+        "icone": { "tipo": "texto", "rotulo": "Ícone" },
+        "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+        "valor": { "tipo": "texto", "rotulo": "Valor" },
+        "detalhe": { "tipo": "texto", "rotulo": "Detalhe" }
+      } },
+    "avisoEm": { "tipo": "tempo" },
+    "marca": { "tipo": "simnao", "rotulo": "Marca" },
+    "leva": { "tipo": "grupo", "rotulo": "Foto voa", "campos": { "cartao": { "tipo": "sobre", "rotulo": "Origem" }, "item": { "tipo": "fixo", "valor": "imagem" }, "alvo": { "tipo": "item", "lista": "blocos", "variante": "imagem", "rotulo": "Pouso" } } }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 8,
+    "titulo": [
+      {
+        "partes": [
+          {
+            "texto": "Pedido",
+            "em": 0.5
+          },
+          {
+            "texto": "pronto",
+            "em": 1,
+            "cor": "bom"
+          }
+        ],
+        "checkEm": 3.4
+      }
+    ],
+    "cabecalho": "Pedidos de hoje",
+    "pilula": "Padaria Aurora",
+    "blocos": [
+      {
+        "tipo": "linha",
+        "rotulo": "08:30",
+        "texto": "20 pães de queijo",
+        "detalhe": "Retirada · Carla Dias",
+        "feitoEm": 1.6,
+        "selo": "Pronto"
+      },
+      {
+        "tipo": "linha",
+        "rotulo": "10:00",
+        "texto": "Bolo de cenoura inteiro",
+        "detalhe": "Entrega · Rua das Flores, 120",
+        "feitoEm": 3,
+        "selo": "Pronto"
+      },
+      {
+        "tipo": "linha",
+        "rotulo": "11:30",
+        "texto": "2 tortas de limão",
+        "detalhe": "Retirada · Paulo Lima"
+      },
+      {
+        "tipo": "linha",
+        "rotulo": "14:00",
+        "livre": "Horário livre"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 0.25,
+      "ganho": 0.29,
+      "sobre": "a câmera chega na tela"
+    },
+    {
+      "som": "chip",
+      "em": "cada:blocos",
+      "doItem": "som",
+      "minimo": 0.15,
+      "ganho": 0.2,
+      "sobre": "um bloco entra"
+    },
+    {
+      "som": "pop",
+      "em": "campo:avisoEm",
+      "ganho": 0.3,
+      "se": "aviso",
+      "sobre": "o aviso cai",
+      "pedaco": "aviso"
+    },
+    {
+      "som": "knock",
+      "em": "cada:blocos",
+      "no": "valorEm",
+      "atraso": 0.05,
+      "ganho": 0.35,
+      "sobre": "o valor pousa"
+    }
+  ],
+  "tempos": [
+    "titulo[].partes[].em",
+    "titulo[].checkEm",
+    "blocos[].em",
+    "blocos[].ate",
+    "blocos[].feitoEm",
+    "blocos[].destaqueEm",
+    "blocos[].valorEm",
+    "blocos[].itens[].em",
+    "avisoEm"
+  ],
+  "pedacos": {
+    "marca": {"nome": "Selo da marca", "tipo": "imagem", "campo": "marca", "apagar": {"marca": false}},
+    "cabecalho": {"nome": "Cabeçalho", "tipo": "texto", "campo": "cabecalho", "apagar": {"cabecalho": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "pilula": {"nome": "Pílula", "tipo": "texto", "campo": "pilula", "apagar": {"pilula": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "blocos[]": {"nome": "Bloco", "tipo": "texto", "apagar": "item"},
+    "aviso": {"nome": "Aviso", "tipo": "texto", "campo": "aviso.valor", "apagar": {"aviso": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

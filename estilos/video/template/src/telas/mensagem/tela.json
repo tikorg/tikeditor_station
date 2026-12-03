@@ -1,0 +1,82 @@
+{
+  "id": "mensagem",
+  "nome": "Mensagem recebida ou notificação",
+  "resumo": "Um cartão branco com a mensagem que alguém mandou: por onde chegou, a hora e o texto numa bolha. Pode ganhar um contador embaixo que sobe (\"Sem resposta há 2 h… 6 h\"), ficar cinza e levar um carimbo vermelho (\"Foi para o concorrente\"). Na forma \"notificacao\" é o aviso que cai no celular, vibra e pulsa.",
+  "quando": "A fala conta de uma mensagem que chegou (um cliente que escreveu e ficou sem resposta, um pedido que entrou, um Pix, uma avaliação). A forma \"mensagem\" para a história de UMA mensagem; \"notificacao\" para algo que acabou de chegar. Uma conversa de vai e volta é a tela `conversa`. Os textos são os que a fala dá; o contador e o carimbo só quando a fala conta isso.",
+  "campos": {
+    "forma": "\"mensagem\" (padrão) ou \"notificacao\" (opcional)",
+    "app": "por onde chegou, como a fala diz (\"WhatsApp\", \"Instagram\", \"E-mail\", \"Site\"); \"WhatsApp\" pinta a bolha e o ícone de verde",
+    "icone": "um ícone da biblioteca no lugar do padrão: chat, bell, dinheiro, estrela, pacote, telefone… (opcional)",
+    "de": "mensagem: quem mandou (opcional)",
+    "hora": "mensagem: a hora no canto (\"21:47\") (opcional)",
+    "texto": "o que a mensagem diz (na notificação, a linha de baixo)",
+    "esperaRotulo": "mensagem: o que o contador conta (\"Sem resposta há\") (opcional, com `espera`)",
+    "espera": "mensagem: os valores do contador, cada um no seu segundo: [{ texto: \"2 h\", em }, { texto: \"6 h\", em }] (opcional)",
+    "perdidaEm": "mensagem: o segundo em que o cartão fica cinza (opcional)",
+    "carimbo": "mensagem: o texto do carimbo vermelho (\"Foi para outra loja\") (opcional, com `carimboEm`)",
+    "carimboEm": "mensagem: o segundo em que o carimbo bate",
+    "titulo": "notificacao: a linha de cima (\"Pedido novo\")",
+    "quando": "notificacao: o que vai no canto (\"agora\", \"há 2 min\") (opcional)",
+    "agoraEm": "notificacao: o segundo em que ela pulsa (a palavra em que a fala diz \"na hora\") (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 5.2
+  },
+  "tipos": {
+    "forma": { "tipo": "opcao", "opcoes": ["mensagem", "notificacao"], "rotulo": "Forma" },
+    "app": { "tipo": "texto", "rotulo": "Aplicativo" },
+    "icone": { "tipo": "opcao", "opcoes": ["chat", "agenda", "ok", "x", "predio", "pessoa", "dinheiro", "alerta", "relogio", "documento", "estrela", "telefone", "grafico", "coracao", "pacote", "sacola", "xicara", "garrafa", "talheres", "tesoura", "balanca", "livro", "presente", "local", "fogo", "mic", "check", "sparkles", "clock", "arrow-up", "arrow-down", "trending", "pin", "calendar", "link", "file", "pill", "bell", "rotate", "video", "activity", "utensils", "repeat", "chevron-left", "zap", "plus", "shirt", "square", "image", "message", "tag", "star", "wallet", "arrow", "sliders", "spark", "wheat", "sun", "snow", "flame", "bag", "layers", "seta-mao", "circulo-mao"], "rotulo": "Ícone" },
+    "de": { "tipo": "texto", "rotulo": "Remetente" },
+    "hora": { "tipo": "texto", "rotulo": "Hora" },
+    "texto": { "tipo": "texto", "rotulo": "Mensagem" },
+    "esperaRotulo": { "tipo": "texto", "rotulo": "Contador" },
+    "espera": { "tipo": "lista", "rotulo": "Espera", "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Valor" },
+        "em": { "tipo": "tempo" }
+      } },
+    "perdidaEm": { "tipo": "tempo" },
+    "carimbo": { "tipo": "texto", "rotulo": "Carimbo" },
+    "carimboEm": { "tipo": "tempo" },
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "quando": { "tipo": "texto", "rotulo": "Quando" },
+    "agoraEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7,
+    "lado": "centro",
+    "app": "WhatsApp",
+    "hora": "21:47",
+    "texto": "Oi! Vocês entregam ainda hoje?",
+    "esperaRotulo": "Sem resposta há",
+    "espera": [
+      { "texto": "2 h", "em": 1.6 },
+      { "texto": "4 h", "em": 2.2 },
+      { "texto": "6 h", "em": 2.8 }
+    ],
+    "perdidaEm": 3.6,
+    "carimbo": "Comprou em outra loja",
+    "carimboEm": 4.2
+  },
+  "sons": [
+    { "som": "notify", "em": "entrada", "atraso": 0.05, "ganho": 0.36, "sobre": "a mensagem chega" },
+    { "som": "tick", "em": "cada:espera", "ganho": 0.14, "sobre": "o contador sobe" },
+    { "som": "stamp", "em": "campo:carimboEm", "ganho": 0.45, "se": "carimbo", "sobre": "o carimbo bate", "pedaco": "carimbo" },
+    { "som": "pop", "em": "campo:agoraEm", "ganho": 0.3, "sobre": "a notificação pulsa" }
+  ],
+  "tempos": [
+    "espera[].em",
+    "perdidaEm",
+    "carimboEm",
+    "agoraEm"
+  ],
+  "pedacos": {
+    "icone": {"nome": "Ícone", "tipo": "icone", "campo": "icone", "cores": ["cor"]},
+    "app": {"nome": "Aplicativo", "tipo": "texto", "campo": "app", "apagar": {"app": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "de": {"nome": "De", "tipo": "texto", "campo": "de", "apagar": {"de": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "titulo": {"nome": "Título", "tipo": "texto", "campo": "titulo", "apagar": {"titulo": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "texto": {"nome": "Mensagem", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
+    "carimbo": {"nome": "Carimbo", "tipo": "texto", "campo": "carimbo", "apagar": {"carimbo": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

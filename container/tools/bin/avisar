@@ -1,0 +1,3 @@
+#!/bin/sh
+# avisar [--estilo <id>] "<linha>": one short line from the editor to the customer, shown in the order's chat
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/avisar.ts" "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# pesquisa "<o que procurar>" [--link <url>]…: the web searched and read through the station, every fact with its source
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/pesquisa.ts" "$@"

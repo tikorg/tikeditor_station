@@ -1,0 +1,181 @@
+import { Anel } from "./anel";
+import anelJson from "./anel/tela.json";
+import { Busca } from "./busca";
+import buscaJson from "./busca/tela.json";
+import { CartaoSimples } from "./cartao";
+import cartaoJson from "./cartao/tela.json";
+import { Chips } from "./chips";
+import chipsJson from "./chips/tela.json";
+import { Destaque } from "./destaque";
+import destaqueJson from "./destaque/tela.json";
+import { Inscrever } from "./inscrever";
+import inscreverJson from "./inscrever/tela.json";
+import { Legenda } from "./legenda";
+import legendaJson from "./legenda/tela.json";
+import { Lista } from "./lista";
+import listaJson from "./lista/tela.json";
+import { Perfil } from "./perfil";
+import perfilJson from "./perfil/tela.json";
+import { Pergunta } from "./pergunta";
+import perguntaJson from "./pergunta/tela.json";
+import { Qr } from "./qr";
+import qrJson from "./qr/tela.json";
+import { Titulo } from "./titulo";
+import tituloJson from "./titulo/tela.json";
+import { Numero } from "./numero";
+import numeroJson from "./numero/tela.json";
+import { Barras } from "./barras";
+import barrasJson from "./barras/tela.json";
+import { Conversa } from "./conversa";
+import conversaJson from "./conversa/tela.json";
+import { Conta } from "./conta";
+import contaJson from "./conta/tela.json";
+import { Manchete } from "./manchete";
+import mancheteJson from "./manchete/tela.json";
+import { Citacao } from "./citacao";
+import citacaoJson from "./citacao/tela.json";
+import { Faixa } from "./faixa";
+import faixaJson from "./faixa/tela.json";
+import { Fechamento } from "./fechamento";
+import fechamentoJson from "./fechamento/tela.json";
+import { Cena } from "./cena";
+import cenaJson from "./cena/tela.json";
+import { Personagem } from "./personagem";
+import personagemJson from "./personagem/tela.json";
+import { LogoAnimado } from "./logo_animado";
+import logo_animadoJson from "./logo_animado/tela.json";
+import { Capitulos } from "./capitulos";
+import capitulosJson from "./capitulos/tela.json";
+import { Objeto } from "./objeto";
+import objetoJson from "./objeto/tela.json";
+import { Pilula } from "./pilula";
+import pilulaJson from "./pilula/tela.json";
+import { Selo } from "./selo";
+import seloJson from "./selo/tela.json";
+import { Carimbo } from "./carimbo";
+import carimboJson from "./carimbo/tela.json";
+import { Lamina } from "./lamina";
+import laminaJson from "./lamina/tela.json";
+import { Mensagem } from "./mensagem";
+import mensagemJson from "./mensagem/tela.json";
+import { Comentar } from "./comentar";
+import comentarJson from "./comentar/tela.json";
+import { TelaSistema } from "./tela_sistema";
+import tela_sistemaJson from "./tela_sistema/tela.json";
+import { Cursor } from "./cursor";
+import cursorJson from "./cursor/tela.json";
+import { Digitado } from "./digitado";
+import digitadoJson from "./digitado/tela.json";
+import { Realce } from "./realce";
+import realceJson from "./realce/tela.json";
+import { Colunas } from "./colunas";
+import colunasJson from "./colunas/tela.json";
+import { Andamento } from "./andamento";
+import andamentoJson from "./andamento/tela.json";
+import { Medidor } from "./medidor";
+import medidorJson from "./medidor/tela.json";
+import { Escolha } from "./escolha";
+import escolhaJson from "./escolha/tela.json";
+import { Pilha } from "./pilha";
+import pilhaJson from "./pilha/tela.json";
+import { Grade } from "./grade";
+import gradeJson from "./grade/tela.json";
+import { Avisos } from "./avisos";
+import avisosJson from "./avisos/tela.json";
+import { Controle } from "./controle";
+import controleJson from "./controle/tela.json";
+import { Ficha } from "./ficha";
+import fichaJson from "./ficha/tela.json";
+import { Oferta } from "./oferta";
+import ofertaJson from "./oferta/tela.json";
+import { Tarefa } from "./tarefa";
+import tarefaJson from "./tarefa/tela.json";
+import { Vitrine } from "./vitrine";
+import vitrineJson from "./vitrine/tela.json";
+import { Fila } from "./fila";
+import filaJson from "./fila/tela.json";
+import { Orbita } from "./orbita";
+import orbitaJson from "./orbita/tela.json";
+import { Tomada } from "./tomada";
+import tomadaJson from "./tomada/tela.json";
+import { sonsDe, type TelaJson } from "./registro";
+import { listasDeclaradas } from "./listas";
+
+/* A biblioteca de telas deste projeto: cada uma é uma pasta (index.tsx + tela.json + previa.jpg) e uma
+   linha aqui. O catálogo (CATALOGO.md) diz o que cada uma mostra, quando usar e os campos.
+
+   O REGISTRO É DADO (2026-11-11): os sons de uma tela e os campos dela que são tempos estão no `tela.json`
+   (`sons`, `tempos`; a forma está em registro.ts). Aqui só se junta o componente ao tela.json dele; `node
+   lugares.mjs` copia os dois campos para o lugares.json, que a ferramenta `projeto` lê sem importar nada.
+   Nenhuma tela escreve som em código.
+
+   Uma tela nova num PEDIDO (o agente): crie src/telas/<id>/index.tsx no mesmo contrato (base.tsx: `em`,
+   `ate`, `lado`, os campos dela, as cores de `c`, as fontes de `fonts`), o tela.json (com `textos`: os
+   campos que o cliente escreve à mão; `sons` e `tempos` se tiver), ponha uma linha aqui e registre com
+   `projeto tela nova <id>`: a estação monta o pacote do player deste pedido e o cliente toca e baixa o
+   vídeo com ela.
+   Uma tela nova na BIBLIOTECA (a casa): o mesmo, e `node telas.mjs <id>` (a prévia e o catálogo) e
+   `node lugares.mjs`. Um som por coisa que acontece, nunca por palavra.
+
+   As 20 telas com `"vazia": true` no tela.json têm a linha aqui e a pasta, e ainda não têm desenho
+   (cada tela.json diz o pacote que a escreve). Elas não entram no catálogo. */
+
+const tela = <P,>(Tela: React.FC<P>, json: TelaJson) => ({ Tela, listas: listasDeclaradas(json.tipos, Array.isArray(json.duasFormas) ? (json.duasFormas as string[]) : []), sons: sonsDe(json.sons), tempos: json.tempos ?? [], vazia: json.vazia === true, cheia: json.cheia === true, longa: json.longa === true, sobreAImagem: json.sobreAImagem === true, cheiaSe: json.cheiaSe, tomDoChao: json.tomDoChao });
+
+export const TELAS = {
+  busca: tela(Busca, buscaJson),
+  cartao: tela(CartaoSimples, cartaoJson),
+  chips: tela(Chips, chipsJson),
+  destaque: tela(Destaque, destaqueJson),
+  inscrever: tela(Inscrever, inscreverJson),
+  legenda: tela(Legenda, legendaJson),
+  lista: tela(Lista, listaJson),
+  perfil: tela(Perfil, perfilJson),
+  pergunta: tela(Pergunta, perguntaJson),
+  qr: tela(Qr, qrJson),
+  titulo: tela(Titulo, tituloJson),
+  numero: tela(Numero, numeroJson),
+  barras: tela(Barras, barrasJson),
+  conversa: tela(Conversa, conversaJson),
+  conta: tela(Conta, contaJson),
+  manchete: tela(Manchete, mancheteJson),
+  citacao: tela(Citacao, citacaoJson),
+  faixa: tela(Faixa, faixaJson),
+  fechamento: tela(Fechamento, fechamentoJson),
+  cena: tela(Cena, cenaJson),
+  personagem: tela(Personagem, personagemJson),
+  logo_animado: tela(LogoAnimado, logo_animadoJson),
+  capitulos: tela(Capitulos, capitulosJson),
+  selo: tela(Selo, seloJson),
+  carimbo: tela(Carimbo, carimboJson),
+  lamina: tela(Lamina, laminaJson),
+  mensagem: tela(Mensagem, mensagemJson),
+  comentar: tela(Comentar, comentarJson),
+  tela_sistema: tela(TelaSistema, tela_sistemaJson),
+  cursor: tela(Cursor, cursorJson),
+  digitado: tela(Digitado, digitadoJson),
+  realce: tela(Realce, realceJson),
+  colunas: tela(Colunas, colunasJson),
+  pilula: tela(Pilula, pilulaJson),
+  anel: tela(Anel, anelJson),
+  objeto: tela(Objeto, objetoJson),
+  controle: tela(Controle, controleJson),
+  ficha: tela(Ficha, fichaJson),
+  oferta: tela(Oferta, ofertaJson),
+  tarefa: tela(Tarefa, tarefaJson),
+  vitrine: tela(Vitrine, vitrineJson),
+  fila: tela(Fila, filaJson),
+  orbita: tela(Orbita, orbitaJson),
+  avisos: tela(Avisos, avisosJson),
+  andamento: tela(Andamento, andamentoJson),
+  medidor: tela(Medidor, medidorJson),
+  escolha: tela(Escolha, escolhaJson),
+  pilha: tela(Pilha, pilhaJson),
+  grade: tela(Grade, gradeJson),
+  tomada: tela(Tomada, tomadaJson),
+} as const;
+
+export type TelaId = keyof typeof TELAS;
+
+/** Uma tela no roteiro: o id dela e os campos que o componente recebe (em, ate, lado e os dela). */
+export type TelaNoVideo = { [K in TelaId]: { tela: K } & React.ComponentProps<(typeof TELAS)[K]["Tela"]> }[TelaId];

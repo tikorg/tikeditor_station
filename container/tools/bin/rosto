@@ -1,0 +1,4 @@
+#!/bin/sh
+# rosto --audio <mídia de voz> [--trecho <id>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho]   [--foto <n>]:
+# the job's face speaking one sentence, as a video media of the project (station gateway): a `voz` sentence, or a stretch of a customer's attachment
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/rosto.ts" "$@"

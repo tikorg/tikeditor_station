@@ -1,0 +1,1169 @@
+{
+  "v": 1,
+  "rev": 1,
+  "midias": {},
+  "pecas": [
+    {
+      "id": "logo-prado-horizontal",
+      "tipo": "slides",
+      "nome": "Logo Prado · horizontal",
+      "formato": "livre",
+      "tamanho": {
+        "largura": 1000,
+        "altura": 305
+      },
+      "papel": "logo",
+      "grupo": "logo-prado",
+      "cores": {
+        "cor1": "#2f5d9e",
+        "cor2": "#e88a3c",
+        "texto": "#1a2433",
+        "escuro": "#111a27",
+        "complemento": "#2f5d9e"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "transparente",
+          "nome": "horizontal",
+          "nota": "as cores da marca, para fundo claro",
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 2.91,
+              "y": 9.57,
+              "largura": 20.15,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 31.43,
+              "y": 5.44,
+              "largura": 53.81,
+              "tamanho": 198.7,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 31.43,
+              "y": 67.4,
+              "largura": 65.65,
+              "tamanho": 71.5,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true
+            }
+          ]
+        },
+        {
+          "id": "sl2",
+          "fundo": "transparente",
+          "nome": "horizontal-fundo-escuro",
+          "nota": "para fundo escuro (as cores clareadas até contrastar)",
+          "cores": {
+            "cor1": "#597db1",
+            "cor2": "#e88a3c",
+            "texto": "#ffffff",
+            "complemento": "#6386b6"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 2.91,
+              "y": 9.57,
+              "largura": 20.15,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 31.43,
+              "y": 5.44,
+              "largura": 53.81,
+              "tamanho": 198.7,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 31.43,
+              "y": 67.4,
+              "largura": 65.65,
+              "tamanho": 71.5,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true
+            }
+          ]
+        },
+        {
+          "id": "sl3",
+          "fundo": "transparente",
+          "nome": "horizontal-preto",
+          "nota": "uma cor só: preto",
+          "cores": {
+            "cor1": "#000000",
+            "cor2": "#000000",
+            "texto": "#000000",
+            "complemento": "#000000"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 2.91,
+              "y": 9.57,
+              "largura": 20.15,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 31.43,
+              "y": 5.44,
+              "largura": 53.81,
+              "tamanho": 198.7,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 31.43,
+              "y": 67.4,
+              "largura": 65.65,
+              "tamanho": 71.5,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true
+            }
+          ]
+        },
+        {
+          "id": "sl4",
+          "fundo": "transparente",
+          "nome": "horizontal-branco",
+          "nota": "uma cor só: branco, para fundo escuro ou foto",
+          "cores": {
+            "cor1": "#ffffff",
+            "cor2": "#ffffff",
+            "texto": "#ffffff",
+            "complemento": "#ffffff"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 2.91,
+              "y": 9.57,
+              "largura": 20.15,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 31.43,
+              "y": 5.44,
+              "largura": 53.81,
+              "tamanho": 198.7,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 31.43,
+              "y": 67.4,
+              "largura": 65.65,
+              "tamanho": 71.5,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logo-prado-vertical",
+      "tipo": "slides",
+      "nome": "Logo Prado · vertical",
+      "formato": "livre",
+      "tamanho": {
+        "largura": 1000,
+        "altura": 965
+      },
+      "papel": "logo",
+      "grupo": "logo-prado",
+      "cores": {
+        "cor1": "#2f5d9e",
+        "cor2": "#e88a3c",
+        "texto": "#1a2433",
+        "escuro": "#111a27",
+        "complemento": "#2f5d9e"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "transparente",
+          "nome": "vertical",
+          "nota": "as cores da marca, para fundo claro",
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 30.29,
+              "y": 4.22,
+              "largura": 39.42,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 12.36,
+              "y": 58.46,
+              "largura": 75.28,
+              "tamanho": 277.9,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit",
+              "alinhamento": "centro"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 4.08,
+              "y": 85.8,
+              "largura": 91.85,
+              "tamanho": 100.1,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true,
+              "alinhamento": "centro"
+            }
+          ]
+        },
+        {
+          "id": "sl2",
+          "fundo": "transparente",
+          "nome": "vertical-fundo-escuro",
+          "nota": "para fundo escuro (as cores clareadas até contrastar)",
+          "cores": {
+            "cor1": "#597db1",
+            "cor2": "#e88a3c",
+            "texto": "#ffffff",
+            "complemento": "#6386b6"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 30.29,
+              "y": 4.22,
+              "largura": 39.42,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 12.36,
+              "y": 58.46,
+              "largura": 75.28,
+              "tamanho": 277.9,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit",
+              "alinhamento": "centro"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 4.08,
+              "y": 85.8,
+              "largura": 91.85,
+              "tamanho": 100.1,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true,
+              "alinhamento": "centro"
+            }
+          ]
+        },
+        {
+          "id": "sl3",
+          "fundo": "transparente",
+          "nome": "vertical-preto",
+          "nota": "uma cor só: preto",
+          "cores": {
+            "cor1": "#000000",
+            "cor2": "#000000",
+            "texto": "#000000",
+            "complemento": "#000000"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 30.29,
+              "y": 4.22,
+              "largura": 39.42,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 12.36,
+              "y": 58.46,
+              "largura": 75.28,
+              "tamanho": 277.9,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit",
+              "alinhamento": "centro"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 4.08,
+              "y": 85.8,
+              "largura": 91.85,
+              "tamanho": 100.1,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true,
+              "alinhamento": "centro"
+            }
+          ]
+        },
+        {
+          "id": "sl4",
+          "fundo": "transparente",
+          "nome": "vertical-branco",
+          "nota": "uma cor só: branco, para fundo escuro ou foto",
+          "cores": {
+            "cor1": "#ffffff",
+            "cor2": "#ffffff",
+            "texto": "#ffffff",
+            "complemento": "#ffffff"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 30.29,
+              "y": 4.22,
+              "largura": 39.42,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "tipo": "texto",
+              "texto": "Prado",
+              "x": 12.36,
+              "y": 58.46,
+              "largura": 75.28,
+              "tamanho": 277.9,
+              "peso": 600,
+              "cor": "cor:texto",
+              "entrelinha": 1,
+              "espacamento": 0.01,
+              "fonte": "Outfit",
+              "alinhamento": "centro"
+            },
+            {
+              "id": "complemento",
+              "tipo": "texto",
+              "texto": "Odontologia",
+              "x": 4.08,
+              "y": 85.8,
+              "largura": 91.85,
+              "tamanho": 100.1,
+              "peso": 600,
+              "cor": "cor:complemento",
+              "entrelinha": 1,
+              "espacamento": 0.18,
+              "fonte": "Outfit",
+              "caixaAlta": true,
+              "alinhamento": "centro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logo-prado-icone",
+      "tipo": "slides",
+      "nome": "Logo Prado · ícone",
+      "formato": "livre",
+      "tamanho": {
+        "largura": 1024,
+        "altura": 1024
+      },
+      "papel": "logo",
+      "grupo": "logo-prado",
+      "cores": {
+        "cor1": "#2f5d9e",
+        "cor2": "#e88a3c",
+        "texto": "#1a2433",
+        "escuro": "#111a27",
+        "complemento": "#2f5d9e"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "transparente",
+          "nome": "icone",
+          "nota": "as cores da marca, para fundo claro",
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 14,
+              "y": 6,
+              "largura": 72,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sl2",
+          "fundo": "transparente",
+          "nome": "icone-fundo-escuro",
+          "nota": "para fundo escuro (as cores clareadas até contrastar)",
+          "cores": {
+            "cor1": "#597db1",
+            "cor2": "#e88a3c",
+            "texto": "#ffffff",
+            "complemento": "#6386b6"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 14,
+              "y": 6,
+              "largura": 72,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sl3",
+          "fundo": "transparente",
+          "nome": "icone-preto",
+          "nota": "uma cor só: preto",
+          "cores": {
+            "cor1": "#000000",
+            "cor2": "#000000",
+            "texto": "#000000",
+            "complemento": "#000000"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 14,
+              "y": 6,
+              "largura": 72,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sl4",
+          "fundo": "transparente",
+          "nome": "icone-branco",
+          "nota": "uma cor só: branco, para fundo escuro ou foto",
+          "cores": {
+            "cor1": "#ffffff",
+            "cor2": "#ffffff",
+            "texto": "#ffffff",
+            "complemento": "#ffffff"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 14,
+              "y": 6,
+              "largura": 72,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logo-prado-avatar",
+      "tipo": "slides",
+      "nome": "Logo Prado · avatar",
+      "formato": "livre",
+      "tamanho": {
+        "largura": 1080,
+        "altura": 1080
+      },
+      "papel": "logo",
+      "grupo": "logo-prado",
+      "cores": {
+        "cor1": "#2f5d9e",
+        "cor2": "#e88a3c",
+        "texto": "#1a2433",
+        "escuro": "#111a27",
+        "complemento": "#2f5d9e"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "#2f5d9e",
+          "nome": "avatar",
+          "nota": "a foto de perfil (o círculo corta os cantos)",
+          "cores": {
+            "cor1": "#ffffff",
+            "cor2": "#ffffff"
+          },
+          "elementos": [
+            {
+              "id": "simbolo",
+              "tipo": "vetor",
+              "x": 27.09,
+              "y": 22,
+              "largura": 45.82,
+              "caixa": {
+                "largura": 72,
+                "altura": 88
+              },
+              "formas": [
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 6,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 14,
+                    "y": 38,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor2",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                },
+                {
+                  "tipo": "rect",
+                  "geo": {
+                    "x": 30,
+                    "y": 70,
+                    "width": 56,
+                    "height": 24,
+                    "rx": 12
+                  },
+                  "fill": "cor:cor1",
+                  "camada": "simbolo",
+                  "transform": "translate(-14 -6)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

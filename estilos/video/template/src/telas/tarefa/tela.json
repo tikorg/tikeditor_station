@@ -1,0 +1,244 @@
+{
+  "id": "tarefa",
+  "nome": "Tarefa com pessoas",
+  "resumo": "Um cartão de tarefa: o título com a pílula do estado, um botão de marcar, as linhas do prazo, das pessoas (discos com as iniciais, sobrepostos) e das etiquetas coloridas, e um comentário que se digita letra por letra. O cursor marca: o botão e o estado ficam verdes e o cartão encolhe numa pílula com o anel, o check e a frase.",
+  "quando": "A fala mostra um trabalho que o produto organiza e que termina: o retorno de um paciente, a encomenda que fica pronta, a lista antes da viagem, o pedido de um cliente. Título, prazo, nomes e comentário vêm da fala ou da tela do cliente; para ilustrar, nomes fictícios. Os nomes das linhas (\"Prazo\", \"Pessoas\") são campos: escreva na língua do vídeo. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão \"desdobrar\")",
+    "saida": "como sai: \"recolher\", \"cair\", \"levado\" (padrão \"cair\")",
+    "titulo": "a tarefa (\"Retorno da Marina\")",
+    "estado": "o estado antes de marcar (\"Em andamento\") (opcional)",
+    "estadoDepois": "o estado depois de marcar (\"Feito\") (opcional)",
+    "marcar": "o botão de marcar (\"Concluir\") (opcional)",
+    "apertoEm": "o segundo em que o cursor marca. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "prazoNome": "o nome da linha do prazo (\"Prazo\")",
+    "prazo": "o prazo (\"28 de novembro\") (opcional)",
+    "pessoasNome": "o nome da linha das pessoas (\"Pessoas\")",
+    "pessoas": "até 4 nomes: viram discos com as iniciais (opcional)",
+    "etiquetasNome": "o nome da linha das etiquetas (\"Etiquetas\")",
+    "etiquetas": "até 3 etiquetas curtas (opcional)",
+    "autor": "quem escreve o comentário (opcional, com `comentario`)",
+    "comentario": "o comentário, que se digita letra por letra",
+    "comentarioEm": "o segundo em que o comentário começa a ser digitado (fala:\"...\")",
+    "feito": "a frase em que o cartão se resolve depois de marcado (\"Retorno concluído\") (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 840,
+    "altura": 640
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "estado": {
+      "tipo": "texto",
+      "rotulo": "Estado"
+    },
+    "estadoDepois": {
+      "tipo": "texto",
+      "rotulo": "Estado final"
+    },
+    "marcar": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "prazoNome": {
+      "tipo": "texto",
+      "rotulo": "Linha um"
+    },
+    "prazo": {
+      "tipo": "texto",
+      "rotulo": "Prazo"
+    },
+    "pessoasNome": {
+      "tipo": "texto",
+      "rotulo": "Linha dois"
+    },
+    "pessoas": {
+      "tipo": "lista",
+      "rotulo": "Pessoas",
+      "itens": {
+        "tipo": "texto",
+        "rotulo": "Pessoa"
+      }
+    },
+    "etiquetasNome": {
+      "tipo": "texto",
+      "rotulo": "Linha três"
+    },
+    "etiquetas": {
+      "tipo": "lista",
+      "rotulo": "Etiquetas",
+      "itens": {
+        "tipo": "texto",
+        "rotulo": "Etiqueta"
+      }
+    },
+    "autor": {
+      "tipo": "texto",
+      "rotulo": "Autor"
+    },
+    "comentario": {
+      "tipo": "texto",
+      "rotulo": "Comentário"
+    },
+    "comentarioEm": {
+      "tipo": "tempo"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7.5,
+    "lado": "centro",
+    "casca": "claro",
+    "titulo": "Bolo da festa de sábado",
+    "estado": "No forno",
+    "estadoDepois": "Pronto",
+    "marcar": "Marcar pronto",
+    "apertoEm": 4.4,
+    "prazoNome": "Prazo",
+    "prazo": "Sábado, 10:00",
+    "pessoasNome": "Pessoas",
+    "pessoas": [
+      "Paula Aurora",
+      "Carla Dias",
+      "João Lima"
+    ],
+    "etiquetasNome": "Etiquetas",
+    "etiquetas": [
+      "Sem glúten",
+      "Entrega",
+      "Vela"
+    ],
+    "autor": "Carla Dias",
+    "comentario": "Pode escrever Parabéns, Léo?",
+    "comentarioEm": 2.4,
+    "feito": "Bolo pronto"
+  },
+  "sons": [
+    {
+      "som": "open",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.28,
+      "sobre": "o cartão abre"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "a tarefa é marcada",
+      "pedaco": "marcar"
+    },
+    {
+      "som": "done",
+      "em": "campo:apertoEm",
+      "atraso": 0.9,
+      "ganho": 0.28,
+      "se": "feito",
+      "sobre": "a tarefa se resolve"
+    }
+  ],
+  "tempos": [
+    "apertoEm",
+    "comentarioEm"
+  ],
+  "pedacos": {
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "marcar": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "marcar",
+      "apagar": {
+        "marcar": null,
+        "apertoEm": null,
+        "feito": null
+      },
+      "cores": [
+        "cor",
+        "fundo"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "prazo": {
+      "nome": "Prazo",
+      "tipo": "texto",
+      "campo": "prazo",
+      "apagar": {
+        "prazo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "comentario": {
+      "nome": "Comentário",
+      "tipo": "texto",
+      "campo": "comentario",
+      "apagar": {
+        "autor": null,
+        "comentario": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

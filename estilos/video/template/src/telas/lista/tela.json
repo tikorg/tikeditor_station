@@ -1,0 +1,188 @@
+{
+  "id": "lista",
+  "nome": "Lista que acende com a fala",
+  "resumo": "Um cartão com título e itens; todos aparecem apagados e cada um acende quando a pessoa diz.",
+  "quando": "A pessoa enumera: os tópicos do vídeo, passos, prós e contras, quem pode e quem não pode, sintomas, efeitos colaterais. De 2 a 6 itens curtos.",
+  "campos": {
+    "titulo": "o assunto da lista, curto (opcional)",
+    "itens": "[{ texto, em, icone? }]: o texto curto do item e quando a pessoa diz (fala:\"palavras do item\")",
+    "icone": "\"numero\" (padrão), \"check\", \"x\", \"ponto\", \"alerta\": o selo dos itens",
+    "antecipar": "true (padrão): os itens aparecem apagados e acendem um a um; false: cada item só entra quando é dito",
+    "marca": "o mesmo que `icone`, com as palavras de quem conta passos: \"numero\", \"certo\" (check verde), \"erro\" (x vermelho) (opcional)",
+    "umPorVez": "true: UM item por vez, grande: o cartão troca de item na palavra, com a conta (\"2/3\") e os pontos embaixo; para uma lista dita devagar (3 erros, 4 passos) (opcional)",
+    "marcarEm": "o segundo em que a fala dá os itens por resolvidos: todos ganham o check verde, um depois do outro; só quando a fala diz isso (opcional)",
+    "fonte": "{ rotulo?, valor }: de onde a lista vem, numa linha em cima do cartão (\"Segundo a\" · \"pesquisa de 2025\"), com as palavras do cliente (opcional)",
+    "tom": "sem dizer, o cartão segue o CHÃO: claro sobre uma tela clara e no painel claro do YouTube em pé; sobre a gravação, o da casa (escuro, letra branca). \"claro\": o cartão branco com letra escura também sobre a pessoa (num vídeo de vendas, todos os cartões no mesmo tom); \"escuro\": o da casa sempre (opcional)",
+    "forma": "\"etiqueta\": a lista compacta no alto à esquerda da área segura, que cresce item a item com o da vez aceso e clareia com os checks em `marcarEm` (deixa o meio do quadro para a imagem e para outro cartão; x, y e lado não a movem; `icone`, `fonte`, `umPorVez` e `tom` não valem nela). Padrão: o cartão (opcional)",
+    "chipNoPrimeiro": "true: o item que entra junto com o cartão (menos de 0,15 s depois) também toca o chip dele; padrão: esse fica calado, porque o cartão já soou"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 4
+  },
+  "tipos": {
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Item"
+        },
+        "em": {
+          "tipo": "tempo"
+        },
+        "icone": {
+          "tipo": "opcao",
+          "opcoes": [
+            "numero",
+            "check",
+            "x",
+            "ponto",
+            "pergunta",
+            "alerta"
+          ],
+          "rotulo": "Selo"
+        }
+      }
+    },
+    "icone": {
+      "tipo": "opcao",
+      "opcoes": [
+        "numero",
+        "check",
+        "x",
+        "ponto",
+        "pergunta",
+        "alerta"
+      ],
+      "rotulo": "Selo"
+    },
+    "marca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "numero",
+        "certo",
+        "erro"
+      ],
+      "rotulo": "Marcador"
+    },
+    "antecipar": {
+      "tipo": "simnao",
+      "rotulo": "Antecipar"
+    },
+    "umPorVez": {
+      "tipo": "simnao",
+      "rotulo": "Um só"
+    },
+    "tom": {
+      "tipo": "opcao",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ],
+      "rotulo": "Tom"
+    },
+    "marcarEm": {
+      "tipo": "tempo"
+    },
+    "fonte": {
+      "tipo": "grupo",
+      "rotulo": "Fonte",
+      "campos": {
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        },
+        "valor": {
+          "tipo": "texto",
+          "rotulo": "Valor"
+        }
+      }
+    },
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "etiqueta"
+      ],
+      "rotulo": "Forma"
+    },
+    "chipNoPrimeiro": {
+      "tipo": "simnao",
+      "rotulo": "Chip inicial"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 9,
+    "lado": "esquerda",
+    "titulo": "Neste vídeo",
+    "itens": [
+      {
+        "texto": "Como funciona",
+        "em": 1
+      },
+      {
+        "texto": "Para quem serve",
+        "em": 2.2
+      },
+      {
+        "texto": "Os cuidados",
+        "em": 6
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "sobre": "tela"
+    },
+    {
+      "som": "chip",
+      "em": "cada:itens",
+      "atraso": 0.05,
+      "ganho": 0.22,
+      "minimo": 0.15,
+      "seNao": "chipNoPrimeiro",
+      "sobre": "item"
+    },
+    {
+      "som": "chip",
+      "em": "cada:itens",
+      "atraso": 0.05,
+      "ganho": 0.22,
+      "se": "chipNoPrimeiro",
+      "sobre": "item (também o que entra junto com o cartão)"
+    },
+    {
+      "som": "done",
+      "em": "campo:marcarEm",
+      "atraso": 0.15,
+      "ganho": 0.2,
+      "sobre": "lista marcada"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "marcarEm"
+  ],
+  "lugarProprioSe": {
+    "campo": "forma",
+    "valores": [
+      "etiqueta"
+    ]
+  },
+  "pedacos": {
+    "titulo": {"nome": "Título", "tipo": "texto", "campo": "titulo", "apagar": {"titulo": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "fonte": {"nome": "Fonte", "tipo": "texto", "campo": "fonte.valor", "apagar": {"fonte": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "itens[]": {"nome": "Item", "tipo": "texto", "campo": "itens[].texto", "apagar": "item"}
+  }
+}

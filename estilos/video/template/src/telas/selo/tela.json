@@ -1,0 +1,39 @@
+{
+  "id": "selo",
+  "nome": "Selo de garantia",
+  "resumo": "Uma pílula branca com um ícone num disco na cor da marca e uma frase curta: uma condição ou uma garantia, que bate quando pousa.",
+  "quando": "A fala dá uma condição ou uma garantia do negócio (\"envio em até 3 dias úteis\", \"7 dias para devolver\", \"sem fidelidade\"). Só o que a fala ou um documento do cliente dá: nunca invente a garantia. Uma por vez, até 34 letras.",
+  "campos": {
+    "texto": "a condição ou a garantia, numa linha curta",
+    "icone": "um ícone da biblioteca que diz o que ela é: check (padrão), clock, calendar, pacote, dinheiro, estrela, coracao, presente… (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Texto" },
+    "icone": { "tipo": "opcao", "opcoes": ["chat", "agenda", "ok", "x", "predio", "pessoa", "dinheiro", "alerta", "relogio", "documento", "estrela", "telefone", "grafico", "coracao", "pacote", "sacola", "xicara", "garrafa", "talheres", "tesoura", "balanca", "livro", "presente", "local", "fogo", "mic", "check", "sparkles", "clock", "arrow-up", "arrow-down", "trending", "pin", "calendar", "link", "file", "pill", "bell", "rotate", "video", "activity", "utensils", "repeat", "chevron-left", "zap", "plus", "shirt", "square", "image", "message", "tag", "star", "wallet", "arrow", "sliders", "spark", "wheat", "sun", "snow", "flame", "bag", "layers", "seta-mao", "circulo-mao"], "rotulo": "Ícone" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 5,
+    "lado": "centro",
+    "texto": "Envio em até 3 dias úteis",
+    "icone": "clock"
+  },
+  "sons": [
+    {
+      "som": "stamp",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.3,
+      "sobre": "o selo pousa"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "icone": {"nome": "Ícone", "tipo": "icone", "campo": "icone", "cores": ["cor", "fundo"]},
+    "texto": {"nome": "Texto", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true}
+  }
+}

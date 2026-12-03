@@ -1,0 +1,23 @@
+{
+  "name": "tikeditor-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tikeditor video project (Remotion). Rendered by the station's `render` tool.",
+  "dependencies": {
+    "@remotion/bundler": "4.0.532",
+    "@remotion/cli": "4.0.532",
+    "@remotion/fonts": "4.0.532",
+    "@remotion/motion-blur": "4.0.532",
+    "@remotion/renderer": "4.0.532",
+    "@remotion/tailwind": "4.0.532",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.532",
+    "tailwindcss": "3.4.17",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.9.3"
+  }
+}

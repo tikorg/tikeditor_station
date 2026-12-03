@@ -1,0 +1,479 @@
+{
+  "v": 1,
+  "rev": 0,
+  "midias": {},
+  "pecas": [
+    {
+      "id": "pao",
+      "tipo": "slides",
+      "nome": "Pão",
+      "formato": "feed",
+      "cores": {
+        "cor1": "#b45309",
+        "texto": "#1c1917",
+        "suave": "#78716c"
+      },
+      "pontos": {
+        "cor": "#b45309",
+        "x": 8,
+        "y": 93.5,
+        "alinhamento": "esquerda"
+      },
+      "slides": [
+        {
+          "id": "sl1",
+          "fundo": "#ffffff",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 8,
+              "y": 7,
+              "largura": 84,
+              "tipo": "texto",
+              "texto": "PADARIA AURORA",
+              "tamanho": 30,
+              "peso": 700,
+              "cor": "#ffffff",
+              "fundo": "cor:cor1",
+              "espacamento": 0.08,
+              "caixaAlta": true
+            },
+            {
+              "id": "el2",
+              "x": 8,
+              "y": 15.7,
+              "largura": 84,
+              "tipo": "texto",
+              "texto": "Seu pão dura o dobro assim",
+              "partes": [
+                {
+                  "texto": "Seu pão dura "
+                },
+                {
+                  "texto": "o dobro",
+                  "cor": "cor:cor1"
+                },
+                {
+                  "texto": " assim"
+                }
+              ],
+              "tamanho": 104,
+              "peso": 800,
+              "cor": "cor:texto"
+            },
+            {
+              "id": "el3",
+              "x": 8,
+              "y": 92.3,
+              "largura": 84,
+              "tipo": "texto",
+              "texto": "Arraste para o lado →",
+              "fonte": "Manrope",
+              "tamanho": 26,
+              "peso": 700,
+              "cor": "cor:suave",
+              "alinhamento": "direita",
+              "espacamento": 0
+            }
+          ]
+        },
+        {
+          "id": "sl2",
+          "fundo": "#fffbeb",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 8,
+              "y": 8,
+              "largura": 84,
+              "tipo": "texto",
+              "texto": "3 cuidados",
+              "tamanho": 88,
+              "peso": 800,
+              "cor": "cor:texto"
+            },
+            {
+              "id": "b1-fundo",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 8,
+              "largura": 84,
+              "altura": 31.41,
+              "fundo": "#ffffff",
+              "raio": 45,
+              "borda": {
+                "cor": "#e5e7eb",
+                "largura": 2
+              },
+              "sombra": {
+                "x": 0,
+                "y": 30,
+                "borrao": 60,
+                "espalhar": -34,
+                "cor": "#17131f4d"
+              },
+              "y": 20.3
+            },
+            {
+              "id": "b1-l1-ladrilho",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 12.63,
+              "largura": 6.94,
+              "altura": 5.56,
+              "fundo": "cor:cor1",
+              "opacidade": 12,
+              "raio": 21,
+              "y": 23.07
+            },
+            {
+              "id": "b1-l1-divisoria",
+              "tipo": "forma",
+              "forma": "linha",
+              "x": 12.63,
+              "largura": 74.74,
+              "altura": 0.15,
+              "fundo": "#f1f0f6",
+              "y": 30.85
+            },
+            {
+              "id": "b1-l2-ladrilho",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 12.63,
+              "largura": 6.94,
+              "altura": 5.56,
+              "fundo": "cor:cor1",
+              "opacidade": 12,
+              "raio": 21,
+              "y": 33.23
+            },
+            {
+              "id": "b1-l2-divisoria",
+              "tipo": "forma",
+              "forma": "linha",
+              "x": 12.63,
+              "largura": 74.74,
+              "altura": 0.15,
+              "fundo": "#f1f0f6",
+              "y": 41.01
+            },
+            {
+              "id": "b1-l3-ladrilho",
+              "tipo": "forma",
+              "forma": "retangulo",
+              "x": 12.63,
+              "largura": 6.94,
+              "altura": 5.56,
+              "fundo": "cor:cor1",
+              "opacidade": 12,
+              "raio": 21,
+              "y": 43.38
+            },
+            {
+              "id": "b1-l1-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "cor:cor1",
+              "x": 14.14,
+              "largura": 3.93,
+              "y": 24.28
+            },
+            {
+              "id": "b1-l1-titulo",
+              "tipo": "texto",
+              "texto": "Saco de pano",
+              "x": 22.13,
+              "largura": 65.24,
+              "tamanho": 40,
+              "peso": 700,
+              "cor": "#111111",
+              "y": 22.7
+            },
+            {
+              "id": "b1-l1-texto",
+              "tipo": "texto",
+              "texto": "O plástico abafa e amolece a casca.",
+              "x": 22.13,
+              "largura": 65.24,
+              "tamanho": 28.8,
+              "peso": 400,
+              "cor": "cor:suave",
+              "espacamento": 0,
+              "y": 26.61
+            },
+            {
+              "id": "b1-l2-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "cor:cor1",
+              "x": 14.14,
+              "largura": 3.93,
+              "y": 34.44
+            },
+            {
+              "id": "b1-l2-titulo",
+              "tipo": "texto",
+              "texto": "Fora da geladeira",
+              "x": 22.13,
+              "largura": 65.24,
+              "tamanho": 40,
+              "peso": 700,
+              "cor": "#111111",
+              "y": 32.85
+            },
+            {
+              "id": "b1-l2-texto",
+              "tipo": "texto",
+              "texto": "O frio resseca o miolo em um dia.",
+              "x": 22.13,
+              "largura": 65.24,
+              "tamanho": 28.8,
+              "peso": 400,
+              "cor": "cor:suave",
+              "espacamento": 0,
+              "y": 36.77
+            },
+            {
+              "id": "b1-l3-icone",
+              "tipo": "icone",
+              "nome": "check",
+              "cor": "cor:cor1",
+              "x": 14.14,
+              "largura": 3.93,
+              "y": 44.59
+            },
+            {
+              "id": "b1-l3-titulo",
+              "tipo": "texto",
+              "texto": "Congele fatiado",
+              "x": 22.13,
+              "largura": 65.24,
+              "tamanho": 40,
+              "peso": 700,
+              "cor": "#111111",
+              "y": 43.01
+            },
+            {
+              "id": "b1-l3-texto",
+              "tipo": "texto",
+              "texto": "Tire só o que vai comer.",
+              "x": 22.13,
+              "largura": 65.24,
+              "tamanho": 28.8,
+              "peso": 400,
+              "cor": "cor:suave",
+              "espacamento": 0,
+              "y": 46.92
+            },
+            {
+              "id": "b2-logo",
+              "tipo": "marca",
+              "parte": "logo",
+              "x": 64.45,
+              "largura": 4.5,
+              "altura": 3.56,
+              "y": 91.7
+            },
+            {
+              "id": "b2-nome",
+              "tipo": "marca",
+              "parte": "nome",
+              "x": 70.2,
+              "largura": 21.8,
+              "tamanho": 32,
+              "peso": 800,
+              "cor": "cor:texto",
+              "y": 92.15
+            }
+          ]
+        },
+        {
+          "id": "sl3",
+          "fundo": "#fffbeb",
+          "elementos": [
+            {
+              "id": "el1",
+              "x": 8,
+              "y": 24,
+              "largura": 84,
+              "tipo": "texto",
+              "texto": "Pão fresco todo dia, das 6h às 19h.",
+              "partes": [
+                {
+                  "texto": "Pão fresco todo dia, "
+                },
+                {
+                  "texto": "das 6h às 19h.",
+                  "cor": "cor:cor1"
+                }
+              ],
+              "tamanho": 84,
+              "peso": 800,
+              "cor": "cor:texto",
+              "alinhamento": "centro"
+            },
+            {
+              "id": "b1-logo",
+              "tipo": "marca",
+              "parte": "logo",
+              "x": 8,
+              "largura": 84,
+              "altura": 16.28,
+              "alinhamento": "centro",
+              "y": 45.94
+            },
+            {
+              "id": "b1-nome",
+              "tipo": "marca",
+              "parte": "nome",
+              "x": 8,
+              "largura": 84,
+              "tamanho": 54,
+              "peso": 800,
+              "cor": "cor:texto",
+              "alinhamento": "centro",
+              "y": 64.74
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pao-reel",
+      "tipo": "video",
+      "nome": "Pão em reel",
+      "formato": "reels",
+      "fundo": "#000000",
+      "trechos": [
+        {
+          "id": "t1",
+          "de": 0,
+          "ate": 15,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 15,
+          "tela": "mundo",
+          "campos": {
+            "mundo": "revelacao",
+            "peca": "pao",
+            "gancho": "Seu pão endurece *no dia seguinte?*",
+            "virada": "3 cuidados *simples.*",
+            "viradaEm": 2.3,
+            "slides": [
+              {
+                "slide": "sl1",
+                "em": 3.9
+              },
+              {
+                "slide": "sl2",
+                "em": 7.6
+              },
+              {
+                "slide": "sl3",
+                "em": 11.3
+              }
+            ],
+            "tom": "claro",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "corte",
+          "sai": "corte"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": [
+        {
+          "id": "e1",
+          "nome": "shutter",
+          "grupo": "cartao:c1",
+          "em": 2.66,
+          "volume": 57
+        },
+        {
+          "id": "e2",
+          "nome": "shutter",
+          "grupo": "cartao:c1",
+          "em": 3.92,
+          "volume": 50
+        },
+        {
+          "id": "e3",
+          "nome": "paper",
+          "grupo": "cartao:c1",
+          "em": 4.04,
+          "volume": 50
+        },
+        {
+          "id": "e4",
+          "nome": "shutter",
+          "grupo": "cartao:c1",
+          "em": 7.62,
+          "volume": 50
+        },
+        {
+          "id": "e5",
+          "nome": "paper",
+          "grupo": "cartao:c1",
+          "em": 7.74,
+          "volume": 50
+        },
+        {
+          "id": "e6",
+          "nome": "shutter",
+          "grupo": "cartao:c1",
+          "em": 11.32,
+          "volume": 50
+        },
+        {
+          "id": "e7",
+          "nome": "paper",
+          "grupo": "cartao:c1",
+          "em": 11.44,
+          "volume": 50
+        }
+      ],
+      "pacote": "7a1c9e4b2d6f"
+    }
+  ],
+  "pacotes": {
+    "7a1c9e4b2d6f": {
+      "id": "7a1c9e4b2d6f",
+      "telas": {
+        "mundo": {
+          "nome": "Mundo do carrossel",
+          "campos": [
+            "mundo",
+            "peca",
+            "gancho",
+            "virada",
+            "viradaEm",
+            "slides",
+            "marcaEm",
+            "assinatura",
+            "tom",
+            "cor",
+            "cor2"
+          ],
+          "textos": [
+            "gancho",
+            "virada",
+            "assinatura"
+          ]
+        }
+      },
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/pacote-7a1c9e4b2d6f.tar.gz"
+    }
+  }
+}

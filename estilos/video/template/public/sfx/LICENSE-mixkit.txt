@@ -1,0 +1,21 @@
+Stretches of Mixkit sound effects (mixkit.co/free-sound-effects/), cut, faded and levelled by scripts/sfx_mixkit.py
+from the full-quality WAV of each. Mixkit Sound Effects Free License: free for commercial and personal projects,
+no attribution required; the sounds may not be redistributed or sold on their own. https://mixkit.co/license/#sfxFree
+Only inside a video, never offered loose (2026-11-18).
+
+fire.wav: mixkit 1328 "Fire swoosh burning"
+sparkle.wav: mixkit 871 "Fairy magic sparkle"
+impact.wav: mixkit 2908 "Movie trailer epic impact"
+shutter.wav: mixkit 1133 "Camera shutter click"
+coins.wav: mixkit 1993 "Clinking coins"
+wrong.wav: mixkit 948 "Wrong answer bass buzzer"
+heartbeat.wav: mixkit 490 "Human single heart beat"
+clock.wav: mixkit 1063 "Fast wall clock ticking"
+paper.wav: mixkit 1104 "Page turn single"
+write.wav: mixkit 3194 "Writing pencil"
+applause.wav: mixkit 523 "Animated small group applause"
+puff.wav: mixkit 2608 "Air zoom vacuum"
+swoosh.wav: mixkit 1467 "Cinematic laser swoosh"
+crackle.wav: mixkit 2952 "Break tech impact"
+snap.wav: mixkit 1434 "Nikon camera shutter"
+air-hit.wav: mixkit 2161 "Air in a hit"

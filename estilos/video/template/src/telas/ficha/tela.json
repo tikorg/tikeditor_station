@@ -1,0 +1,278 @@
+{
+  "id": "ficha",
+  "nome": "Ficha de uma pessoa",
+  "resumo": "Um cartão alto com uma pessoa: a foto (ou as iniciais) num disco, o nome com o selo verde, duas abas, um número grande que conta dentro de uma caixa e linhas de nome e valor. O cursor troca de aba (o marcador desliza e as linhas mudam), aperta o botão e o cartão vira para o verso, na cor da marca, com o check e a frase.",
+  "quando": "A fala fala de UMA pessoa atendida pelo negócio ou de quem atende: o paciente, a cliente, o guia, o aluno. Nome, números e linhas vêm da fala, do documento ou da tela do cliente; para ilustrar sem dado dele, use nome fictício e diga que é exemplo. A foto é do cliente: sem ela, pergunte se manda ou se fica sem; sem foto saem as iniciais. Para os dados da própria conta, o `perfil`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "entrada": "como entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão \"montar\")",
+    "saida": "como sai: \"recolher\", \"cair\", \"levado\" (padrão \"recolher\")",
+    "nome": "o nome da pessoa",
+    "papel": "a linha de baixo do nome (\"Paciente desde 2024\") (opcional)",
+    "foto": "a foto dela: o id de uma mídia do projeto (opcional; sem ela, as iniciais)",
+    "conferido": "true: o selo verde ao lado do nome",
+    "aba": "a aba que abre marcada (\"Resumo\") (opcional, com `abaDepois`)",
+    "abaDepois": "a aba que o cursor escolhe (\"Histórico\")",
+    "trocaEm": "o segundo em que o cursor troca de aba. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "rotulo": "o que é o número em destaque (\"Objetivo\") (opcional)",
+    "valor": "o número em destaque, que conta do zero (opcional)",
+    "casas": "casas depois da vírgula do número (padrão 0)",
+    "unidade": "o que vem depois do número (\" kg\") (opcional)",
+    "nota": "a linha verde embaixo do número (\"faltam 3,2 kg\") (opcional)",
+    "linhas": "[{ nome, valor }]: até 4 linhas da primeira aba",
+    "linhasDepois": "[{ nome, valor }]: as linhas da segunda aba (opcional)",
+    "apoio": "o botão secundário (\"Mensagem\") (opcional)",
+    "botao": "o botão principal (\"Agendar\") (opcional)",
+    "apertoEm": "o segundo em que o cursor aperta o botão principal. O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
+    "feito": "a frase do verso, depois do aperto (\"Retorno agendado\") (opcional)"
+  },
+  "origem": "geral",
+  "natural": {
+    "largura": 700,
+    "altura": 900
+  },
+  "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "previa": {
+    "quadro": 2.4
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "papel": {
+      "tipo": "texto",
+      "rotulo": "Papel"
+    },
+    "foto": {
+      "tipo": "midia",
+      "rotulo": "Foto"
+    },
+    "conferido": {
+      "tipo": "simnao",
+      "rotulo": "Conferido"
+    },
+    "aba": {
+      "tipo": "texto",
+      "rotulo": "Aba"
+    },
+    "abaDepois": {
+      "tipo": "texto",
+      "rotulo": "Outra aba"
+    },
+    "trocaEm": {
+      "tipo": "tempo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Dado"
+    },
+    "valor": {
+      "tipo": "numero",
+      "rotulo": "Número"
+    },
+    "casas": {
+      "tipo": "numero",
+      "rotulo": "Casas decimais"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "nota": {
+      "tipo": "texto",
+      "rotulo": "Nota"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "valor": {
+          "tipo": "texto",
+          "rotulo": "Valor"
+        }
+      }
+    },
+    "linhasDepois": {
+      "tipo": "lista",
+      "rotulo": "Outras linhas",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "valor": {
+          "tipo": "texto",
+          "rotulo": "Valor"
+        }
+      }
+    },
+    "apoio": {
+      "tipo": "texto",
+      "rotulo": "Apoio"
+    },
+    "botao": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "apertoEm": {
+      "tipo": "tempo"
+    },
+    "feito": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 7.5,
+    "lado": "centro",
+    "casca": "claro",
+    "nome": "Marina Alves",
+    "papel": "Paciente desde 2024",
+    "conferido": true,
+    "aba": "Resumo",
+    "abaDepois": "Histórico",
+    "trocaEm": 3.2,
+    "rotulo": "Objetivo",
+    "valor": 8,
+    "unidade": " kg",
+    "nota": "faltam 3,2 kg",
+    "linhas": [
+      {
+        "nome": "Última consulta",
+        "valor": "27/10"
+      },
+      {
+        "nome": "Retorno",
+        "valor": "em 30 dias"
+      },
+      {
+        "nome": "Plano",
+        "valor": "Trimestral"
+      }
+    ],
+    "linhasDepois": [
+      {
+        "nome": "Outubro",
+        "valor": "-1,4 kg"
+      },
+      {
+        "nome": "Setembro",
+        "valor": "-1,8 kg"
+      },
+      {
+        "nome": "Agosto",
+        "valor": "-1,6 kg"
+      }
+    ],
+    "apoio": "Mensagem",
+    "botao": "Agendar",
+    "apertoEm": 4.6,
+    "feito": "Retorno agendado"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.26,
+      "sobre": "a pessoa aparece"
+    },
+    {
+      "som": "switch",
+      "em": "campo:trocaEm",
+      "ganho": 0.35,
+      "sobre": "a aba muda"
+    },
+    {
+      "som": "tap",
+      "em": "campo:apertoEm",
+      "ganho": 0.4,
+      "sobre": "o botão é apertado",
+      "pedaco": "botao"
+    },
+    {
+      "som": "swish-out",
+      "em": "campo:apertoEm",
+      "atraso": 0.25,
+      "ganho": 0.3,
+      "se": "feito",
+      "sobre": "o cartão vira"
+    }
+  ],
+  "tempos": [
+    "trocaEm",
+    "apertoEm"
+  ],
+  "pedacos": {
+    "nome": {
+      "nome": "Nome",
+      "tipo": "texto",
+      "campo": "nome",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@valor": {
+      "nome": "Número",
+      "tipo": "texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "botao": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "botao",
+      "apagar": {
+        "botao": null,
+        "apertoEm": null,
+        "feito": null
+      },
+      "cores": [
+        "cor",
+        "fundo"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

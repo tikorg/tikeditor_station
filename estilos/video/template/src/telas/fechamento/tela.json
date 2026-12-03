@@ -1,0 +1,197 @@
+{
+  "id": "fechamento",
+  "nome": "Fechamento com a marca",
+  "resumo": "O fim do vídeo. \"cheia\": corte seco para um fundo claro com as cores da marca, o logo salta com um anel (sem logo, um disco com as iniciais), o nome cai letra a letra, e embaixo o chamado: as linhas que a fala diz, cada uma na palavra, ou um botão com ícone que é tocado. \"sobre\": um cartão com a marca e o botão sobre a imagem.",
+  "quando": "Os últimos segundos, quando a fala faz o chamado (\"link na bio\", \"manda para um amigo\", \"chama no WhatsApp\"). Só a marca da conta. Sem chamado na fala e sem pedido: só a marca. As linhas são as palavras que a pessoa diz; nunca um chamado que ela não fez. Se a legenda continua por cima do fundo claro, ela vai com `tom: \"escuro\"`.",
+  "campos": {
+    "forma": "\"cheia\" (padrão): a tela inteira, corte seco; \"sobre\": um cartão sobre a imagem (a pessoa continua aparecendo)",
+    "chao": "(só na \"cheia\") \"claro\" ou \"escuro\": o chão do fecho. Sem dizer, é o da peça (escuro numa peça de fundo vivo:escuro)",
+    "linhas": "[{ texto, em, botao?, digitado? }] (só na \"cheia\"): as linhas do chamado, cada uma quando é dita; a primeira vai cheia na cor da marca, as outras com contorno; `botao: true` afunda como um toque; `digitado: true`: a linha é escrita letra a letra no meio da tela, sai, e só então a marca chega (opcional)",
+    "botao": "o texto de um botão com ícone embaixo da marca (\"Peça a sua caixa\") (opcional)",
+    "acao": "o ícone e a cor do botão: \"link\" (padrão), \"whatsapp\", \"agenda\", \"comprar\"",
+    "botaoEm": "o segundo em que o botão entra (fala:\"palavras\")",
+    "toqueEm": "o segundo em que o botão é tocado (a palavra da ação) (opcional)",
+    "linha": "uma linha pequena embaixo do botão: o endereço, o horário, a condição que o cliente deu (opcional)",
+    "semNome": "true quando o logo da conta já traz o nome escrito: o nome não é escrito de novo (opcional)",
+    "nomeEm": "só na \"sobre\": o segundo em que o nome da marca cai, letra a letra (a palavra em que a pessoa diz o nome); sem ele, logo depois de o cartão entrar (opcional)",
+    "linhaEm": "o segundo em que a `linha` entra, quando ela é dita (a oferta: \"Primeira consulta\"); na \"sobre\", com ele a linha vira o TÍTULO do cartão, grande, acima do botão (opcional)",
+    "linhaFimEm": "só na \"sobre\", com `linhaEm`: o segundo em que a ÚLTIMA palavra da linha pousa, quando é dita (a oferta em dois tempos: \"Primeira\" e depois \"consulta\"; fala:\"palavra\"). Sem ele a linha entra inteira (opcional)"
+  },
+  "origem": "geral",
+  "lugar": {"x": 50, "y": 50, "soCheia": true},
+  "cheiaSe": {"campo": "forma", "valores": ["cheia"], "ausente": true},
+  "tomDoChao": { "campo": "chao", "padrao": "claro", "daMarca": true },
+  "previa": {
+    "quadro": 4.5
+  },
+  "tipos": {
+    "forma": { "tipo": "opcao", "opcoes": ["cheia", "sobre"], "rotulo": "Forma" },
+    "chao": { "tipo": "opcao", "opcoes": ["claro", "escuro"], "rotulo": "Fundo" },
+    "linhas": { "tipo": "lista", "rotulo": "Linhas", "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Linha" },
+        "em": { "tipo": "tempo" },
+        "botao": { "tipo": "simnao", "rotulo": "Botão" },
+        "digitado": { "tipo": "simnao", "rotulo": "Digitado" }
+      } },
+    "botao": { "tipo": "texto", "rotulo": "Botão" },
+    "acao": { "tipo": "opcao", "opcoes": ["link", "whatsapp", "agenda", "comprar"], "rotulo": "Ação" },
+    "botaoEm": { "tipo": "tempo" },
+    "toqueEm": { "tipo": "tempo" },
+    "linha": { "tipo": "texto", "rotulo": "Linha final" },
+    "semNome": { "tipo": "simnao", "rotulo": "Sem nome" },
+    "nomeEm": { "tipo": "tempo" },
+    "linhaEm": { "tipo": "tempo" },
+    "linhaFimEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 8,
+    "linhas": [
+      {
+        "texto": "Salva esse vídeo",
+        "em": 1.4
+      },
+      {
+        "texto": "Manda para quem compra online",
+        "em": 2.6
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh",
+      "em": "entrada",
+      "ganho": 0.4,
+      "sobre": "corte para a marca",
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "cheia"
+        ],
+        "ausente": true
+      }
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.3,
+      "sobre": "logo",
+      "apos": { "lista": "linhas", "se": "digitado", "texto": "texto", "porSegundo": 22, "mais": 1.95 },
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "cheia"
+        ],
+        "ausente": true
+      },
+      "pedaco": "@logo"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "sobre"
+        ]
+      },
+      "sobre": "o cartão da marca"
+    },
+    {
+      "som": "pop",
+      "em": "cada:linhas",
+      "ganho": 0.26,
+      "sobre": "linha do chamado"
+    },
+    {
+      "som": "chip",
+      "em": "campo:botaoEm",
+      "atraso": 0.06,
+      "ganho": 0.22,
+      "se": "botao",
+      "sobre": "o botão",
+      "pedaco": "botao"
+    },
+    {
+      "som": "tap",
+      "em": "campo:toqueEm",
+      "ganho": 0.31,
+      "se": "botao",
+      "sobre": "toque no botão",
+      "pedaco": "botao"
+    },
+    {
+      "som": "knock",
+      "em": "campo:nomeEm",
+      "padrao": 0.25,
+      "atraso": 0.1,
+      "ganho": 0.35,
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "sobre"
+        ]
+      },
+      "seNao": ["semNome", "botao"],
+      "sobre": "o nome pousa",
+      "pedaco": "@nome"
+    },
+    {
+      "som": "chip",
+      "em": "campo:nomeEm",
+      "padrao": 0.25,
+      "atraso": 0.52,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "sobre"
+        ]
+      },
+      "seNao": ["semNome", "botao"],
+      "sobre": "o nome inteiro",
+      "pedaco": "@nome"
+    },
+    {
+      "som": "pop",
+      "em": "campo:linhaEm",
+      "atraso": 0.03,
+      "ganho": 0.24,
+      "se": "linha",
+      "sobre": "a oferta entra",
+      "pedaco": "linha"
+    },
+    {
+      "som": "knock",
+      "em": "campo:linhaFimEm",
+      "atraso": 0.03,
+      "ganho": 0.3,
+      "se": "linhaEm",
+      "seIgual": {
+        "campo": "forma",
+        "valores": ["sobre"]
+      },
+      "sobre": "a última palavra da oferta pousa",
+      "pedaco": "linha"
+    }
+  ],
+  "tempos": [
+    "linhas[].em",
+    "botaoEm",
+    "toqueEm",
+    "nomeEm",
+    "linhaEm",
+    "linhaFimEm"
+  ],
+  "pedacos": {
+    "@logo": {"nome": "Logo", "tipo": "imagem", "forma": true},
+    "@nome": {"nome": "Nome da marca", "tipo": "texto", "apagar": {"semNome": true}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "botao": {"nome": "Botão", "tipo": "texto", "campo": "botao", "apagar": {"botao": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "botao.@icone": {"nome": "Ícone do botão", "tipo": "icone", "cores": ["cor"]},
+    "linha": {"nome": "Linha", "tipo": "texto", "campo": "linha", "apagar": {"linha": null}, "cores": ["cor"], "fonte": true, "sombra": true},
+    "linhas[]": {"nome": "Linha do chamado", "tipo": "texto", "campo": "linhas[].texto", "apagar": "item"}
+  }
+}

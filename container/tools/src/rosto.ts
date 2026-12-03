@@ -1,0 +1,171 @@
+/**
+ * rosto --audio <mídia de voz> [--ouvindo <fala de um papel>] [--trecho <id>] [--peca <id>] [--foto <n>]
+ * rosto --de <anexo> --inicio <s> --fim <s> [--trecho] [--peca <id>] [--foto <n>]
+ *
+ * The job's face speaking one sentence, through the station gateway, as a
+ * video MEDIA of the project (`midias/rosto-….mp4`). The photo is the one
+ * chosen for the job; `--foto <n>` (2026-11-17, a clone with several
+ * photos: `clone/foto-<n>.…`) speaks from photo n, and from then on the
+ * job's photo is that one (the gateway keeps it). What it says is either
+ * a sentence the `voz` command made for this job (`--audio voz-3`), or a
+ * stretch of an audio or video the customer attached (`--de`, the
+ * dublagem: the gateway cuts it itself).
+ * `--trecho <id>` (with --audio): the trecho that plays that sentence now
+ * plays the clip, every word on the same second of the piece.
+ * `--trecho` (with --de): the clip goes to the end of the video piece.
+ * If it fails, the sentence stays as sound under a card or an image:
+ * never a still photo "talking".
+ * `--ouvindo <voz-N>` (2026-11-18, with --audio): the clone on camera
+ * LISTENING to a role's sentence (`voz --quem`) and then saying his own;
+ * with `--trecho <the answer's>`, the role's trecho right before it and the
+ * answer's become one trecho of the clip.
+ */
+
+import { existsSync } from 'node:fs'
+import { parseArgs } from 'node:util'
+
+import type { RostoRequest } from '../../../src/gateway/protocol.ts'
+
+import {
+  absoluteWorkPath,
+  callTool,
+  type Env,
+  progressPrinter,
+  run,
+  toWorkPath,
+  UsageError
+} from './lib.ts'
+
+export const USAGE =
+  'rosto --audio <mídia de voz> [--ouvindo <frase de outro papel, que o clone escuta antes>] [--trecho <id do trecho>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho]   ·   [--peca <id>] [--foto <número da foto do clone>]'
+
+const seconds = (name: string, value: string | undefined) => {
+  const number = Number(String(value ?? '').replace(',', '.'))
+
+  if (value === undefined || !value.trim() || !Number.isFinite(number)) {
+    throw new UsageError(`--${name} é um número de segundos (ex.: 3.2)`)
+  }
+
+  return number
+}
+
+export function parseRostoArgs(
+  argv: string[],
+  env: Env,
+  cwd = process.cwd()
+): RostoRequest {
+  if (argv.some(arg => arg === '--saida' || arg.startsWith('--saida='))) {
+    throw new UsageError(
+      'o rosto não leva mais --saida: ele devolve a mídia de vídeo já no projeto'
+    )
+  }
+
+  // --trecho takes the trecho's id with --audio and nothing with --de
+  const dublagem = argv.some(arg => arg === '--de' || arg.startsWith('--de='))
+  let values: {
+    audio?: string
+    de?: string
+    inicio?: string
+    fim?: string
+    trecho?: string | boolean
+    peca?: string
+    foto?: string
+    ouvindo?: string
+  }
+
+  try {
+    values = parseArgs({
+      args: argv,
+      options: {
+        audio: { type: 'string' },
+        de: { type: 'string' },
+        inicio: { type: 'string' },
+        fim: { type: 'string' },
+        trecho: { type: dublagem ? 'boolean' : 'string' },
+        peca: { type: 'string' },
+        foto: { type: 'string' },
+        ouvindo: { type: 'string' }
+      },
+      strict: true,
+      allowPositionals: false
+    }).values
+  } catch (error) {
+    throw new UsageError((error as Error).message)
+  }
+
+  if (Boolean(values.audio) === Boolean(values.de)) {
+    throw new UsageError(
+      'passe --audio (uma frase feita com voz, ex.: voz-1) ou --de (um áudio ou vídeo que o cliente mandou)'
+    )
+  }
+
+  if (values.peca !== undefined && values.trecho === undefined)
+    throw new UsageError('--peca só vale com --trecho')
+
+  const peca = values.peca ? { peca: values.peca } : {}
+
+  // (2026-11-17) the number of a photo of the clone (`clone/foto-<n>.…`), never a path
+  if (values.foto !== undefined && !/^\s*[1-9]\d*\s*$/.test(values.foto))
+    throw new UsageError(
+      `--foto é o número de uma foto do clone (1, 2, 3…: \`clone/foto-<n>\`), não "${values.foto}"`
+    )
+
+  const foto = values.foto === undefined ? {} : { foto: Number(values.foto) }
+
+  if (values.ouvindo !== undefined && (values.de || !values.ouvindo.trim()))
+    throw new UsageError(
+      '--ouvindo vale com --audio e leva a frase de outro papel (ex.: rosto --audio voz-3 --ouvindo voz-2 --trecho t3)'
+    )
+
+  if (values.de) {
+    const de = toWorkPath(values.de, env, cwd)
+
+    if (!existsSync(absoluteWorkPath(de, env))) {
+      throw new UsageError(
+        `o arquivo não existe: ${values.de} (veja entrada/ANEXOS.md)`
+      )
+    }
+
+    return {
+      de,
+      inicio: seconds('inicio', values.inicio),
+      fim: seconds('fim', values.fim),
+      ...(values.trecho ? { trecho: true } : {}),
+      ...peca,
+      ...foto
+    }
+  }
+
+  if (values.inicio !== undefined || values.fim !== undefined) {
+    throw new UsageError('--inicio e --fim só valem com --de')
+  }
+
+  const trecho = values.trecho
+
+  if (trecho !== undefined && (typeof trecho !== 'string' || !trecho.trim()))
+    throw new UsageError(
+      'com --audio, --trecho leva o id do trecho que toca essa frase (projeto ver)'
+    )
+
+  return {
+    audio: values.audio!.trim(),
+    ...(values.ouvindo ? { ouvindo: values.ouvindo.trim() } : {}),
+    ...(typeof trecho === 'string' ? { trecho: trecho.trim() } : {}),
+    ...peca,
+    ...foto
+  }
+}
+
+if (import.meta.main) {
+  await run('rosto', USAGE, async (argv, env) => {
+    const body = parseRostoArgs(argv, env)
+    const result = await callTool('rosto', body, env, progressPrinter('rosto'))
+    const cache = result.doCache ? ' · do cache, sem custo' : ''
+
+    console.log(
+      `rosto: ${result.midia ?? '(fora do projeto)'} · ${result.arquivo} · ${result.segundos.toFixed(2)} s · frase ${result.frase} de ${result.de}${result.trecho ? ` · trecho ${result.trecho}` : ''}${result.foto ? ` · foto ${result.foto}` : ''}${cache}`
+    )
+
+    for (const linha of result.linhas) console.log(linha)
+  })
+}

@@ -1,0 +1,38 @@
+{
+  "id": "logo_animado",
+  "nome": "Logo que se mexe",
+  "resumo": "A logo, no meio, fazendo um movimento curto: `pulo` (agacha, pula, pousa, assenta e um brilho passa por ela) ou `entrada` (some num ponto, o símbolo volta passando do tamanho e o nome aparece do lado dele). A marca nunca é redesenhada: é a peça de logo do projeto (símbolo e nome se movem separados), uma imagem da logo, ou a logo da conta. O cartão inteiro é UMA volta: começa e termina na logo inteira parada.",
+  "quando": "O pedido é a logo animada: um GIF ou uma figurinha da logo (uma peça `quadrado`, `--saida gif`, com este cartão do segundo 0 ao fim: `projeto logo animar`), ou a assinatura no fim de um vídeo (`modo: \"assinatura\"` nos últimos 3 s: toca uma vez e segura a logo inteira). Um movimento só, curto (2 a 3 s); nunca no meio de uma fala, nunca para enfeitar um cartão.",
+  "campos": {
+    "movimento": "\"pulo\" (padrão) ou \"entrada\"",
+    "peca": "o id de uma peça de logo deste projeto (`projeto logo montar`); sem `peca` nem `imagem`: a logo da conta (opcional)",
+    "slide": "qual versão de cor da peça: o id ou o nome do slide (opcional, padrão a primeira; use a de letra clara sobre um fundo escuro)",
+    "imagem": "no lugar da peça, uma imagem da logo: o id de uma mídia do projeto, de fundo transparente (opcional)",
+    "brilho": "o brilho que passa no fim: true ou false (opcional; padrão: só no pulo; false para uma logo com fundo cheio)",
+    "modo": "\"assinatura\": toca uma vez e segura a logo inteira até o cartão sair (o fim de um vídeo). Sem ele é um laço: o cartão é uma volta (opcional)",
+    "volta": "só na assinatura: quantos segundos a entrada leva (opcional; padrão 2,4 no pulo e 2,8 na entrada; o cartão dura isso mais 1 s parado)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 1
+  },
+  "tipos": {
+    "movimento": { "tipo": "opcao", "opcoes": ["pulo", "entrada"], "rotulo": "Movimento" },
+    "peca": { "tipo": "peca", "rotulo": "Logo" },
+    "slide": { "tipo": "texto", "rotulo": "Versão" },
+    "imagem": { "tipo": "midia", "rotulo": "Imagem" },
+    "brilho": { "tipo": "simnao", "rotulo": "Brilho" },
+    "modo": { "tipo": "opcao", "opcoes": ["laco", "assinatura"], "rotulo": "Modo" },
+    "volta": { "tipo": "numero", "rotulo": "Volta" }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 2.4,
+    "lado": "centro",
+    "movimento": "pulo",
+    "imagem": "telas/logo_animado/logo.png"
+  },
+  "sons": [],
+  "tempos": [],
+  "pedacos": {}
+}

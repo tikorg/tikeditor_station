@@ -1,0 +1,97 @@
+{
+  "v": 1,
+  "rev": 6,
+  "midias": {
+    "g": {
+      "id": "g",
+      "tipo": "video",
+      "nome": "Gravação",
+      "duracao": 23.72,
+      "largura": 1920,
+      "altura": 1080,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-g.mp4"
+    }
+  },
+  "pecas": [
+    {
+      "id": "corte-1-a-dieta-que-funciona",
+      "tipo": "video",
+      "nome": "Corte 1 · A dieta que funciona",
+      "formato": "reels",
+      "nota": 9,
+      "motivo": "abre com uma pergunta e fecha a ideia em 15 s",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "g",
+          "de": 0.22,
+          "ate": 13.99,
+          "velocidade": 1,
+          "volume": 100,
+          "encaixe": "inteiro"
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 3,
+          "tela": "faixa",
+          "campos": {
+            "texto": "Dieta sem carboidrato funciona?",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 74,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": []
+    },
+    {
+      "id": "corte-2-o-horario-do-treino",
+      "tipo": "video",
+      "nome": "Corte 2 · O horário do treino",
+      "formato": "reels",
+      "nota": 7.5,
+      "motivo": "curto e direto, fecha com uma frase que se repete",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "g",
+          "de": 14.3,
+          "ate": 22.13,
+          "velocidade": 1,
+          "volume": 100,
+          "encaixe": "inteiro"
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 3,
+          "tela": "faixa",
+          "campos": {
+            "texto": "Qual o melhor horário para treinar?",
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 74,
+          "tamanho": 100,
+          "entra": "empurrar",
+          "sai": "esmaecer"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": []
+    }
+  ]
+}

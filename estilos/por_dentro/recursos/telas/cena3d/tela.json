@@ -1,0 +1,31 @@
+{
+  "id": "cena3d",
+  "nome": "Cena 3D",
+  "resumo": "Uma animação 3D com acabamento de estúdio na tela inteira, num trecho de qualquer peça ou no vídeo todo: o que a função montar(THREE, kit) do cena.js desenha, plano a plano, com os rótulos presos às peças e o painel por cima.",
+  "quando": "Quando um trecho de qualquer vídeo (alguém falando, um tutorial, um vídeo de venda) ou o vídeo todo pede algo em 3D: como funciona por dentro, um órgão, uma máquina, um processo, um produto girando. Registre com `projeto tela nova cena3d --de estilos/por_dentro/recursos/telas/cena3d`, escreva a cena em `biblioteca/src/telas/cena3d/cena.js` (`export function montar(THREE, kit)`, como os exemplos; várias cenas: `export const cenas = { nome: montar }` e o campo `cena` de cada cartão) e registre de novo com `projeto tela nova cena3d`. O tempo da cena é o do cartão: o segundo 0 da cena é o começo do cartão. Um cartão por trecho 3D; no vídeo todo, um cartão do começo ao fim.",
+  "cheia": true,
+  "campos": {
+    "falas": "true: desenha como legenda as falas que o montar devolve (sem voz); com a voz da conta, a legenda é a tela `legenda` (opcional, padrão false)",
+    "escala": "quanto do quadro final o 3D desenha antes de o navegador ampliar: 0,5 (padrão: ~3× mais rápido, quase igual no celular) até 1 (nítido, ~3× mais lento) (opcional)",
+    "cena": "o nome de uma cena de `export const cenas = { … }` do cena.js; sem ele, a `montar` (opcional)"
+  },
+  "origem": "Por dentro",
+  "previa": {
+    "quadro": 2
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 5,
+    "falas": false,
+    "escala": 0.5
+  },
+  "sons": [
+    {
+      "som": "whoosh",
+      "em": "entrada",
+      "ganho": 0.3,
+      "sobre": "a câmera entra no 3D"
+    }
+  ],
+  "pedacos": {}
+}
