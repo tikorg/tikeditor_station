@@ -4,8 +4,8 @@
 # Plan: .claude/plans/tikeditor.md, "A imagem do container". Started from the Fase 0 prototype
 # (tik_editor/spike/imagem/Dockerfile, 3.3 GB) and made the product image.
 #
-# (2026-12-02, CONTRATO_PEDIDOS 137) This image is public: ghcr.io/tikorg/tikeditor-pedido:<version>,
-# built for amd64 and arm64 by the Actions of the public repo tikorg/tikeditor-pedido, an export of
+# (2026-12-02, CONTRATO_PEDIDOS 137) This image is public: ghcr.io/tikorg/tikeditor_station:<version>,
+# built for amd64 and arm64 by the Actions of the public repo tikorg/tikeditor_station, an export of
 # what this file copies. The account's agent (a customer's own coding agent) runs its commands in it.
 # So it carries no agent of ours and nothing of the contract: no motors, no model names, no prices.
 # Our station's order image is this one plus a thin layer (container/Dockerfile.estacao: the agent we
@@ -13,7 +13,7 @@
 #
 # Build from the repo root (the context is the whole repo; container/Dockerfile.dockerignore = the
 # root .dockerignore + the styles of one company, which never go into this image):
-#   docker build -f container/Dockerfile -t tikeditor-pedido-base:<version> .
+#   docker build -f container/Dockerfile -t tikeditor_station:<version> .
 #
 # Everything that needs the internet happens HERE, at build. A job runs with no network but the
 # gateway, as a non-root user, with /work as its only writable folder. NO provider key exists in this
@@ -186,5 +186,5 @@ ENV PATH=/opt/tikeditor/container/tools/bin:/opt/venv/bin:$PATH
 USER editor
 
 WORKDIR /work
-LABEL org.opencontainers.image.title="tikeditor-pedido" \
+LABEL org.opencontainers.image.title="tikeditor_station" \
       org.opencontainers.image.description="tikeditor.ai: the container of one job (the base styles + the station tools)"

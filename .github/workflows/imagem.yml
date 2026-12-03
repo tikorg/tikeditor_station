@@ -1,5 +1,5 @@
 # Builds the tikeditor order image for amd64 and arm64 (Apple Silicon) and publishes it on
-# ghcr.io/tikorg/tikeditor-pedido. A tag v<versão> publishes <versão> and latest; "Run workflow"
+# ghcr.io/tikorg/tikeditor_station. A tag v<versão> publishes <versão> and latest; "Run workflow"
 # builds both without publishing unless `publicar` is on.
 name: imagem
 
@@ -18,7 +18,7 @@ permissions:
   packages: write
 
 env:
-  IMAGEM: ghcr.io/${{ github.repository_owner }}/tikeditor-pedido
+  IMAGEM: ghcr.io/${{ github.repository }}
   PUBLICAR: ${{ github.event_name == 'push' || inputs.publicar }}
 
 jobs:
