@@ -485,6 +485,16 @@ export type RostoRequest = (
   /** (2026-11-17) The number of the clone's photo to speak from (`clone/foto-<n>.…`); it stays the job's photo. */
   foto?: number
   /**
+   * (2026-12-02) With `audio` only: a picture the `imagem` tool drew (a
+   * drawn character in its scene, opaque) speaks instead of the clone's
+   * photo (`desenhos.ts`: the station's record, then a look that it is a
+   * drawn character, never a photo of a person). The job's face seconds as
+   * any face; no photo id on the usage line.
+   */
+  imagem?: WorkPath
+  /** (2026-12-02) With `imagem`: what the character does while it speaks (the face model's motion prompt). */
+  gesto?: string
+  /**
    * (2026-11-18, CONTRATO_PEDIDOS 78) With `audio`: a ROLE's sentence (`voz
    * --quem`) the clone listens to on camera before he says `audio`. The
    * face model gets it as silence; the clip plays it over that silence.
@@ -868,6 +878,13 @@ export type ImagemVideoRequest = {
   saida: WorkPath
   /** (2026-11-29) Generate even when the acervo already has a close scene. */
   nova?: boolean
+  /**
+   * (2026-12-02) A drawn character the `imagem` tool made, opaque (its
+   * scene), moving with no sound: no still is drawn, the clip starts from
+   * it (`desenho_que_fala.ts` decides whether it may). `descricao` is then
+   * what the character does. Never offered to nor kept public in the acervo.
+   */
+  de?: WorkPath
 }
 
 export type ImagemVideoResult = {

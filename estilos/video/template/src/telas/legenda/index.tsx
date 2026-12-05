@@ -338,7 +338,9 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   const anel = raio ? Array.from({ length: voltas }, (_, i) => `${(raio * Math.cos((2 * Math.PI * i) / voltas)).toFixed(2)}px ${(raio * Math.sin((2 * Math.PI * i) / voltas)).toFixed(2)}px 0 ${corDoAnel}`).join(", ") : "";
   return (
     <>
-      <div ref={palco} aria-hidden style={{ position: "absolute", inset: 0, visibility: "hidden", pointerEvents: "none" }}>
+      {/* as cópias paradas só se medem: a opacidade zero vale para tudo dentro (um filho com `visibility: visible`
+          não sai dela), e o `visibility` tira do quadro e do toque */}
+      <div ref={palco} aria-hidden style={{ position: "absolute", inset: 0, visibility: "hidden", opacity: 0, pointerEvents: "none" }}>
         {vizinhos.map(o => (
           <Fantasma
             key={o.id}

@@ -123,8 +123,11 @@ export const Personagem: React.FC<PersonagemProps> = ({ em, ate, poses, trocas =
                 // desenhado por outro caminho, um fio diferente, e o laço pulava nele (medido no motor antigo)
                 willChange: "transform",
                 transform: `rotate(${corpoNo.rot + lean}deg) scale(${corpoNo.sx * corpoNo.vira}, ${corpoNo.sy})`,
-                // todas as poses ficam montadas (já carregadas); só a do quadro aparece
-                visibility: lugar && pose === nome && !finalQuadros ? "visible" : "hidden",
+                // todas as poses ficam montadas (já carregadas); só a do quadro aparece. "inherit", nunca "visible":
+                // um filho "visible" aparece mesmo dentro de um pai escondido, e a cópia parada que a legenda mede
+                // (legenda/index.tsx, `Fantasma`) desenhava a última pose do cartão por trás do boneco seguinte
+                // (2026-12-02, ped_848d7ade: dois bonecos no quadro)
+                visibility: lugar && pose === nome && !finalQuadros ? "inherit" : "hidden",
               }}
             >
               <Img

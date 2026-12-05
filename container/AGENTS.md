@@ -888,6 +888,17 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   gasto: siga sem ele, com a voz daquela frase sobre imagens do banco (vários `banco buscar`, em palavras
   diferentes; um vídeo deitado de boa resolução vira em pé com `apoio --x`), uma tela ou um cartão em
   tela cheia. Nunca desista e deixe o fundo liso.
+- **Um personagem desenhado que fala** (um boneco, um mascote, um personagem em 3D falando no vídeo): monte
+  o trecho da frase como sempre (o cenário como imagem do trecho, o cartão `personagem` com a pose no lugar e
+  no tamanho certos, a legenda e os cartões fora do rosto dele) e rode `rosto --audio voz-N --imagem <a pose>
+  --trecho tN`: a estação monta a cena (o cenário, a pose no lugar do cartão) e ele diz a frase com a voz do
+  pedido, a boca mexendo. Depois tire do trecho o cartão `personagem` (a resposta diz qual). Um gesto enquanto
+  fala: `--gesto "<uma frase em inglês>"` ("While speaking, the character waves at the camera with the right
+  hand, then keeps talking."). Um gesto sem fala: `imagem video "<em inglês: o que ele faz>" --de
+  quadros/personagem-tN.jpg --saida midias/<nome>.mp4` (a cena que o `rosto` montou; 4 s, sem som). Só fala um
+  personagem que a ferramenta `imagem` desenhou, nunca uma foto. Desenhe-o com o gênero da voz que fala (o
+  `PEDIDO.md` diz o do narrador). Conta no limite de rosto; num pedido sem rosto da conta, nos segundos de
+  "Personagem falando neste pedido" (`PEDIDO.md`). Quando o `rosto` disser que acabaram, siga sem ele falar.
 - **Dublagem** (clone só com rosto): ele fala um áudio que o cliente mandou. `rosto --de entrada/<áudio>
   --inicio <s> --fim <s> --trecho`, uma frase por chamada (até 30 s), com os segundos da transcrição.
 - **Frase sem rosto** (o `rosto` falhou, ou a frase não é na câmera): deixe o trecho de áudio e ponha um
@@ -896,7 +907,8 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
 - **Mudar uma frase numa edição**: `voz "<frase nova>"` e `projeto mudar <trecho> midia=voz-N de=0 ate=<a
   duração que a voz respondeu>`. Se tinha rosto, `rosto --audio voz-N --trecho <trecho>` de novo. A mesma
   frase de novo volta igual, sem custo.
-- Clone sem rosto ou voz pronta: ninguém aparece falando. Clone sem voz: nada de `voz`.
+- Clone sem rosto ou voz pronta: ninguém da conta aparece falando (só um personagem desenhado fala). Clone sem
+  voz: nada de `voz`.
 - **Narração sem ninguém na câmera: cada segundo tem uma imagem por baixo** (uma cena desenhada, uma
   imagem de apoio, um print, uma tela cheia). Um trecho de voz sem imagem mostra só o fundo liso da peça:
   um fundo escuro com um cartão pequeno por 3 s é buraco, e o `projeto conferir` dá ERRO com os segundos. Antes de conferir, passe pelos trechos de voz

@@ -8,6 +8,8 @@
 #   python3 midia.py capa --entrada <still.png> --saida <out.jpg> [--largura 540] [--fundo #rrggbb]
 #   python3 midia.py video --entrada <file> --saida <out.mp4> [--lado 3840]
 #   python3 midia.py imagem --entrada <bytes from the web> --saida <out without extension> [--lado 2400]
+#   python3 midia.py cena --entrada <pose.png> (--fundo <scene> | --cor <css>) --saida <out.jpg> --largura W --altura H
+#                         --lugar <left,top,w,h> [--sombra <cx,cy,w>]
 #
 # `audio`: any audio or video ffmpeg reads (webm/opus, m4a, mp4, mov, mp3, wav…) → mp3 mono 44.1 kHz
 # 192 kbps, bit-exact (the same stretch cut twice gives the same bytes: the face cache keys on them).
@@ -35,6 +37,13 @@
 # its first frame. Only JPEG, PNG, WebP, GIF and AVIF are read; a decompression bomb (past 60 MP) or anything
 # Pillow does not open is `ilegivel`. The station never decodes the web's bytes: only this re-encoding enters
 # `/work`. Answers the file written, its size, whether it kept an alpha channel, and the original's format.
+#
+# `cena` (2026-12-02, `rosto --imagem` with a pose): the scene a drawn character speaks in, built the way the
+# video's frame draws it: the trecho's picture covering W×H from its centre (`objectFit: cover`), or a plain
+# colour; the card's soft shadow under the feet (an ellipse `w` wide, 0,16 of it tall, 0,26 dark at its centre);
+# the pose (transparent) resized to its place and laid on top. A JPEG q92. The face model then moves the mouth
+# of a character exactly where the `personagem` card had him, so the caption and the cards the agent placed
+# around the card stay off his face (an image model asked to put him "in the lower half" drew him at the top).
 #
 # `fala`: the speech of a long recording for the cloud transcription (the Cortes style): mp3 mono 16 kHz 48 kbps,
 # ~22 MB per hour, read straight from the file (never copied: it may be tens of GB).
@@ -188,6 +197,60 @@ def foto(args):
         "saidaLargura": upright.size[0],
         "saidaAltura": upright.size[1],
     })
+
+
+def numeros(texto, quantos):
+    partes = [float(p) for p in texto.split(",")]
+    if len(partes) != quantos:
+        raise ValueError(texto)
+    return partes
+
+
+def cena(args):
+    from PIL import Image, ImageColor, ImageOps
+
+    largura, altura = args.largura, args.altura
+    try:
+        left, top, w, h = numeros(args.lugar, 4)
+        sombra = numeros(args.sombra, 3) if args.sombra else None
+    except ValueError:
+        return fail("ilegivel", "--lugar left,top,w,h e --sombra cx,cy,w são números")
+    if w < 1 or h < 1:
+        return fail("ilegivel", "o lugar do personagem não tem tamanho")
+
+    try:
+        if args.fundo:
+            with Image.open(args.fundo) as image:
+                fundo = ImageOps.exif_transpose(image).convert("RGB")
+            fundo = ImageOps.fit(fundo, (largura, altura), Image.LANCZOS, centering=(0.5, 0.5))
+        else:
+            fundo = Image.new("RGB", (largura, altura), ImageColor.getrgb(args.cor or "#000000"))
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"o fundo não abre: {type(error).__name__}")
+
+    try:
+        with Image.open(args.entrada) as image:
+            pose = image.convert("RGBA")
+    except Exception as error:
+        return fail("ilegivel", f"a pose não abre: {type(error).__name__}")
+
+    if sombra:
+        cx, cy, sw = sombra
+        sw = max(2, round(sw))
+        sh = max(2, round(sw * 0.16))
+        # CSS `radial-gradient(closest-side, 0,26 → 0)`: linear from the centre to the ellipse's edge, 0 outside it
+        mascara = Image.new("L", (sw, sh), 0)
+        mascara.putdata([
+            round(66 * max(0.0, 1 - (((x + 0.5 - sw / 2) / (sw / 2)) ** 2 + ((y + 0.5 - sh / 2) / (sh / 2)) ** 2) ** 0.5))
+            for y in range(sh) for x in range(sw)
+        ])
+        fundo.paste(Image.new("RGB", (sw, sh), (20, 20, 40)), (round(cx - sw / 2), round(cy - sh / 2)), mascara)
+
+    pose = pose.resize((max(1, round(w)), max(1, round(h))), Image.LANCZOS)
+    fundo.paste(pose, (round(left), round(top)), pose)
+    fundo.save(args.saida, "JPEG", quality=92)
+
+    return answer({"largura": largura, "altura": altura})
 
 
 def jpeg(args):
@@ -469,6 +532,15 @@ def main():
     im.add_argument("--entrada", required=True)
     im.add_argument("--saida", required=True)
     im.add_argument("--lado", type=int, default=2400)
+    ce = sub.add_parser("cena")
+    ce.add_argument("--entrada", required=True)
+    ce.add_argument("--fundo")
+    ce.add_argument("--cor")
+    ce.add_argument("--saida", required=True)
+    ce.add_argument("--largura", type=int, required=True)
+    ce.add_argument("--altura", type=int, required=True)
+    ce.add_argument("--lugar", required=True)
+    ce.add_argument("--sombra")
     g = sub.add_parser("glb")
     g.add_argument("--entrada", required=True)
     g.add_argument("--saida", required=True)
@@ -477,8 +549,10 @@ def main():
 
     if not os.path.isfile(args.entrada):
         return fail("ilegivel", "o arquivo não existe")
+    if args.acao == "cena" and args.fundo and not os.path.isfile(args.fundo):
+        return fail("ilegivel", "o fundo não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
-            "imagem": imagem, "glb": glb}[args.acao](args)
+            "imagem": imagem, "glb": glb, "cena": cena}[args.acao](args)
 
 
 if __name__ == "__main__":

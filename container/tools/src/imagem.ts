@@ -17,6 +17,11 @@
  * out. `--ref`: other pictures the change needs.
  *
  * imagem video "<a cena>" [--movimento "<como se mexe>"] [--formato paisagem|retrato] --saida <apoio.mp4>
+ * imagem video "<o que o personagem faz>" --de <a cena do personagem: quadros/personagem-<trecho>.jpg> [--formato retrato|paisagem] --saida <x.mp4>
+ *
+ * (2026-12-02) `--de`: a drawn character the `imagem` tool made (in its
+ * scene, opaque) moving for 4 s with no sound, from its own picture: no
+ * scene is drawn. The gateway checks the picture before anything is paid.
  *
  * (2026-11-21) A support clip MADE for a sentence no bank illustrates: the
  * scene drawn and animated for 4 s, with no sound and no writing. The still
@@ -56,6 +61,7 @@ export const USAGE = [
   'imagem gerar --arquivo <descrição.txt> [--ref <arquivo>]… --saida <imagem.png> [--fundo …] [--tamanho …]',
   'imagem editar "<o que muda na foto>" --foto <imagem> [--ref <arquivo>]… --saida <imagem.png>',
   'imagem video "<a cena>" [--movimento "<como ela se mexe>"] [--formato paisagem|retrato] --saida <apoio.mp4> [--nova]',
+  'imagem video "<em inglês: o que o personagem faz>" --de <a cena do personagem: quadros/personagem-<trecho>.jpg> [--formato retrato|paisagem] --saida <x.mp4>',
   'imagem 3d --frente <foto> [--tras <foto>] [--esquerda <foto>] [--direita <foto>] --nome <nome>'
 ].join('\n     ')
 
@@ -81,6 +87,7 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       direita?: string
       nome?: string
       nova?: boolean
+      de?: string
     }
     positionals: string[]
   }
@@ -103,7 +110,9 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
         direita: { type: 'string' },
         nome: { type: 'string' },
         // (2026-11-29) generate although the acervo has a close one
-        nova: { type: 'boolean' }
+        nova: { type: 'boolean' },
+        // (2026-12-02) a drawn character moving, from its own picture
+        de: { type: 'string' }
       },
       strict: true,
       allowPositionals: true
@@ -124,7 +133,8 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       values.arquivo ||
       values.movimento ||
       values.formato ||
-      values.saida
+      values.saida ||
+      values.de !== undefined
     )
       throw new UsageError(
         'imagem 3d leva só as fotos (--frente, --tras, --esquerda, --direita) e --nome'
@@ -196,7 +206,7 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       )
     }
 
-    const formato = values.formato ?? 'paisagem'
+    const formato = values.formato ?? (values.de ? 'retrato' : 'paisagem')
 
     if (!(FORMATOS as readonly string[]).includes(formato))
       throw new UsageError('--formato é paisagem ou retrato')
@@ -205,13 +215,32 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
 
     requireExtension(values.saida, ['.mp4'])
 
+    let de: { de?: string } = {}
+
+    if (values.de !== undefined) {
+      if (values.nova)
+        throw new UsageError(
+          '--nova não vale com --de: o personagem é da conta, nada vem do acervo'
+        )
+
+      requireExtension(values.de, ['.png', '.jpg', '.jpeg', '.webp'])
+
+      const rel = toWorkPath(values.de, env, cwd)
+
+      if (!existsSync(absoluteWorkPath(rel, env)))
+        throw new UsageError(`a imagem não existe: ${values.de}`)
+
+      de = { de: rel }
+    }
+
     return {
       acao: 'video' as const,
       descricao: cena,
       ...(movimento ? { movimento } : {}),
       formato: formato as (typeof FORMATOS)[number],
       saida: toWorkPath(values.saida, env, cwd),
-      ...(values.nova ? { nova: true } : {})
+      ...(values.nova ? { nova: true } : {}),
+      ...de
     }
   }
 
@@ -232,8 +261,8 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
 
   if (!editing && values.foto) throw new UsageError('--foto é do imagem editar')
 
-  if (values.movimento || values.formato)
-    throw new UsageError('--movimento e --formato são do imagem video')
+  if (values.movimento || values.formato || values.de !== undefined)
+    throw new UsageError('--movimento, --formato e --de são do imagem video')
 
   if (
     values.frente ||

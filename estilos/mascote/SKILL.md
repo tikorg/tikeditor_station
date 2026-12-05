@@ -68,7 +68,8 @@ frame --peca mascote
 - O arquivo da pose entra como veio: nunca redesenhe, recolora nem corte o personagem.
 - **O mascote dentro de outra peça** (um post, um vídeo): use a pose pronta pelo "para quê" dela
   (`referencias/poses.md`). Nunca gere outro personagem para a peça.
-- O mascote se mexendo é outra coisa: a tela `personagem` numa peça de vídeo.
+- O mascote se mexendo é outra coisa: a tela `personagem` numa peça de vídeo. Falando com a voz do pedido:
+  `rosto --imagem <a pose> --trecho` (AGENTS.md, "Um personagem desenhado que fala").
 
 ## Numa edição
 

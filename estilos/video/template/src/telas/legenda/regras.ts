@@ -174,8 +174,8 @@ export type Faixa = { top: number; bottom: number };
  * `legenda`: a faixa que ela ocuparia no lugar dela; `cartoes`: as faixas paradas dos cartões soltos que
  * dividem o TEMPO com a página (o grupo de palavras) e a largura com ela; `teto` e `chao`: a zona segura do
  * formato (px); `folga`: o vão entre a legenda e o cartão. Devolve quantos px a legenda anda (+ desce).
- * Sem lugar livre dentro da zona (um cartão que toma a altura toda): fica onde cabe mais, encostada na
- * margem, e a legenda é desenhada por cima do cartão.
+ * Sem lugar livre dentro da zona: fica onde cobre menos dos cartões (o mais perto do lugar dela no empate),
+ * e a legenda é desenhada por cima do que sobrar.
  */
 export const desviar = (legenda: Faixa, cartoes: Faixa[], teto: number, chao: number, folga: number): number => {
   const h = legenda.bottom - legenda.top;
@@ -189,10 +189,21 @@ export const desviar = (legenda: Faixa, cartoes: Faixa[], teto: number, chao: nu
     const melhor = livres.reduce((m, top) => (Math.abs(top - legenda.top) < Math.abs(m - legenda.top) - 0.5 || (Math.abs(Math.abs(top - legenda.top) - Math.abs(m - legenda.top)) <= 0.5 && top > m) ? top : m));
     return melhor - legenda.top;
   }
-  // nenhum lugar livre: a ponta da zona segura mais longe do meio dos cartões
-  const meio = cartoes.reduce((n, c) => n + (c.top + c.bottom) / 2, 0) / cartoes.length;
-  const embaixo = chao - h, emcima = teto;
-  return (Math.abs(embaixo + h / 2 - meio) >= Math.abs(emcima + h / 2 - meio) ? embaixo : emcima) - legenda.top;
+  // nenhum lugar livre: o lugar que cobre MENOS dos cartões (com a folga), entre o dela, os vizinhos de cada
+  // cartão e as duas pontas da zona; empate, o mais perto do lugar dela. Era "a ponta mais longe do meio dos
+  // cartões", que jogava a legenda no corpo de um personagem alto quando ela cabia quase inteira entre ele e o
+  // cartão de cima (2026-12-02, ped_848d7ade: o nome do médico no peito do boneco)
+  const dentro = (top: number) => Math.min(Math.max(top, teto), chao - h);
+  const cobre = (top: number) =>
+    cartoes.reduce((n, c) => n + Math.max(0, Math.min(top + h, c.bottom + folga) - Math.max(top, c.top - folga)), 0);
+  const lugares = [legenda.top, ...candidatos, teto, chao - h].map(dentro);
+  const melhor = lugares.reduce((m, top) => {
+    const a = cobre(top), b = cobre(m);
+    if (a < b - 0.5) return top;
+    if (a > b + 0.5) return m;
+    return Math.abs(top - legenda.top) < Math.abs(m - legenda.top) - 0.5 ? top : m;
+  });
+  return melhor - legenda.top;
 };
 
 /** Quanto a legenda leva para sair do caminho de um cartão, e para voltar (s). */

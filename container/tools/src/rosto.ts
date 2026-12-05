@@ -1,6 +1,7 @@
 /**
  * rosto --audio <mídia de voz> [--ouvindo <fala de um papel>] [--trecho <id>] [--peca <id>] [--foto <n>]
  * rosto --de <anexo> --inicio <s> --fim <s> [--trecho] [--peca <id>] [--foto <n>]
+ * rosto --audio <mídia de voz> --imagem <a pose do personagem (o id da mídia, ex.: base, ou o arquivo)> [--gesto "<o que ele faz>"] --trecho <id> [--peca <id>]
  *
  * The job's face speaking one sentence, through the station gateway, as a
  * video MEDIA of the project (`midias/rosto-….mp4`). The photo is the one
@@ -37,7 +38,7 @@ import {
 } from './lib.ts'
 
 export const USAGE =
-  'rosto --audio <mídia de voz> [--ouvindo <frase de outro papel, que o clone escuta antes>] [--trecho <id do trecho>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho]   ·   [--peca <id>] [--foto <número da foto do clone>]'
+  'rosto --audio <mídia de voz> [--ouvindo <frase de outro papel, que o clone escuta antes>] [--trecho <id do trecho>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho] | rosto --audio <mídia de voz> --imagem <a pose do personagem> [--gesto "<em inglês: o que ele faz enquanto fala>"] --trecho <id>   ·   [--peca <id>] [--foto <número da foto do clone>]'
 
 const seconds = (name: string, value: string | undefined) => {
   const number = Number(String(value ?? '').replace(',', '.'))
@@ -71,6 +72,8 @@ export function parseRostoArgs(
     peca?: string
     foto?: string
     ouvindo?: string
+    imagem?: string
+    gesto?: string
   }
 
   try {
@@ -84,7 +87,9 @@ export function parseRostoArgs(
         trecho: { type: dublagem ? 'boolean' : 'string' },
         peca: { type: 'string' },
         foto: { type: 'string' },
-        ouvindo: { type: 'string' }
+        ouvindo: { type: 'string' },
+        imagem: { type: 'string' },
+        gesto: { type: 'string' }
       },
       strict: true,
       allowPositionals: false
@@ -116,6 +121,45 @@ export function parseRostoArgs(
     throw new UsageError(
       '--ouvindo vale com --audio e leva a frase de outro papel (ex.: rosto --audio voz-3 --ouvindo voz-2 --trecho t3)'
     )
+
+  // (2026-12-02) a drawn character speaking: only with --audio, alone
+  if (values.gesto !== undefined && values.imagem === undefined)
+    throw new UsageError(
+      '--gesto vale com --imagem: o que o personagem desenhado faz enquanto fala'
+    )
+
+  if (
+    values.imagem !== undefined &&
+    (values.de || values.ouvindo !== undefined || values.foto !== undefined)
+  )
+    throw new UsageError(
+      '--imagem vale só com --audio (sem --de, --ouvindo nem --foto): rosto --audio voz-1 --imagem <a pose do personagem> --trecho t1'
+    )
+
+  let imagem: { imagem?: string; gesto?: string } = {}
+
+  if (values.imagem !== undefined) {
+    const arquivo = toWorkPath(values.imagem, env, cwd)
+    const existe = existsSync(absoluteWorkPath(arquivo, env))
+    // (2026-12-02) a media id of the project, as `--audio voz-1`: the
+    // station finds its file (ped_848's first eval round wrote `--imagem confuso`)
+    const midia = values.imagem.trim()
+    const comoMidia =
+      !existe &&
+      /^[\w][\w.-]*$/.test(midia) &&
+      !/\.(png|jpe?g|webp|gif)$/i.test(midia)
+
+    if (!existe && !comoMidia)
+      throw new UsageError(`a imagem não existe: ${values.imagem}`)
+
+    if (values.gesto !== undefined && !values.gesto.trim())
+      throw new UsageError('--gesto vazio: diga o gesto, ou tire --gesto')
+
+    imagem = {
+      imagem: existe ? arquivo : midia,
+      ...(values.gesto?.trim() ? { gesto: values.gesto.trim() } : {})
+    }
+  }
 
   if (values.de) {
     const de = toWorkPath(values.de, env, cwd)
@@ -151,6 +195,7 @@ export function parseRostoArgs(
     audio: values.audio!.trim(),
     ...(values.ouvindo ? { ouvindo: values.ouvindo.trim() } : {}),
     ...(typeof trecho === 'string' ? { trecho: trecho.trim() } : {}),
+    ...imagem,
     ...peca,
     ...foto
   }

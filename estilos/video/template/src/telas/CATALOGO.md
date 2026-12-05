@@ -1088,7 +1088,7 @@ projeto cartao por --tela pergunta --em 'fala:"..."' --ate 'fim:"..."+1.5' --lad
 
 Um personagem (o mascote da conta, um personagem do cliente) parado no lugar fazendo um gesto: pisca, acena, agacha, pula, comemora. As poses são imagens de fundo transparente do projeto; o corpo respira, balança e pula com o pivô nos pés, com sombra, e pode soltar confete, poeira, traços, um coração ou brilhos. O cartão inteiro é UMA volta: termina como começou, então repete sem emenda.
 
-**Quando:** O pedido é o personagem se mexendo: um GIF, uma figurinha (uma peça `quadrado`, `--saida gif`, `--fundo transparente`, com este cartão do segundo 0 ao fim, `--entra corte --sai corte`), ou o mascote que aparece num vídeo e reage ao que é dito. O gesto é o que o pedido diz, nada a mais; movimento que não diz nada sai. Nunca para uma pessoa real (uma foto recortada não tem poses).
+**Quando:** O pedido é o personagem se mexendo: um GIF, uma figurinha (uma peça `quadrado`, `--saida gif`, `--fundo transparente`, com este cartão do segundo 0 ao fim, `--entra corte --sai corte`), ou o mascote que aparece num vídeo e reage ao que é dito (calado; para falar com a voz do pedido, `rosto --imagem <a pose> --trecho`: ele fala no lugar deste cartão). O gesto é o que o pedido diz, nada a mais; movimento que não diz nada sai. Nunca para uma pessoa real (uma foto recortada não tem poses).
 
 **Campos:**
 
