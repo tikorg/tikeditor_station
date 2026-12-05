@@ -569,7 +569,7 @@ def where_between(entrada, saida, start, end, every=FOLLOW_EVERY):
         out.append(sample_of(np.frombuffer(frame, np.uint8).reshape(h, w, 3), person, face, w, h, t))
     pipe.stdout.close()
     pipe.wait()
-    with open(saida, "w") as f:
+    with open(saida, "w", encoding="utf-8") as f:
         json.dump({"video": os.path.basename(entrada), "segundos": round(duration, 2), "largura": width,
                    "altura": height, "cada": every, "de": round(start, 2), "ate": round(end, 2), "amostras": out},
                   f, ensure_ascii=False)
@@ -611,7 +611,7 @@ def where(entrada, saida, every=WHERE_EVERY):
         if time.time() - said >= PROGRESS_S:
             said = time.time()
             print(f"recortar --onde: {n + 1} de {len(times)} quadros", file=sys.stderr, flush=True)
-    with open(saida, "w") as f:
+    with open(saida, "w", encoding="utf-8") as f:
         json.dump({"video": os.path.basename(entrada), "segundos": round(duration, 2), "largura": width,
                    "altura": height, "cada": every, "amostras": out}, f, ensure_ascii=False)
         f.write("\n")

@@ -127,7 +127,7 @@ def folha_imagens(job):
 
 def waveform(path):
     try:
-        data = json.load(open(path))
+        data = json.load(open(path, encoding='utf-8'))
         values = data.get('data') or []
         bits = data.get('bits', 8)
         top = float(2 ** (bits - 1))

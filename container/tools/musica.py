@@ -51,7 +51,11 @@ def interpreter():
         for name in packed.namelist():
             if name.endswith('.txt'):
                 labels = packed.read(name).decode().splitlines()
-    run = Interpreter(model_path=MODEL, num_threads=2)
+    # by its bytes, never its path: LiteRT opens a path with Windows' ANSI calls, so a kit under C:\Users\João\…
+    # failed "Could not open … The model allocation is null/empty" (the desktop kit's check on Windows, 2026-12-03)
+    with open(MODEL, 'rb') as lido:
+        modelo = lido.read()
+    run = Interpreter(model_content=modelo, num_threads=2)
     run.allocate_tensors()
     return run, labels.index('Music') if 'Music' in labels else 132
 
@@ -113,7 +117,7 @@ def main(argv):
     except RuntimeError as error:
         print(f'musica: {error}', file=sys.stderr)
         return 1
-    with open(saida, 'w') as f:
+    with open(saida, 'w', encoding='utf-8') as f:
         json.dump({'segundos': round(len(audio) / RATE, 2), 'janela': 0.975, 'limite': MUSICA_JANELA,
                    'amostras': [[t, m] for t, m in amostras]}, f)
         f.write('\n')

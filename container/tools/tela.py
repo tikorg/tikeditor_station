@@ -801,7 +801,7 @@ def read(path, start, end, json_out, sheet_out, frames_dir):
               'ponteiro': [{'de': round(m['de'], 2), 'ate': round(m['ate'], 2), 'de_xy': point(m['de_xy']),
                             'ate_xy': point(m['ate_xy'])} for m in moves]}
     os.makedirs(os.path.dirname(json_out) or '.', exist_ok=True)
-    with open(json_out, 'w') as f:
+    with open(json_out, 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
     print_timeline(result, json_out, pages, numbers)
 
@@ -863,7 +863,7 @@ def check():
             read(clip, 0.0, None, 'tela.json', 'tela-folha.jpg', 'q')
         finally:
             os.chdir(cwd)
-        with open(os.path.join(tmp, 'tela.json')) as f:
+        with open(os.path.join(tmp, 'tela.json'), encoding='utf-8') as f:
             got = [m for m in json.load(f)['momentos'] if m['tipo'] == 'tela']
         if len(got) != 1 or abs(got[0]['em'] - 1.5) > 0.1:
             raise SystemExit(f'tela --conferir: esperava uma tela nova em 1,5 s, veio {got}')

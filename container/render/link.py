@@ -120,7 +120,8 @@ def ytdlp_cmd():
 def gallerydl_cmd():
     dado = os.environ.get("TIK_LINK_GALLERYDL")
     if dado:
-        return dado.split()
+        # a JSON list keeps a path with spaces whole (the desktop app's kit: `Application Support`)
+        return json.loads(dado) if dado.lstrip().startswith("[") else dado.split()
     return ["/opt/gallerydl/bin/python", "-I", "-m", "gallery_dl"]
 
 

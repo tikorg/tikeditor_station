@@ -34,7 +34,10 @@ const LINUX = Object.freeze([
 export function chromeArgs({
   profile,
   fotografa = false,
-  platform = process.platform
+  platform = process.platform,
+  // (desktop) inside the agent's lock Chrome's own sandbox cannot open (the lock is the sandbox); Remotion
+  // already passes --no-sandbox on every system (@remotion/renderer's open-browser.js)
+  semSandbox = process.env.TIK_CHROME_SEM_SANDBOX === 'true'
 }) {
   return [
     '--headless',
@@ -46,14 +49,24 @@ export function chromeArgs({
     '--remote-debugging-pipe',
     `--user-data-dir=${profile}`,
     ...(platform === 'linux' ? LINUX : []),
+    ...(semSandbox && platform !== 'linux' ? ['--no-sandbox'] : []),
     'about:blank'
   ]
 }
 
 /**
  * Remotion's chrome-headless-shell (the same binary the videos render with): `given` (--chrome or
- * TIK_CHROME), else the one inside `node_modules/.remotion` of the first of `dirs` that has it.
+ * TIK_CHROME), else the one inside `node_modules/.remotion` of the first of `dirs` that has it
+ * (`chrome-headless-shell.exe` on Windows, where Remotion downloads `win64/…`: the desktop station;
+ * `headless_shell` on Linux arm64 and Amazon Linux 2023, where Remotion downloads its own build:
+ * `BrowserFetcher.js` of @remotion/renderer 4.0.532).
  */
+const CHROME_NAMES = [
+  'chrome-headless-shell',
+  'chrome-headless-shell.exe',
+  'headless_shell'
+]
+
 export function findChrome(given, dirs) {
   if (given) return given
 
@@ -73,7 +86,7 @@ export function findChrome(given, dirs) {
       const full = path.join(dir, name)
       const stat = statSync(full)
 
-      if (stat.isFile() && name === 'chrome-headless-shell') return full
+      if (stat.isFile() && CHROME_NAMES.includes(name)) return full
       if (stat.isDirectory() && depth < 4) stack.push([full, depth + 1])
     }
   }

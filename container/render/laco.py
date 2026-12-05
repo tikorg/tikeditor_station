@@ -72,7 +72,7 @@ def medir(files, margem):
     # the two "first frame" answers are of the FILE's first frame, the piece's frame `giro`.
     giro = 0
     try:
-        with open(os.path.join(os.path.dirname(files[0]), "giro.json")) as lido:
+        with open(os.path.join(os.path.dirname(files[0]), "giro.json"), encoding="utf-8") as lido:
             giro = int(json.load(lido).get("giro", 0)) % len(files)
     except (OSError, ValueError):
         giro = 0

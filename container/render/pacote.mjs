@@ -40,6 +40,8 @@ import {
 import os from 'node:os'
 import path from 'node:path'
 
+import { fontesPeloNome } from './fontes_pelo_nome.mjs'
+
 const PACOTES =
   process.env.TIK_PACOTES === '0'
     ? null
@@ -199,12 +201,15 @@ function guardarPacote(bundleDir, guardado) {
 
 /**
  * The project's bundle in `bundleDir` (a folder of this run). True: it came from the kept copy; false:
- * `fazer(bundleDir)` made it (and it was kept, when the station keeps bundles).
+ * `fazer(bundleDir)` made it (and it was kept, when the station keeps bundles). `plataforma`: tests only
+ * (the system's, else).
  */
-export async function pacoteEm({ project, bundleDir, fazer }) {
+export async function pacoteEm({ project, bundleDir, fazer, plataforma }) {
   const guardado = pacoteGuardado(project)
 
   if (guardado && existsSync(path.join(guardado, 'index.html'))) {
+    let clonado = false
+
     try {
       cpSync(guardado, bundleDir, {
         recursive: true,
@@ -220,16 +225,26 @@ export async function pacoteEm({ project, bundleDir, fazer }) {
         })
       // (the ones used last are the ones kept)
       utimesSync(guardado, new Date(), new Date())
-
-      return true
+      clonado = true
     } catch {
       rmSync(bundleDir, { recursive: true, force: true })
+    }
+
+    if (clonado) {
+      // (desktop, `fontes_pelo_nome.mjs`) off Linux, the catalogue's faces: on THIS run's copy only
+      fontesPeloNome({ bundleDir, plataforma })
+
+      return true
     }
   }
 
   await fazer(bundleDir)
 
   if (guardado) guardarPacote(bundleDir, guardado)
+
+  // (desktop, `fontes_pelo_nome.mjs`) off Linux, every family of the catalogue as a face of the page, as
+  // fontconfig has them on Linux: after the kept copy was made, so neither it nor its key ever carries them
+  fontesPeloNome({ bundleDir, plataforma })
 
   return false
 }

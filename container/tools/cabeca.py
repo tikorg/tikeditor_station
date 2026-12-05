@@ -91,7 +91,7 @@ def job_dir():
 
 def read_kept(job):
     try:
-        with open(os.path.join(job, 'dados', 'cabecas.json')) as f:
+        with open(os.path.join(job, 'dados', 'cabecas.json'), encoding='utf-8') as f:
             kept = json.load(f)
         return kept if isinstance(kept, dict) else {}
     except (OSError, ValueError):
@@ -102,7 +102,7 @@ def keep(job, kept):
     os.makedirs(os.path.join(job, 'dados'), exist_ok=True)
     target = os.path.join(job, 'dados', 'cabecas.json')
     tmp = target + '.tmp'
-    with open(tmp, 'w') as f:
+    with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(kept, f, ensure_ascii=False, indent=1)
     os.replace(tmp, target)
 

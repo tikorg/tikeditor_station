@@ -76,12 +76,36 @@ export function matarDescendentes(raiz = process.pid) {
   return todos.length
 }
 
+/**
+ * (desktop, 2026-12-03) Windows never hands an orphan to another parent: `process.ppid` keeps the dead
+ * station's pid, so there the parent is asked whether it still lives. And it has no `ps`: the way out
+ * takes the whole tree at once, this engine included (`taskkill /T`, by each process's parent).
+ */
+const WINDOWS = process.platform === 'win32'
+
+export function vivo(pid) {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (erro) {
+    return erro?.code === 'EPERM'
+  }
+}
+
 const pai = process.ppid
 let saindo = false
 const sair = codigo => {
   if (saindo) return
 
   saindo = true
+
+  if (WINDOWS)
+    spawnSync('taskkill', ['/PID', String(process.pid), '/T', '/F'], {
+      stdio: 'ignore',
+      windowsHide: true,
+      timeout: 15_000
+    })
+
   matarDescendentes()
   process.exit(codigo)
 }
@@ -89,7 +113,7 @@ const sair = codigo => {
 // (pid 1 has no parent to lose; `TIK_ORFAO=0` turns the watch off for a test that wants an orphan)
 if (process.pid !== 1 && pai > 1 && process.env.TIK_ORFAO !== '0') {
   setInterval(() => {
-    if (process.ppid !== pai) sair(143)
+    if (process.ppid !== pai || (WINDOWS && !vivo(pai))) sair(143)
   }, 1000).unref()
 
   for (const sinal of ['SIGTERM', 'SIGINT', 'SIGHUP'])

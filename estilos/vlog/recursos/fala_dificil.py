@@ -13,7 +13,7 @@ as vozes: aí não há o que dizer."""
 import json, re, statistics, subprocess, sys
 
 clipe, tr = sys.argv[1], sys.argv[2]
-frases = json.load(open(tr)).get('frases', [])
+frases = json.load(open(tr, encoding='utf-8')).get('frases', [])
 
 
 def volume(s, e):

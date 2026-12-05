@@ -207,4 +207,4 @@ if __name__ == "__main__":
     elif sys.argv[1] == "resto":
         resto(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "folha":
-        folha(sys.argv[2], json.load(open(sys.argv[3])), sys.argv[4])
+        folha(sys.argv[2], json.load(open(sys.argv[3], encoding="utf-8")), sys.argv[4])
