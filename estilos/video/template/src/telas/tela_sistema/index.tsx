@@ -5,6 +5,7 @@ import { alpha, c, fonts, luminance, mix } from "../../theme";
 import { Pedaco, type TelaBase } from "../base";
 import { Icone, ICONES } from "../icones";
 import { useIdentidade } from "../identidade";
+import { GradeDaFicha } from "../vida_do_cartao";
 import { SeloDaMarca } from "../estacao";
 import { Cheia, ColunaCheia } from "../lamina/cheia";
 import { tons } from "../numero/folha";
@@ -417,6 +418,8 @@ export const TelaSistema: React.FC<TelaSistemaProps> = ({ em, ate, titulo: titul
     <Cheia em={em} ate={ate} grade>
       {/* o chão do produto, por cima do da casa (dentro da tela cheia: viaja e esmaece com ela) */}
       {p.chao && <AbsoluteFill style={{ background: p.chao }} />}
+      {/* (145) a grade da ficha, por cima do chão do produto (a da tela cheia ficou embaixo dele) */}
+      {p.chao && <GradeDaFicha tom={p.noChao === "#ffffff" ? "escuro" : "claro"} />}
       <ColunaCheia largura={W} alto={alto} noAlto>
         <div style={{ fontFamily: fonts.text, color: p.tinta }}>
           {marca && <div style={{ height: 76, marginBottom: 22 }}><Pedaco id="marca" como="span" style={{ display: "inline-flex" }}><SeloDaMarca /></Pedaco></div>}

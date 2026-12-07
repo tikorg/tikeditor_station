@@ -8,7 +8,8 @@
     "partes": "no lugar de `texto`: [{ texto, em, cor? }], o título em partes (uma a três palavras cada), cada uma caindo na palavra em que é dita (fala:\"…\"); `cor`: \"ruim\", \"marca\" ou \"bom\" pinta a parte (opcional); uma parte por linha: comece o texto dela com uma quebra (\"\\nKLOW\")",
     "cor": "a cor da palavra inteira, sem `forma` (\"#FFD400\", ou \"ruim\", \"marca\", \"bom\"; opcional, padrão branca)",
     "traco": "false tira o traço da marca embaixo da palavra (opcional): a palavra gigante sozinha",
-    "forma": "\"pilula\": o título numa placa branca à esquerda, no alto, com a letra escura e sem caixa alta (lê-se sobre qualquer foto ou vídeo; o corpo encolhe para caber numa linha). Sem `forma`: a caixa alta branca com o traço"
+    "forma": "\"pilula\": o título numa placa branca à esquerda, no alto, com a letra escura e sem caixa alta (lê-se sobre qualquer foto ou vídeo; o corpo encolhe para caber numa linha). Sem `forma`: a caixa alta branca com o traço",
+    "entrada": "\"letra\": cada palavra (ou parte) entra letra por letra, cada letra caindo no lugar dela, como num título animado; sem dizer, a palavra inteira sobe de uma vez (opcional)"
   },
   "origem": "geral",
   "previa": {
@@ -23,7 +24,8 @@
       } },
     "cor": { "tipo": "cor", "rotulo": "Cor" },
     "traco": { "tipo": "simnao", "rotulo": "Traço" },
-    "forma": { "tipo": "opcao", "opcoes": ["pilula"], "rotulo": "Forma" }
+    "forma": { "tipo": "opcao", "opcoes": ["pilula"], "rotulo": "Forma" },
+    "entrada": { "tipo": "opcao", "opcoes": ["palavra", "letra"], "rotulo": "Entrada" }
   },
   "exemplo": {
     "em": 0.3,

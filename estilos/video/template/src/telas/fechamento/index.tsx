@@ -8,6 +8,7 @@ import { Lugar, Pedaco, tonsDoCartao, usePedaco, type TelaBase } from "../base";
 import { cantoDa, useIdentidade } from "../identidade";
 import { pesoDoTexto, pesoDoTitulo, tomDoChaoDaFicha } from "../peso_da_ficha";
 import { Icone } from "../icones";
+import { GradeDaFicha } from "../vida_do_cartao";
 import { useFolha } from "../numero/folha";
 
 export type Acao = "link" | "whatsapp" | "agenda" | "comprar";
@@ -235,6 +236,8 @@ const Cheia: React.FC<FechamentoProps & { nome: string }> = ({ em, ate, chao, li
   return (
     <AbsoluteFill {...marcaDaCaixa(bloco?.id)} style={{ background: chaoDaMarca ?? (noite ? mix(c.accent, "#07050c", 0.88) : "#fbfbfd") }}>
       {!chaoDaMarca && <AbsoluteFill style={{ background: `radial-gradient(900px 700px at ${30 + deriva / 10}% 22%, ${noite ? alpha(mix(c.accent, "#000000", 0.2), 0.55) : mix(c.accent, "#ffffff", 0.82)} 0%, ${noite ? alpha(c.accent, 0) : "rgba(255,255,255,0)"} 70%), radial-gradient(800px 800px at ${78 - deriva / 12}% 85%, ${noite ? alpha(mix(c.second, "#000000", 0.2), 0.5) : mix(c.second, "#ffffff", 0.86)} 0%, ${noite ? alpha(c.second, 0) : "rgba(255,255,255,0)"} 70%)` }} />}
+      {/* (145) a grade da ficha da conta, quando ela pede */}
+      <GradeDaFicha tom={noite ? "escuro" : "claro"} />
       {digitadas.length > 0 && f < F(marcaEm) && (
         <div style={{ position: "absolute", left: "6%", right: "6%", top: "50%", transform: "translateY(-50%)", textAlign: "center", fontFamily: fonts.display, fontWeight: pesoDoTexto(ficha, 600), fontSize: (layout.id === "youtube" ? 64 : 58) * (u / (layout.id === "youtube" ? 0.8 : u)), lineHeight: 1.3, color: tinta }}>
           {digitadas.map((l, i) => {

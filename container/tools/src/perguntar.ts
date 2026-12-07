@@ -86,7 +86,8 @@ export const USAGE = [
   'a caixinha "Música" (ou uma pergunta sobre a música) ganha "Subir a sua música" no cartão; outro nome: { "texto": "Trilha", "musica": true }',
   'quem narra, se ninguém foi escolhido: mais um item { "voz": true } (sem texto e sem opções)',
   'a voz de cada outra pessoa que fala (um papel): { "voz": true, "para": "<papel, até 40>" }, um item por papel',
-  'um link de post que não baixou (entrada/ANEXOS.md): { "link": "arq_…" }, um item por link'
+  'um link de post que não baixou (entrada/ANEXOS.md): { "link": "arq_…" }, um item por link',
+  'num vídeo novo, quando o pedido ou a memória já dizem tudo o que o cartão perguntaria: perguntar --nada "<onde está cada resposta>"'
 ].join('\n     ')
 
 /** The card the runner reads at the end of the turn (root of the work folder). */
@@ -168,8 +169,45 @@ export const DURACAO_LIMITES = { min: 5, max: 3600 } as const
  * `{ "duracao": true }` = this turn's card owes the duration question
  * (`src/runner/pergunta.ts` writes it before the agent starts; the gateway
  * holds every building call until the card is asked).
+ * (2026-12-06) `{ "elementos": true }` = a new video: the card goes before
+ * building, with what the request and the memory do not say (caption,
+ * music, the speech's speed, the length). Cliente A's two selfie ads
+ * (`ped_6c1262f4…`, `ped_9fc918aa…`) were built with no card: a music he
+ * took out, a speed nobody asked, no caption question. Owner: "o HITL
+ * deveria ter perguntado … Entender e montar baseado na necessidade é o
+ * essencial desse produto". `perguntar --nada "<onde o pedido ou a memória
+ * responde>"` says the request answers it all: it writes `dispensado` here
+ * and the hold lifts (never with `duracao`, nor with `visuais`: looks the
+ * request asked for come in the answer's turn).
  */
 export const CARTAO_ARQUIVO = 'CARTAO.json'
+
+/** The station's mark as `perguntar` and the gateway read it. */
+export type MarcaDoCartao = {
+  duracao?: true
+  elementos?: true
+  visuais?: true
+  dispensado?: { texto: string; em: string }
+}
+
+/** The mark in this folder, or null (none, or unreadable). */
+export function lerMarcaDoCartao(dir: string): MarcaDoCartao | null {
+  try {
+    const lida = JSON.parse(
+      readFileSync(path.join(dir, CARTAO_ARQUIVO), 'utf8')
+    )
+
+    return lida && typeof lida === 'object' ? (lida as MarcaDoCartao) : null
+  } catch {
+    return null
+  }
+}
+
+/** (2026-12-06) The way to say the request answers it all (`perguntar --nada "…"`). */
+export const SEM_CARTAO = '--nada'
+
+/** The shortest reason `--nada` takes (where each answer is, in words). */
+const DISPENSA_MIN = 12
 
 /** A duration option's words, as the API writes them in Portuguese (`durationLabel`). */
 export function rotuloDeDuracao(segundos: number) {
@@ -511,6 +549,47 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
   })
 }
 
+/**
+ * (2026-12-06) `perguntar --nada "<reason>"`: the agent says the request and
+ * the memory answer what a new video's card would ask. Kept in the mark
+ * (`dispensado`, read by the gateway's hold and logged by the runner); never
+ * when the length is owed or the looks wait for the answer's turn.
+ */
+export function dispensar(dir: string, texto: string): string {
+  const marca = lerMarcaDoCartao(dir)
+
+  if (!marca?.elementos && !marca?.duracao)
+    return 'Nenhum cartão é devido neste turno: monte.'
+
+  if (marca.duracao)
+    throw new UsageError(
+      'O pedido não diz quanto tempo o vídeo tem: essa pergunta não se dispensa. Pergunte com `perguntar`, incluindo { "duracao": [30, 60, 90] } e o que mais faltar.'
+    )
+
+  if (marca.visuais)
+    throw new UsageError(
+      'O pedido quer ver opções antes: elas vêm no turno da resposta ao cartão. Pergunte com `perguntar` o que falta deste vídeo.'
+    )
+
+  if (texto.length < DISPENSA_MIN)
+    throw new UsageError(
+      'Diga onde está cada resposta: perguntar --nada "o pedido diz sem legenda e com a música que mandou; a memória diz a fala como veio". Se alguma delas o pedido e a memória não dizem (legenda, música, a velocidade da fala, cartões e imagens enquanto ele fala), pergunte.'
+    )
+
+  writeFileSync(
+    path.join(dir, CARTAO_ARQUIVO),
+    JSON.stringify({
+      ...marca,
+      dispensado: { texto: texto.slice(0, 500), em: new Date().toISOString() }
+    })
+  )
+
+  return [
+    `Anotado: sem cartão neste pedido (${texto.slice(0, 200)}).`,
+    'Monte. Na resposta, diga em uma frase o que você seguiu do pedido ou da memória (ex.: "Sem legenda e com a sua música, como você pediu.").'
+  ].join('\n')
+}
+
 /** (CONTRATO_PEDIDOS 80) Whether the station's mark says this turn's card owes the duration question. */
 export function devePerguntarDuracao(dir: string) {
   try {
@@ -553,6 +632,13 @@ if (import.meta.main) {
     const nota = path.join(dir, ...PERGUNTOU_ARQUIVO.split('/'))
 
     if (turnoDosVisuais(dir)) throw new ToolError('ja_mostrou', JA_MOSTROU)
+
+    // (2026-12-06) the request and the memory answer what the card would ask
+    if (argv[0] === SEM_CARTAO) {
+      console.log(dispensar(dir, argv.slice(1).join(' ').trim()))
+
+      return
+    }
 
     const texto = (argv.length ? argv.join(' ') : await lerStdin()).trim()
 

@@ -40,7 +40,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
   conferir [--peca <id>]                    o que está errado (ERROS) e o que fica fraco (AVISOS)
   estilo                                    o estilo do produto em que todo cartão sai (o da conta, ou o que este pedido mediu)
   estilo campo=valor …                      acerta o estilo que este pedido mediu (só quando a marca do pedido não trouxe o dela da conta; campo=null tira):
-                                            moldura=celular|computador · chao.cor=#… · chao.degrade="linear-gradient(…)" · cartao.fundo|texto|suave=#…
+                                            moldura=celular|computador · chao.cor=#… · chao.degrade="linear-gradient(…)" · chao.desenho=grade · cartao.fundo|texto|suave=#…
                                             · cartao.linha=#… ou "rgba(…)" · cartao.sombra="…" · cartao.canto=24|pilula · botao.fundo|texto=#… · botao.canto= · titulo.peso=600 · texto.peso=400
   marca                                     a marca deste pedido e as marcas da conta (id · nome · principal · em uso)
   marca usar <id|nome>                      o pedido passa a usar outra marca da conta (nome, cores, logo e estilo dela em todo cartão)

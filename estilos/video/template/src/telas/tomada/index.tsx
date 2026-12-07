@@ -4,6 +4,7 @@ import { alpha, c, FPS, fonts, luminance, mix, useLayout } from "../../theme";
 import { useBloco } from "../../peca/contexto";
 import { LogoDaMarca, type TelaBase } from "../base";
 import { useIdentidade } from "../identidade";
+import { GradeDaFicha } from "../vida_do_cartao";
 import { camera, cascata, deriva, entra, Mundo, TituloDaTomada, useAndando, type Chave } from "../motion";
 
 /* TOMADA (2026-11-23, o filme de lançamento): um movimento inteiro de um filme de produto, desenhado de uma vez.
@@ -130,6 +131,8 @@ export const Tomada: React.FC<TomadaProps> = ({ em, ate, tema: temaDito = "claro
           background: `radial-gradient(${layout.width * 0.62}px ${layout.width * 0.5}px at ${(24 + Math.sin(t * 0.21) * 12).toFixed(2)}% ${(20 + Math.cos(t * 0.17) * 9).toFixed(2)}%, ${alpha(luz1, noite ? 0.6 : 1)} 0%, ${alpha(luz1, 0)} 70%), radial-gradient(${layout.width * 0.55}px ${layout.width * 0.55}px at ${(80 + Math.cos(t * 0.19 + 1) * 11).toFixed(2)}% ${(84 + Math.sin(t * 0.23 + 2) * 8).toFixed(2)}%, ${alpha(luz2, noite ? 0.55 : 1)} 0%, ${alpha(luz2, 0)} 70%)`,
         }}
       />
+      {/* (145) a grade da ficha da conta, quando ela pede */}
+      <GradeDaFicha tom={noite ? "escuro" : "claro"} />
       {/* de perto: uma faixa de luz atravessa o quadro atrás da peça, e some com o recuo */}
       <AbsoluteFill style={{ opacity: (1 - longe) * 0.9, background: `linear-gradient(180deg, ${alpha(c.accent, 0)} 30%, ${alpha(noite ? mix(c.accent, "#ffffff", 0.25) : mix(c.accent, "#ffffff", 0.45), noite ? 0.5 : 0.8)} 50%, ${alpha(c.accent, 0)} 70%)`, transform: `translateX(${(Math.sin(t * 1.3) * 3).toFixed(2)}%)` }} />
       {/* as bordas escurecem um pouco: o olho fica no meio */}

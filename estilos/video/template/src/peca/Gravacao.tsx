@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { AbsoluteFill, Audio, Freeze, getRemotionEnvironment, Img, Loop, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Shutter } from "../take";
 import { ChaoDaMarca } from "../telas/lamina/cheia";
+import { GradeDaFicha } from "../telas/vida_do_cartao";
 import { c, FPS, mix, useLayout } from "../theme";
 import { DESFOQUE, mascaraDasParadas, someDaFaixa } from "./camadas";
 import { Escurecido } from "./Escurecer";
@@ -144,6 +145,8 @@ const FundoVivo: React.FC<{ linha: Linha; tom: "claro" | "escuro" }> = ({ linha,
   return (
     <AbsoluteFill data-fundo="vivo" style={{ background: chao }}>
       <AbsoluteFill style={{ background: `radial-gradient(${R * 0.62}px ${R * 0.5}px at ${x1.toFixed(2)}% ${y1.toFixed(2)}%, ${a(luz(c.accent, 0.62), escuro ? 0.55 : 1)} 0%, ${a(luz(c.accent, 0.62), 0)} 70%), radial-gradient(${R * 0.55}px ${R * 0.55}px at ${x2.toFixed(2)}% ${y2.toFixed(2)}%, ${a(luz(c.second, 0.7), escuro ? 0.5 : 1)} 0%, ${a(luz(c.second, 0.7), 0)} 70%)` }} />
+      {/* (145) a grade da ficha da conta, quando ela pede */}
+      <GradeDaFicha tom={tom} />
       {halo && <AbsoluteFill style={{ background: `radial-gradient(${halo.r.toFixed(0)}px ${(halo.r * 0.7).toFixed(0)}px at ${halo.x.toFixed(1)}px ${halo.y.toFixed(1)}px, ${escuro ? a(mix(c.accent, "#ffffff", 0.35), 0.42) : "rgba(255,255,255,.9)"} 0%, ${escuro ? a(c.accent, 0) : "rgba(255,255,255,0)"} 72%)` }} />}
     </AbsoluteFill>
   );

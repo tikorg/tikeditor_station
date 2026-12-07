@@ -3,6 +3,7 @@ import { marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
 import { F, ramp, Shutter } from "../../take";
 import { LEVA_DURA, suave, viaja } from "../../peca/linha";
 import { c, FPS, mix, useLayout } from "../../theme";
+import { GradeDaFicha, useGradeDaFicha } from "../vida_do_cartao";
 
 /* Uma tela que toma o quadro inteiro (a lâmina, a tela de sistema): o fundo claro da marca e o que vai
    em cima. Corte seco para ela e de volta, como no vídeo de onde vem: a voz continua por baixo. A
@@ -74,14 +75,19 @@ export const cheiaNoQuadro = (frame: number, eu: { id?: string; em: number; ate:
   return { visivel: true, x, opacidade: aparece * (1 - some), viaja: viajando };
 };
 
-/** O chão claro da marca (o de toda tela cheia da casa, e o do painel do YouTube com gravação em pé). */
-export const ChaoDaMarca: React.FC<{ grade?: boolean }> = ({ grade }) => (
-  <>
-    <AbsoluteFill style={{ background: "#fbfbfd" }} />
-    <AbsoluteFill style={{ background: `radial-gradient(900px 700px at 30% 22%, ${mix(c.accent, "#ffffff", 0.84)} 0%, rgba(255,255,255,0) 70%), radial-gradient(800px 800px at 78% 85%, ${mix(c.second, "#ffffff", 0.88)} 0%, rgba(255,255,255,0) 70%)` }} />
-    {grade && <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(23,19,31,.10) 1.6px, transparent 1.6px)", backgroundSize: "44px 44px" }} />}
-  </>
-);
+/** O chão claro da marca (o de toda tela cheia da casa, e o do painel do YouTube com gravação em pé). Quando a
+    ficha da conta pede a grade (`chao.desenho`, CONTRATO_PEDIDOS 145), a grade dela, que anda, no lugar da parada. */
+export const ChaoDaMarca: React.FC<{ grade?: boolean }> = ({ grade }) => {
+  const daFicha = useGradeDaFicha();
+  return (
+    <>
+      <AbsoluteFill style={{ background: "#fbfbfd" }} />
+      <AbsoluteFill style={{ background: `radial-gradient(900px 700px at 30% 22%, ${mix(c.accent, "#ffffff", 0.84)} 0%, rgba(255,255,255,0) 70%), radial-gradient(800px 800px at 78% 85%, ${mix(c.second, "#ffffff", 0.88)} 0%, rgba(255,255,255,0) 70%)` }} />
+      {grade && !daFicha && <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(23,19,31,.10) 1.6px, transparent 1.6px)", backgroundSize: "44px 44px" }} />}
+      {daFicha && <GradeDaFicha tom="claro" />}
+    </>
+  );
+};
 
 /** O chão e o conteúdo de uma tela cheia, no ponto do deslize do SEU quadro (dentro do borrão de uma viagem
     cada amostra está num ponto). */
@@ -90,11 +96,13 @@ const Corpo: React.FC<{ em: number; ate: number; grade?: boolean; children: Reac
   const bloco = useBloco();
   const linha = useLinha();
   const q = cheiaNoQuadro(frame, { id: bloco?.id, em, ate, entra: bloco?.entra, sai: bloco?.sai }, linha?.cheias ?? [], linha?.chegamViajando);
+  const daFicha = useGradeDaFicha();
   if (!q.visivel) return null;
   return (
     <AbsoluteFill {...marcaDaCaixa(bloco?.id)} style={{ background: "#fbfbfd", opacity: q.opacidade, transform: q.x ? `translate${linha?.eixoEm(frame / FPS) === "y" ? "Y" : "X"}(${(q.x * 100).toFixed(3)}%)` : undefined, overflow: "hidden" }}>
       <AbsoluteFill style={{ background: `radial-gradient(900px 700px at 30% 22%, ${mix(c.accent, "#ffffff", 0.84)} 0%, rgba(255,255,255,0) 70%), radial-gradient(800px 800px at 78% 85%, ${mix(c.second, "#ffffff", 0.88)} 0%, rgba(255,255,255,0) 70%)` }} />
-      {grade && <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(23,19,31,.10) 1.6px, transparent 1.6px)", backgroundSize: "44px 44px" }} />}
+      {grade && !daFicha && <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(23,19,31,.10) 1.6px, transparent 1.6px)", backgroundSize: "44px 44px" }} />}
+      {daFicha && <GradeDaFicha tom="claro" />}
       {children}
     </AbsoluteFill>
   );

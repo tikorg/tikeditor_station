@@ -202,7 +202,10 @@ export const usarMarca = (marca?: { cores?: unknown; fonte?: unknown; logo?: unk
    sombra só têm letras, números e pontuação de medida (nunca `url(`). O que não passa é como se não viesse. */
 export type EstiloDaConta = {
   moldura?: "celular" | "computador";
-  chao?: { cor?: string; degrade?: string };
+  /** (2026-12-06, CONTRATO_PEDIDOS 145) `desenho`: o que se desenha por cima do chão da marca, em todo chão dela
+      (as telas cheias, o fundo vivo claro, o fechamento, os cartões da marca): "grade" = a grade de pontos que anda
+      devagar (`GradeDaFicha`). Sem ele, o chão de sempre. */
+  chao?: { cor?: string; degrade?: string; desenho?: "grade" };
   cartao?: { fundo?: string; texto?: string; suave?: string; linha?: string; sombra?: string; canto?: number | "pilula" };
   botao?: { fundo?: string; texto?: string; canto?: number | "pilula" };
   titulo?: { peso?: number };
@@ -224,7 +227,7 @@ export const lerEstilo = (v: unknown): EstiloDaConta | null => {
   const o = v as Record<string, Record<string, unknown> | undefined> & { moldura?: unknown };
   const e = limpo<EstiloDaConta>({
     moldura: o.moldura === "celular" || o.moldura === "computador" ? o.moldura : undefined,
-    chao: limpo({ cor: corCheia(o.chao?.cor), degrade: /gradient\(/.test(String(o.chao?.degrade ?? "")) ? cssDeMedida(o.chao?.degrade) : undefined }),
+    chao: limpo({ cor: corCheia(o.chao?.cor), degrade: /gradient\(/.test(String(o.chao?.degrade ?? "")) ? cssDeMedida(o.chao?.degrade) : undefined, desenho: o.chao?.desenho === "grade" ? ("grade" as const) : undefined }),
     cartao: limpo({ fundo: corCheia(o.cartao?.fundo), texto: corCheia(o.cartao?.texto), suave: corCheia(o.cartao?.suave), linha: corLivre(o.cartao?.linha), sombra: cssDeMedida(o.cartao?.sombra), canto: cantoDe(o.cartao?.canto) }),
     botao: limpo({ fundo: corCheia(o.botao?.fundo), texto: corCheia(o.botao?.texto), canto: cantoDe(o.botao?.canto) }),
     titulo: limpo({ peso: pesoDe(o.titulo?.peso) }),
