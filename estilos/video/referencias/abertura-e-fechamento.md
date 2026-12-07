@@ -47,8 +47,9 @@ O que um editor faz com os primeiros 5 a 10 s de um vídeo longo:
    na frase em que ela diz: `inscrever`, `qr`, `perfil` (`referencias/chamadas.md`). O publicado pôs o QR
    da comunidade nos últimos 25 s, até o fim.
 2. **Repetir a chamada principal** quando a pessoa se despede, se ela não foi a última coisa na tela.
-3. **O vídeo acaba na última palavra**, com um respiro curto (o fim do último trecho). Nada de tela preta
-   longa, nem créditos.
+3. **O vídeo acaba na última palavra**, com um respiro curto: a gravação que sobra depois dela. Se não
+   sobra nada, acaba ali. Nunca um quadro parado (o último quadro congelado, uma foto dele) para esticar
+   o fim, a não ser que o pedido peça. Nada de tela preta longa, nem créditos.
 4. **A tela final do YouTube** (os vídeos e o botão que o cliente põe no YouTube Studio, nos últimos 5 a
    20 s): só quando o pedido fala dela. Aí deixe os últimos 20 s com a pessoa de um lado e o outro livre,
    sem cartão.

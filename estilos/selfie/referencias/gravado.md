@@ -16,8 +16,9 @@ Abra antes de começar quando o `PEDIDO.md` traz uma gravação do cliente falan
 4. Os cortes para o filme: uma imagem ou uma tela cheia entra na palavra que nomeia a coisa e sai na
    palavra que volta para ele (`--entra corte --sai corte`). A voz continua por baixo. O vídeo abre nele
    (uns 3 s) e fecha nele.
-5. O fim: o vídeo vai até a última palavra, inteira, e segura depois dela (`GOSTO.md`, "A fala nunca é
-   cortada"). Nunca termina antes da última palavra.
+5. O fim: o vídeo vai até a última palavra, inteira, e acaba com a gravação. O respiro é o que ela tem
+   depois da palavra. Nunca um quadro parado no fim (`GOSTO.md`, "A fala nunca é cortada"). Nunca
+   termina antes da última palavra.
 6. Cartões, filme e sons: abra `referencias/componentes.md` e dê a cada coisa concreta que ele fala a peça
    que a mostra (a foto do que ele apresenta, o preço que ele diz, o número que conta, os itens que ele lista; a tela quando ele fala de um sistema; a palavra do comentário quando ele pede um). As fotos e os vídeos que ele mandou junto (`entrada/ANEXOS.md`) vêm antes de qualquer outra imagem. A gravação toca inteira, com o que o `cortar` deixou; nunca corte uma palavra
    dela à mão.

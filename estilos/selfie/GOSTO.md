@@ -66,8 +66,13 @@ ela compete com a narração. E uma cena em que alguém fala nunca fica muda.
   palavra não. Se o vídeo precisar ficar mais curto, diga isso ao cliente na resposta em vez de cortar.
 - A exceção é o cliente pedir os cortes: sai o que ele errou e refez, e os silêncios longos, com a
   ferramenta `cortar` (`AGENTS.md`, "Cortar uma gravação"). Fica toda palavra da tentativa que valeu.
-- O fim nunca cola na última sílaba: segura depois dela (≥ 0,6 s de quadro parado, ou o cartão final
-  subindo e ficando ~1–2 s). Vale também para a voz clonada.
+- O vídeo acaba com a pessoa ainda se mexendo. O respiro depois da última palavra é a própria gravação
+  (o que sobrou dela, até uns 0,6 s). Se a gravação acaba junto com a última palavra, o vídeo acaba ali.
+- Nunca pare a imagem para esticar o fim: nem o último quadro congelado, nem uma foto dele.
+  Parado fica feio. Só quando o pedido pede.
+- O cartão final entra cedo o bastante para ser lido antes do fim. O vídeo não cresce para caber nele.
+- Com a voz do clone, o respiro do fim (até uns 0,6 s) fica em algo que ainda se mexe: o cartão final
+  animando, a tela andando. Nunca o rosto parado.
 - Antes de entregar, confira o rabo do áudio: a última frase termina inteira.
 
 ## Dinheiro na tela
