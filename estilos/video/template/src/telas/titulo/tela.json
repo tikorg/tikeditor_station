@@ -25,7 +25,7 @@
     "cor": { "tipo": "cor", "rotulo": "Cor" },
     "traco": { "tipo": "simnao", "rotulo": "Traço" },
     "forma": { "tipo": "opcao", "opcoes": ["pilula"], "rotulo": "Forma" },
-    "entrada": { "tipo": "opcao", "opcoes": ["palavra", "letra"], "rotulo": "Entrada" }
+    "entrada": { "tipo": "opcao", "opcoes": ["palavra", "letra"], "rotulo": "Letras" }
   },
   "exemplo": {
     "em": 0.3,

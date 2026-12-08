@@ -70,7 +70,9 @@ com a nossa caixa e a nossa letra.
    `campos`, `tipos`, `exemplo`, `sons`, `tempos`, `pedacos` (e `ditas`, quando tem) iguais aos do nosso.
 2. Os imports: o kit e o `./desenho`, como no jeito de cima. O cartão vai dentro da `Moldura`, com o movimento do
    `useMovimento(em, ate)`; o `fechamento` cheio desenha a tela inteira dentro da `TelaCheia` (ela tem a caixa que o
-   editor mede: com um `AbsoluteFill` solto o cliente não escolhe o cartão no quadro).
+   editor mede: com um `AbsoluteFill` solto o cliente não escolhe o cartão no quadro). A pílula de uma linha (a
+   ideia-chave com a marca na frente, sem rótulo nem apoio) vai na `Moldura` com `abraca`: a caixa que o cliente vê
+   e arrasta no editor é a da pílula, não a coluna inteira.
 3. O desenho é o do produto, como o site escreve: o peso dos títulos e do texto (`useIdentidade()?.titulo?.peso`,
    `texto.peso`), caixa alta só se o site usa, o jeito que ele destaca uma palavra (uma pílula, a cor, um sublinhado),
    o cartão dele (`Caixa` com a casca "conta") ou o texto solto no chão. Nunca a nossa caixa escura, o nosso

@@ -118,8 +118,11 @@ export const usePeca = (em: number, jeito: "sobe" | "cresce" | "esquerda" = "sob
 const EmbutidoCtx = createContext(false);
 export const Embutido: React.FC<{ children: React.ReactNode }> = ({ children }) => <EmbutidoCtx.Provider value={true}>{children}</EmbutidoCtx.Provider>;
 
-/** A moldura de todo cartão novo: a coluna do documento (o `Lugar`), ou só a caixa quando está embutido. */
-export const Moldura: React.FC<{ em: number; ate: number; lado?: Lado; largura: number; children: React.ReactNode }> = ({ em, ate, lado, largura, children }) => {
+/** A moldura de todo cartão novo: a coluna do documento (o `Lugar`), ou só a caixa quando está embutido.
+    (2026-12-08, kit 4) `abraca`: a moldura tem a largura do desenho, até `largura` (uma pílula de uma linha). O
+    dono, de uma pílula no canto de uma faixa de 1000 px: "não entendi por que ficou tão grande esse espaço
+    laranja do card sendo que o componente é bem menor". Sem ela, a coluna inteira, como sempre. */
+export const Moldura: React.FC<{ em: number; ate: number; lado?: Lado; largura: number; abraca?: boolean; children: React.ReactNode }> = ({ em, ate, lado, largura, abraca = false, children }) => {
   const embutido = useContext(EmbutidoCtx);
   const frame = useCurrentFrame();
   const { u } = useFolha();
@@ -129,11 +132,11 @@ export const Moldura: React.FC<{ em: number; ate: number; lado?: Lado; largura: 
   if (!embutido)
     return (
       <BlocoCtx.Provider value={bloco ? { ...bloco, entra: "corte", sai: "corte" } : bloco}>
-        <Coluna em={em} ate={ate} lado={lado} largura={largura}>
+        <Coluna em={em} ate={ate} lado={lado} largura={largura} abraca={abraca}>
           {children}
         </Coluna>
       </BlocoCtx.Provider>
     );
   if (frame < F(em) || frame >= F(ate)) return null;
-  return <div style={{ width: Math.round(largura * u), flex: "none" }}>{children}</div>;
+  return <div style={abraca ? { width: "max-content", maxWidth: Math.round(largura * u), flex: "none" } : { width: Math.round(largura * u), flex: "none" }}>{children}</div>;
 };

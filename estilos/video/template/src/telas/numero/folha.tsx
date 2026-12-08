@@ -31,13 +31,15 @@ export const tons = () => ({
 });
 
 /** A coluna das telas de dados no lugar do cartão (x, y e tamanho do documento), com a entrada e a saída
-    de toda tela. `largura`: em px do desenho de origem (padrão a coluna inteira). */
-export const Coluna: React.FC<{ em: number; ate: number; lado?: Lado; largura?: number; children: React.ReactNode }> = ({ em, ate, lado = "centro", largura = COLUNA, children }) => {
+    de toda tela. `largura`: em px do desenho de origem (padrão a coluna inteira).
+    (2026-12-08) `abraca`: a coluna tem a largura do que está dentro, até `largura` (uma pílula de uma linha):
+    a caixa que o editor mede e mostra é a do desenho, e o x do documento é o meio dele. Sem ela, como sempre. */
+export const Coluna: React.FC<{ em: number; ate: number; lado?: Lado; largura?: number; abraca?: boolean; children: React.ReactNode }> = ({ em, ate, lado = "centro", largura = COLUNA, abraca = false, children }) => {
   const { u } = useFolha();
   return (
     // 0,8 × 900 = 576 × 1,25 (a escala do YouTube): fora de um documento a coluna tem a mesma largura
     <Lugar em={em} ate={ate} lado={lado} largura={(largura * 0.8) / 1.25} abraca>
-      <div style={{ width: Math.round(largura * u), maxWidth: "100%", margin: "0 auto" }}>{children}</div>
+      <div style={abraca ? { width: "max-content", maxWidth: Math.round(largura * u), margin: "0 auto" } : { width: Math.round(largura * u), maxWidth: "100%", margin: "0 auto" }}>{children}</div>
     </Lugar>
   );
 };
