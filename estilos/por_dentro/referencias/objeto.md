@@ -12,6 +12,44 @@ substitui o outro. Então, com um objeto nomeado, sempre procure as fotos e crie
 inteiro com formas só quando não há fotos de todos os lados do mesmo objeto (depois de procurar), e a resposta diz
 isso. Economizar não é motivo.
 
+A exceção é o produto redondo do cliente com uma foto só (um frasco, um pote, uma bisnaga, uma lata): a forma dele é
+um torno e o que faz ele ser ele é o rótulo. Esse você desenha, com o rótulo copiado da foto ("O produto redondo de uma
+foto só", abaixo), sem pedir mais fotos.
+
+## O produto redondo de uma foto só
+
+Um frasco de sérum sem o rótulo é um frasco qualquer: o cliente não reconhece o produto dele (medido em 2026-12-07:
+o frasco liso, com o nome escrito solto no ar, foi o defeito do vídeo). Com uma foto da frente:
+
+1. **Meça a foto.** `fontes grade entrada/<foto>` dá a régua: a largura e a altura do corpo, onde começa o ombro, o
+   colar, a tampa ou o bulbo, e onde o rótulo começa e acaba. Escreva as medidas com a largura do corpo = 1.
+2. **Desenhe o rótulo inteiro, copiando a foto**, numa imagem: a largura é a volta (π × a largura do corpo), a altura
+   é a do rótulo, na mesma escala (o rótulo de 1,16 num corpo de 1: 2708 × 1000 px). A frente no meio da imagem.
+   Copie cada texto com as palavras, a ordem, o tamanho, a cor e o lugar da foto, as linhas e os ícones; a fonte mais
+   parecida com `fontes comparar`. Python com Pillow (`/opt/venv/bin/python`; o arquivo de uma família:
+   `fc-match -f '%{file}' 'Montserrat'`, ou `fontes usar Montserrat`, que copia o arquivo e diz onde; numa fonte variável `fonte.set_variation_by_axes([700])` dá o peso).
+   Salve em `biblioteca/public/telas/cena3d/texturas/rotulo.png`. Atrás (o que a foto não mostra), texto pequeno ou
+   nada. Abra a imagem ao lado da foto: as mesmas palavras, na mesma ordem, legíveis.
+   Não recorte o rótulo da foto: ele sai torto (a foto é inclinada e o rótulo curva), com o vidro nos cantos e a luz
+   da foto (medido em 2026-12-07).
+3. **Monte o frasco** com as medidas (`kit.forma.torno`), e o rótulo num cilindro um fio maior que o corpo, com a
+   imagem por `kit.textura` (a largura da imagem dá a volta a partir de `thetaStart`; `Math.PI` põe o meio da imagem
+   de frente para a câmera em +z):
+
+```js
+const corpo = new THREE.Mesh(kit.forma.torno([[0, 0], [0.49, 0], [0.5, 0.03], [0.5, 1.38], [0.45, 1.47], [0.2, 1.5], [0, 1.5]]), kit.material.plastico(0x1f5fae));
+const rotulo = new THREE.Mesh(new THREE.CylinderGeometry(0.504, 0.504, 1.16, 96, 1, true, Math.PI),
+  kit.material.plastico(0xdedad4, { map: kit.textura('telas/cena3d/texturas/rotulo.png'), roughness: 0.6, clearcoat: 0.1 }));
+rotulo.position.y = 0.62; // o meio do rótulo, na altura medida
+```
+
+   A cor do material multiplica a imagem: branco puro estoura na luz do estúdio, `0xdedad4` deixa o papel com luz.
+   A caixa do produto é igual: `THREE.BoxGeometry` nas medidas da foto, uma imagem por face (a frente copiada; um lado
+   que a foto não mostra, liso na cor da caixa), cada uma por `kit.textura`.
+4. **Confira**: um quadro do produto de frente (`frame --peca <id> --segundos 2`, no segundo em que ele aparece) ao lado da foto do cliente. Dá para ler a marca e o nome? A
+   tampa, o colar e o vidro têm a cor da foto? Se não, ajuste a imagem ou a luz, nunca escreva o nome solto por cima.
+
+
 ## Como conseguir o arquivo do objeto
 
 O arquivo nasce de FOTOS do objeto, e de todos os lados dele: o lado que nenhuma foto mostra sai inventado (um carro
@@ -21,7 +59,8 @@ sem lanternas, a traseira de outra versão). Nunca gere com uma foto só.
    um carro branco e a traseira de um carro de polícia viram um carro com a traseira preta e uma barra no teto), e o
    comando recusa a mistura antes de criar. Nesta ordem:
    - o que o cliente mandou (`entrada/ANEXOS.md`) e a Galeria. O objeto do próprio cliente (o produto dele, a cadeira
-     do salão dele) só das fotos dele: se mandou uma só, peça as dos outros lados ("Quando falta material do cliente");
+     do salão dele) só das fotos dele: se mandou uma só, peça as dos outros lados ("Quando falta material do cliente"),
+     menos o produto redondo, que nasce de uma foto ("O produto redondo de uma foto só");
    - `banco buscar "<o objeto em inglês, com marca e nome>" --tipo foto --para-3d`: as linhas marcadas com a mesma
      **série** (mesmo autor, mesmo dia) costumam ser o mesmo objeto fotografado em volta. Pegue a frente e a traseira
      da MESMA série. Essas fotos só servem para criar o objeto: nunca entram no vídeo;

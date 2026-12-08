@@ -12,9 +12,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-/** O `montar` pediu um modelo que ainda não chegou: o motor abre o arquivo e monta de novo. */
+/** O `montar` pediu um arquivo (um modelo, uma imagem) que ainda não chegou: o motor o abre com `abrir` e monta de novo. */
 export class ModeloPendente extends Error {
-  constructor(arquivo, endereco) { super('o modelo ' + arquivo + ' ainda está abrindo'); this.name = 'ModeloPendente'; this.arquivo = arquivo; this.endereco = endereco; }
+  constructor(arquivo, endereco, abrir = abrirModelo) { super(arquivo + ' ainda está abrindo'); this.name = 'ModeloPendente'; this.arquivo = arquivo; this.endereco = endereco; this.abrir = abrir; }
 }
 
 /* endereço → { cena, caixa } (abriu) ou { erro } (não abriu). Vale para a página inteira: um motor novo (mudou o
@@ -68,6 +68,56 @@ export function abrirModelo(arquivo, endereco) {
   }).then(() => { abrindo.delete(endereco); });
   abrindo.set(endereco, p);
   return p;
+}
+
+/* As imagens de `kit.textura`: endereço → { textura } (abriu) ou { erro } (não abriu), como os modelos. */
+const imagens = new Map();
+const abrindoImagem = new Map();
+
+function lerImagem(endereco) {
+  // o leitor de imagem do three abre com <img>, que a página do editor do cliente deixa (só o fetch é preso ao pacote)
+  return new Promise(ok => new THREE.TextureLoader().load(endereco, t => ok(t), undefined, () => ok(null)));
+}
+
+/** Abre uma imagem e guarda. Nunca rejeita: a falha fica guardada como a frase que o `kit.textura` vai dizer.
+    A que não abriu é tentada mais uma vez, como a pintura de um modelo. */
+export function abrirTextura(arquivo, endereco) {
+  if (imagens.has(endereco)) return Promise.resolve();
+  if (abrindoImagem.has(endereco)) return abrindoImagem.get(endereco);
+  const p = lerImagem(endereco).then(t => t || lerImagem(endereco)).then(t => {
+    if (!t || !t.image || !t.image.width) { imagens.set(endereco, { erro: 'A imagem ' + arquivo + ' não abriu: o arquivo não está lá ou não é uma imagem (png, jpg ou webp).' }); return; }
+    t.colorSpace = THREE.SRGBColorSpace;
+    imagens.set(endereco, { textura: t });
+  }).then(() => { abrindoImagem.delete(endereco); });
+  abrindoImagem.set(endereco, p);
+  return p;
+}
+
+/**
+ * A função `kit.textura` de uma cena: uma imagem de public/ do projeto para pintar uma peça desenhada com o estúdio.
+ *
+ * kit.textura(arquivo, { repetir })
+ *   arquivo  a imagem (png, jpg, webp) em public/ do projeto ('telas/cena3d/texturas/rotulo.png') ou um endereço inteiro
+ *   repetir  [vezes na largura, vezes na altura]: a imagem repetida na peça (um piso, um tecido); sem ele, uma vez só
+ * Devolve uma THREE.Texture em cores sRGB, o alto da imagem no alto da peça. Num cilindro (`THREE.CylinderGeometry`) ou
+ * num torno a largura da imagem dá a volta inteira (começa em `thetaStart`) e a altura sobe; numa caixa, cada face mostra
+ * a imagem inteira. Use em `map` de um material: `kit.material.plastico(0xffffff, { map: kit.textura('telas/cena3d/texturas/rotulo.png') })`.
+ * Cada chamada devolve uma cópia (mudar `offset` de uma não muda a outra). Abrir demora: como o `kit.modelo`, a primeira
+ * chamada interrompe o `montar`, o motor abre a imagem e monta de novo. Uma imagem que não abre quebra o `montar` com o motivo.
+ */
+export function fazerTextura(endereco) {
+  return function textura(arquivo, op = {}) {
+    if (typeof arquivo !== 'string' || !arquivo) throw new Error('kit.textura pede o arquivo da imagem, por exemplo kit.textura("telas/cena3d/texturas/rotulo.png").');
+    const onde = endereco ? endereco(arquivo) : arquivo;
+    const aberta = imagens.get(onde);
+    if (!aberta) throw new ModeloPendente(arquivo, onde, abrirTextura);
+    if (aberta.erro) throw new Error(aberta.erro);
+    const t = aberta.textura.clone();
+    t.anisotropy = 8;
+    if (op.repetir) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(op.repetir[0] || 1, op.repetir[1] || 1); }
+    t.needsUpdate = true;
+    return t;
+  };
 }
 
 /**

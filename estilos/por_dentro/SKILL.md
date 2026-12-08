@@ -98,4 +98,4 @@ uma ou duas peças por plano.
 | --- | --- |
 | `referencias/caminho.md` | sempre: as partes do caminho, o ritmo, o painel, a metáfora |
 | `referencias/estudio.md` | sempre: cada ferramenta do estúdio e os exemplos |
-| `referencias/objeto.md` | SEMPRE que o pedido nomeia UM objeto que existe (aquele carro, aquela câmera, aquela cafeteira, o produto da loja), antes de desenhar qualquer coisa: o objeto de verdade é o lado de fora e nasce de fotos de todos os lados (`imagem 3d`); o que vai dentro você desenha dentro dele, de vidro, com as peças e o contador |
+| `referencias/objeto.md` | SEMPRE que o pedido nomeia UM objeto que existe (aquele carro, aquela câmera, aquela cafeteira, o produto da loja), antes de desenhar qualquer coisa: o objeto de verdade é o lado de fora e nasce de fotos de todos os lados (`imagem 3d`); o produto redondo do cliente com uma foto só (frasco, pote, bisnaga) é um torno com o rótulo copiado da foto (`kit.textura`); o que vai dentro você desenha dentro dele, de vidro, com as peças e o contador |

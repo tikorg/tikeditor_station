@@ -513,7 +513,9 @@ por cima s1: pimenta de 0.00s a 1.53s (o quadro inteiro), entra corte, sai empur
   Gente, lugar e produto de verdade seguem do cliente, da Galeria ou do banco.
   Um objeto que existe (aquele carro, aquela cafeteira, o produto da loja) entra na cena como ele é: `imagem 3d
   --frente <foto> --tras <foto> --nome <nome>` cria o arquivo 3D dele a partir de fotos de todos os lados (pago, 2 a
-  4 min). A skill diz como achar as fotos e conferir o objeto antes de usar.
+  4 min). O produto redondo do cliente com uma foto só (um frasco, um pote, uma bisnaga) você desenha: um torno
+  com o rótulo copiado da foto (`kit.textura`), sem pedir mais fotos. A skill diz como achar as fotos, desenhar o
+  rótulo e conferir o objeto antes de usar.
 - **O que o banco não tem, gere em vídeo.** O corpo por dentro (gordura, músculo, uma célula, a corrente do
   sangue), um remédio sendo aplicado, um processo, um sintoma desenhado: `imagem video "<a cena: o que
   aparece, como uma ilustração médica 3D ou uma cena filmada>" --movimento "<como se mexe>" --saida

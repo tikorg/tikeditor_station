@@ -8,7 +8,7 @@ import kit from './estudio.js';
 import { criarPalco } from './palco.js';
 import { lugar } from './lugar.js';
 import { fumaca } from './fumaca.js';
-import { ModeloPendente, abrirModelo, fazerModelo } from './modelo.js';
+import { ModeloPendente, fazerModelo, fazerTextura } from './modelo.js';
 
 /* tamanhos em --u (1% da largura): o menor texto fica em 2,6 % (28 px num Reels de 1080), o mínimo legível da estação */
 const CSS = `.stage{--u:4px;position:relative;overflow:hidden;background:#000}
@@ -54,8 +54,8 @@ export function criarPlayer(stage, opts = {}) {
   catch (e) { mostrarErro('Este navegador não abriu o 3D (WebGL).'); }
   const tmp = new THREE.Vector3();
   function mostrarErro(m) { erroEl.hidden = false; erroEl.textContent = m; }
-  // o kit desta cena: o do estúdio mais `kit.modelo` (modelo.js), que abre um .glb de public/ do projeto
-  const kitDaCena = { ...kit, lugar, fumaca, modelo: fazerModelo(opts.endereco, kit) };
+  // o kit desta cena: o do estúdio mais `kit.modelo` e `kit.textura` (modelo.js), que abrem um .glb e uma imagem de public/ do projeto
+  const kitDaCena = { ...kit, lugar, fumaca, modelo: fazerModelo(opts.endereco, kit), textura: fazerTextura(opts.endereco) };
   // a vistoria de um objeto gerado: 5 planos de 1 s (frente, traseira, um lado, o outro, de cima), claros e sem parede,
   // para olhar ao lado das fotos de onde ele saiu. `frame --segundos 0.5,1.5,2.5,3.5,4.5` dá os cinco numa folha
   kitDaCena.modelo.vistoria = (arquivo, op = {}) => {
@@ -72,12 +72,12 @@ export function criarPlayer(stage, opts = {}) {
     })) };
   };
   let vez = 0, falta = null, falha = null, espera = Promise.resolve();
-  /** Monta a cena. Se ela pede um modelo que ainda não chegou, abre o arquivo e monta de novo (uma volta por modelo):
+  /** Monta a cena. Se ela pede um modelo ou uma imagem que ainda não chegou, abre o arquivo e monta de novo (uma volta por arquivo):
       `pronto()` resolve quando a cena está montada de vez, `pendente()` diz se ainda falta, `erro()` o que quebrou. */
   function carregar(codigo) {
     const minha = ++vez; const r = montarCena(codigo);
     if (falta) espera = (async () => {
-      while (falta && minha === vez) { const f = falta; await abrirModelo(f.arquivo, f.endereco); if (minha !== vez) return; montarCena(codigo); }
+      while (falta && minha === vez) { const f = falta; await f.abrir(f.arquivo, f.endereco); if (minha !== vez) return; montarCena(codigo); }
       if (minha === vez && opts.sujo) opts.sujo();
     })();
     else espera = Promise.resolve();
@@ -89,7 +89,7 @@ export function criarPlayer(stage, opts = {}) {
     if (!palco) return null;
     try { obra = typeof codigo === 'function' ? codigo(THREE, kitDaCena) : new Function('THREE', 'kit', codigo + '\nreturn montar(THREE, kit);')(THREE, kitDaCena); }
     catch (e) {
-      if (e instanceof ModeloPendente) { falta = { arquivo: e.arquivo, endereco: e.endereco }; return null; }
+      if (e instanceof ModeloPendente) { falta = { arquivo: e.arquivo, endereco: e.endereco, abrir: e.abrir }; return null; }
       falha = 'O código quebrou ao montar: ' + e.message; mostrarErro(falha); return null;
     }
     dur = obra.duracao || obra.planos[obra.planos.length - 1].ate;

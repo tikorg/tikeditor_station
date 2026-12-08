@@ -51,7 +51,7 @@ def interpreter():
         for name in packed.namelist():
             if name.endswith('.txt'):
                 labels = packed.read(name).decode().splitlines()
-    # by its bytes, never its path: LiteRT opens a path with Windows' ANSI calls, so a kit under C:\Users\João\…
+    # by its bytes, never its path: LiteRT opens a path with Windows' ANSI calls, so a kit under a user folder with an accent (João)
     # failed "Could not open … The model allocation is null/empty" (the desktop kit's check on Windows, 2026-12-03)
     with open(MODEL, 'rb') as lido:
         modelo = lido.read()

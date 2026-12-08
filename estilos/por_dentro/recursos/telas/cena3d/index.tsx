@@ -22,10 +22,10 @@ export const enderecoDoArquivo = (arquivo: string) => (/^([a-z][a-z0-9+.-]*:|\/)
 /** Quanto o render espera um modelo abrir (um .glb gerado de foto pesa de 7 a 19 MB e cada aba do render abre o seu). */
 const ESPERA_DO_MODELO_MS = 120_000;
 
-/** Um modelo que não abriu, fora do player (um quadro, a prévia, o render): o render para com a frase do motivo. Um
-    erro do código da cena segue como antes (a faixa de erro no quadro). */
+/** Um modelo ou uma imagem (`kit.textura`) que não abriu, fora do player (um quadro, a prévia, o render): o render para
+    com a frase do motivo. Um erro do código da cena segue como antes (a faixa de erro no quadro). */
 function pararSeOModeloFalhou(erro: string | null) {
-  if (erro && /: O modelo /.test(erro) && !getRemotionEnvironment().isPlayer) cancelRender(new Error("cena3d: " + erro));
+  if (erro && /: (O modelo|A imagem) /.test(erro) && !getRemotionEnvironment().isPlayer) cancelRender(new Error("cena3d: " + erro));
 }
 
 type Montar = (THREE: unknown, kit: unknown) => unknown;
@@ -68,7 +68,7 @@ export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala =
         if (montar) m.carregar(montar as never);
         motor.current = { m, chave };
         if (m.pendente()) {
-          if (esperaModelo.current === null) esperaModelo.current = delayRender("cena3d: o modelo 3D", { timeoutInMilliseconds: ESPERA_DO_MODELO_MS });
+          if (esperaModelo.current === null) esperaModelo.current = delayRender("cena3d: o modelo ou a imagem da cena", { timeoutInMilliseconds: ESPERA_DO_MODELO_MS });
           void m.pronto().then(() => {
             if (motor.current?.m !== m) return; // um motor novo tomou o lugar: a espera é dele
             pararSeOModeloFalhou(m.erro());
