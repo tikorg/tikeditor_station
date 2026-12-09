@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "rev": 0,
+  "midias": {},
+  "pecas": [
+    {
+      "id": "desenho-animado",
+      "tipo": "video",
+      "nome": "Na consulta",
+      "formato": "reels",
+      "fundo": "#e8e4dc",
+      "trechos": [
+        {
+          "id": "t1",
+          "de": 0,
+          "ate": 10,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [
+        {
+          "id": "c1",
+          "em": 0,
+          "ate": 10,
+          "tela": "cena3d",
+          "campos": {
+            "escala": 0.5,
+            "lado": "centro"
+          },
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "corte",
+          "sai": "corte"
+        }
+      ],
+      "sobre": [],
+      "musicas": [],
+      "efeitos": [],
+      "pacote": "de5e0a11ad0b"
+    }
+  ],
+  "pacotes": {
+    "de5e0a11ad0b": {
+      "id": "de5e0a11ad0b",
+      "telas": {
+        "cena3d": {
+          "nome": "Cena 3D",
+          "campos": [
+            "falas",
+            "escala",
+            "cena"
+          ],
+          "textos": []
+        }
+      },
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000002/edt_000000000000000000000002/pacote-de5e0a11ad0b.tar.gz"
+    }
+  }
+}

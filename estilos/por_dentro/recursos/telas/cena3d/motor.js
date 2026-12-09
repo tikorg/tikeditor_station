@@ -9,6 +9,7 @@ import { criarPalco } from './palco.js';
 import { lugar } from './lugar.js';
 import { fumaca } from './fumaca.js';
 import { ModeloPendente, fazerModelo, fazerTextura } from './modelo.js';
+import { desenho } from './desenho/index.js';
 
 /* tamanhos em --u (1% da largura): o menor texto fica em 2,6 % (28 px num Reels de 1080), o mínimo legível da estação */
 const CSS = `.stage{--u:4px;position:relative;overflow:hidden;background:#000}
@@ -55,7 +56,8 @@ export function criarPlayer(stage, opts = {}) {
   const tmp = new THREE.Vector3();
   function mostrarErro(m) { erroEl.hidden = false; erroEl.textContent = m; }
   // o kit desta cena: o do estúdio mais `kit.modelo` e `kit.textura` (modelo.js), que abrem um .glb e uma imagem de public/ do projeto
-  const kitDaCena = { ...kit, lugar, fumaca, modelo: fazerModelo(opts.endereco, kit), textura: fazerTextura(opts.endereco) };
+  // e `kit.desenho` (desenho/index.js): o lugar, os personagens e a câmera do estilo Desenho animado
+  const kitDaCena = { ...kit, lugar, fumaca, desenho, modelo: fazerModelo(opts.endereco, kit), textura: fazerTextura(opts.endereco) };
   // a vistoria de um objeto gerado: 5 planos de 1 s (frente, traseira, um lado, o outro, de cima), claros e sem parede,
   // para olhar ao lado das fotos de onde ele saiu. `frame --segundos 0.5,1.5,2.5,3.5,4.5` dá os cinco numa folha
   kitDaCena.modelo.vistoria = (arquivo, op = {}) => {

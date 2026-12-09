@@ -10,6 +10,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { criarAcabamento } from './desenho/acabamento.js';
 
 const VinhetaGrao = {
   uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uForca: { value: 0.55 } },
@@ -47,6 +48,10 @@ export function criarPalco(canvas, op = {}) {
   const vg = new ShaderPass(VinhetaGrao);
   comp.addPass(passo); comp.addPass(bloom); comp.addPass(new OutputPass()); comp.addPass(vg);
   const preparadas = new WeakSet();
+  // o acabamento do Desenho animado (contorno de tinta, foco, a cor do desenho): só para a cena que pede
+  // (`cena.userData.estudio.acabamento === 'desenho'`, escrito por `kit.desenho.mundo`), criado na primeira vez.
+  // As cenas do estúdio seguem pelo caminho de sempre, intocado.
+  let desenho = null;
   function preparar(cena) {
     if (preparadas.has(cena)) return;
     const e = cena.userData.estudio || { fundo: ['#1d2340', '#06070f'], ambiente: 0.6 };
@@ -64,6 +69,11 @@ export function criarPalco(canvas, op = {}) {
   return {
     renderer, tamanho,
     desenhar(cena, camera, t = 0) {
+      if (cena.userData.estudio && cena.userData.estudio.acabamento === 'desenho') {
+        if (!desenho) desenho = criarAcabamento(renderer);
+        desenho.desenhar(cena, camera, cena.userData.desenho || {});
+        return;
+      }
       preparar(cena);
       const e = cena.userData.estudio || {};
       renderer.toneMappingExposure = e.exposicao || 1.0;
