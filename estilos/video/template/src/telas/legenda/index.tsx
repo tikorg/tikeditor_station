@@ -55,6 +55,10 @@ export type LegendaProps = TelaBase & {
   /** onde fica o meio da legenda, na altura do quadro: 0 = no alto, 1 = embaixo (padrão: embaixo no
       YouTube, 0,62 no celular); para tirar a legenda de cima da boca ou do logo da camisa */
   altura?: number;
+  /** (2026-12-09) true: a legenda fica onde o documento diz, mesmo com um cartão na faixa dela (sem dizer, sai de
+      baixo dele). O editor liga ao arrastar a legenda, empurrar com as setas ou "Alinhar" (o dono, ped_2830f14f:
+      "fica dando flickering e não vai exatamente pra onde eu quero"); "Posição fixa" no painel desliga */
+  fixa?: boolean;
   /** como a fala vira grupos: "pontuacao" (fecha na vírgula ou no ponto com 2+ palavras, e em 24 letras) ou
       "pausa" (fecha numa pausa de 0,5 s ou no fim da frase); sem ele, numa pausa ou numa pontuação qualquer */
   quebra?: "pontuacao" | "pausa";
@@ -120,7 +124,7 @@ const cortesDeCena = (linha: NonNullable<ReturnType<typeof useLinha>>): number[]
 ];
 
 /** A legenda palavra por palavra, só quando o pedido pede legenda: no estilo da referência, quando há uma. */
-export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], fortes = [], corForte, impacto = [], corImpacto = COR_IMPACTO, cor = "#ffffff", corDestaque = c.accent, porVez = 3, acende = false, caixaAlta = false, tamanho = 54, texto, palavras, altura, quebra, tom, contorno, grupo: modo, estilo, pintar, fonte, sombra: sombraDita, vozes }) => {
+export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], fortes = [], corForte, impacto = [], corImpacto = COR_IMPACTO, cor = "#ffffff", corDestaque = c.accent, porVez = 3, acende = false, caixaAlta = false, tamanho = 54, texto, palavras, altura, fixa, quebra, tom, contorno, grupo: modo, estilo, pintar, fonte, sombra: sombraDita, vozes }) => {
   const frame = useCurrentFrame();
   const s = useEscala();
   const layout = useLayout();
@@ -159,17 +163,19 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
      margem do formato) e é desenhada por cima de todo cartão. A decisão é da PÁGINA (o grupo de palavras):
      vale todo cartão solto que divide algum instante com ela, medido parado (`Fantasma`), então a legenda
      nunca pula no meio de uma página (o `y()` do Documentário antigo, agora com a caixa de verdade). Uma
-     tela cheia é chão e uma tela `longa` (o trilho dos capítulos) fica o vídeo todo: nenhuma das duas empurra. */
+     tela cheia é chão e uma tela `longa` (o trilho dos capítulos) fica o vídeo todo: nenhuma das duas empurra.
+     (2026-12-09) A legenda fixa (`fixa`: a mão a pôs ali) não sai de baixo de nada: cada página fica onde ela
+     soltou (ped_2830f14f: solta em 61%, uma página ia para 24%, no rosto, e a seguinte para 64,7%). */
   const telas = TELAS as unknown as Record<string, { cheia?: boolean; cheiaSe?: unknown; sobreAImagem?: boolean; longa?: boolean } | undefined>;
   const de = grupo?.de, fim = grupo?.ate;
   const vizinhos = useMemo(
     () =>
-      de === undefined || fim === undefined || !linha
+      de === undefined || fim === undefined || !linha || fixa === true
         ? []
         : linha.cartoes.filter(o => o.id !== bloco?.id && o.tela !== "legenda" && o.segue !== "imagem" && !cheiaDe(o, telas) && !longaDe(o, telas) && o.em < Math.min(fim, de + 30) && o.ate + SAIDA_DO_CARTAO > de),
     // (`telas` é o registro: não muda)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [linha, bloco?.id, de, fim],
+    [linha, bloco?.id, de, fim, fixa],
   );
   const palco = useRef<HTMLDivElement | null>(null);
   const caixa = useRef<HTMLDivElement | null>(null);
@@ -275,13 +281,15 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   // No YouTube com a gravação em pé (a pessoa numa coluna, o painel dos cartões ao lado: `layout.painel`), a
   // legenda que ficaria no meio do quadro cairia na borda entre os dois: ela fica no meio da PESSOA, que é
   // quem fala (e por cima da gravação a letra é clara, seja qual for o chão do painel).
-  const naPessoa = !!layout.painel && (!posto || Math.abs(bloco.x! - 50) < 1);
+  // (2026-12-09) a legenda fixa (a mão a pôs ali) fica onde o x e o y dela dizem: nem a pessoa, nem a emenda, nem o
+  // peito, nem a faixa da conversa a tiram dali (o editor mostra a alça onde o documento diz)
+  const naPessoa = !fixa && !!layout.painel && (!posto || Math.abs(bloco.x! - 50) < 1);
   const meioDaPessoa = ((layout.pessoa.left + layout.pessoa.width / 2) / layout.width) * 100;
   // (2026-11-21, o reel de autoridade) numa peça de tela dividida, a legenda posta na emenda (o `y` dela na beira de
   // uma caixa de trecho, em %) desce para o peito nos trechos em tela cheia, como o editor humano medido fez: na
   // emenda ela cairia na boca. Posta em qualquer outro lugar, fica onde está.
   const emendaDe = (b: { y: number; a: number }) => (b.y - b.a / 2 >= 100 - (b.y + b.a / 2) ? b.y - b.a / 2 : b.y + b.a / 2);
-  const naAlgumaEmenda = posto && !youtube && !!linha?.trechos.some(o => o.quadro && Math.abs(emendaDe(o.quadro) - bloco.y!) <= 2);
+  const naAlgumaEmenda = !fixa && posto && !youtube && !!linha?.trechos.some(o => o.quadro && Math.abs(emendaDe(o.quadro) - bloco.y!) <= 2);
   const peito = naAlgumaEmenda && !q;
   // (2026-11-27, o reel do Cliente A: a faixa da gravação subiu para a cabeça caber e a legenda ficou na emenda
   // velha, por cima da testa) a legenda posta numa emenda acompanha a emenda do trecho que toca: cada trecho
@@ -291,7 +299,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   // guarda para ela no pé da área livre, esteja onde estiver no resto do vídeo: em qualquer outra altura ela
   // cobre as mensagens, que são o que se lê ali
   const cheiaDeCima = youtube ? undefined : linha?.cheias.filter(o => t >= o.em && t < o.ate).sort((a, b) => b.em - a.em)[0];
-  const naConversa = !!cheiaDeCima && linha?.cartoes.find(o => o.id === cheiaDeCima.id)?.tela === "conversa";
+  const naConversa = !fixa && !!cheiaDeCima && linha?.cartoes.find(o => o.id === cheiaDeCima.id)?.tela === "conversa";
   const pos: React.CSSProperties = naConversa
     ? { top: layout.height - layout.margem.bottom - faixaDaLegenda(layout.height) / 2 + desvio, transform: "translateY(-50%)" }
     : posto

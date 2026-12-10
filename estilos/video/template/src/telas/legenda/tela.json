@@ -16,6 +16,7 @@
     "caixaAlta": "true: tudo em caixa alta (opcional)",
     "tamanho": "o tamanho da letra no YouTube, em px (opcional, padrão 54)",
     "altura": "onde fica o meio da legenda, de 0 (no alto) a 1 (embaixo) (opcional; padrão embaixo no YouTube, 0,62 no celular): para tirá-la de cima da boca ou do logo da camisa",
+    "fixa": "true: a legenda fica onde o x e o y dela dizem, mesmo com um cartão na faixa ou numa tela dividida (sem ele, sai de baixo do cartão e acompanha a emenda sozinha). O editor liga quando a pessoa arrasta a legenda: foi ela que a pôs ali, então mude o lugar só quando o pedido mandar (opcional)",
     "quebra": "como a fala vira grupos (o ponto final fecha sempre o grupo): \"pontuacao\" fecha também na vírgula (com 2 palavras ou mais) e em 24 letras; \"pausa\" fecha numa pausa de 0,5 s ou no fim da frase; sem ele, numa pausa ou numa pontuação qualquer (opcional)",
     "tom": "\"escuro\": letras escuras sem contorno; \"claro\": letras claras. Sem ele a legenda escolhe sozinha: letra escura sobre uma tela cheia de chão claro (o papel de uma `cena`, o `fechamento`), clara sobre a gravação e sobre a noite (opcional)",
     "contorno": "a grossura do traço preto em volta de cada letra, em px (opcional, padrão 1.25: um fio); 5.4 é o traço grosso da legenda dos cortes, que se lê sobre qualquer fundo",
@@ -51,6 +52,7 @@
         "f": { "tipo": "texto", "rotulo": "Voz" }
       } },
     "altura": { "tipo": "numero", "rotulo": "Posição" },
+    "fixa": { "tipo": "simnao", "rotulo": "Posição fixa" },
     "quebra": { "tipo": "opcao", "opcoes": ["pontuacao", "pausa"], "rotulo": "Quebra" },
     "tom": { "tipo": "opcao", "opcoes": ["claro", "escuro"], "rotulo": "Tom" },
     "contorno": { "tipo": "numero", "rotulo": "Contorno" },

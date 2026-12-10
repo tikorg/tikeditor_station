@@ -775,13 +775,27 @@ export const bodySide = (p, o, opts) => {
     p.gradFill(cp, o.jacket, mul(o.jacket, SH_CLOTH), light); p.poly(cp, null, ow * 0.75);
   }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
-  p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
-  p.clip(tp, () => {
-    if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt , 5.5 * u, 1.8 * u);
-    if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
-    if (!o.dress) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
-  });
-  p.inkRing(tp, ow, thick);
+  if (o.dress && mode !== "swing") {
+    // tikeditor: the dress in profile, the same hem as bodyFront's (sole - 0.35 HH) over the legs, swinging a little
+    // with the stride, and the top in the jacket's colour over it; before, a dress showed only from the front
+    const top = chin - 0.2 * HH, hem = sole - 0.35 * HH, sw = -7 * u * nearFwd;
+    const D= { a: 0.4 * W, b: 0.5 * (hem - top), nTop: 2.0, nBot: 3.0, egg: 0.35, asym: 0.06, rot: 0, noise: 0.006, seed: seed + 9 };
+    const dp = blobPts(tcx, hem - D.b, D).map(([x, y]) => [x + sw * Math.max(0, (y - top) / (hem - top)) ** 2, y]);
+    p.gradFill(dp, o.dress, mul(o.dress, SH_CLOTH), light);
+    p.inkRing(dp, ow, thick);
+    const Sw= { a: 1.05 * T.a, b: 0.3 * HH, nTop: 2.2, nBot: 2.4, egg: 0.1, asym: 0.06, rot: 0, noise: 0.006, seed: seed + 8 };
+    const sp = blobPts(tcx, chin + 0.12 * HH, Sw);
+    p.gradFill(sp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.inkRing(sp, ow * 0.9, thick);
+  } else {
+    p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.clip(tp, () => {
+      if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt , 5.5 * u, 1.8 * u);
+      if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+      if (!o.dress) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
+    });
+    p.inkRing(tp, ow, thick);
+  }
   if (o.jaleco && !o.dress) { // tikeditor: the coat's collar opening and pocket on the side
     p.poly([[tcx + 0.55 * T.a, chin - 0.12 * HH], [tcx + 0.92 * T.a, chin - 0.05 * HH], [tcx + 0.78 * T.a, chin + 0.42 * HH]], o.camisa ?? "#7fb3d5", 1.6 * u);
   }
