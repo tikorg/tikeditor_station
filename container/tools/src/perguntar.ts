@@ -63,6 +63,13 @@
  * "Tentar o link de novo" and "Seguir sem o vídeo" (the API's words). One
  * per link.
  *
+ * (owner, 2026-12-11, CONTRATO_PEDIDOS 175) The LIGHT of a recording:
+ * `{ "luz": "<gravação>" }`, after `luz previas <gravação>`. This command
+ * reads the stills of `dados/luz/<name>/` and writes the options itself
+ * ("Manter como está", "Melhorar grátis" and, when the paid preview was
+ * made, "Melhorar com IA"), each with its still: the customer sees the
+ * three side by side. At most one per card.
+ *
  * The JSON comes on stdin (a heredoc: the shell quotes nothing inside it)
  * or as ONE argument. The station reads the file with {@link lerPerguntas}
  * too: one rule for what the agent wrote and for what the customer gets.
@@ -73,8 +80,21 @@ import path from 'node:path'
 
 import type { WorkerQuestion } from '../../../src/contracts/publico.ts'
 
-import { papelKey, ROLE_MAX_CHARACTERS } from './contrato.ts'
-import { type Env, run, ToolError, UsageError, workDir } from './lib.ts'
+import {
+  papelKey,
+  ROLE_MAX_CHARACTERS,
+  WORKER_LUZ_IMAGE_CHARS
+} from './contrato.ts'
+import {
+  absoluteWorkPath,
+  type Env,
+  run,
+  ToolError,
+  toWorkPath,
+  UsageError,
+  workDir
+} from './lib.ts'
+import { pastaDa } from './luz.ts'
 
 export const USAGE = [
   "perguntar <<'FIM'",
@@ -87,6 +107,7 @@ export const USAGE = [
   'quem narra, se ninguém foi escolhido: mais um item { "voz": true } (sem texto e sem opções)',
   'a voz de cada outra pessoa que fala (um papel): { "voz": true, "para": "<papel, até 40>" }, um item por papel',
   'um link de post que não baixou (entrada/ANEXOS.md): { "link": "arq_…" }, um item por link',
+  'a luz de uma gravação, depois de `luz previas <gravação>`: { "luz": "<gravação>" } (as fotos e as opções são deste comando)',
   'num vídeo novo, quando o pedido ou a memória já dizem tudo o que o cartão perguntaria: perguntar --nada "<onde está cada resposta>"'
 ].join('\n     ')
 
@@ -154,6 +175,61 @@ const pedeVoz = (item: unknown) =>
   typeof item === 'object' &&
   ((item as { voz?: unknown }).voz === true ||
     (item as { tipo?: unknown }).tipo === 'voz')
+
+/** (CONTRATO_PEDIDOS 175) The light question's title and options: fixed, never the agent's words. */
+export const PERGUNTA_DE_LUZ = 'Como fica a luz?'
+export const OPCOES_DE_LUZ = {
+  manter: 'Manter como está',
+  gratis: 'Melhorar grátis',
+  ia: 'Melhorar com IA'
+} as const
+const FOTO_JPEG = 'data:image/jpeg;base64,'
+
+/** The light item, as the agent writes it (`{luz: '<gravação>'}`) or as the card keeps it (`{tipo: 'luz'}`). */
+const pedeLuz = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  ((item as { luz?: unknown }).luz !== undefined ||
+    (item as { tipo?: unknown }).tipo === 'luz')
+
+/**
+ * (CONTRATO_PEDIDOS 175) The agent's `{ "luz": "<gravação>" }` with its
+ * stills, read from the recording's folder (`luz previas` wrote them): the
+ * card's item as it is kept, `{tipo: 'luz', opcoes: [{id, imagem}]}`. The
+ * AI option only when its still is there (the paid preview was made).
+ */
+export function comFotosDaLuz(item: unknown, env: Env, cwd = process.cwd()) {
+  const gravacao = (item as { luz?: unknown }).luz
+
+  if (typeof gravacao !== 'string' || !gravacao.trim())
+    throw new UsageError(
+      'a luz: { "luz": "<gravação>" }, a mesma gravação do `luz previas`'
+    )
+
+  const pasta = absoluteWorkPath(
+    pastaDa(toWorkPath(gravacao.trim(), env, cwd)),
+    env
+  )
+  const opcoes = (['manter', 'gratis', 'ia'] as const).flatMap(id => {
+    const arquivo = path.join(pasta, `${id}.jpg`)
+
+    if (!existsSync(arquivo)) return []
+
+    return [
+      { id, imagem: FOTO_JPEG + readFileSync(arquivo).toString('base64') }
+    ]
+  })
+
+  if (
+    !opcoes.some(o => o.id === 'manter') ||
+    !opcoes.some(o => o.id === 'gratis')
+  )
+    throw new UsageError(
+      `a luz de ${gravacao.trim()} não tem as fotos: rode antes luz medir e luz previas nessa gravação`
+    )
+
+  return { tipo: 'luz', opcoes }
+}
 
 /** The look question's title: fixed, never the agent's words. */
 export const PERGUNTA_DE_VISUAL = 'Quer ver o visual antes?'
@@ -326,6 +402,7 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
   let voz = false
   let visual = false
   let duracao = false
+  let luz = false
 
   return lista.map((item, i): WorkerQuestion => {
     const onde = `pergunta ${i + 1}`
@@ -378,6 +455,56 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
         texto: PERGUNTA_DE_VOZ,
         opcoes: [],
         tipo: 'voz'
+      }
+    }
+
+    // (CONTRATO_PEDIDOS 175) the light of a recording: the stills and the
+    // words are this command's (`comFotosDaLuz`), checked again here
+    if (pedeLuz(item)) {
+      if (luz)
+        throw new UsageError(
+          `${onde}: a pergunta da luz só entra uma vez no cartão`
+        )
+
+      luz = true
+
+      const lidas = (item as { opcoes?: unknown }).opcoes
+
+      if (!Array.isArray(lidas) || !lidas.length)
+        throw new UsageError(
+          `${onde}: a luz é { "luz": "<gravação>" }, depois de luz previas`
+        )
+
+      const opcoes = (['manter', 'gratis', 'ia'] as const).flatMap(id => {
+        const lida = lidas.find(
+          (opcao: { id?: unknown } | null) => opcao?.id === id
+        ) as { imagem?: unknown } | undefined
+        const imagem = lida?.imagem
+
+        if (!lida) return []
+
+        if (
+          typeof imagem !== 'string' ||
+          !imagem.startsWith(FOTO_JPEG) ||
+          imagem.length > WORKER_LUZ_IMAGE_CHARS
+        )
+          throw new UsageError(
+            `${onde}: a foto de "${OPCOES_DE_LUZ[id]}" não serve (rode luz previas de novo)`
+          )
+
+        return [{ id, texto: OPCOES_DE_LUZ[id], imagem }]
+      })
+
+      if (opcoes.length < L.opcoesMin || opcoes[0]?.id !== 'manter')
+        throw new UsageError(
+          `${onde}: a luz vai com "Manter como está" e "Melhorar grátis" (rode luz previas de novo)`
+        )
+
+      return {
+        id: `q${i + 1}`,
+        texto: PERGUNTA_DE_LUZ,
+        opcoes,
+        tipo: 'luz'
       }
     }
 
@@ -656,7 +783,19 @@ if (import.meta.main) {
 
     // (2026-12-02, CONTRATO_PEDIDOS 136) no limit of rounds: an order may
     // ask at any turn, as many times as it needs
-    const perguntas = lerPerguntas(entrada)
+    // (CONTRATO_PEDIDOS 175) the agent names the recording; the stills
+    // come from its folder
+    const lista = Array.isArray(entrada)
+      ? entrada
+      : (entrada as { perguntas?: unknown } | null)?.perguntas
+    const comFotos = Array.isArray(lista)
+      ? lista.map(item =>
+          item && typeof item === 'object' && 'luz' in item
+            ? comFotosDaLuz(item, env)
+            : item
+        )
+      : entrada
+    const perguntas = lerPerguntas(comFotos)
     const podem = linksQueNaoBaixaram(dir)
 
     for (const p of perguntas)
@@ -706,6 +845,16 @@ if (import.meta.main) {
         ...(perguntas.some(p => p.tipo === 'duracao')
           ? [
               'A duração que ele escolher vem no próximo turno como a duração pedida (PEDIDO.md).'
+            ]
+          : []),
+        ...(perguntas.some(p => p.tipo === 'luz')
+          ? [
+              `O cartão mostra a gravação com cada luz (${perguntas
+                .find(p => p.tipo === 'luz')!
+                .opcoes.map(o => o.texto)
+                .join(
+                  ', '
+                )}). A escolha dele vem no próximo turno: "Melhorar grátis" = projeto luz <os trechos dessa gravação> gratis; "Melhorar com IA" = projeto luz <os trechos dessa gravação> ia; "Manter como está" = nada muda.`
             ]
           : []),
         ...(perguntas.some(p => p.tipo === 'link')

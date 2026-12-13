@@ -8,9 +8,10 @@ arquivo do objeto"). Nunca chame `kit.modelo` com um arquivo que não está lá:
 **O cliente que nomeia um objeto quer reconhecer ESSE objeto.** Um carro, uma câmera ou um tênis feitos de caixas e
 cilindros não são ele. O arquivo 3D é o lado de FORA; o que o vídeo mostra por dentro (o motor, as lentes, a
 caldeira) você desenha com as formas do estúdio DENTRO dele, com o corpo de vidro (`kit.modelo.vidro`): um não
-substitui o outro. Então, com um objeto nomeado, sempre procure as fotos e crie o arquivo primeiro. Desenhar o objeto
-inteiro com formas só quando não há fotos de todos os lados do mesmo objeto (depois de procurar), e a resposta diz
-isso. Economizar não é motivo.
+substitui o outro. Então, com um objeto nomeado, sempre procure as fotos e crie o arquivo primeiro. Procurou os
+outros lados e não achou: crie com a foto que tem (o lado que ela não mostra sai adivinhado) e a resposta diz isso.
+Melhor um lado adivinhado do que objeto nenhum. Desenhar o objeto inteiro com formas só quando não há nem uma foto
+boa dele. Economizar não é motivo.
 
 A exceção é o produto redondo do cliente com uma foto só (um frasco, um pote, uma bisnaga, uma lata): a forma dele é
 um torno e o que faz ele ser ele é o rótulo. Esse você desenha, com o rótulo copiado da foto ("O produto redondo de uma
@@ -52,24 +53,29 @@ rotulo.position.y = 0.62; // o meio do rótulo, na altura medida
 
 ## Como conseguir o arquivo do objeto
 
-O arquivo nasce de FOTOS do objeto, e de todos os lados dele: o lado que nenhuma foto mostra sai inventado (um carro
-sem lanternas, a traseira de outra versão). Nunca gere com uma foto só.
+O arquivo nasce de FOTOS do objeto. O lado que nenhuma foto mostra sai adivinhado (um carro sem lanternas, a
+traseira de outra versão): por isso PROCURE as fotos dos outros lados antes de gerar. Achou: gere com elas. Procurou
+e não achou: gere com a foto que tem. O comando recusa uma foto só enquanto o pedido não procurou (`pesquisa imagem`
+ou `banco buscar … --para-3d`).
 
 1. **Ache as fotos, todas de UMA fonte só.** Fotos de fontes diferentes quase nunca são o mesmo objeto (a frente de
    um carro branco e a traseira de um carro de polícia viram um carro com a traseira preta e uma barra no teto), e o
    comando recusa a mistura antes de criar. Nesta ordem:
    - o que o cliente mandou (`entrada/ANEXOS.md`) e a Galeria. O objeto do próprio cliente (o produto dele, a cadeira
-     do salão dele) só das fotos dele: se mandou uma só, peça as dos outros lados ("Quando falta material do cliente"),
-     menos o produto redondo, que nasce de uma foto ("O produto redondo de uma foto só");
+     do salão dele) das fotos dele. Mandou uma só: um produto à venda (com marca e nome) também está na página da
+     loja ou do fabricante, procure lá os outros lados (abaixo); não achou, gere com a foto dele e diga na resposta
+     que o lado de trás foi adivinhado e que uma foto de trás deixa igual. O produto redondo nasce de uma foto
+     ("O produto redondo de uma foto só");
    - `banco buscar "<o objeto em inglês, com marca e nome>" --tipo foto --para-3d`: as linhas marcadas com a mesma
      **série** (mesmo autor, mesmo dia) costumam ser o mesmo objeto fotografado em volta. Pegue a frente e a traseira
      da MESMA série. Essas fotos só servem para criar o objeto: nunca entram no vídeo;
    - a página de UM anúncio ou do fabricante, que mostra o mesmo produto de vários lados:
      `pesquisa imagem "<marca e nome>" --link <a página>` e use só as fotos dessa página.
    Abra as folhas e confira: a mesma cor, a mesma versão, os mesmos adesivos e peças, o objeto inteiro no quadro, sem
-   gente na frente. Não achou a frente e a traseira do MESMO objeto numa fonte só: não gere. Desenhe com as formas do
-   estúdio e diga na resposta que faltaram fotos de todos os lados.
-2. **Escolha os lados.** `--frente` e pelo menos mais um. O que deu certo num carro: duas fotos de cantos OPOSTOS (a
+   gente na frente. Não achou os outros lados do MESMO objeto numa fonte só: gere só com a frente (`imagem 3d
+   --frente <foto> --nome <nome>`), e diga na resposta qual lado foi adivinhado. Nunca junte fotos de fontes
+   diferentes para cobrir um lado.
+2. **Escolha os lados.** `--frente` e os outros lados que achou. O que deu certo num carro: duas fotos de cantos OPOSTOS (a
    frente com o lado esquerdo, a traseira com o lado direito) mostram os quatro lados. Dois cantos do mesmo lado
    deixaram a traseira errada. Com fotos retas, passe as que tiver em `--tras`, `--esquerda`, `--direita`.
 3. **Gere**: `imagem 3d --frente <foto> --tras <foto> --nome carro`. Leva de 2 a 4 minutos e é pago; as mesmas fotos
@@ -89,12 +95,42 @@ export function montar(THREE, kit) { return kit.modelo.vistoria('telas/cena3d/mo
 
 - Cada lado é o do objeto das fotos? A traseira, os faróis e as lanternas são desse objeto, não de outro?
 - Nada inventado, derretido ou faltando (uma roda, um espelho, uma alça)? Nada sobrando (um caroço no teto)?
-- A "FRENTE" mostra a frente? Se mostra a traseira, a cena usa `{ girar: Math.PI }`.
+- A "FRENTE" mostra a frente? Se mostra a traseira, a cena usa `{ girar: Math.PI }`. Se mostra um lado (um frasco
+  chato, uma caixa: o kit deita o lado comprido em z), `{ girar: -Math.PI / 2 }` ou `{ girar: Math.PI / 2 }`.
+- Um lado adivinhado (sem foto) sai simples: liso, na cor do objeto. Medido em 2026-12-11 num frasco de xampu de uma
+  foto só: a traseira e os lados saíram brancos, sem texto inventado.
+- As letras de um rótulo saem trocadas (o mesmo frasco: "ISIDIN" no lugar de "ISDIN"), e gerar de novo não conserta
+  letras. Um objeto com rótulo ou nome escrito na frente leva o rótulo da foto por cima ("O rótulo da foto", abaixo).
 
 Um lado errado: gere de novo trocando a foto DESSE lado por outra da mesma fonte (até 3 objetos por pedido). Nunca
-remende por cima na cena, nem recorte fora o que veio a mais
+remende por cima na cena (o rótulo da foto é a única exceção: letras), nem recorte fora o que veio a mais
 (lanternas desenhadas ficam para fora do carro). Não deu certo depois disso: desenhe com as formas do estúdio e diga
 na resposta. Passou: reescreva o `cena.js` com a cena de verdade.
+
+## A apresentação 3D do produto (a peça 3D)
+
+Quando o pedido é o produto em 3D, sozinho, girando ("meu produto em 3D", "o frasco girando", "quero girar o produto
+e baixar imagens"), a entrega é a PEÇA 3D: no editor o cliente gira o objeto com o dedo para todos os lados, escolhe
+o ângulo e baixa a imagem desse ângulo ou o vídeo girando. Nada de história, voz, painel ou cena: só o objeto.
+
+1. O objeto: `imagem 3d` como acima, a vistoria e o `girar` que põe a frente na câmera. Com rótulo, as duas caixas
+   da foto ("O rótulo da foto").
+2. A peça, com um cartão só:
+
+```
+projeto peca nova --formato reels --nome "<o produto> em 3D" --fundo transparente
+projeto trecho por --vazio 6
+projeto tela nova objeto3d --de estilos/por_dentro/recursos/telas/objeto3d
+projeto cartao por --tela objeto3d --em 0 --ate 6 --campos '{"modelo": "telas/cena3d/modelos/frasco.glb", "girar": -1.5708, "foto": "telas/cena3d/texturas/frente.jpg", "caixa": [210, 90, 840, 1250], "rotulo": [290, 470, 790, 1040]}'
+```
+
+   Sem rótulo, só o arquivo do objeto e o `girar`. Nada mais na peça: outro cartão, legenda, música ou um trecho com
+   mídia viram um vídeo comum, e o editor não abre o 3D. O fundo começa transparente: o cliente pede um fundo depois, pelo chat
+   (`projeto peca mudar <id> --fundo "#f4efe6"`).
+3. Confira: `frame --peca <id> --segundos 0,1.5,3,4.5` (a frente, um lado, as costas, o outro lado). O quadro 0 é a
+   frente com o rótulo lendo certo.
+
+O vídeo dá uma volta inteira no tempo do cartão, começando no ângulo que o cliente deixou no editor.
 
 ## A história em escada
 
@@ -144,6 +180,26 @@ const y0 = corte.partes.tampa.position.y;            // onde a tampa está no ob
 // no atualizar(t): corte.partes.tampa.position.y = y0 + 0.8 * kit.tempo.ease.inOut(kit.tempo.clamp01((t - 1) / 0.6));
 ```
 
+## O rótulo da foto
+
+O objeto gerado traz a forma e as cores certas, e as letras trocadas. Para a marca e o nome lerem certo, o pedaço da
+foto onde está o rótulo vai por cima da frente do objeto (`kit.modelo.rotulo`). Vale numa frente reta ou quase: um
+frasco chato, uma caixa, uma bisnaga de frente. O frasco redondo segue "O produto redondo de uma foto só".
+
+1. Copie a foto que gerou o objeto (a do `--frente`) para `public/telas/cena3d/texturas/` do projeto.
+2. `fontes grade entrada/<foto>` dá a régua. Anote duas caixas em pixels da foto, `[x0, y0, x1, y1]`: a do produto
+   inteiro (de uma borda à outra, da tampa à base) e a do rótulo (todo o texto e os desenhos da frente, com folga em
+   volta: a borda do pedaço é esfumada, e as letras trocadas do objeto não ficam bem onde estão as da foto).
+3. Na cena, logo depois do `kit.modelo` (a frente já olhando para a câmera, o `girar` da vistoria):
+
+```js
+const frasco = kit.modelo('telas/cena3d/modelos/frasco.glb', { tamanho: 2.5, girar: -Math.PI / 2 });
+kit.modelo.rotulo(frasco, 'telas/cena3d/texturas/frente.jpg', { caixa: [210, 90, 870, 1250], rotulo: [290, 470, 790, 1040] });
+```
+
+4. Confira um quadro de frente (`frame --peca <id> --segundos 0`) ao lado da foto: as mesmas palavras, no mesmo lugar,
+   sem letra trocada aparecendo na borda. Letra trocada sobrando fora do pedaço: aumente a caixa do rótulo.
+
 ## As ferramentas
 
 - `kit.modelo(arquivo, { tamanho, girar, verniz })` (`verniz: 1` = brilho de pintura: carro, eletrodoméstico, celular): o objeto pousado no chão (y = 0), centrado, o lado comprido ao longo de
@@ -153,6 +209,7 @@ const y0 = corte.partes.tampa.position.y;            // onde a tampa está no ob
 - `kit.modelo.recortar(objeto, regioes)`: o objeto vem numa peça só; o recorte tira a parte que a cena precisa mexer,
   acender ou deixar sólida (a alça, a tampa, o bico, o assento). Regiões `cilindro`, `caixa` ou `esfera`, nas medidas
   de `dim`. Devolve `{ resto, partes }`; passe `resto` ao `vidro`.
+- `kit.modelo.rotulo(objeto, foto, { caixa, rotulo })`: o rótulo da foto por cima da frente ("O rótulo da foto").
 - `kit.modelo.rodas(objeto)`: para o que anda sobre rodas. Acha as 4 e devolve `{ resto, rodas }`; cada roda tem
   `gira.rotation.x` (rodar) e `eixo.rotation.y` (esterçar), `frente` 1 ou -1.
 - `kit.lugar(cena, { parede: 'ripas' | 'lisa', chao, facho, piso, marcas, postes, cones })`: o chão, a parede atrás e o
@@ -161,6 +218,14 @@ const y0 = corte.partes.tampa.position.y;            // onde a tampa está no ob
 - `kit.fumaca({ cor, tamanho, alcance, subir, vento, vida, opaco })` → `{ grupo, animar(t, { forca }) }`: fumaça, vapor
   ou poeira saindo de um ponto (o pé do pneu, o bico da cafeteira). Leve `grupo.position` ao ponto e chame `animar(t)`
   no `atualizar`; `forca: 0` desliga. `vento` leva a fumaça para o lado, para ela não tapar o objeto.
+- `kit.montagem(cena, pecas, { de, passo, contorno, branca, cor, orbita })` → `{ grupo, animar(t), camera(cam, t),
+  pops, fim }`: monta um lugar peça por peça, para o consultório, a casa ou a fábrica que a fala apresenta parte
+  por parte. As peças vão na ordem em que nascem (o piso, as paredes, os móveis): uma a cada `passo` (0,5 s),
+  crescendo do chão com um pop. Depois o contorno preto se desenha, peça a peça; ele pede fundo claro
+  (`kit.estudio(cena, { fundo: 'claro' })`): no escuro, some. `branca: true`: as peças nascem brancas, como uma
+  maquete, e a cor entra depois do contorno. A câmera recua e gira devagar, sem frear. No `atualizar(t)`, chame
+  `animar(t)` e `camera(cam, t)` (no lugar de `kit.camera.orbitar`); um `pop` em cada segundo de `pops` nos `sons` da
+  tela (`{ "som": "pop", "em": "entrada", "atraso": <s>, "ganho": 0.2 }`); o plano vai pelo menos até `fim`.
 - Painel: `{ tipo: 'contador', nome, valor: t => n, total }` (a pílula do alto, pula quando o número muda) e
   `{ tipo: 'pilula', lugar: 'centro', cor: 'vermelha', texto }` (o nome da peça em branco, o problema em vermelho).
 

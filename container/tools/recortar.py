@@ -1,7 +1,12 @@
-"""recortar <foto> --saida <recorte.png> [--objeto]: what the photo shows, out of its background.
+"""recortar <foto> --saida <recorte.png> [--objeto] [--inteiro]: what the photo shows, out of its background.
+(2026-12-08, CONTRATO_PEDIDOS 151) `--inteiro`: the cut keeps the photo's frame (its size, not cropped to the drawing),
+so it lies exactly over the photo: the `isolar` screen draws the photo and its cut one over the other.
 recortar <video> --fundo <imagem> --saida <novo.mp4> [--previa]: the person of a recording over another ground
 (`recortar_video.py`).
 recortar <video> --onde --saida <pessoa.json> [--cada <s>]: where the person and the head are, a frame every few seconds.
+recortar <gravação> --pessoa --de <s> --ate <s> --saida <recorte.mp4>: the person of a stretch, cut once for the page
+(`recortar_video.pessoa_between`: the person over black and her matte in one plain H.264 file; stdout = one JSON
+line with `de` on the recording's frame grid).
 
 Runs inside the order image, offline (like `som`). A Thumbnail's person goes over any ground, and the
 face has to stay the customer's own: only the background leaves, no pixel of the person is redrawn
@@ -130,8 +135,8 @@ def alpha_of(picture, objeto):
     return np.clip((fine / 255.0 - EDGE) / (1 - 2 * EDGE), 0, 1)
 
 
-def cut(picture, alpha):
-    """The edge's colour from the solid pixels around it; cropped to the drawing."""
+def cut(picture, alpha, inteiro=False):
+    """The edge's colour from the solid pixels around it; cropped to the drawing (`inteiro`: the whole frame)."""
     import numpy as np
     from PIL import Image, ImageFilter
 
@@ -151,7 +156,10 @@ def cut(picture, alpha):
     result = Image.fromarray(out, "RGBA")
     box = result.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
 
-    return result.crop(box) if box else None
+    if not box:
+        return None
+
+    return result if inteiro else result.crop(box)
 
 
 def already_cut(picture):
@@ -362,7 +370,7 @@ def finish(result, saida, objeto, started, edges=None):
     return 0
 
 
-def run(entrada, saida, objeto):
+def run(entrada, saida, objeto, inteiro=False):
     from PIL import Image, ImageOps
 
     started = time.time()
@@ -401,7 +409,7 @@ def run(entrada, saida, objeto):
         print("recortar: não achei ninguém nessa imagem: use outra foto", file=sys.stderr)
         return 1
 
-    result = cut(picture, alpha)
+    result = cut(picture, alpha, inteiro)
     if result is None:
         print("recortar: não achei ninguém nessa imagem: use outra foto", file=sys.stderr)
         return 1
@@ -429,6 +437,7 @@ def main():
     parser.add_argument("entrada", nargs="?")
     parser.add_argument("--saida")
     parser.add_argument("--objeto", action="store_true")
+    parser.add_argument("--inteiro", action="store_true")
     parser.add_argument("--fundo")
     parser.add_argument("--previa", action="store_true")
     parser.add_argument("--conferir", action="store_true")
@@ -436,10 +445,26 @@ def main():
     parser.add_argument("--cada", type=float)
     parser.add_argument("--de", type=float)
     parser.add_argument("--ate", type=float)
+    parser.add_argument("--pessoa", action="store_true")
     args = parser.parse_args()
 
     if args.conferir:
         return conferir()
+
+    if args.pessoa:
+        if not args.entrada or not args.entrada.lower().endswith(VIDEO_EXTENSIONS) or not args.saida \
+                or not args.saida.lower().endswith(".mp4") or args.de is None or args.ate is None \
+                or not 0 <= args.de < args.ate:
+            print("uso: recortar <gravação> --pessoa --de <s> --ate <s> --saida <recorte.mp4>", file=sys.stderr)
+            return 2
+        if not os.path.isfile(args.entrada):
+            print(f"recortar: o arquivo não existe: {args.entrada}", file=sys.stderr)
+            return 2
+        os.makedirs(os.path.dirname(os.path.abspath(args.saida)), exist_ok=True)
+
+        import recortar_video
+
+        return recortar_video.pessoa_between(args.entrada, args.saida, args.de, args.ate)
 
     if args.onde:
         if not args.entrada or not args.entrada.lower().endswith(VIDEO_EXTENSIONS) or not args.saida \
@@ -476,7 +501,7 @@ def main():
         return recortar_video.run(args.entrada, args.fundo, args.saida, args.previa)
 
     if not args.entrada or not args.saida or not args.saida.endswith(".png"):
-        print("uso: recortar <foto> --saida <recorte.png> [--objeto]", file=sys.stderr)
+        print("uso: recortar <foto> --saida <recorte.png> [--objeto] [--inteiro]", file=sys.stderr)
         return 2
 
     if not os.path.isfile(args.entrada):
@@ -485,7 +510,7 @@ def main():
 
     os.makedirs(os.path.dirname(os.path.abspath(args.saida)), exist_ok=True)
 
-    return run(args.entrada, args.saida, args.objeto)
+    return run(args.entrada, args.saida, args.objeto, args.inteiro)
 
 
 if __name__ == "__main__":

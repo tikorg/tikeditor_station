@@ -65,7 +65,25 @@ projeto zoom por --em fonte:24.6 --ate momento:5 --alvo 1360,448 --escala 2 --ch
 O campo, enquanto digita (a caixa do momento 2, como o `tela` imprimiu); o botão, antes do clique (o lugar
 do clique do momento 4). No `--ate` do segundo a tela volta inteira sozinha: a resposta chegando.
 
-O zoom e suas formas: `enquadramento.md`, "Numa gravação de tela".
+O zoom e suas formas: `enquadramento.md`, "Numa gravação de tela". Outros jeitos de levar o olho:
+
+- **Um ponto da tela, seco.** Na palavra que aponta para ele ("aqui", "o botão de confirmar"): `projeto zoom por
+  --em 'fala:"aqui"' --ate 'fim:"aqui"+0.4' --alvo x,y --escala 2 --chegada 0 --volta 0`. Só a gravação
+  aproxima: o círculo da câmera por cima fica do mesmo tamanho.
+- **A tela e a câmera juntas, seco.** Quando a fala manda olhar ("olha", "repara nesse número"), a gravação e o
+  círculo da câmera por cima crescem juntos, num pulo: `projeto zoom por --em <t> --ate <t> --alvo x,y --escala
+  1.5 --chegada 0 --volta 0 --conjunto` (o `--conjunto` por último, ou `--conjunto=<id>,<id>` para só esses).
+  Cada por cima que fica do começo ao fim do zoom é partido em três, e o do meio vai para onde a câmera o leva;
+  para destacá-lo, mude só ele (`projeto mudar <o do meio> filtro=pb`). É calado: esconda os dois pulos com uma
+  passagem (`transicoes.md`). Mover ou tirar esse zoom não devolve o por cima inteiro: a resposta diz como desfazer.
+- **A câmera segue a tela.** Num passo a passo no sistema, `projeto zoom seguir` leva a câmera a cada clique e a
+  cada campo digitado que o `tela` leu, passa de um ao outro e abre quando a tela muda (`--em`/`--ate` para um
+  pedaço; `--escala`, 1,3 sem dizer, para chegar mais perto). Rodar de novo refaz só esses zooms; um zoom seu
+  fica. A câmera redonda por cima atrapalha: tire-a desse trecho (`projeto sobre partir <id> --em <t>` nas duas
+  beiras e `projeto tirar <a parte do meio>`). O zoom é calado; as teclas e os cliques soam com `projeto efeitos teclas`.
+- **De uma tela para outra, dissolvendo.** A tela seguinte entra por cima da primeira e já vem chegando perto:
+  `projeto sobre por --midia <tela 2> --em <t> --ate <t> --entra dissolver --aproxima 7` (enche o quadro e cresce
+  7% enquanto aparece), e o dissolver curto: `projeto mudar <id> entraDur=0.17` (sem ele, 0,4 s).
 
 ## O som
 
@@ -89,5 +107,7 @@ rodado de novo nela.
   resultado, parado tempo bastante para ser visto (2 a 4 s).
 - O que importa é pequeno: o texto digitado, o botão, o número que muda. O zoom leva o olho até lá e volta
   para a tela inteira quando quem assiste precisa saber onde está.
+- O que se digita e importa (a palavra do pedido, o filtro): a tela `digitado` com `marcado` pinta só esse
+  trecho com o marca-texto da marca, enquanto é digitado. Nunca o texto inteiro.
 - Um editor, num pedido destes, deixou 9:20 de gravação em 37 s: a digitação acelerada com o campo cheio no
   quadro, o clique em enviar, as esperas cortadas, as etapas que mudam, e o resultado aberto no fim.

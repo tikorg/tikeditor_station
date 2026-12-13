@@ -232,7 +232,10 @@ const FACE= {
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  angry: { eye: ["dot", "dot"], brow: [6, -3], mouth: "frown" }, // tikeditor: o bravo (o vilão, o germe)
 };
+/** tikeditor: os nomes que valem em `expressao` */
+export const EXPRESSOES = Object.keys(FACE);
 /** tikeditor: the same face with another mouth (talking: the mouth opens and closes over the expression) */
 export const comBoca = (expr, boca) => {
   if (!boca || !FACE[expr]) return expr;
@@ -330,6 +333,19 @@ const faceSide = (p, hx, hy, W, expr, lid, brim, skin, moustache, stout = false)
   if (moustache) taper(p, [hx + 41 * u, hy + 13.5 * u], [hx + 25 * u, hy + (stout ? 11.5 : 16) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(hx - 30 * u, hy - 24 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
+
+/** tikeditor: só o rosto (olhos, sobrancelhas, boca, bigode, óculos), sem a cabeça: a pintura que vai na frente da cabeça
+ *  3D (corpo.js). (cx, cy) é o centro da cabeça e W a largura dela, nas unidades da pintura. */
+export const rostoSo = (p, cx, cy, W, o, { expr = "neutral", look = 0, blink = 0 } = {}) => {
+  const u = W / 100, brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
+  faceFront(p, cx, cy, W, expr, 0, look, lidOf(blink), brim, o.skin ?? SKIN, o.moustache, o.build === "stout");
+  if (o.oculos) {
+    for (const s of [-1, 1]) p.ell(cx + s * 13 * u, cy, 10 * u, 8.5 * u, null, 2.2 * u);
+    p.stroke([[cx - 3 * u, cy - 1 * u], [cx + 3 * u, cy - 1 * u]], 2.2 * u);
+  }
+};
+/** tikeditor: a cor da manga (exportada para o corpo 3D) */
+export const corDaManga = (c, k = 0.5) => manga(c, k);
 
 // ---------------- hats ----------------
 const BONNET = "#e9cf8f", BONNET_BRIM = "#d6b46a";

@@ -59,9 +59,9 @@
   },
   "sons": [
     {
-      "som": "whoosh",
+      "som": "air-short",
       "em": "entrada",
-      "ganho": 0.4,
+      "ganho": 0.04,
       "sobre": "corte para a marca",
       "seIgual": {
         "campo": "forma",
@@ -116,9 +116,8 @@
       "pedaco": "botao"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:toqueEm",
-      "ganho": 0.31,
       "se": "botao",
       "sobre": "toque no botão",
       "pedaco": "botao"

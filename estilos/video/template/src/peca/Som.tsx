@@ -2,11 +2,14 @@ import { Audio, getRemotionEnvironment, Sequence, staticFile, useCurrentFrame, u
 import { Sfx } from "../sfx";
 import { FPS } from "../theme";
 import { enderecoDe, useEnderecoFixo, useLinha } from "./contexto";
-import { ARQUIVO_DO_BIPE, musicaEm, suave, VOLUME_DO_BIPE } from "./linha";
+import { vizinhasDe, volumeDaMusicaEm } from "./descida_da_musica";
+import { ARQUIVO_DO_BIPE, VOLUME_DO_BIPE } from "./linha";
 import type { Midia, Musica } from "./tipos";
 
-/* O som que não é o da gravação: as músicas, cada uma no trecho dela (entra em 1 s, sai em 1,5 s, no
-   volume dela; o arquivo recomeça quando acaba), e os efeitos, cada um no segundo dele.
+/* O som que não é o da gravação: as músicas, cada uma no trecho dela (entra em `entraDur`, sai em `saiDur`:
+   sem dizer, 1 s e 1,5 s; 0 = corte seco; no volume dela; o arquivo recomeça quando acaba), e os efeitos,
+   cada um no segundo dele. A conta do volume da música está em `descida_da_musica.ts`, a MESMA que o bloco
+   da música desenha no editor (CONTRATO_PEDIDOS 165).
 
    A MESMA música em blocos seguidos (um acaba onde o outro começa, a mesma mídia) é uma música só que muda
    de volume: não há silêncio na emenda, o volume desliza de um para o outro em `DESLIZE` s, e o arquivo
@@ -14,31 +17,10 @@ import type { Midia, Musica } from "./tipos";
    de um documentário e no fechamento (o antigo `doc/Filme.tsx` fazia ×1,25 e ×1,35 numa curva). */
 
 const F = (s: number) => Math.round(s * FPS);
-/** Quanto o volume leva para ir de um bloco ao seguinte da mesma música (s). */
-export const DESLIZE = 0.8;
-/** Dois blocos são seguidos quando um acaba a menos disto de onde o outro começa (s). */
-const COLADO = 0.05;
+// (2026-12-11) a regra mora em `descida_da_musica.ts`: daqui ela segue exportada para quem já a lia daqui
+export { DESLIZE, vizinhasDe, volumeDaMusicaEm } from "./descida_da_musica";
 
 type MusicaNaLinha = Musica & { volume: number; inicio: number };
-
-/** O bloco da mesma música que acaba onde `m` começa, e o que começa onde `m` acaba. */
-export const vizinhasDe = (m: MusicaNaLinha, todas: readonly MusicaNaLinha[]) => ({
-  antes: todas.find(o => o.id !== m.id && o.midia === m.midia && Math.abs(o.ate - m.em) <= COLADO),
-  depois: todas.find(o => o.id !== m.id && o.midia === m.midia && Math.abs(o.em - m.ate) <= COLADO),
-});
-
-/** O volume de um bloco de música em `t`, de 0 a 1 do arquivo: a rampa de entrada e de saída só nas pontas
-    que não emendam com outro bloco da mesma música; na emenda, o volume desliza do bloco anterior para este. */
-export const volumeDaMusicaEm = (m: MusicaNaLinha, todas: readonly MusicaNaLinha[], t: number) => {
-  const { antes, depois } = vizinhasDe(m, todas);
-  // (na emenda só um dos dois toca: o quadro do `ate` é do bloco seguinte)
-  if (t < m.em || (depois ? t >= depois.em : t > m.ate)) return 0;
-  if (!antes && !depois) return (musicaEm(m, t) * m.volume) / 100;
-  const entra = antes ? 1 : suave((t - m.em) / 1);
-  const sai = depois ? 1 : suave((m.ate - t) / 1.5);
-  const nivel = antes ? antes.volume + (m.volume - antes.volume) * suave((t - m.em) / DESLIZE) : m.volume;
-  return (Math.min(entra, sai) * nivel) / 100;
-};
 
 /** De que segundo do arquivo um bloco toca no `em` dele: o `inicio` dele; sem dizer, num bloco que emenda
     com o anterior da mesma música, de onde o anterior parou. */

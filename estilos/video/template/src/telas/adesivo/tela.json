@@ -1,0 +1,73 @@
+{
+  "id": "adesivo",
+  "nome": "Adesivo",
+  "resumo": "Uma figurinha com volume, sem texto (dinheiro, estrela, brilho, câmera, coração, foguete, raio, troféu, ou uma imagem do cliente sem fundo), solta por cima do vídeo; ou a etiqueta de preço amarela e inclinada. Ela VOA de fora do quadro girando e assenta numa mola, ou ESTOURA pequena e passa um pouco do tamanho. Depois flutua, devagar, até sair.",
+  "quando": "Na palavra que diz a coisa: o dinheiro em \"ganhar\", \"faturar\"; o troféu em \"o melhor\"; o brilho numa novidade; a câmera em \"gravar\"; a etiqueta no preço dito (\"R$ 250 por vídeo\"). Um adesivo por cartão, no x e y que ficam livres da pessoa (um canto de cima); dois juntos entram um depois do outro (~0,3 s). Nunca em cima do rosto.",
+  "campos": {
+    "desenho": "\"brilho\", \"estrela\", \"coracao\", \"camera\", \"dinheiro\", \"foguete\", \"raio\" ou \"trofeu\" (padrão \"brilho\")",
+    "imagem": "uma imagem do cliente sem fundo (PNG) no lugar do desenho (opcional)",
+    "etiqueta": "o texto da etiqueta de preço (\"R$ 250\"): com ela o cartão é a etiqueta amarela inclinada, não um adesivo",
+    "entrada": "\"voa\" (padrão do adesivo: vem de fora do quadro girando) ou \"estoura\" (padrão da etiqueta: nasce pequena e passa um pouco do tamanho)"
+  },
+  "origem": "geral",
+  "lugar": {
+    "x": 22,
+    "y": 24
+  },
+  "passagens": {
+    "entra": "corte",
+    "sai": "esmaecer"
+  },
+  "previa": {
+    "quadro": 1.4
+  },
+  "tipos": {
+    "desenho": {
+      "tipo": "opcao",
+      "opcoes": [
+        "brilho",
+        "estrela",
+        "coracao",
+        "camera",
+        "dinheiro",
+        "foguete",
+        "raio",
+        "trofeu"
+      ],
+      "rotulo": "Desenho"
+    },
+    "imagem": {
+      "tipo": "midia",
+      "rotulo": "Imagem"
+    },
+    "etiqueta": {
+      "tipo": "texto",
+      "rotulo": "Etiqueta"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "voa",
+        "estoura"
+      ],
+      "rotulo": "Entrada"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 3.5,
+    "desenho": "dinheiro",
+    "entrada": "voa"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.3,
+      "sobre": "o adesivo pousa"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {}
+}

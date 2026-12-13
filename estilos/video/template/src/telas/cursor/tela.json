@@ -20,7 +20,7 @@
         "y": { "tipo": "numero", "rotulo": "Y" },
         "em": { "tipo": "tempo" },
         "tipo": { "tipo": "opcao", "opcoes": ["seta", "texto"], "rotulo": "Tipo" },
-        "som": { "tipo": "opcao", "opcoes": ["tap", "success", "pop", "nenhum"], "rotulo": "Som" },
+        "som": { "tipo": "opcao", "opcoes": ["click", "tap", "success", "pop", "nenhum"], "rotulo": "Som" },
         "some": { "tipo": "simnao", "rotulo": "Some" }
       } },
     "de": { "tipo": "grupo", "rotulo": "Origem", "campos": {
@@ -46,9 +46,8 @@
   },
   "sons": [
     {
-      "som": "tap",
+      "som": "click",
       "em": "cada:pontos",
-      "ganho": 0.31,
       "doItem": "som",
       "sobre": "clique"
     }

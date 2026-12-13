@@ -26,7 +26,11 @@ mais que tudo aqui. Sem pedido, a cor boa é a que ninguém nota: a pele com cor
 4. **Um momento com outra cor**: o "antes", o problema, uma lembrança em preto e branco (`-vf hue=s=0` no
    apoio), e a cor voltando na virada da fala. É a gramática do Documentário
    (o "antes" de um vídeo de voz sobre imagens); num vídeo de uma pessoa falando, só nos apoios, e só
-   com motivo.
+   com motivo. Numa gravação com um vídeo por cima (o celular, o círculo da câmera), o trecho em que
+   ele é o que se vê fica em preto e branco só no vídeo por cima. Com zoom, o `--conjunto` já parte o por cima
+   (`gravacao-de-tela.md`, "A tela e a câmera juntas"); sem zoom, `projeto sobre partir <id> --em 'fala:"…"'`
+   no começo e no fim do momento. Nos dois, `projeto mudar <o do meio> filtro=pb`; o vídeo dele continua de
+   onde estava. A cor liga e desliga seca: esconda a emenda com um `lampejo` (`transicoes.md`).
 5. **A gravação inteira com outra cor**: só pedido ("mais vivo", "mais quente"). Os mesmos quadros e o
    mesmo som: `ffmpeg -i /work/entrada/<gravação> -vf "eq=saturation=1.12:contrast=1.04" -c:a copy
    out/gravacao-cor.mp4`, abra um quadro de cada parte, e então `projeto midia por out/gravacao-cor.mp4

@@ -61,7 +61,7 @@ export const celular = peca<Celular>({
   tempos: p => [...p.mensagens.map(m => m.em), ...(p.muda ? [p.muda.em] : []), ...(p.rodape ? [p.rodape.em] : [])],
   sons: p => [
     ...p.mensagens.map(m => ({ t: m.em + 0.02, kind: "bubble" as const, on: m.texto })),
-    ...(p.muda ? [{ t: p.muda.em + 0.05, kind: p.muda.apaga ? ("swish-out" as const) : ("tick" as const), on: p.muda.texto }] : []),
+    ...(p.muda ? [{ t: p.muda.em + 0.05, kind: p.muda.apaga ? ("air-short" as const) : ("blip-2" as const), on: p.muda.texto }] : []),
     ...(p.rodape ? [{ t: p.rodape.em, kind: "chip" as const, on: p.rodape.texto }] : []),
   ],
   numero: p => p.mensagens.some(m => /(R\$|US\$|\$|€|£)\s?\d|\d\s?%/.test(m.texto)),

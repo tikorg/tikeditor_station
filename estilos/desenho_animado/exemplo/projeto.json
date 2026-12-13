@@ -6,14 +6,14 @@
     {
       "id": "desenho-animado",
       "tipo": "video",
-      "nome": "Na consulta",
+      "nome": "O dia da consulta",
       "formato": "reels",
       "fundo": "#e8e4dc",
       "trechos": [
         {
           "id": "t1",
           "de": 0,
-          "ate": 10,
+          "ate": 20.5,
           "velocidade": 1,
           "volume": 100
         }
@@ -23,7 +23,7 @@
         {
           "id": "c1",
           "em": 0,
-          "ate": 10,
+          "ate": 20.5,
           "tela": "cena3d",
           "campos": {
             "escala": 0.5,

@@ -70,17 +70,23 @@ export const useCoresDaCasca = (casca: Casca) => coresDaCasca(casca, useIdentida
     Vai DENTRO da `Moldura` (que põe no lugar, mede a caixa e faz a passagem do documento virar corte). */
 export const useMovimento = (em: number, ate: number, entrada?: unknown, saida?: unknown) => {
   const frame = useCurrentFrame();
+  // (2026-12-07, CONTRATO_PEDIDOS 152) uma passagem que nasce da peça (`vira`, `quadradinhos`, `amassar`) é desenhada
+  // pela camada em volta do cartão (peca/passa.tsx): a mola de entrada e a saída do próprio cartão ficam de fora (a
+  // saída ficaria nos 12 últimos quadros, e a camada congela o cartão no último quadro dele)
+  const bloco = useBloco();
+  const daPeca = (p?: string) => p === "vira" || p === "quadradinhos" || p === "amassar";
   // dentro do palco a perspectiva é dele: o giro do cartão herda, sem `perspective()` próprio
   const palco = usePalco();
   const at = F(em);
   const fim = F(ate);
   const e = entradaDe(entrada);
   const x = saidaDe(saida);
-  const mola = spr(frame, at, e === "pousar" ? SPRINGS.pop : SPRINGS.soft);
-  const sai = ramp(frame, fim - 12, fim, ease.in);
+  const mola = daPeca(bloco?.entra) ? 1 : spr(frame, at, e === "pousar" ? SPRINGS.pop : SPRINGS.soft);
+  const sai = daPeca(bloco?.sai) ? 0 : ramp(frame, fim - 12, fim, ease.in);
   let transform = "";
   let clipPath: string | undefined;
-  if (e === "pousar") transform = `translateY(${(1 - mola) * -150}px) rotate(${(1 - mola) * -4}deg) scale(${0.94 + 0.06 * mola})`;
+  if (daPeca(bloco?.entra)) transform = "";
+  else if (e === "pousar") transform = `translateY(${(1 - mola) * -150}px) rotate(${(1 - mola) * -4}deg) scale(${0.94 + 0.06 * mola})`;
   else if (e === "virar") transform = `${palco.ativo ? "" : "perspective(1300px) "}rotateY(${(1 - ramp(frame, at, at + 24, ease.out)) * -96}deg)`;
   else if (e === "desdobrar") {
     const q = ramp(frame, at, at + 22, ease.out);
@@ -91,7 +97,7 @@ export const useMovimento = (em: number, ate: number, entrada?: unknown, saida?:
     else if (x === "levado") transform = `translateX(${sai * -620}px) skewX(${sai * 8}deg)`;
     else transform = `scale(${1 - 0.3 * sai})`;
   }
-  return { frame, style: { opacity: fadeIn(e === "montar" ? mola : ramp(frame, at, at + 5)) * (1 - sai), transform, clipPath, transformOrigin: "center", position: "relative" } as React.CSSProperties };
+  return { frame, style: { opacity: (daPeca(bloco?.entra) ? (frame >= at ? 1 : 0) : fadeIn(e === "montar" ? mola : ramp(frame, at, at + 5))) * (1 - sai), transform, clipPath, transformOrigin: "center", position: "relative" } as React.CSSProperties };
 };
 
 /** A caixa do cartão na casca dele. */

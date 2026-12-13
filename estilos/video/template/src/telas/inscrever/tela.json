@@ -33,18 +33,17 @@
       "sobre": "tela"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "entrada",
       "mais": {
         "campo": "clique",
         "padrao": 0.9,
         "vezes": 1
       },
-      "ganho": 0.26,
       "sobre": "clique"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "entrada",
       "atraso": 0.9,
       "mais": {
@@ -52,7 +51,6 @@
         "padrao": 0.9,
         "vezes": 1
       },
-      "ganho": 0.26,
       "sobre": "clique"
     }
   ],

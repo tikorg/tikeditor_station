@@ -1,0 +1,61 @@
+{
+  "id": "folha",
+  "nome": "Folha que se preenche",
+  "resumo": "Uma folha creme no meio, balançando devagar, que vai sendo escrita seção por seção enquanto a pessoa fala: um cabeçalho pequeno na cor da marca, um título e as seções (um rótulo em versalete na cor da marca e o texto, que aparece palavra por palavra). Em cima, se quiser, uma palavra escrita à mão e uma seta ondulada que desce até a folha.",
+  "quando": "A fala monta um documento em partes, uma depois da outra: um roteiro (\"o gancho… o problema… a virada… o convite\"), um plano, um briefing, uma receita, um passo a passo escrito. Cada seção com as palavras da fala, curtas (1 a 2 linhas), entrando na palavra em que a fala chega nela; o rótulo é o nome da parte (\"Gancho\", \"Dia 1\"). A `palavra` à mão nomeia a folha quando ela entra (\"roteiro\", \"seu plano\"). Para itens soltos de uma lista, a `lista`; para conferir e marcar, a `nota`.",
+  "campos": {
+    "palavra": "uma palavra escrita à mão em cima da folha, com a seta ondulada que desce até ela (\"anotações\") (opcional)",
+    "cabecalho": "o cabeçalho pequeno da folha, na cor da marca (\"Vídeo 3 · Reels de 30 s\") (opcional)",
+    "titulo": "o título da folha (opcional)",
+    "secoes": "[{ rotulo?, texto, em }]: até 6 seções, na ordem. `rotulo`: o nome da parte, curto (\"Gancho\"); `texto`: 1 a 2 linhas, com as palavras da fala; `em`: quando a fala chega nela (fala:\"palavras\")"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 4.2
+  },
+  "tipos": {
+    "palavra": { "tipo": "texto", "rotulo": "Palavra" },
+    "cabecalho": { "tipo": "texto", "rotulo": "Cabeçalho" },
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "secoes": {
+      "tipo": "lista",
+      "rotulo": "Seções",
+      "itens": {
+        "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+        "texto": { "tipo": "texto", "rotulo": "Texto" },
+        "em": { "tipo": "tempo" }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "centro",
+    "palavra": "anotações",
+    "cabecalho": "Reels de 30 s",
+    "titulo": "Por que a agenda esvazia em janeiro",
+    "secoes": [
+      { "rotulo": "Gancho", "texto": "Janeiro chega e metade dos horários fica vazia.", "em": 1.6 },
+      { "rotulo": "O problema", "texto": "Ninguém lembrou o paciente do retorno.", "em": 2.4 },
+      { "rotulo": "A virada", "texto": "Um lembrete no WhatsApp uma semana antes.", "em": 3.1 },
+      { "rotulo": "O convite", "texto": "Comenta AGENDA que eu te mando o modelo.", "em": 3.8 }
+    ]
+  },
+  "sons": [
+    {
+      "som": "paper",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.22,
+      "sobre": "a folha pousa"
+    }
+  ],
+  "tempos": [
+    "secoes[].em"
+  ],
+  "pedacos": {
+    "cabecalho": { "nome": "Cabeçalho", "tipo": "texto", "campo": "cabecalho", "apagar": { "cabecalho": null }, "cores": ["cor"], "fonte": true, "sombra": true },
+    "titulo": { "nome": "Título", "tipo": "texto", "campo": "titulo", "apagar": { "titulo": null }, "cores": ["cor"], "fonte": true, "sombra": true },
+    "secoes[]": { "nome": "Seção", "tipo": "texto", "campo": "secoes[].texto", "apagar": "item" }
+  }
+}

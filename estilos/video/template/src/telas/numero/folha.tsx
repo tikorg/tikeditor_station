@@ -1,6 +1,6 @@
 import { useCurrentFrame } from "remotion";
 import { ease, F, ramp } from "../../take";
-import { c, fonts, mix, useLayout } from "../../theme";
+import { c, fonts, mix, sombraComBrilho, useLayout, visualDaPeca } from "../../theme";
 import { marcaDaCaixa, useBloco } from "../../peca/contexto";
 import { Lugar, useEntrada, type Lado } from "../base";
 
@@ -22,13 +22,17 @@ export const useFolha = () => {
 export const sombraDaFolha = "0 30px 80px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.25)";
 
 /** As cores claras em volta da marca: o fundo de um trilho, o marca-texto, a etiqueta. */
-export const tons = () => ({
-  inset: "#f1f1f5",
-  accentTint: mix(c.accent, "#ffffff", 0.88),
-  secondTint: mix(c.second, "#ffffff", 0.9),
-  /** a bolha de quem é o dono do celular, numa conversa neutra */
-  bolhaEu: mix(c.accent, "#ffffff", 0.84),
-});
+export const tons = () =>
+  // (CONTRATO_PEDIDOS 164) no visual com brilho, os mesmos tons puxados para o escuro da folha
+  visualDaPeca() === "brilho"
+    ? { inset: mix(c.light, "#ffffff", 0.06), accentTint: mix(c.accent, c.light, 0.72), secondTint: mix(c.second, c.light, 0.75), bolhaEu: mix(c.accent, c.light, 0.6) }
+    : {
+        inset: "#f1f1f5",
+        accentTint: mix(c.accent, "#ffffff", 0.88),
+        secondTint: mix(c.second, "#ffffff", 0.9),
+        /** a bolha de quem é o dono do celular, numa conversa neutra */
+        bolhaEu: mix(c.accent, "#ffffff", 0.84),
+      };
 
 /** A coluna das telas de dados no lugar do cartão (x, y e tamanho do documento), com a entrada e a saída
     de toda tela. `largura`: em px do desenho de origem (padrão a coluna inteira).
@@ -47,7 +51,8 @@ export const Coluna: React.FC<{ em: number; ate: number; lado?: Lado; largura?: 
 /** A folha: branca, sólida, com a sombra que a solta da imagem. */
 export const Folha: React.FC<{ style?: React.CSSProperties; children: React.ReactNode }> = ({ style, children }) => {
   const { p } = useFolha();
-  return <div style={{ background: c.light, borderRadius: p(32), boxShadow: sombraDaFolha, color: c.ink, fontFamily: fonts.text, ...style }}>{children}</div>;
+  // (CONTRATO_PEDIDOS 164) no visual com brilho, o fio e o halo da cor do brilho
+  return <div style={{ background: c.light, borderRadius: p(32), boxShadow: visualDaPeca() === "brilho" ? sombraComBrilho(p(1)) : sombraDaFolha, color: c.ink, fontFamily: fonts.text, ...style }}>{children}</div>;
 };
 
 /** O marca-texto: passa pela frase de `em` em diante (14 quadros), na cor da marca. */

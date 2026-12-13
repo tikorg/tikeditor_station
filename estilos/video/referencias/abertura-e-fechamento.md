@@ -8,12 +8,16 @@ mais que tudo aqui.
 ## O começo
 
 O vídeo começa na primeira palavra, sem espera nem silêncio antes: o primeiro trecho começa nela
-(`projeto mudar <trecho> de='fala:"…"'`).
+(`projeto mudar <trecho> de='fala:"…"'`). Um vídeo falado com energia (um YouTube que explica, um Reels animado)
+pode abrir no túnel: `projeto mudar <1º trecho> entra=tunel` (a pessoa vem de longe e assenta em 0,5 s, com o som
+dela); um depoimento ou um vídeo calmo, não.
 
 **Vídeo curto (Reels, Feed: até uns 90 s): algo entra já na PRIMEIRA frase, não na segunda.**
 A frase de abertura escrita enquanto é dita (`destaque` com `palavras: true`, começando na primeira
 palavra), ou a palavra forte dela num cartão de uma linha, ou a imagem do assunto em tela cheia logo
-depois do rosto (aos 2 ou 3 s). "Os primeiros 5 a 10 s são da fala" (abaixo) é do vídeo longo: num vídeo
+depois do rosto (aos 2 ou 3 s). Com a pessoa falando para a câmera e a cabeça no alto do quadro, o assunto em 1
+a 3 palavras pode abrir como título grande na altura da cabeça, que entra na frente do rosto e passa para trás
+dela (`titulo_brilho`: a troca é posta sozinha). "Os primeiros 5 a 10 s são da fala" (abaixo) é do vídeo longo: num vídeo
 de 30 s, 7 s só com a pessoa são um quarto dele, e quem assiste no celular já passou. Isto não é pôr
 coisa fixa na tela: a frase escrita some quando a frase acaba, e nada entra que a fala não diga. Uma
 história ou um depoimento em que a pessoa é o assunto, ou um pedido que pede o vídeo limpo, ficam sem.

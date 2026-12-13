@@ -9,7 +9,8 @@
     "itens": "[{ titulo, selo, foto, valor, unidade, valor2, unidade2 }]: de 3 a 5; `foto` = o id de uma mídia do projeto (opcional); os dois números com a unidade embaixo (opcionais)",
     "foco": "o cartão que começa no meio, contando de 1 (padrão 2)",
     "passaEm": "o segundo em que o cursor arrasta: a fila anda um cartão (opcional). O cursor já vem com este cartão e chega no ponto certo: não ponha um cartão `cursor` para isso",
-    "abreEm": "o segundo em que o cartão do meio cresce e os outros somem (opcional)"
+    "abreEm": "o segundo em que o cartão do meio cresce e os outros somem (opcional)",
+    "anda": "como a fila anda no `passaEm`: \"desliza\" (padrão: o cursor arrasta e ela desliza) ou \"seco\" (num corte seco, uma casa adiante, o foco já no cartão novo, sem cursor)"
   },
   "origem": "geral",
   "natural": {
@@ -83,6 +84,14 @@
     },
     "abreEm": {
       "tipo": "tempo"
+    },
+    "anda": {
+      "tipo": "opcao",
+      "opcoes": [
+        "desliza",
+        "seco"
+      ],
+      "rotulo": "Anda"
     }
   },
   "exemplo": {
@@ -122,15 +131,13 @@
   },
   "sons": [
     {
-      "som": "swish-out",
+      "som": "air-short",
       "em": "entrada",
-      "ganho": 0.3,
       "sobre": "a fila é trazida"
     },
     {
-      "som": "swish-out",
+      "som": "air-short",
       "em": "campo:passaEm",
-      "ganho": 0.3,
       "sobre": "a fila anda"
     },
     {

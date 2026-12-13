@@ -1,0 +1,121 @@
+{
+  "id": "prancha",
+  "nome": "Prancha de quadros (muitos → 1)",
+  "resumo": "A folha de contato numa janela, numa cena escura: a janela entra vazia, os quadros fazem pop um a um com o chip contando, a grade apaga um pouco e um destaque passa de quadro em quadro (claro, com a borda na cor da marca e um selo no canto) até parar no escolhido, com os outros mais apagados.",
+  "quando": "A fala diz que de muitas imagens sai UMA: \"de 30 quadros, escolhemos 1\", \"a melhor foto do vídeo\", \"a capa sai daqui\", \"tiramos a foto do próprio vídeo\". Os quadros são do vídeo do cliente (o agente corta uns 9: `ffmpeg -i <vídeo> -vf fps=1,scale=480:-2 -frames:v 9 projetos/<peça>/public/p%02d.jpg`), e o escolhido é o melhor deles (ou o que vira a capa). `passaEm` na palavra que procura, `escolheEm` na que escolhe. Uma tela cheia de 3 a 5 s, sem a pessoa.",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "campos": {
+    "imagens": "[{ midia }]: os quadros (6 a 12, do vídeo do cliente), na ordem",
+    "rotulo": "o chip da janela, com {n} no lugar dos quadros que já entraram (padrão \"{n} quadros\"; \"{n} quadros → 1 capa\")",
+    "cheiaEm": "o segundo em que os quadros começam a entrar, um a cada 0,08 s (fala:\"...\"); sem ele, 0,35 s depois de entrar",
+    "passaEm": "o segundo em que o destaque começa a passar de quadro em quadro, 0,25 s cada (fala:\"procuramos\"); sem ele, 0,4 s depois do último quadro",
+    "escolheEm": "o segundo em que o destaque para no escolhido e os outros apagam (fala:\"escolhemos\") (opcional: sem ele, o destaque segue passando)",
+    "escolhida": "qual quadro é o escolhido, contando de 1 (padrão: o do meio)",
+    "selos": "o selo redondo no canto do quadro em destaque (padrão sim)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3.9
+  },
+  "tipos": {
+    "imagens": {
+      "tipo": "lista",
+      "rotulo": "Quadros",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Quadro"
+        }
+      }
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Chip"
+    },
+    "cheiaEm": {
+      "tipo": "tempo"
+    },
+    "passaEm": {
+      "tipo": "tempo"
+    },
+    "escolheEm": {
+      "tipo": "tempo"
+    },
+    "escolhida": {
+      "tipo": "numero",
+      "rotulo": "Escolhida"
+    },
+    "selos": {
+      "tipo": "simnao",
+      "rotulo": "Selo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.6,
+    "imagens": [
+      {
+        "midia": "telas/foto/balao-01.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-02.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-03.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-04.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-05.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-06.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-07.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-08.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-09.jpg"
+      }
+    ],
+    "rotulo": "quadros → 1 capa",
+    "cheiaEm": 0.5,
+    "passaEm": 1.6,
+    "escolheEm": 3.6,
+    "escolhida": 5
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "entrada",
+      "sobre": "a janela entra"
+    },
+    {
+      "som": "blip-2",
+      "em": "campo:escolheEm",
+      "sobre": "o destaque para no escolhido"
+    }
+  ],
+  "tempos": [
+    "cheiaEm",
+    "passaEm",
+    "escolheEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Chip",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

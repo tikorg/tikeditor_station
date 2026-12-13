@@ -80,6 +80,15 @@ Um gesto de piscar precisa saber se a base está de olho aberto ou fechado. Base
 nova é "olhos fechados". Base de olho fechado (um personagem desenhado assim): a pose nova é "olhos
 abertos", e o que o pedido mandar decide quanto tempo cada uma aparece.
 
+## A luz do personagem
+
+- `luz: "sol"` faz do personagem uma cena de luz: o quadro todo ganha um fundo claro.
+- A ordem: o fundo claro apaga para cinza (`apagaEm`), a sombra nasce deitada no chão (`sombraEm`) e o sol
+  atravessa no alto (`solEm` → `solFimEm`), com a sombra girando para o lado contrário.
+- Use quando o pedido ou a fala é de luz, de sol, de sombra ou da hora do dia. Os campos: catálogo, tela
+  `personagem`.
+- Sem `luz`, o personagem é o de sempre.
+
 ## Sem personagem nenhum
 
 O pedido devia ter vindo com o Mascote antes. Se não veio e não há anexo, mascote da conta nem nada na

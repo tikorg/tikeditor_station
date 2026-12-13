@@ -15,6 +15,10 @@
 // still at its own second (the label is that frame's time), folha.py (Pillow, `TIK_PYTHON` or python3) lays them out and writes the times. Never
 // ffmpeg's drawtext: the order image's static ffmpeg has none, and every sheet failed there.
 //
+// --cenas (2026-12-11, CONTRATO_PEDIDOS 168): the video's shots (ffmpeg's scene change) and a still every
+// ≤ 3 s of each (at most 40), on sheets of at most 16 (8 of a standing video), the second written on each
+// still: what a model reads to write the video's scenes. `resultado` adds `duracao`, `cortes`, `quadros`.
+//
 // stdout: NDJSON lines as the gateway protocol (`ok` with the files, or `erro`).
 import { execFile } from 'node:child_process'
 import {
@@ -43,6 +47,7 @@ const { values } = parseArgs({
     prefixo: { type: 'string', default: 'video' },
     segundos: { type: 'string' },
     folha: { type: 'boolean' },
+    cenas: { type: 'boolean' },
     lista: { type: 'string' },
     raiz: { type: 'string' },
     fonte: {
@@ -60,7 +65,8 @@ if (!values.video || !values.saida || !existsSync(values.video))
   fail(
     'uso: quadros.mjs --video <mp4> --saida <dir> (--segundos 1,5 | --folha)'
   )
-if (!values.folha && !values.segundos) fail('use --segundos ou --folha')
+if (!values.folha && !values.segundos && !values.cenas)
+  fail('use --segundos, --folha ou --cenas')
 mkdirSync(values.saida, { recursive: true })
 
 const duration = Number(
@@ -77,6 +83,10 @@ const duration = Number(
   ).stdout.trim()
 )
 const files = []
+if (values.cenas) {
+  await cenasDoVideo(duration)
+  process.exit(0)
+}
 try {
   if (values.segundos && !values.folha) {
     for (const value of values.segundos.split(',').map(Number)) {
@@ -293,6 +303,135 @@ async function folhaDaLista() {
       resultado: {
         arquivos: [path.resolve(sheet)],
         quadros: feitos.map(f => f.item.rotulo)
+      }
+    })
+  } catch (error) {
+    fail(String(error?.stderr || error?.message || error).slice(0, 2000))
+  } finally {
+    rmSync(stills, { recursive: true, force: true })
+  }
+}
+
+/**
+ * `--cenas` (168): the cuts ffmpeg's scene score finds (on a 160-px copy:
+ * the score is the same, the decode faster), a still every ≤ 3 s of each
+ * shot at its middle(s), at most 40 spread evenly, cut AT its second, then
+ * sheets of 4 columns (16 stills of a lying video, 8 of a standing one, so
+ * a still stays ~350 px wide under folha.py's 1400 px).
+ */
+async function cenasDoVideo(duration) {
+  if (!Number.isFinite(duration) || duration <= 0)
+    fail('não deu pra ler a duração do vídeo')
+  const LIMIAR = 0.3
+  const PASSO = 3
+  const MAX = 40
+  const stills = mkdtempSync(
+    path.join(process.env.TMPDIR || os.tmpdir(), 'cenas-')
+  )
+  try {
+    const { stderr } = await run(
+      'ffmpeg',
+      [
+        '-v',
+        'info',
+        '-nostats',
+        '-i',
+        values.video,
+        '-an',
+        '-vf',
+        `scale=160:-2,select='gt(scene,${LIMIAR})',showinfo`,
+        '-f',
+        'null',
+        '-'
+      ],
+      { maxBuffer: 64 * 1024 * 1024 }
+    )
+    const cortes = [...stderr.matchAll(/pts_time:\s*([0-9.]+)/g)]
+      .map(match => Number(Number(match[1]).toFixed(2)))
+      .filter(at => at > 0.3 && at < duration - 0.3)
+    const bordas = [0, ...cortes, duration]
+    let segundos = []
+    for (let i = 0; i + 1 < bordas.length; i++) {
+      const [de, ate] = [bordas[i], bordas[i + 1]]
+      const n = Math.max(1, Math.floor((ate - de) / PASSO) + 1)
+      for (let k = 0; k < n; k++)
+        segundos.push(Number((de + ((ate - de) * (k + 0.5)) / n).toFixed(2)))
+    }
+    if (segundos.length > MAX)
+      segundos = Array.from(
+        { length: MAX },
+        (_, i) => segundos[Math.round((i * (segundos.length - 1)) / (MAX - 1))]
+      )
+    const feitos = []
+    for (const [index, at] of segundos.entries()) {
+      const file = path.join(
+        stills,
+        `q-${String(index + 1).padStart(3, '0')}.jpg`
+      )
+      try {
+        await run('ffmpeg', [
+          '-v',
+          'error',
+          '-y',
+          '-ss',
+          Math.max(0, Math.min(at, duration - 0.05)).toFixed(3),
+          '-i',
+          values.video,
+          '-frames:v',
+          '1',
+          '-vf',
+          'scale=384:-2',
+          '-q:v',
+          '3',
+          file
+        ])
+        if (existsSync(file)) feitos.push({ file, at })
+      } catch {}
+    }
+    if (!feitos.length) throw new Error('nenhum quadro saiu do vídeo')
+    const tamanho = (
+      await run('ffprobe', [
+        '-v',
+        'error',
+        '-show_entries',
+        'stream=width,height',
+        '-of',
+        'csv=p=0',
+        feitos[0].file
+      ])
+    ).stdout
+      .trim()
+      .split(',')
+      .map(Number)
+    const porFolha = tamanho[1] > tamanho[0] ? 8 : 16
+    const arquivos = []
+    for (let i = 0; i < feitos.length; i += porFolha) {
+      const parte = feitos.slice(i, i + porFolha)
+      const sheet = path.join(
+        values.saida,
+        `${values.prefixo}-cenas-${String(arquivos.length + 1).padStart(2, '0')}.jpg`
+      )
+      await run(process.env.TIK_PYTHON || 'python3', [
+        path.join(import.meta.dirname, 'folha.py'),
+        '--saida',
+        sheet,
+        '--fonte',
+        values.fonte,
+        '--colunas',
+        String(Math.min(4, parte.length)),
+        '--tempos',
+        parte.map(f => f.at.toFixed(2)).join(','),
+        ...parte.map(f => f.file)
+      ])
+      arquivos.push(path.resolve(sheet))
+    }
+    emit({
+      tipo: 'ok',
+      resultado: {
+        arquivos,
+        duracao: Number(duration.toFixed(2)),
+        cortes,
+        quadros: feitos.map(f => f.at)
       }
     })
   } catch (error) {

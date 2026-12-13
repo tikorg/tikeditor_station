@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { cancelRender, continueRender, delayRender, getRemotionEnvironment, staticFile, useCurrentFrame } from "remotion";
-import { marcaDaCaixa, useBloco } from "../../peca/contexto";
+import { cancelRender, continueRender, delayRender, getRemotionEnvironment, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { VideoDaMidia } from "../../peca/cor";
+import { marcaDaCaixa, useBloco, useEnderecoFixo, useLinha } from "../../peca/contexto";
 import { FPS, useLayout } from "../../theme";
 import type { TelaBase } from "../base";
 import { criarPlayer } from "./motor.js";
@@ -13,7 +14,41 @@ import * as cena from "./cena.js";
    (`motor.js`) desenha cada quadro com o palco do estúdio (`palco.js`) e põe por cima os rótulos e o painel. Chega a
    um pedido por `projeto tela nova cena3d --de estilos/por_dentro/recursos/telas/cena3d`. */
 
-export type Cena3dProps = TelaBase & { falas?: boolean; escala?: number; cena?: string };
+/** (2026-12-11) Um trecho da cena trocado por um clipe feito dos quadros dela (`imagem video --peca`): a mídia, de
+    que segundo a que segundo DA CENA (o 0 é o começo do cartão), e o que conferir diz se a cena mudou depois. */
+/** `em` e `ate`: no documento, contados do começo do cartão; aqui já no relógio da peça (o modelo passa todo `em`,
+    `ate` e `…Em` dos campos, `camposNoTempo`: o cartão arrastado leva o clipe junto). */
+export type ClipeDaCena = { midia: string; em: number; ate: number; cena?: string; quadro?: string };
+
+export type Cena3dProps = TelaBase & { falas?: boolean; escala?: number; cena?: string; clipes?: ClipeDaCena[] };
+
+/** Quantos quadros o clipe leva para entrar sobre a cena: o primeiro quadro dele é o da cena, quase igual (o modelo
+    refaz o desenho), e a fusão curta esconde a diferença. Na saída, nenhuma: o último quadro dele é o da cena e ali o
+    movimento costuma ser rápido (medido 2026-12-11: o clipe chega no quadro da cena com diferença 8,7 num passo de
+    24 por quadro; uma fusão de 4 quadros misturava duas imagens que diferem 37 e deixava um fantasma). */
+export const CLIPE_FUSAO_QUADROS = 4;
+
+/** Um clipe por cima do 3D, no tempo exato: cada quadro do arquivo é um quadro da peça (o arquivo já vem a 30 por
+    segundo, do tamanho da peça). Irmão do palco, nunca filho: o motor esvazia o palco quando nasce de novo. */
+const Clipe: React.FC<{ clipe: ClipeDaCena; width: number; height: number }> = ({ clipe, width, height }) => {
+  const linha = useLinha();
+  const midia = linha?.midias[clipe.midia];
+  const src = useEnderecoFixo(midia);
+  const de = Math.round(clipe.em * FPS);
+  const n = Math.round((clipe.ate - clipe.em) * FPS);
+  if (!midia || !src || !(n > 0)) return null;
+  return (
+    <Sequence from={de} durationInFrames={n} layout="none">
+      <ClipeNoTempo midia={midia} src={src} width={width} height={height} />
+    </Sequence>
+  );
+};
+
+const ClipeNoTempo: React.FC<{ midia: Parameters<typeof VideoDaMidia>[0]["midia"]; src: string; width: number; height: number }> = ({ midia, src, width, height }) => {
+  const k = useCurrentFrame();
+  const opacidade = Math.max(0, Math.min(1, (k + 1) / (CLIPE_FUSAO_QUADROS + 1)));
+  return <VideoDaMidia midia={midia} src={src} muted pauseWhenBuffering style={{ position: "absolute", left: 0, top: 0, width, height, objectFit: "cover", opacity: opacidade }} />;
+};
 
 /** Onde um arquivo da cena (um modelo .glb) está na rede: um endereço inteiro fica como veio; o resto é de public/
     do projeto, como as mídias (`enderecoDaRede`, peca/contexto.tsx). */
@@ -37,7 +72,7 @@ export function montarDe(modulo: Record<string, unknown>, nome?: string): Montar
   return typeof escolhida === "function" ? (escolhida as Montar) : null;
 }
 
-export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala = 0.5, cena: nomeCena }) => {
+export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala = 0.5, cena: nomeCena, clipes }) => {
   const f = useCurrentFrame();
   const { width, height } = useLayout();
   const bloco = useBloco();
@@ -45,6 +80,8 @@ export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala =
   const motor = useRef<{ m: ReturnType<typeof criarPlayer>; chave: string } | null>(null);
   const [espera] = useState(() => delayRender("cena3d: o motor 3D"));
   const liberado = useRef(false);
+  // (2026-12-10) o registro da tela (`projeto tela nova`) pede a conta dos planos uma vez: ela volta ao agente
+  const conferido = useRef(false);
   // a cena pediu um modelo (`kit.modelo`): o render fica segurado até ele abrir E o quadro ser desenhado com ele
   const esperaModelo = useRef<number | null>(null);
   const [volta, redesenhar] = useState(0);
@@ -78,7 +115,19 @@ export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala =
       }
       if (visivel) {
         motor.current.m.tamanho(width, height);
+        // só num render (no player do cliente não há `process`: a mesma guarda da Peca.tsx)
+        if (!conferido.current && getRemotionEnvironment().isRendering && typeof process !== "undefined" && process.env.TIK_CONFERIR_TELA === "1" && !motor.current.m.pendente()) {
+          conferido.current = true;
+          const conta = motor.current.m.conferir();
+          if (conta) console.log("TIK_TELA_AVISO " + JSON.stringify(conta));
+        }
+        // (2026-12-11) a cena desenhada para um clipe (`imagem video --peca`): só a imagem dela, sem rótulo, painel
+        // ou legenda (o modelo do clipe redesenharia as letras; na peça elas ficam por cima do clipe), e o plano
+        // deste quadro dito (o clipe fica num plano só)
+        const doClipe = getRemotionEnvironment().isRendering && typeof process !== "undefined" && process.env.TIK_CENA_DO_CLIPE === "1";
+        palco.current?.classList.toggle("so3d", doClipe);
         motor.current.m.desenhar(t - em);
+        if (doClipe) console.log("TIK_CENA_PLANO " + JSON.stringify(motor.current.m.noSegundo(t - em)));
       }
     } finally {
       if (esperaModelo.current !== null && motor.current && !motor.current.m.pendente()) {
@@ -93,6 +142,15 @@ export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala =
   }, [t, em, visivel, width, height, nomeCena, escala, falas, espera, volta]);
 
   // a caixa existe sempre (o motor nasce nela no primeiro quadro); fora do cartão, escondida. Marcada como a caixa do
-  // cartão: quem mede (a prévia do `projeto tela nova`, o editor) vê a tela cheia desenhada
-  return <div ref={palco} {...marcaDaCaixa(bloco?.id)} style={{ position: "absolute", left: 0, top: 0, width, height, overflow: "hidden", display: visivel ? "block" : "none" }} />;
+  // cartão: quem mede (a prévia do `projeto tela nova`, o editor) vê a tela cheia desenhada. Os clipes da cena vão
+  // por cima do palco, ao lado dele (o motor é dono do palco inteiro); os rótulos, o painel e a legenda do palco
+  // ficam por cima dos clipes (z-index no motor), contidos aqui (isolation: um cartão depois deste os cobre)
+  return (
+    <div {...marcaDaCaixa(bloco?.id)} style={{ position: "absolute", left: 0, top: 0, width, height, overflow: "hidden", isolation: "isolate", display: visivel ? "block" : "none" }}>
+      <div ref={palco} style={{ position: "absolute", left: 0, top: 0, width, height }} />
+      {(clipes ?? []).map((c, i) => (
+        <Clipe key={`${i}-${c.midia}`} clipe={c} width={width} height={height} />
+      ))}
+    </div>
+  );
 };

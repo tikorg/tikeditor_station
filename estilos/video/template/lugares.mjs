@@ -83,6 +83,13 @@ for (const d of fs.readdirSync(DIR, { withFileTypes: true }).sort((a, b) => a.na
     ...(typeof t.aoPor === "string" ? { aoPor: t.aoPor } : {}),
     ...(t.naFrente === true ? { naFrente: true } : {}),
     ...(t.sobreAImagem === true ? { sobreAImagem: true } : {}),
+    // (2026-12-10) atravessa  cai pelo quadro inteiro e pela pessoa (a chuva): a conferência não pede lugar nem
+    //               distância do rosto a ela, nem a conta como um cartão em cima de outro
+    ...(t.atravessa === true ? { atravessa: true } : {}),
+    // (2026-12-11) atrasDaPessoa  o título de abertura que entra na frente do rosto e passa para trás da pessoa (um
+    //               bloco `pessoas` na frente a partir da troca): a conferência não pede distância do rosto a ele
+    //               enquanto ele passa para trás; sem a pessoa na frente, avisa que ele fica no rosto
+    ...(t.atrasDaPessoa === true ? { atrasDaPessoa: true } : {}),
     ...(t.longa === true ? { longa: true } : {}),
     ...(t.ditas ? { ditas: t.ditas } : {}),
     ...(Array.isArray(t.levaItens) ? { levaItens: t.levaItens } : {}),

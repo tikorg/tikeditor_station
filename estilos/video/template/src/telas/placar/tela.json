@@ -1,0 +1,67 @@
+{
+  "id": "placar",
+  "nome": "Placar no canto",
+  "resumo": "Um placar pequeno no canto, \"3/10\", que fica na tela enquanto a fala conta uma lista. No segundo de cada item a conta sobe uma casa: o número novo vem de baixo numa mola e a pílula pulsa na cor da marca. Não toma o lugar dos cartões.",
+  "quando": "Quando a fala anuncia uma lista com o total (\"os 10 vídeos que…\", \"5 erros\") e passa por ela item a item: um cartão só, do primeiro item até o fim da lista, com o `em` de cada item na palavra que o abre (\"o primeiro\", \"o segundo\", \"número três\"). `total` é o total dito. Fica no canto de cima; os outros cartões entram e saem por baixo dele.",
+  "campos": {
+    "total": "o total da lista (o \"10\" de \"3/10\"); sem ele, só o número",
+    "itens": "um por item da lista [{ em }]: no `em` dele a conta sobe uma casa",
+    "rotulo": "uma palavra depois da conta (\"vídeos\", \"passos\"; opcional)"
+  },
+  "origem": "geral",
+  "lugar": {
+    "x": 80,
+    "y": 14
+  },
+  "previa": {
+    "quadro": 4.2
+  },
+  "tipos": {
+    "total": {
+      "tipo": "numero",
+      "rotulo": "Total"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "total": 10,
+    "itens": [
+      {
+        "em": 0.6
+      },
+      {
+        "em": 2.0
+      },
+      {
+        "em": 3.4
+      }
+    ],
+    "rotulo": "vídeos"
+  },
+  "sons": [
+    {
+      "som": "blip-2",
+      "alterna": ["blip-2", "blip-1", "blip-3"],
+      "em": "cada:itens",
+      "sobre": "a conta sobe uma casa"
+    }
+  ],
+  "tempos": [
+    "itens[].em"
+  ],
+  "pedacos": {}
+}

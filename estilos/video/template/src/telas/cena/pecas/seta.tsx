@@ -51,7 +51,7 @@ export const seta = peca<Seta>({
   camada: "cima",
   entrada: "propria",
   semVida: true,
-  sons: p => [{ t: p.em + 0.05, kind: "swish-out", gain: 0.2, on: "seta" }],
+  sons: p => [{ t: p.em + 0.05, kind: "air-short", on: "seta" }],
   Desenho: ({ p, f, escuro }) => {
     const { cx, cy, box } = geo(p);
     const o = { x: box.x0, y: box.y0 };

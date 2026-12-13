@@ -1,0 +1,5 @@
+As peças deste diretório (cidade.glb, carros.glb, natureza.glb, casa.glb) foram montadas a partir dos pacotes
+City Kit Commercial, City Kit Suburban, City Kit Roads, Car Kit, Nature Kit e Furniture Kit de Kenney (www.kenney.nl),
+publicados sob a licença Creative Commons Zero (CC0 1.0): http://creativecommons.org/publicdomain/zero/1.0/
+Uso livre, inclusive comercial, sem obrigação de crédito. As peças foram juntadas em pacotes, postas em metros e
+comprimidas; a forma e a pintura são as originais.

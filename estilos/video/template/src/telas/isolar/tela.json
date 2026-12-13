@@ -1,0 +1,57 @@
+{
+  "id": "isolar",
+  "nome": "Isolar o que está na foto",
+  "resumo": "Uma foto do cliente toma o quadro numa moldura, e na palavra da coisa ela se separa da foto: um contorno macio na cor da marca nasce colado na silhueta, o resto da foto perde a cor e clareia até sumir no chão, a moldura some e a coisa fica sozinha no branco, ainda andando.",
+  "quando": "A fala aponta UMA coisa dentro de uma foto do cliente (o produto na prateleira, o prato na mesa, o aparelho na sala, a pessoa no grupo): \"é ESTE aqui\". A foto entra quando a coisa começa a ser dita e se separa na palavra dela (`isolaEm`). Precisa do recorte da mesma foto no mesmo tamanho: `recortar <foto> --saida midias/<nome>.png --inteiro` (`--objeto` quando a coisa não é uma pessoa), e as duas no projeto com `projeto midia por`. Um por ideia; nunca numa foto em que a coisa já ocupa quase o quadro todo (não sobra nada para desbotar).",
+  "campos": {
+    "imagem": "a foto do cliente (uma mídia do projeto)",
+    "recorte": "a mesma foto sem o fundo, no mesmo tamanho: o PNG do `recortar <foto> --inteiro` (uma mídia do projeto)",
+    "isolaEm": "o segundo em que a coisa se separa: a palavra que a nomeia. Sem ele, 0,8 s depois de a foto entrar",
+    "cor": "a cor do contorno (opcional; padrão: a da marca)"
+  },
+  "origem": "geral",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "previa": {
+    "quadro": 1.0
+  },
+  "tipos": {
+    "imagem": {
+      "tipo": "midia",
+      "rotulo": "Foto"
+    },
+    "recorte": {
+      "tipo": "midia",
+      "rotulo": "Recorte"
+    },
+    "isolaEm": {
+      "tipo": "tempo"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Contorno"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 3.5,
+    "imagem": "telas/isolar/foto.jpg",
+    "recorte": "telas/isolar/recorte.png",
+    "isolaEm": 0.6
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "campo:isolaEm",
+      "sobre": "a coisa se separa da foto"
+    }
+  ],
+  "tempos": [
+    "isolaEm"
+  ],
+  "pedacos": {}
+}

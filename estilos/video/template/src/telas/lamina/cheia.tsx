@@ -2,7 +2,7 @@ import { AbsoluteFill, getRemotionEnvironment, useCurrentFrame } from "remotion"
 import { marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
 import { F, ramp, Shutter } from "../../take";
 import { LEVA_DURA, suave, viaja } from "../../peca/linha";
-import { c, FPS, mix, useLayout } from "../../theme";
+import { c, chaoComBrilho, FPS, mix, useLayout, visualDaPeca } from "../../theme";
 import { GradeDaFicha, useGradeDaFicha } from "../vida_do_cartao";
 
 /* Uma tela que toma o quadro inteiro (a lâmina, a tela de sistema): o fundo claro da marca e o que vai
@@ -79,6 +79,8 @@ export const cheiaNoQuadro = (frame: number, eu: { id?: string; em: number; ate:
     ficha da conta pede a grade (`chao.desenho`, CONTRATO_PEDIDOS 145), a grade dela, que anda, no lugar da parada. */
 export const ChaoDaMarca: React.FC<{ grade?: boolean }> = ({ grade }) => {
   const daFicha = useGradeDaFicha();
+  // (2026-12-11, CONTRATO_PEDIDOS 164) o visual com brilho: o chão escuro dele, com a grade de pontos
+  if (visualDaPeca() === "brilho") return <AbsoluteFill style={{ background: chaoComBrilho() }} />;
   return (
     <>
       <AbsoluteFill style={{ background: "#fbfbfd" }} />
@@ -98,6 +100,13 @@ const Corpo: React.FC<{ em: number; ate: number; grade?: boolean; children: Reac
   const q = cheiaNoQuadro(frame, { id: bloco?.id, em, ate, entra: bloco?.entra, sai: bloco?.sai }, linha?.cheias ?? [], linha?.chegamViajando);
   const daFicha = useGradeDaFicha();
   if (!q.visivel) return null;
+  // (2026-12-11, CONTRATO_PEDIDOS 164) o visual com brilho: o chão escuro dele (a grade já vem nele), o resto igual
+  if (visualDaPeca() === "brilho")
+    return (
+      <AbsoluteFill {...marcaDaCaixa(bloco?.id)} style={{ background: chaoComBrilho(frame / FPS - em), opacity: q.opacidade, transform: q.x ? `translate${linha?.eixoEm(frame / FPS) === "y" ? "Y" : "X"}(${(q.x * 100).toFixed(3)}%)` : undefined, overflow: "hidden" }}>
+        {children}
+      </AbsoluteFill>
+    );
   return (
     <AbsoluteFill {...marcaDaCaixa(bloco?.id)} style={{ background: "#fbfbfd", opacity: q.opacidade, transform: q.x ? `translate${linha?.eixoEm(frame / FPS) === "y" ? "Y" : "X"}(${(q.x * 100).toFixed(3)}%)` : undefined, overflow: "hidden" }}>
       <AbsoluteFill style={{ background: `radial-gradient(900px 700px at 30% 22%, ${mix(c.accent, "#ffffff", 0.84)} 0%, rgba(255,255,255,0) 70%), radial-gradient(800px 800px at 78% 85%, ${mix(c.second, "#ffffff", 0.88)} 0%, rgba(255,255,255,0) 70%)` }} />

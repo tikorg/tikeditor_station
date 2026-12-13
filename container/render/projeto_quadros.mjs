@@ -4,7 +4,7 @@
 //
 //   node projeto_quadros.mjs --projeto <dir> --dados <doc.json> --raiz <dir> --saida <dir> --prefixo <p>
 //                            --segundos 1.5,12,30 [--nomes a,b,c] [--folha <sheet.jpg> --fonte <ttf>]
-//                            [--escala 0.5] [--formato jpeg|png]
+//                            [--escala 0.5] [--formato jpeg|png] [--exato] [--cena-do-clipe]
 //
 // - One bundle and one browser for every still of the call. The bundle is the station`s KEPT one when
 //   the project did not change (`pacote.mjs`, the same copy "Baixar" renders from): a `frame` no longer
@@ -19,6 +19,12 @@
 //   on a frame the probe samples (every 5th: the second asked is moved to the nearest one, at most
 //   0,07 s), each text something covers or its own box cuts, and each text's height.
 // - `--folha`: the stills side by side with their seconds (folha.py).
+// - `--exato` (2026-12-11, `imagem video --peca`): each still on the frame of its own second (the nearest),
+//   never moved to a frame the probe samples: the scene's frames a clip starts and ends on.
+// - `--cena-do-clipe` (2026-12-11, `imagem video --peca`): a 3D scene's screen draws only its picture (no
+//   label, panel or caption over it: the clip's model would redraw their letters; in the piece they stay over
+//   the clip) and says, on each still, which of its planos it drew and whether a passage between two was
+//   under way (`plano` { indice, passagem }; none when no such screen is on).
 // - `--sequencia <dir> [--lado 512]` (WP3c, `frame --peca <id> --laco | --figurinha`): no stills; EVERY
 //   frame of the piece as a PNG with its alpha (`q00000.png` …), drawn by the browser with the frame's
 //   width at --lado px (a sticker's 512: the frames "Baixar" makes the sticker from). `ok` { sequencia,
@@ -47,9 +53,16 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs, promisify } from 'node:util'
 
 import { facesEmDados } from './faces_do_catalogo.mjs'
+import { ligarRecortes } from './pessoa_recortada.mjs'
+import { ligarLuzes } from './luz_feita.mjs'
 import { pacoteEm, pastaDaChamada } from './pacote.mjs'
 
 const run = promisify(execFile)
+// How long one frame may wait for what it draws (Remotion's `delayRender`, 28 s by default here): the first
+// frame of a video copies that WHOLE file into Remotion's assets. On 2026-12-09 a 12 min 4K HEVC 10-bit
+// recording (5,7 GB) drew 0 of 4 stills in 28 s and 4 of 4 in 118 s with this. The same net as the render
+// (remotion.mjs); the light copy of a heavy video, when it has come, is what the stills read.
+const ESPERA_MS = 120_000
 const emit = line => process.stdout.write(JSON.stringify(line) + '\n')
 const fail = mensagem => {
   emit({ tipo: 'erro', erro: { mensagem } })
@@ -88,6 +101,12 @@ const { values } = parseArgs({
     // (2026-11-23) with --folha: the stills are a stretch of the video in order; measure how much changes
     // from each to the next (folha.py) and answer it as `movimento`
     movimento: { type: 'boolean', default: false },
+    // (2026-12-10) `projeto tela nova`: the screen's own check of what it draws (`conta` of the still: a 3D
+    // scene's plan count, desenho/conferir.js), asked only there, never on a `frame`
+    'conferir-tela': { type: 'boolean', default: false },
+    // (2026-12-11) the frame of each second exactly, and the plano a 3D scene drew there
+    exato: { type: 'boolean', default: false },
+    'cena-do-clipe': { type: 'boolean', default: false },
     // every frame as a PNG with its alpha, the frame's width at --lado px
     sequencia: { type: 'string' },
     lado: { type: 'string', default: '512' }
@@ -211,6 +230,33 @@ try {
     midias[id] = { ...midia, url: `${PASTA}/${nome}`, previa: undefined }
   }
 
+  // (2026-12-08, CONTRATO_PEDIDOS 151) the person cut out: each cut in the order's folder linked like a media
+  // (`pessoa_recortada.mjs`); a stretch with no cut is drawn without the effect (the page says it)
+  Object.assign(
+    midias,
+    ligarRecortes(
+      { ...doc, midias },
+      {
+        raiz,
+        publica: path.join(serveUrl, 'public'),
+        pasta: `${PASTA}/recortes`
+      }
+    ).midias
+  )
+  // (2026-12-11, CONTRATO_PEDIDOS 175) the lit stretches the same way (`luz_feita.mjs`): a trecho whose light was not
+  // made yet is drawn as the recording
+  Object.assign(
+    midias,
+    ligarLuzes(
+      { ...doc, midias },
+      {
+        raiz,
+        publica: path.join(serveUrl, 'public'),
+        pasta: `${PASTA}/luz`
+      }
+    ).midias
+  )
+
   // `estrito`: a document that cannot be drawn whole is an error with its reasons
   // (H1) the catalogue families a slides piece over this video is written in, with their files
   const faces = facesEmDados(doc.pecas)
@@ -235,7 +281,8 @@ try {
     serveUrl,
     id: 'Peca',
     inputProps,
-    puppeteerInstance: browser
+    puppeteerInstance: browser,
+    timeoutInMilliseconds: ESPERA_MS
   })
   // the whole piece, frame by frame, with its alpha (a loop to measure): no stills
   if (values.sequencia) {
@@ -264,6 +311,7 @@ try {
       outputDir: dir,
       scale: lado / composition.width,
       concurrency: 2,
+      timeoutInMilliseconds: ESPERA_MS,
       onStart: () => {},
       onFrameUpdate: feitos => {
         const pct = Math.round(10 + (88 * feitos) / total)
@@ -333,14 +381,16 @@ try {
   mkdirSync(saida, { recursive: true })
 
   for (const [i, segundo] of segundos.entries()) {
-    // the nearest frame the probe samples
-    const frame = Math.max(
-      0,
-      Math.min(
-        ultimo - (ultimo % SONDA_A_CADA),
-        Math.round((segundo * FPS) / SONDA_A_CADA) * SONDA_A_CADA
-      )
-    )
+    // the nearest frame the probe samples (`--exato`: the second's own frame)
+    const frame = values.exato
+      ? Math.max(0, Math.min(ultimo, Math.round(segundo * FPS)))
+      : Math.max(
+          0,
+          Math.min(
+            ultimo - (ultimo % SONDA_A_CADA),
+            Math.round((segundo * FPS) / SONDA_A_CADA) * SONDA_A_CADA
+          )
+        )
     const nome = nomes[i] ?? String(i + 1).padStart(2, '0')
     const arquivo = path.join(
       saida,
@@ -349,6 +399,8 @@ try {
     let geometria = []
     let sombras = []
     let sonda = null
+    let conta = null
+    let plano = null
 
     await renderStill({
       serveUrl,
@@ -361,10 +413,37 @@ try {
         ? { imageFormat: 'png' }
         : { imageFormat: 'jpeg', jpegQuality: 84 }),
       puppeteerInstance: browser,
-      envVariables: { TIK_GEOMETRIA: '1', TIK_SONDA: '1' },
+      timeoutInMilliseconds: ESPERA_MS,
+      envVariables: {
+        TIK_GEOMETRIA: '1',
+        TIK_SONDA: '1',
+        ...(values['conferir-tela'] ? { TIK_CONFERIR_TELA: '1' } : {}),
+        ...(values['cena-do-clipe'] ? { TIK_CENA_DO_CLIPE: '1' } : {})
+      },
       onBrowserLog: log => {
         try {
-          if (log.text.startsWith('TIK_GEOMETRIA ')) {
+          if (log.text.startsWith('TIK_TELA_AVISO ')) {
+            const lido = JSON.parse(log.text.slice(15))
+
+            if (
+              lido &&
+              Array.isArray(lido.linhas) &&
+              Array.isArray(lido.avisos)
+            )
+              conta = {
+                linhas: lido.linhas.map(String).slice(0, 4),
+                avisos: lido.avisos.map(String).slice(0, 12)
+              }
+          } else if (log.text.startsWith('TIK_CENA_PLANO ')) {
+            const lido = JSON.parse(log.text.slice(15))
+
+            if (lido && Number.isInteger(lido.indice))
+              plano = {
+                indice: lido.indice,
+                passagem:
+                  typeof lido.passagem === 'string' ? lido.passagem : null
+              }
+          } else if (log.text.startsWith('TIK_GEOMETRIA ')) {
             const lido = JSON.parse(log.text.slice(14))
 
             geometria = lido.itens ?? geometria
@@ -386,7 +465,9 @@ try {
       cortados: sonda?.palco === true ? (sonda.cortados ?? []) : [],
       textos: sonda?.palco === true ? (sonda.textos ?? []) : [],
       // (sombra, 2026-11-20) each piece with its own shadow, as the browser drew it
-      ...(sombras.length ? { sombras } : {})
+      ...(sombras.length ? { sombras } : {}),
+      ...(conta ? { conta } : {}),
+      ...(plano ? { plano } : {})
     })
     emit({
       tipo: 'andando',

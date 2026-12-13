@@ -37,6 +37,9 @@ vídeos que mandei", "mais imagens" valem mais que tudo aqui.
 ## Onde ela entra, onde não
 
 - Na palavra que ela mostra (`--em 'fala:"exame"'`), de 2 a 6 s, nunca no meio de uma palavra.
+- **Um vídeo do cliente ou da Galeria com cenas** (`entrada/ANEXOS.md`, "As cenas dos vídeos", ou o que o
+  `galeria pegar` escreve): escolha a cena que mostra a coisa dita e corte dentro dela, entre o começo e o fim
+  dela. Um corte que passa da troca de cena mostra meio segundo de outra coisa.
 - Quando a pessoa cita algo que se vê: um objeto, um lugar, um exame, um alimento, um gesto, um sintoma.
 - **Nunca** numa frase de emoção da pessoa, num "eu", num "no meu consultório", numa história dela: ali o
   rosto é o assunto.
@@ -66,6 +69,11 @@ vídeos que mandei", "mais imagens" valem mais que tudo aqui.
 **Uma foto se mexe.** Parada por 4 s ela parece congelada (os juízes, 11-09, numa balança). Uma foto
 que enche o quadro se aproxima devagar sozinha; um vídeo fica como está: ele já se mexe. Ainda assim,
 prefira vídeo, e uma foto por 2 a 4 s.
+
+**Um vídeo do cliente dentro de uma tela** (`videos`, `canal`, `comparar`, `celular`) toca sem som, do começo, e
+volta ao começo quando acaba: não precisa cortar antes. Um vídeo dele por cima, no meio do quadro, quando é o
+assunto da frase: `projeto mudar <por cima> escurece=true` desfoca e escurece a gravação embaixo, como num cartão.
+Nunca num apoio de passagem: esse por cima desenha mais devagar.
 
 ## Achar no banco
 

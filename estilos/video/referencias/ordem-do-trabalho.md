@@ -20,9 +20,10 @@ momento: nada fica fixo na tela.
      outras, vira um arquivo tratado antes de entrar. Abra um quadro de cada parte: a pele e a parede
      iguais.
    - **Trocar o fundo**, quando o pedido pede ou a referência tem outro: `referencias/fundo.md`.
-2. **Leia a fala inteira antes de pôr qualquer coisa** e faça a lista dos trechos de assunto, de 15 a 25 s
-   cada (`referencias/ritmo.md`, `referencias/abertura-e-fechamento.md`). Para cada um: o que entra (uma
-   tela, um apoio, ou nada) e por quê. Olhe como um editor: onde a pessoa enumera, compara, cita um número
+2. **Leia a fala inteira antes de pôr qualquer coisa** e faça a lista dos trechos de assunto
+   (`referencias/ritmo.md`, `referencias/abertura-e-fechamento.md`). Para cada um: as frases que mostram
+   algo e a tela de cada uma (um trecho de 20 s que explica costuma ter duas ou três); um trecho sem
+   nenhuma diz por quê. Olhe como um editor: onde a pessoa enumera, compara, cita um número
    ou um estudo, faz uma pergunta, explica como algo funciona, fala de algo que dá para mostrar. Num vídeo
    que explica, quase todo trecho tem alguma coisa.
 3. **As telas.** Abra o catálogo: o que cada tela mostra, quando usar, os campos e a prévia.
@@ -65,8 +66,8 @@ momento: nada fica fixo na tela.
      "<clima>"`, `projeto medir <a mídia da gravação>` e `projeto musica por --midia <id> --abaixo 18`. O
      vídeo todo; só num trecho: `--em`, `--ate`.
 5. **O enquadramento** (`referencias/enquadramento.md`): as formas de dar lugar a um cartão sem cobrir o
-   rosto (a pessoa vai para o lado, o lado livre, aproximar, a tela sozinha no quadro) e quando cada uma
-   serve.
+   rosto (no YouTube primeiro a tela sozinha no meio, com a pessoa desfocada atrás; a pessoa vai para o
+   lado, o lado livre, aproximar) e quando cada uma serve.
    - Onde a pessoa está: `recortar entrada/<gravação> --onde --saida out/pessoa.json` e `projeto pessoa
      --midia <id> --de out/pessoa.json`. Com isso o `projeto conferir` diz qual cartão cobre o rosto.
    - Muitos cortes: `projeto zoom alternar` (`SKILL.md`, "Muitos cortes").

@@ -12,9 +12,21 @@
     "pe": "onde o pé pisa, na vertical, 0 a 512 (opcional, padrão 470)",
     "altura": "a altura do desenho da base, em unidades do palco (opcional, padrão 400). Deixe folga em cima para o pulo e dos lados para a pata: nada pode encostar na borda",
     "pulo": "a altura de um pulo, em unidades do palco (opcional, padrão 60)",
-    "sombra": "false tira a sombra sob os pés (opcional)"
+    "sombra": "false tira a sombra sob os pés (opcional)",
+    "luz": "\"sol\": o personagem vira uma cena de luz: o quadro todo ganha um fundo claro, que apaga para cinza (`apagaEm`), a sombra dele nasce deitada no chão (`sombraEm`) e o sol atravessa no alto (`solEm` → `solFimEm`) com a sombra girando para o lado oposto. Para falar de luz, de sol, de sombra, de hora do dia (opcional; sem ele, o personagem de sempre)",
+    "apagaEm": "com `luz`: o segundo em que o fundo claro apaga para cinza, 0,5 s (fala:\"...\") (opcional)",
+    "sombraEm": "com `luz`: o segundo em que o fundo clareia um pouco e a sombra nasce (sem ele: 0,7 s depois de apagar, ou 0,6 s depois de entrar)",
+    "solEm": "com `luz`: o segundo em que o sol entra no alto e começa a atravessar (opcional; sem ele, nenhum sol e a sombra fica parada)",
+    "solFimEm": "com `luz`: o segundo em que o sol chega do outro lado (sem ele: 2 s depois de entrar)"
   },
   "origem": "geral",
+  "cheiaSe": {
+    "campo": "luz",
+    "valores": [
+      "sol"
+    ]
+  },
+  "tomDoChao": "claro",
   "previa": {
     "quadro": 2
   },
@@ -57,7 +69,12 @@
     "pe": { "tipo": "numero", "rotulo": "Pé" },
     "altura": { "tipo": "numero", "rotulo": "Altura" },
     "pulo": { "tipo": "numero", "rotulo": "Pulo" },
-    "sombra": { "tipo": "simnao", "rotulo": "Sombra" }
+    "sombra": { "tipo": "simnao", "rotulo": "Sombra" },
+    "luz": { "tipo": "opcao", "opcoes": ["sol"], "rotulo": "Luz" },
+    "apagaEm": { "tipo": "tempo" },
+    "sombraEm": { "tipo": "tempo" },
+    "solEm": { "tipo": "tempo" },
+    "solFimEm": { "tipo": "tempo" }
   },
   "exemplo": {
     "em": 0,
@@ -199,7 +216,11 @@
     "movimentos[].em",
     "movimentos[].ate",
     "efeitos[].em",
-    "efeitos[].ate"
+    "efeitos[].ate",
+    "apagaEm",
+    "sombraEm",
+    "solEm",
+    "solFimEm"
   ],
   "pedacos": {}
 }

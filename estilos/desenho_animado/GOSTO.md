@@ -3,23 +3,49 @@
 ## Sim
 
 - Traço preto firme em volta de tudo, cor chapada com uma sombra de dois tons, luz de um lado.
-- Personagem grande no quadro, de frente ou de perfil, com os pés no chão e a sombra embaixo.
+- Um mundo grande e vivo: a cidade com carros andando, gente passando no fundo, árvores, postes; um interior cheio
+  de coisas do lugar.
+- A câmera sempre andando: desce do céu, segue quem anda, gira em volta de quem fala, olha de baixo no susto.
+- Personagens filmados de todo lado: de frente, de lado, de costas, por cima do ombro, de cima.
+- Mãos ocupadas: o celular, o papel, a caneca, a porta; o objeto passando de uma mão para outra.
+- Coisas que agem sozinhas: a pilha torta que balança e cai, o líquido que sobe no frasco, a mancha que cresce na
+  placa, o ponteiro que gira. Algo acontece no quadro a cada ~3 s.
+- Quem vive a história andando pelo lugar com a câmera junto: entra pela porta, vai até a bancada, volta.
+- Num interior de dia, o sol baixo entrando pela janela: metade de cada coisa acesa, a sombra comprida no chão.
 - Cara que diz o que sente: olhos e boca grandes, a troca na palavra certa.
-- Foco raso em quem fala; o fundo desfocado ainda conta onde estamos.
-- Câmera que anda devagar e dá um tranco na batida forte.
-- Lugar arrumado e com detalhe: quadro na parede, planta, janela com céu, chão de madeira.
+- Foco raso em quem age; o fundo desfocado ainda conta onde estamos.
+- A luz contando a hora: manhã, meio-dia, fim de tarde dourado, noite. De noite, a luz vem do quadro: o poste, o
+  neon, a janela acesa, o abajur, a tela; o resto escuro e o chão molhado refletindo.
+- Planos longos com a câmera andando (a grua que desce até a pessoa e segue com ela) entre os curtos da reação e do
+  objeto.
+- Coisas com rosto quando a fala fala do que não se vê: o germe bravo, a pílula que chega pulando, a moeda que foge.
+- Algo bem perto da lente às vezes (um poste, um carro passando, um ombro): o quadro ganha fundura.
 
 ## Não
 
-- Plano parado sem ninguém fazendo nada.
-- Personagem cortado na cabeça ou nos pés num plano aberto; personagem minúsculo no fundo.
+- Um lugar só no vídeo inteiro; uma rua vazia; um mundo sem nada se mexendo.
+- O lugar vazio na tela, sem ninguém nem nada agindo, mesmo com a câmera andando.
+- O lugar principal montado à mão quando há um lugar pronto para ele.
+- Câmera parada mais de 1 s fora de um close de reação.
+- Planos todos do mesmo tamanho, curtinhos (1,5 s um atrás do outro): o vídeo pisca em vez de contar.
+- A noite de um lugar sem nenhuma luz acesa (fica só azul) ou um interior sem de onde a luz vem.
+- O vídeo todo de frente, na altura dos olhos, como uma foto de palco.
+- Personagem cortado na cabeça ou nos pés num plano aberto; personagem minúsculo sem uma multidão em volta.
 - Boca mexendo sem fala, ou fala com a boca fechada.
-- Texto escrito dentro do 3D (o texto vai na legenda ou num cartão do vídeo).
+- Texto longo dentro do 3D: uma placa ou um letreiro com uma ou duas palavras pode; o que explica vai na legenda ou
+  num cartão do vídeo.
 - Gente de verdade no meio do desenho.
-- Mão que some atrás de outro personagem (o braço vira um cano sem fim): o gesto fica onde a mão aparece.
+- A câmera atravessando um personagem, um prédio ou um carro (o quadro fica cheio de uma cor só).
 
-## Conferir num quadro do meio de cada plano
+## Conferir na folha (`frame --folha`)
 
-- Sem som, dá para entender o que está acontecendo?
-- Quem está falando está em foco e com a boca aberta?
-- A reação é maior que a vida (o susto pula, a risada levanta os braços)?
+Responda cada uma com o número ou com o segundo; cada "não" vira uma correção.
+
+1. Sem som, dá para entender o que está acontecendo em cada plano?
+2. A cada ~3 s, o que age? Diga, pedaço por pedaço, quem faz algo com um objeto ou que objeto age sozinho. Um pedaço
+   de 3 s sem nada agindo é uma correção.
+3. Algum quadro com o lugar vazio e nada se mexendo? (não pode ter)
+4. Quantos planos longos (5 a 8 s, a câmera andando)? O registro da tela já deu a conta: bate com a folha?
+5. Quem vive a história anda dentro do lugar principal, com a câmera junto, em algum plano? Qual?
+6. Em todo plano dá para ver de onde a luz vem (a janela com o sol baixo, a luminária, o poste)? A virada muda a luz?
+7. Quem fala está em foco, com a boca mexendo? A reação é maior que a vida (o susto pula, a risada levanta os braços)?

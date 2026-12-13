@@ -11,6 +11,8 @@ export const TONE = {
   uShadeLift: { value: new THREE.Vector3() }, uLambert: { value: 0.35 }, uSideK: { value: 0.84 }, uTerm: { value: 0.2 },
   uBounce: { value: new THREE.Vector3() }, // warm bounce on shaded faces turned to the camera (golden only; day = 0)
   uSat: { value: 1 }, // world albedo saturation around its luminance (characters are not twoTone, so unaffected)
+  uPontos: { value: 1 }, // (nosso) quanto as luzes de perto acendem: a noite inteira, de dia quase nada (o sol já acende tudo)
+  uBoneco: { value: new THREE.Vector3() }, // (nosso) o piso da luz dos bonecos: à noite o rosto e a roupa ainda se leem
 };
 /** character-card uniforms (lighting.md 9.2 cardShade); world.ts keeps them in sync with LIGHTS for cardshade.ts */
 export const CHAR = {
@@ -43,18 +45,73 @@ const TWO_TONE = /* glsl */ `
 }
 #endif
 `;
-const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat;";
 
-/** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material. */
-export function twoTone                                                               (m, liftK = 1)    {
+/* (nosso) As luzes de perto: o poste, a janela acesa, o neon, a lanterna, a luminária do teto. Cada PointLight da cena
+ * acende uma poça macia na cor dela, em cima dos dois tons do sol (o kit original jogava fora toda luz que não fosse o
+ * sol). O terminador é largo e macio: a poça se espalha como tinta, sem o degrau duro da sombra. */
+const PONTOS = /* glsl */ `
+#if NUM_POINT_LIGHTS > 0
+{
+  vec3 pontos = vec3( 0.0 );
+  PointLight pl; IncidentLight il;
+  #pragma unroll_loop_start
+  for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
+    pl = pointLights[ i ];
+    getPointLightInfo( pl, geometryPosition, il );
+    pontos += il.color * smoothstep( -0.15, 0.45, dot( geometryNormal, il.direction ) );
+  }
+  #pragma unroll_loop_end
+  pontos *= uPontos;
+  pontos *= 1.0 / ( 1.0 + 0.3 * max( pontos.r, max( pontos.g, pontos.b ) ) );   // a poça satura macia, sem estourar perto da lâmpada
+  vec3 albP = max( mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat ), 0.0 );
+  reflectedLight.directDiffuse += albP * pontos;
+}
+#endif
+`;
+
+const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat; uniform vec3 uBoneco; uniform float uPontos;";
+
+/* (nosso) o boneco nunca some no escuro: a luz dele não desce do piso da noite (o desenho sempre deixa o personagem legível) */
+const BONECO = `
+{
+  vec3 albB = max( mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat ), 0.0 );
+  reflectedLight.directDiffuse = max( reflectedLight.directDiffuse, albB * uBoneco );
+}
+`;
+/* (nosso) a cabeça chapada: a pele, o cabelo e o coque numa cor só, como no desenho feito à mão, sem o degrau dos dois
+ * tons passando pelo meio do rosto. A cor só segue a luz como o corpo: o lado que a câmera vê (a direção até a câmera,
+ * quase a mesma em toda a cabeça, contra a do sol) diz se é o tom do sol ou o da sombra, e a sombra de outra coisa
+ * (sunVis) escurece como no corpo. As luzes de perto (`PONTOS`) entram depois, inteiras, como no corpo. Os dois tons
+ * de antes ficam só um resto (20 %), para a cabeça não virar um recorte.
+ * Por quê: a cabeça redonda em dois tons, com o cabelo grisalho caindo na testa, foi lida pelos jurados como uma
+ * sombra suja (2026-12-10). */
+const PLANO = `
+#if NUM_DIR_LIGHTS > 0
+{
+  vec3 sunF = directionalLights[ 0 ].direction;
+  float lado = sunVis * smoothstep( -0.25, 0.25, dot( geometryViewDir, sunF ) );   // 1 = a câmera vê o lado do sol
+  vec3 albF = max( mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat ), 0.0 );
+  // o tom do sol na pele: o brilho da luz da cena com a cor dos personagens dela (charTint): o dourado é laranja forte
+  // ([1,5; 0,68; 0,24]) e pintava o rosto de laranja (uma cabeça sem luz sai cor de pele no mesmo quadro)
+  vec3 solF = uCharTint * ( dot( uLitCol, vec3( 0.2126, 0.7152, 0.0722 ) ) / max( dot( uCharTint, vec3( 0.2126, 0.7152, 0.0722 ) ), 1e-3 ) );
+  vec3 chapado = albF * mix( uShadeCol, solF, lado ) * mix( uSideK, 1.0, 0.75 ) + uShadeLift * LIFT_K * ( 1.0 - lado );
+  reflectedLight.directDiffuse = mix( reflectedLight.directDiffuse, chapado, 0.8 );
+}
+#endif
+`;
+/** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material.
+ *  (nosso) as luzes de perto (`PONTOS`) valem sempre; `boneco`: o piso da noite (`BONECO`); `plano`: a cabeça chapada
+ *  (`PLANO`), antes das luzes de perto e do piso da noite. */
+export function twoTone(m, liftK = 1, boneco = false, plano = false) {
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, TONE);
+    if (plano) sh.uniforms.uCharTint = CHAR.uCharTint;
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}`)
+      .replace("#include <common>", DECL + (plano ? "\nuniform vec3 uCharTint;" : "") + `\n#define LIFT_K ${liftK.toFixed(3)}`)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
-      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + TWO_TONE);
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + TWO_TONE + (plano ? PLANO : '') + PONTOS + (boneco ? BONECO : ''));
   };
-  m.customProgramCacheKey = () => "twoTone5_" + liftK.toFixed(3);
+  m.customProgramCacheKey = () => "twoTone7_" + liftK.toFixed(3) + (boneco ? "_b" : "") + (plano ? "_p" : "");
   return m;
 }
 

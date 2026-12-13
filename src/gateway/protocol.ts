@@ -776,6 +776,11 @@ export type GaleriaResult =
       bytes: number
       /** This job had already fetched it: the same file, not downloaded again. */
       jaEstava: boolean
+      /**
+       * (2026-12-11, CONTRATO_PEDIDOS 168) A video's scenes, one line each
+       * ("12,0 a 31,0 s: …", the file's seconds); absent when none are made.
+       */
+      cenas?: string[]
     }
   | {
       acao: 'subir'
@@ -873,7 +878,16 @@ export type ImagemVideoRequest = {
   descricao: string
   /** How it moves (the camera, the thing); none = a slow push-in. */
   movimento?: string
-  formato: 'paisagem' | 'retrato'
+  /** (absent with `peca`: the piece's own) */
+  formato?: 'paisagem' | 'retrato'
+  /**
+   * (2026-12-11) A 3D scene's stretch made again from its own frames
+   * (`tools/clipe_cena.ts`): the video piece, the piece's second it starts
+   * on, and (optional) its card. `descricao` is then what happens there.
+   */
+  peca?: string
+  em?: number
+  cartao?: string
   /** `.mp4`, inside `/work`, not under `entrega/`. */
   saida: WorkPath
   /** (2026-11-29) Generate even when the acervo already has a close scene. */
@@ -896,6 +910,47 @@ export type ImagemVideoResult = {
   largura: number
   altura: number
   /** This job's generated clips so far (this one included). */
+  feitos: number
+  /**
+   * (2026-12-11) `imagem video --peca`: a 3D scene's stretch made again and
+   * put in its card (`clipes`): where, the media, and what to tell the agent.
+   */
+  clipe?: {
+    cartao: string
+    midia: string
+    /** The piece's seconds the clip plays (the scene's own frames at both ends). */
+    de: number
+    ate: number
+    notas: string[]
+  }
+}
+
+/*
+| `imagem luz <dados/luz/<gravação>/chave.mp4> --formato retrato|paisagem --saida <…/previa_ia.mp4>`
+| (2026-12-11, the light of the preview; called by the `luz previas` command, never by hand): the recording's key
+| frame standing still (`luz medir` writes it) relit by the station's reference picture of light. The model's
+| 480p clip lands at `saida`; `luz previas` takes from it only a smooth map of light, so no frame drawn by the model
+| ever reaches the video (owner: "A IA só pode melhorar a luz"). Paid by the customer: one `imagem` usage line (its
+| seconds), a fixed projection against the ceiling. At most {@link IMAGEM_LUZ_MAX_PER_JOB} per job (the 409).
+*/
+export const IMAGEM_LUZ_MAX_PER_JOB = 3
+/** The key frame's still clip: at most this many bytes. */
+export const IMAGEM_LUZ_MAX_BYTES = 20 * 1024 * 1024
+
+export type ImagemLuzRequest = {
+  acao: 'luz'
+  /** The key frame standing still (`.mp4`, inside `/work`). */
+  video: WorkPath
+  formato: 'paisagem' | 'retrato'
+  /** `.mp4`, inside `/work`, not under `entrega/`. */
+  saida: WorkPath
+}
+
+export type ImagemLuzResult = {
+  acao: 'luz'
+  saida: WorkPath
+  segundos: number
+  /** This job's relit stills so far (this one included). */
   feitos: number
 }
 
@@ -1275,8 +1330,12 @@ export type GatewayTools = {
   frame: ToolCall<FrameRequest, FrameResult>
   galeria: ToolCall<GaleriaRequest, GaleriaResult>
   imagem: ToolCall<
-    ImagemRequest | ImagemEditarRequest | ImagemVideoRequest | Imagem3dRequest,
-    ImagemResult | ImagemVideoResult | Imagem3dResult
+    | ImagemRequest
+    | ImagemEditarRequest
+    | ImagemVideoRequest
+    | Imagem3dRequest
+    | ImagemLuzRequest,
+    ImagemResult | ImagemVideoResult | Imagem3dResult | ImagemLuzResult
   >
   banco: ToolCall<BancoRequest, BancoResult>
   pesquisa: ToolCall<

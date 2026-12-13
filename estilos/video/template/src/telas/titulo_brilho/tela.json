@@ -1,0 +1,54 @@
+{
+  "id": "titulo_brilho",
+  "nome": "Título com brilho",
+  "resumo": "O título grande de abertura em serifada itálica branca, na altura da cabeça: entra letra por letra da esquerda para a direita, com brilho em volta e riscos de luz correndo dos dois lados até a borda. Entra na frente do rosto e depois passa para trás da pessoa.",
+  "quando": "Na abertura de um vídeo em pé (Reels, Shorts, Stories) em que a pessoa fala para a câmera com a cabeça no alto do quadro: o assunto do vídeo em 1 a 3 palavras, numa linha (\"Resposta rápida\"), do começo até uns 6 s. Ponha com projeto cartao por --tela titulo_brilho --em <t> --ate <t> --campos '{\"texto\":\"…\"}' --atras auto: ele entra NA FRENTE do rosto (lê-se inteiro) e passa para TRÁS da pessoa quando ela sai da frente dele, ou, se ela não sai, na primeira pausa da fala depois de ele ser lido, num zoom seco no rosto que esconde a troca. Um título que já está no vídeo (o cliente pôs no editor e pede para passar para trás dele) troca com projeto mudar <id> atras=auto; atras=nao volta para a frente. É a única tela, além da chuva e do cartão no meio com a pessoa desfocada, que passa pelo rosto. Nunca: no meio do vídeo (é de abertura), com o título comprido (mais de uma linha), com mais de uma pessoa no quadro, com a pessoa pequena ou longe (a cabeça abaixo do título), num vídeo deitado (YouTube) ou sem ninguém falando para a câmera; aí use a `titulo`.",
+  "campos": {
+    "texto": "o título, curto (1 a 3 palavras, numa linha)",
+    "cor": "a cor do brilho e dos riscos (\"#rrggbb\" ou \"marca\"; opcional, padrão branca); as letras ficam brancas",
+    "riscos": "false tira os riscos de luz dos lados (opcional)"
+  },
+  "origem": "geral",
+  "atrasDaPessoa": true,
+  "lugar": {
+    "x": 50,
+    "y": 24
+  },
+  "passagens": {
+    "entra": "corte",
+    "sai": "esmaecer"
+  },
+  "previa": {
+    "quadro": 1.6
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Título" },
+    "cor": { "tipo": "cor", "rotulo": "Brilho" },
+    "riscos": { "tipo": "simnao", "rotulo": "Riscos" }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4,
+    "lado": "centro",
+    "texto": "Resposta rápida"
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "entrada",
+      "atraso": 0,
+      "sobre": "as letras chegando"
+    },
+    {
+      "som": "sparkle",
+      "em": "entrada",
+      "atraso": 0.55,
+      "ganho": 0.18,
+      "sobre": "o brilho acende"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "texto": { "nome": "Título", "tipo": "texto", "campo": "texto", "cores": ["cor"], "fonte": true, "sombra": true }
+  }
+}

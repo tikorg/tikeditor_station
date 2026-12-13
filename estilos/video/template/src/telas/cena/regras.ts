@@ -179,13 +179,13 @@ export type CenaInteira = { em: number; ate: number; tom: Tom; mergulho?: Ponto;
 export type SomDaCena = SfxEvent & { cena: number };
 
 /**
- * Os sons de uma cena: o sopro da entrada, o do mergulho, e os de cada peça (cada tipo traz os seus:
+ * Os sons de uma cena: o ar da entrada, o do mergulho (o kit do tutorial da agenda, 2026-12-11), e os de cada peça (cada tipo traz os seus:
  * pecas/<tipo>.tsx `sons`), menos os das peças com `mudo`. Dois sons que começariam a menos de 60 ms um do
  * outro ficam só o primeiro (`partitura` junta as cenas de um vídeo).
  */
 export const sonsDaCena = (c: CenaInteira, n = 1): SomDaCena[] => [
-  { t: Math.max(0.08, c.em + 0.06), kind: "whoosh-soft", on: `cena ${n}`, cena: n },
-  ...(c.mergulho ? [{ t: c.ate - 0.15, kind: "whoosh" as const, on: `mergulho da cena ${n}`, cena: n }] : []),
+  { t: Math.max(0.08, c.em + 0.06), kind: "air", on: `cena ${n}`, cena: n },
+  ...(c.mergulho ? [{ t: c.ate - 0.15, kind: "air" as const, on: `mergulho da cena ${n}`, cena: n }] : []),
   ...c.pecas.flatMap(p => (p.mudo || !def(p) ? [] : (def(p).sons?.(p) ?? []).map(e => ({ ...e, on: `${p.tipo}${e.on ? `: ${e.on}` : ""}`, cena: n })))),
 ];
 

@@ -15,7 +15,7 @@ export type Ponto = {
   /** true: depois deste clique o ponteiro some, e reaparece a caminho do próximo */
   some?: boolean;
   /** (K8) o som DESTE clique no lugar do toque (a regra de sons da tela lê: `doItem`); "nenhum" = calado */
-  som?: "tap" | "success" | "pop" | "nenhum";
+  som?: "click" | "tap" | "success" | "pop" | "nenhum";
 };
 
 export type CursorProps = TelaBase & {

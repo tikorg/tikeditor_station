@@ -13,7 +13,15 @@
   "luz": 0.8,
   "dissolver": 0.4,
   "apagao": 0.5,
-  "forma": 0.8
+  "forma": 0.8,
+  "vira": 0.5,
+  "quadradinhos": 0.4,
+  "amassar": 1,
+  "estouro": 0.43,
+  "holofote": 0.43,
+  "lampejo": 0.37,
+  "particulas": 1,
+  "tunel": 0.5
  },
  "formatos": {
   "youtube": {
@@ -215,6 +223,35 @@
   }
  },
  "telas": {
+  "adesivo": {
+   "nome": "Adesivo",
+   "campos": [
+    "desenho",
+    "imagem",
+    "etiqueta",
+    "entrada"
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.2,
+     "ganho": 0.3,
+     "sobre": "o adesivo pousa"
+    }
+   ],
+   "tempos": [],
+   "lugar": {
+    "x": 22,
+    "y": 24
+   },
+   "passagens": {
+    "entra": "corte",
+    "sai": "esmaecer"
+   },
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "andamento": {
    "nome": "Andamento com barra e botão",
    "campos": [
@@ -237,10 +274,9 @@
    ],
    "sons": [
     {
-     "som": "open",
+     "som": "bloop",
      "em": "entrada",
      "atraso": 0.05,
-     "ganho": 0.3,
      "sobre": "o cartão abre"
     },
     {
@@ -250,9 +286,8 @@
      "sobre": "a barra enche"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "o botão é apertado",
      "pedaco": "botao"
     },
@@ -455,6 +490,90 @@
     }
    }
   },
+  "arvore": {
+   "nome": "Árvore de passos",
+   "campos": [
+    "programa",
+    "chao",
+    "raiz",
+    "numero",
+    "total",
+    "colunas",
+    "passos",
+    "abreEm",
+    "confereEm"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "campo:abreEm",
+     "padrao": 0.2,
+     "sobre": "a câmera recua e a árvore abre"
+    },
+    {
+     "som": "rise",
+     "em": "campo:abreEm",
+     "padrao": 0.2,
+     "atraso": 1.2,
+     "ganho": 0.12,
+     "sobre": "as linhas acendem"
+    },
+    {
+     "som": "blip-2",
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
+     "em": "cada:passos",
+     "sobre": "o check de um passo"
+    }
+   ],
+   "tempos": [
+    "abreEm",
+    "confereEm",
+    "passos[].em"
+   ],
+   "cheia": true,
+   "listas": [
+    "colunas",
+    "passos"
+   ],
+   "pedacos": {
+    "raiz": {
+     "nome": "Nome do trabalho",
+     "tipo": "texto",
+     "campo": "raiz.titulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "colunas[]": {
+     "nome": "Etapa",
+     "tipo": "texto",
+     "campo": "colunas[].titulo"
+    },
+    "passos[]": {
+     "nome": "Passo",
+     "tipo": "texto",
+     "campo": "passos[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "raiz.titulo": {
+     "tipo": "texto"
+    },
+    "colunas[].titulo": {
+     "tipo": "texto"
+    },
+    "passos[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "avisos": {
    "nome": "Avisos que caem e empilham",
    "campos": [
@@ -473,9 +592,8 @@
      "sobre": "um aviso cai"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:lidoEm",
-     "ganho": 0.4,
      "sobre": "o cursor aperta"
     },
     {
@@ -535,10 +653,14 @@
      "sobre": "cartão"
     },
     {
-     "som": "tick",
+     "som": "blip-2",
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
      "em": "cada:itens",
      "atraso": 0.12,
-     "ganho": 0.22,
      "sobre": "barra"
     }
    ],
@@ -692,6 +814,302 @@
     }
    }
   },
+  "cabos": {
+   "nome": "Cabos até o programa",
+   "campos": [
+    "programa",
+    "chao",
+    "chips",
+    "ligaEm",
+    "correnteEm",
+    "pronto",
+    "prontoEm"
+   ],
+   "sons": [
+    {
+     "som": "chip",
+     "em": "entrada",
+     "atraso": 0.05,
+     "ganho": 0.2,
+     "sobre": "os chips entram"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.32,
+     "ganho": 0.26,
+     "sobre": "o ícone do programa"
+    },
+    {
+     "som": "switch",
+     "em": "campo:ligaEm",
+     "padrao": 0.8,
+     "atraso": 1.8,
+     "ganho": 0.3,
+     "sobre": "o cabo encaixa no ícone"
+    },
+    {
+     "som": "rise",
+     "em": "campo:correnteEm",
+     "ganho": 0.12,
+     "sobre": "a corrente corre"
+    },
+    {
+     "som": "rise",
+     "em": "campo:ligaEm",
+     "padrao": 0.8,
+     "atraso": 2,
+     "ganho": 0.12,
+     "seNao": "correnteEm",
+     "sobre": "a corrente corre"
+    },
+    {
+     "som": "success",
+     "em": "campo:prontoEm",
+     "ganho": 0.3,
+     "se": "pronto",
+     "sobre": "pronto"
+    },
+    {
+     "som": "success",
+     "em": "campo:correnteEm",
+     "atraso": 1,
+     "ganho": 0.3,
+     "se": "pronto",
+     "seNao": "prontoEm",
+     "sobre": "pronto"
+    },
+    {
+     "som": "success",
+     "em": "campo:ligaEm",
+     "padrao": 0.8,
+     "atraso": 3,
+     "ganho": 0.3,
+     "se": "pronto",
+     "seNao": [
+      "prontoEm",
+      "correnteEm"
+     ],
+     "sobre": "pronto"
+    }
+   ],
+   "tempos": [
+    "ligaEm",
+    "correnteEm",
+    "prontoEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "chips"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
+  "camera": {
+   "nome": "Painel de câmera",
+   "campos": [
+    "imagem",
+    "foco",
+    "degraus",
+    "momentos",
+    "rotulo"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "cada:momentos",
+     "sobre": "a câmera aproxima, afasta ou corta"
+    }
+   ],
+   "tempos": [
+    "momentos[].em"
+   ],
+   "cheia": true,
+   "listas": [
+    "degraus",
+    "momentos"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Nome do número",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "degraus[]": {
+     "nome": "Degrau",
+     "tipo": "texto",
+     "campo": "degraus[].texto",
+     "apagar": "item"
+    },
+    "momentos[]": {
+     "nome": "Balão",
+     "tipo": "texto",
+     "campo": "momentos[].rotulo",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "degraus[].texto": {
+     "tipo": "texto"
+    },
+    "momentos[].rotulo": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "caminho": {
+   "nome": "Pasta, programa e resultado",
+   "campos": [
+    "chao",
+    "pasta",
+    "programa",
+    "documentos",
+    "resultado",
+    "abreEm",
+    "mostraEm"
+   ],
+   "sons": [
+    {
+     "som": "click",
+     "em": "campo:abreEm",
+     "padrao": 0.8,
+     "sobre": "o clique na pasta"
+    },
+    {
+     "som": "bloop",
+     "em": "campo:abreEm",
+     "padrao": 0.8,
+     "atraso": 0.05,
+     "sobre": "a pasta abre"
+    },
+    {
+     "som": "paper",
+     "em": "campo:abreEm",
+     "padrao": 0.8,
+     "atraso": 0.65,
+     "ganho": 0.22,
+     "sobre": "os documentos voam"
+    },
+    {
+     "som": "paper",
+     "em": "campo:abreEm",
+     "padrao": 0.8,
+     "atraso": 1.1,
+     "ganho": 0.2,
+     "sobre": "os documentos voam"
+    },
+    {
+     "som": "blip-2",
+     "em": "campo:mostraEm",
+     "atraso": 0.08,
+     "sobre": "o cartão se monta em quadradinhos"
+    },
+    {
+     "som": "blip-2",
+     "em": "campo:mostraEm",
+     "atraso": 0.37,
+     "sobre": "o cartão se monta em quadradinhos"
+    },
+    {
+     "som": "blip-2",
+     "em": "campo:abreEm",
+     "padrao": 0.8,
+     "atraso": 2.28,
+     "seNao": "mostraEm",
+     "sobre": "o cartão se monta em quadradinhos"
+    },
+    {
+     "som": "blip-2",
+     "em": "campo:abreEm",
+     "padrao": 0.8,
+     "atraso": 2.57,
+     "seNao": "mostraEm",
+     "sobre": "o cartão se monta em quadradinhos"
+    },
+    {
+     "som": "success",
+     "em": "campo:mostraEm",
+     "atraso": 1.1,
+     "ganho": 0.3,
+     "sobre": "o check da janela"
+    },
+    {
+     "som": "success",
+     "em": "campo:abreEm",
+     "padrao": 0.8,
+     "atraso": 3.3,
+     "ganho": 0.3,
+     "seNao": "mostraEm",
+     "sobre": "o check da janela"
+    }
+   ],
+   "tempos": [
+    "abreEm",
+    "mostraEm"
+   ],
+   "cheia": true,
+   "pedacos": {
+    "pasta": {
+     "nome": "Nome da pasta",
+     "tipo": "texto",
+     "campo": "pasta.nome",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "resultado": {
+     "nome": "Título do resultado",
+     "tipo": "texto",
+     "campo": "resultado.titulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "pasta.nome": {
+     "tipo": "texto"
+    },
+    "resultado.titulo": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "canal": {
+   "nome": "Canal que abre",
+   "campos": [
+    "nome",
+    "numero",
+    "unidade",
+    "rotulo",
+    "videos",
+    "itens",
+    "foto",
+    "abreEm"
+   ],
+   "sons": [],
+   "tempos": [
+    "abreEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "capitulos": {
    "nome": "Capítulos do vídeo",
    "campos": [
@@ -702,10 +1120,9 @@
    ],
    "sons": [
     {
-     "som": "whoosh-soft",
+     "som": "air",
      "em": "cada:itens",
      "minimo": 0.15,
-     "ganho": 0.22,
      "sobre": "um capítulo começa"
     },
     {
@@ -866,6 +1283,81 @@
     }
    }
   },
+  "cartas": {
+   "nome": "Cartas que viram",
+   "campos": [
+    "itens",
+    "numero"
+   ],
+   "sons": [
+    {
+     "som": "bloop",
+     "em": "entrada",
+     "sobre": "as cartas chegam"
+    },
+    {
+     "som": "knock",
+     "em": "cada:itens",
+     "no": "viraEm",
+     "ganho": 0.32,
+     "sobre": "uma carta vira"
+    }
+   ],
+   "tempos": [
+    "itens[].viraEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {
+    "itens[]": {
+     "nome": "Carta",
+     "tipo": "texto",
+     "campo": "itens[].rotulo",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "itens[].rotulo": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "celular": {
+   "nome": "Celular com vídeo",
+   "campos": [
+    "itens",
+    "perfil"
+   ],
+   "sons": [
+    {
+     "som": "air-short",
+     "em": "cada:itens",
+     "sobre": "o clipe troca"
+    },
+    {
+     "som": "sparkle",
+     "em": "cada:itens",
+     "atraso": 0.08,
+     "ganho": 0.22,
+     "sobre": "as faíscas estouram em volta"
+    }
+   ],
+   "tempos": [
+    "itens[].em"
+   ],
+   "lugar": {
+    "x": 50,
+    "y": 50
+   },
+   "naFrente": true,
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "cena": {
    "nome": "Cena desenhada",
    "campos": [
@@ -879,10 +1371,9 @@
    ],
    "sons": [
     {
-     "som": "whoosh-soft",
+     "som": "air",
      "em": "entrada",
      "atraso": 0.06,
-     "ganho": 0.29,
      "sobre": "a cena entra"
     }
    ],
@@ -1547,6 +2038,197 @@
    "pedacos": {},
    "tiposDasPecas": {}
   },
+  "chat": {
+   "nome": "Pedido num chat",
+   "campos": [
+    "programa",
+    "chao",
+    "anexo",
+    "anexoEm",
+    "texto",
+    "chips",
+    "digitaEm",
+    "digitar",
+    "enviaEm",
+    "resposta",
+    "dica"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "campo:anexoEm",
+     "atraso": -1.2,
+     "se": "anexo",
+     "sobre": "a mão traz o arquivo"
+    },
+    {
+     "som": "pop",
+     "em": "campo:anexoEm",
+     "ganho": 0.26,
+     "se": "anexo",
+     "sobre": "o arquivo entra na barra"
+    },
+    {
+     "som": "key",
+     "em": "campo:digitaEm",
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "campo:anexoEm",
+     "atraso": 0.4,
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "seNao": "digitaEm",
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "entrada",
+     "atraso": 0.4,
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "seNao": [
+      "digitaEm",
+      "anexoEm"
+     ],
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "campo:digitaEm",
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0.3333333333333333
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "campo:anexoEm",
+     "atraso": 0.4,
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0.3333333333333333
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "seNao": "digitaEm",
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "entrada",
+     "atraso": 0.4,
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0.3333333333333333
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "seNao": [
+      "digitaEm",
+      "anexoEm"
+     ],
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "campo:digitaEm",
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0.6666666666666666
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "campo:anexoEm",
+     "atraso": 0.4,
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0.6666666666666666
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "seNao": "digitaEm",
+     "sobre": "digita"
+    },
+    {
+     "som": "key",
+     "em": "entrada",
+     "atraso": 0.4,
+     "mais": {
+      "campo": "digitar",
+      "padrao": 1.2,
+      "vezes": 0.6666666666666666
+     },
+     "ganho": 0.14,
+     "se": "texto",
+     "seNao": [
+      "digitaEm",
+      "anexoEm"
+     ],
+     "sobre": "digita"
+    },
+    {
+     "som": "chip",
+     "em": "cada:chips",
+     "ganho": 0.2,
+     "sobre": "a palavra vira chip"
+    },
+    {
+     "som": "click",
+     "em": "campo:enviaEm",
+     "sobre": "envia"
+    },
+    {
+     "som": "bubble",
+     "em": "campo:enviaEm",
+     "atraso": 0.12,
+     "ganho": 0.28,
+     "sobre": "o balão do pedido"
+    }
+   ],
+   "tempos": [
+    "anexoEm",
+    "digitaEm",
+    "enviaEm",
+    "chips[].em"
+   ],
+   "cheia": true,
+   "listas": [
+    "chips"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "chips": {
    "nome": "Pílulas que entram com a fala",
    "campos": [
@@ -1609,6 +2291,64 @@
     }
    }
   },
+  "chuva": {
+   "nome": "Chuva",
+   "campos": [
+    "coisa",
+    "imagem",
+    "quantidade"
+   ],
+   "sons": [
+    {
+     "som": "air-short",
+     "em": "entrada",
+     "sobre": "a chuva começa"
+    },
+    {
+     "som": "coins",
+     "em": "entrada",
+     "atraso": 0.35,
+     "ganho": 0.35,
+     "sobre": "o dinheiro cai",
+     "seIgual": {
+      "campo": "coisa",
+      "valores": [
+       "nota",
+       "moeda"
+      ],
+      "ausente": true
+     }
+    },
+    {
+     "som": "sparkle",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.3,
+     "sobre": "o brilho da festa",
+     "seIgual": {
+      "campo": "coisa",
+      "valores": [
+       "confete",
+       "brilho",
+       "estrela"
+      ]
+     }
+    }
+   ],
+   "tempos": [],
+   "lado": "centro",
+   "lugar": {
+    "x": 50,
+    "y": 50
+   },
+   "atravessa": true,
+   "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+   },
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "citacao": {
    "nome": "Citação entre aspas",
    "campos": [
@@ -1618,7 +2358,11 @@
     "marcadoEm",
     "nome",
     "cargo",
-    "fonte"
+    "fonte",
+    "grande",
+    "palavrasEm",
+    "acendeEm",
+    "corpo"
    ],
    "sons": [
     {
@@ -1629,18 +2373,28 @@
      "sobre": "cartão"
     },
     {
-     "som": "tick",
+     "som": "blip-2",
      "em": "campo:marcadoEm",
      "atraso": 0.05,
-     "ganho": 0.2,
      "sobre": "marca-texto",
      "pedaco": "@citacao"
     }
    ],
    "tempos": [
-    "marcadoEm"
+    "marcadoEm",
+    "palavrasEm[].em",
+    "acendeEm"
    ],
    "lado": "centro",
+   "ditas": {
+    "texto": "texto",
+    "campo": "palavrasEm",
+    "se": "grande",
+    "completaEm": 4
+   },
+   "listas": [
+    "palavrasEm"
+   ],
    "pedacos": {
     "@aspas": {
      "nome": "Aspas",
@@ -1716,18 +2470,16 @@
      "sobre": "o item aparece grande"
     },
     {
-     "som": "whoosh-soft",
+     "som": "air",
      "em": "cada:itens",
      "no": "vaiEm",
-     "ganho": 0.22,
      "sobre": "o item voa para a coluna"
     },
     {
-     "som": "tap",
+     "som": "bloop",
      "em": "cada:itens",
      "no": "vaiEm",
      "atraso": 0.55,
-     "ganho": 0.3,
      "sobre": "o item pousa na coluna"
     }
    ],
@@ -1853,6 +2605,35 @@
     }
    }
   },
+  "comparar": {
+   "nome": "Comparar e julgar",
+   "campos": [
+    "itens",
+    "vencedor",
+    "julgaEm"
+   ],
+   "sons": [
+    {
+     "som": "sparkle",
+     "em": "campo:julgaEm",
+     "padrao": 0.4,
+     "ganho": 0.3,
+     "sobre": "o veredito: o vencedor brilha"
+    }
+   ],
+   "tempos": [
+    "julgaEm"
+   ],
+   "lugar": {
+    "x": 50,
+    "y": 48
+   },
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "conta": {
    "nome": "Conta com resultado",
    "campos": [
@@ -1976,16 +2757,14 @@
    ],
    "sons": [
     {
-     "som": "open",
+     "som": "bloop",
      "em": "entrada",
      "atraso": 0.05,
-     "ganho": 0.3,
      "sobre": "o controle abre"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "o botão é apertado",
      "pedaco": "botao"
     },
@@ -2109,10 +2888,9 @@
      "sobre": "mensagem"
     },
     {
-     "som": "swish-out",
+     "som": "air-short",
      "em": "campo:rodapeEm",
      "atraso": 0.05,
-     "ganho": 0.24,
      "se": "rodape",
      "sobre": "rodapé",
      "pedaco": "rodape"
@@ -2203,6 +2981,62 @@
     }
    }
   },
+  "cores": {
+   "nome": "Painel de cores",
+   "campos": [
+    "imagem",
+    "amostras",
+    "barras",
+    "varreEm"
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "em": "campo:varreEm",
+     "padrao": 0.5,
+     "atraso": 0.35,
+     "ganho": 0.3,
+     "sobre": "as cores acendem na varredura"
+    },
+    {
+     "som": "pop",
+     "em": "cada:barras",
+     "ganho": 0.18,
+     "sobre": "uma barra enche"
+    }
+   ],
+   "tempos": [
+    "varreEm",
+    "barras[].em"
+   ],
+   "cheia": true,
+   "listas": [
+    "amostras",
+    "barras"
+   ],
+   "pedacos": {
+    "amostras[]": {
+     "nome": "Cor",
+     "tipo": "texto",
+     "campo": "amostras[].nome",
+     "apagar": "item"
+    },
+    "barras[]": {
+     "nome": "Barra",
+     "tipo": "texto",
+     "campo": "barras[].rotulo",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "amostras[].nome": {
+     "tipo": "texto"
+    },
+    "barras[].rotulo": {
+     "tipo": "texto"
+    }
+   }
+  },
   "cursor": {
    "nome": "Ponteiro do mouse com cliques",
    "campos": [
@@ -2211,9 +3045,8 @@
    ],
    "sons": [
     {
-     "som": "tap",
+     "som": "click",
      "em": "cada:pontos",
-     "ganho": 0.31,
      "doItem": "som",
      "sobre": "clique"
     }
@@ -2371,13 +3204,209 @@
     "cor",
     "fundo",
     "fonte",
-    "autor"
+    "autor",
+    "marcado"
    ],
    "sons": [],
    "tempos": [],
    "sobreAImagem": true,
    "pedacos": {},
    "tiposDasPecas": {}
+  },
+  "editor_video": {
+   "nome": "Pedido virando vídeo",
+   "campos": [
+    "chao",
+    "programa",
+    "pedido",
+    "resposta",
+    "projeto",
+    "clipes",
+    "montaEm",
+    "tocaEm"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "campo:montaEm",
+     "padrao": 0.9,
+     "sobre": "o 1º clipe sai do chat"
+    },
+    {
+     "som": "bloop",
+     "em": "campo:montaEm",
+     "padrao": 0.9,
+     "atraso": 0.45,
+     "sobre": "o 1º clipe encaixa"
+    },
+    {
+     "som": "bloop",
+     "em": "campo:montaEm",
+     "padrao": 0.9,
+     "atraso": 0.7,
+     "sobre": "o 2º clipe encaixa"
+    },
+    {
+     "som": "bloop",
+     "em": "campo:montaEm",
+     "padrao": 0.9,
+     "atraso": 0.95,
+     "sobre": "o 3º clipe encaixa"
+    },
+    {
+     "som": "switch",
+     "em": "campo:tocaEm",
+     "ganho": 0.26,
+     "sobre": "a agulha começa a andar"
+    }
+   ],
+   "tempos": [
+    "montaEm",
+    "tocaEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "clipes"
+   ],
+   "pedacos": {
+    "pedido": {
+     "nome": "Pedido",
+     "tipo": "texto",
+     "campo": "pedido",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "projeto": {
+     "nome": "Nome do projeto",
+     "tipo": "texto",
+     "campo": "projeto",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "pedido": {
+     "tipo": "texto"
+    },
+    "projeto": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "enquadre": {
+   "nome": "Enquadre (16:9 → 9:16)",
+   "campos": [
+    "imagem",
+    "foco",
+    "para",
+    "rotuloDe",
+    "rotuloPara",
+    "acendeEm",
+    "cortaEm"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "campo:acendeEm",
+     "padrao": 0.35,
+     "sobre": "a janela acende"
+    },
+    {
+     "som": "switch",
+     "em": "campo:cortaEm",
+     "padrao": 1.2,
+     "ganho": 0.22,
+     "sobre": "as laterais apagam"
+    },
+    {
+     "som": "air-short",
+     "em": "campo:cortaEm",
+     "padrao": 1.2,
+     "atraso": 0.15,
+     "sobre": "o cartão vai pro meio"
+    }
+   ],
+   "tempos": [
+    "acendeEm",
+    "cortaEm"
+   ],
+   "cheia": true,
+   "pedacos": {
+    "rotuloDe": {
+     "nome": "Etiqueta da imagem",
+     "tipo": "texto",
+     "campo": "rotuloDe",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "rotuloPara": {
+     "nome": "Etiqueta da janela",
+     "tipo": "texto",
+     "campo": "rotuloPara",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "rotuloDe": {
+     "tipo": "texto"
+    },
+    "rotuloPara": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "esboco": {
+   "nome": "Esboço a lápis que vira a peça",
+   "campos": [
+    "midia",
+    "proporcao",
+    "colorirEm"
+   ],
+   "sons": [
+    {
+     "som": "paper",
+     "em": "entrada",
+     "atraso": 0.03,
+     "ganho": 0.22,
+     "sobre": "a folha pousa"
+    },
+    {
+     "som": "sparkle",
+     "em": "campo:colorirEm",
+     "ganho": 0.16,
+     "sobre": "o esboço ganha cor",
+     "pedaco": "imagem"
+    }
+   ],
+   "tempos": [
+    "colorirEm"
+   ],
+   "lado": "centro",
+   "pedacos": {
+    "imagem": {
+     "nome": "Imagem",
+     "tipo": "imagem",
+     "campo": "midia"
+    }
+   },
+   "tiposDasPecas": {
+    "midia": {
+     "tipo": "midia"
+    }
+   }
   },
   "escolha": {
    "nome": "Opções com seleção e total",
@@ -2413,9 +3442,8 @@
      "sobre": "a escolha muda"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "o botão é apertado",
      "pedaco": "botao"
     },
@@ -2565,9 +3593,9 @@
    ],
    "sons": [
     {
-     "som": "whoosh",
+     "som": "air-short",
      "em": "entrada",
-     "ganho": 0.4,
+     "ganho": 0.04,
      "sobre": "corte para a marca",
      "seIgual": {
       "campo": "forma",
@@ -2628,9 +3656,8 @@
      "pedaco": "botao"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:toqueEm",
-     "ganho": 0.31,
      "se": "botao",
      "sobre": "toque no botão",
      "pedaco": "botao"
@@ -2831,17 +3858,15 @@
      "sobre": "a aba muda"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "o botão é apertado",
      "pedaco": "botao"
     },
     {
-     "som": "swish-out",
+     "som": "air-short",
      "em": "campo:apertoEm",
      "atraso": 0.25,
-     "ganho": 0.3,
      "se": "feito",
      "sobre": "o cartão vira"
     }
@@ -2914,19 +3939,18 @@
     "itens",
     "foco",
     "passaEm",
-    "abreEm"
+    "abreEm",
+    "anda"
    ],
    "sons": [
     {
-     "som": "swish-out",
+     "som": "air-short",
      "em": "entrada",
-     "ganho": 0.3,
      "sobre": "a fila é trazida"
     },
     {
-     "som": "swish-out",
+     "som": "air-short",
      "em": "campo:passaEm",
-     "ganho": 0.3,
      "sobre": "a fila anda"
     },
     {
@@ -2963,6 +3987,121 @@
     }
    }
   },
+  "filme": {
+   "nome": "Tira de filme que pula",
+   "campos": [
+    "imagens",
+    "marcaEm",
+    "pulaEm",
+    "passo",
+    "rotulo"
+   ],
+   "sons": [
+    {
+     "som": "blip-2",
+     "em": "campo:pulaEm",
+     "sobre": "o vídeo passa a pular"
+    }
+   ],
+   "tempos": [
+    "marcaEm",
+    "pulaEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "imagens"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Chip",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "rotulo": ""
+     }
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "folha": {
+   "nome": "Folha que se preenche",
+   "campos": [
+    "palavra",
+    "cabecalho",
+    "titulo",
+    "secoes"
+   ],
+   "sons": [
+    {
+     "som": "paper",
+     "em": "entrada",
+     "atraso": 0.03,
+     "ganho": 0.22,
+     "sobre": "a folha pousa"
+    }
+   ],
+   "tempos": [
+    "secoes[].em"
+   ],
+   "lado": "centro",
+   "listas": [
+    "secoes"
+   ],
+   "pedacos": {
+    "cabecalho": {
+     "nome": "Cabeçalho",
+     "tipo": "texto",
+     "campo": "cabecalho",
+     "apagar": {
+      "cabecalho": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "titulo": {
+     "nome": "Título",
+     "tipo": "texto",
+     "campo": "titulo",
+     "apagar": {
+      "titulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "secoes[]": {
+     "nome": "Seção",
+     "tipo": "texto",
+     "campo": "secoes[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "cabecalho": {
+     "tipo": "texto"
+    },
+    "titulo": {
+     "tipo": "texto"
+    },
+    "secoes[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "grade": {
    "nome": "Grade de funções",
    "campos": [
@@ -2978,23 +4117,25 @@
    ],
    "sons": [
     {
-     "som": "open",
+     "som": "bloop",
      "em": "entrada",
      "atraso": 0.05,
-     "ganho": 0.28,
      "sobre": "a grade abre"
     },
     {
-     "som": "tick",
+     "som": "blip-2",
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
      "em": "cada:itens",
      "no": "ligadoEm",
-     "ganho": 0.2,
      "sobre": "um item acende"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:abertoEm",
-     "ganho": 0.4,
      "sobre": "o item é apertado"
     },
     {
@@ -3049,18 +4190,17 @@
      "sobre": "tela"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "entrada",
      "mais": {
       "campo": "clique",
       "padrao": 0.9,
       "vezes": 1
      },
-     "ganho": 0.26,
      "sobre": "clique"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "entrada",
      "atraso": 0.9,
      "mais": {
@@ -3068,7 +4208,6 @@
       "padrao": 0.9,
       "vezes": 1
      },
-     "ganho": 0.26,
      "sobre": "clique"
     }
    ],
@@ -3109,6 +4248,32 @@
     }
    }
   },
+  "isolar": {
+   "nome": "Isolar o que está na foto",
+   "campos": [
+    "imagem",
+    "recorte",
+    "isolaEm",
+    "cor"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "campo:isolaEm",
+     "sobre": "a coisa se separa da foto"
+    }
+   ],
+   "tempos": [
+    "isolaEm"
+   ],
+   "cheia": true,
+   "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+   },
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "lamina": {
    "nome": "Lâmina de tela cheia",
    "campos": [
@@ -3125,9 +4290,8 @@
    ],
    "sons": [
     {
-     "som": "whoosh",
+     "som": "air-short",
      "em": "entrada",
-     "ganho": 0.3,
      "sobre": "corte para a lâmina"
     },
     {
@@ -3429,10 +4593,9 @@
      "sobre": "cartão"
     },
     {
-     "som": "tick",
+     "som": "blip-2",
      "em": "campo:marcadoEm",
      "atraso": 0.05,
-     "ganho": 0.2,
      "sobre": "marca-texto",
      "pedaco": "@titulo"
     }
@@ -3535,9 +4698,8 @@
      "pedaco": "@numero"
     },
     {
-     "som": "tick",
+     "som": "blip-2",
      "em": "campo:destaqueEm",
-     "ganho": 0.3,
      "sobre": "o cursor aponta a barra"
     }
    ],
@@ -3701,9 +4863,13 @@
      "sobre": "a mensagem chega"
     },
     {
-     "som": "tick",
+     "som": "detent-1",
+     "alterna": [
+      "detent-1",
+      "detent-2",
+      "detent-3"
+     ],
      "em": "cada:espera",
-     "ganho": 0.14,
      "sobre": "o contador sobe"
     },
     {
@@ -3890,6 +5056,195 @@
     }
    }
   },
+  "miniaturas": {
+   "nome": "Miniaturas que contam",
+   "campos": [
+    "imagens",
+    "total",
+    "colunas",
+    "linhas",
+    "enche",
+    "rotulo",
+    "chave",
+    "contaEm",
+    "lupaEm",
+    "visitas",
+    "apagaEm",
+    "recolheEm"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "campo:contaEm",
+     "padrao": 0,
+     "sobre": "a grade enche do meio, contando",
+     "seIgual": {
+      "campo": "enche",
+      "valores": [
+       "meio"
+      ]
+     }
+    },
+    {
+     "som": "rise",
+     "em": "campo:lupaEm",
+     "ganho": 0.2,
+     "sobre": "a lupa passa de casa em casa"
+    }
+   ],
+   "tempos": [
+    "contaEm",
+    "lupaEm",
+    "apagaEm",
+    "recolheEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "imagens"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Chip",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "chave": {
+     "nome": "Chave",
+     "tipo": "texto",
+     "campo": "chave",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "chave": ""
+     }
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "chave": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "nota": {
+   "nome": "Nota de papel com checklist",
+   "campos": [
+    "titulo",
+    "subtitulo",
+    "itens",
+    "checkEm",
+    "carimbo",
+    "carimboEm",
+    "cor"
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.03,
+     "ganho": 0.28,
+     "sobre": "o papel"
+    },
+    {
+     "som": "pop",
+     "em": "cada:itens",
+     "atraso": 0.03,
+     "ganho": 0.14,
+     "minimo": 0.15,
+     "sobre": "um item entra"
+    },
+    {
+     "som": "blip-2",
+     "em": "campo:checkEm",
+     "sobre": "a caneta marca as caixinhas"
+    },
+    {
+     "som": "stamp",
+     "em": "campo:carimboEm",
+     "ganho": 0.34,
+     "se": "carimbo",
+     "sobre": "o carimbo bate",
+     "pedaco": "carimbo"
+    }
+   ],
+   "tempos": [
+    "itens[].em",
+    "checkEm",
+    "carimboEm"
+   ],
+   "lado": "centro",
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {
+    "titulo": {
+     "nome": "Título",
+     "tipo": "texto",
+     "campo": "titulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "subtitulo": {
+     "nome": "Subtítulo",
+     "tipo": "texto",
+     "campo": "subtitulo",
+     "apagar": {
+      "subtitulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "itens[]": {
+     "nome": "Item",
+     "tipo": "texto",
+     "campo": "itens[].texto",
+     "apagar": "item"
+    },
+    "carimbo": {
+     "nome": "Carimbo",
+     "tipo": "texto",
+     "campo": "carimbo",
+     "apagar": {
+      "carimbo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "titulo": {
+     "tipo": "texto"
+    },
+    "subtitulo": {
+     "tipo": "texto"
+    },
+    "itens[].texto": {
+     "tipo": "texto"
+    },
+    "carimbo": {
+     "tipo": "texto"
+    }
+   }
+  },
   "numero": {
    "nome": "Número que conta e pousa",
    "campos": [
@@ -4068,10 +5423,9 @@
    ],
    "sons": [
     {
-     "som": "open",
+     "som": "bloop",
      "em": "entrada",
      "atraso": 0.1,
-     "ganho": 0.28,
      "sobre": "o cartão vira"
     },
     {
@@ -4081,9 +5435,8 @@
      "sobre": "a oferta é guardada"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "o botão é apertado",
      "pedaco": "botao"
     },
@@ -4195,15 +5548,18 @@
      "sobre": "a marca aparece"
     },
     {
-     "som": "tick",
+     "som": "blip-2",
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
      "em": "cada:itens",
-     "ganho": 0.22,
      "sobre": "um item se liga"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "o item é apertado"
     },
     {
@@ -4360,7 +5716,12 @@
     "pe",
     "altura",
     "pulo",
-    "sombra"
+    "sombra",
+    "luz",
+    "apagaEm",
+    "sombraEm",
+    "solEm",
+    "solFimEm"
    ],
    "sons": [],
    "tempos": [
@@ -4368,9 +5729,19 @@
     "movimentos[].em",
     "movimentos[].ate",
     "efeitos[].em",
-    "efeitos[].ate"
+    "efeitos[].ate",
+    "apagaEm",
+    "sombraEm",
+    "solEm",
+    "solFimEm"
    ],
    "lado": "centro",
+   "cheiaSe": {
+    "campo": "luz",
+    "valores": [
+     "sol"
+    ]
+   },
    "listas": [
     "efeitos",
     "efeitos[].cores",
@@ -4398,9 +5769,8 @@
      "sobre": "uma pílula sobe"
     },
     {
-     "som": "swish-out",
+     "som": "air-short",
      "em": "campo:passaEm",
-     "ganho": 0.3,
      "sobre": "a próxima vem para a frente"
     },
     {
@@ -4483,6 +5853,88 @@
     }
    }
   },
+  "placar": {
+   "nome": "Placar no canto",
+   "campos": [
+    "total",
+    "itens",
+    "rotulo"
+   ],
+   "sons": [
+    {
+     "som": "blip-2",
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
+     "em": "cada:itens",
+     "sobre": "a conta sobe uma casa"
+    }
+   ],
+   "tempos": [
+    "itens[].em"
+   ],
+   "lugar": {
+    "x": 80,
+    "y": 14
+   },
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
+  "prancha": {
+   "nome": "Prancha de quadros (muitos → 1)",
+   "campos": [
+    "imagens",
+    "rotulo",
+    "cheiaEm",
+    "passaEm",
+    "escolheEm",
+    "escolhida",
+    "selos"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "entrada",
+     "sobre": "a janela entra"
+    },
+    {
+     "som": "blip-2",
+     "em": "campo:escolheEm",
+     "sobre": "o destaque para no escolhido"
+    }
+   ],
+   "tempos": [
+    "cheiaEm",
+    "passaEm",
+    "escolheEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "imagens"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Chip",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    }
+   }
+  },
   "qr": {
    "nome": "QR code com título",
    "campos": [
@@ -4539,6 +5991,68 @@
      "tipo": "midia"
     },
     "rodape": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "rabisco": {
+   "nome": "Folha-resumo desenhada à mão",
+   "campos": [
+    "titulo",
+    "itens",
+    "colorido"
+   ],
+   "sons": [
+    {
+     "som": "paper",
+     "em": "entrada",
+     "atraso": 0.03,
+     "ganho": 0.22,
+     "sobre": "a folha pousa"
+    },
+    {
+     "som": "write",
+     "em": "entrada",
+     "atraso": 0.17,
+     "sobre": "a caneta escreve o título"
+    },
+    {
+     "som": "write",
+     "em": "cada:itens",
+     "minimo": 1,
+     "sobre": "a caneta desenha o item (um item dito com o título ainda sendo escrito sai sem som: o do título cobre)"
+    }
+   ],
+   "tempos": [
+    "itens[].em"
+   ],
+   "lado": "centro",
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {
+    "titulo": {
+     "nome": "Título",
+     "tipo": "texto",
+     "campo": "titulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "itens[]": {
+     "nome": "Item",
+     "tipo": "texto",
+     "campo": "itens[].rotulo",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "titulo": {
+     "tipo": "texto"
+    },
+    "itens[].rotulo": {
      "tipo": "texto"
     }
    }
@@ -4671,6 +6185,85 @@
     }
    }
   },
+  "soltar": {
+   "nome": "Arquivo solto no programa",
+   "campos": [
+    "programa",
+    "arquivo",
+    "chao",
+    "soltaEm",
+    "selo",
+    "instalar",
+    "instalaEm"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "campo:soltaEm",
+     "padrao": 0.9,
+     "atraso": -0.45,
+     "se": "arquivo",
+     "sobre": "a mão arrasta o arquivo"
+    },
+    {
+     "som": "pop",
+     "em": "campo:soltaEm",
+     "padrao": 0.9,
+     "ganho": 0.26,
+     "se": "arquivo",
+     "sobre": "o arquivo chega no ícone"
+    },
+    {
+     "som": "sparkle",
+     "em": "campo:soltaEm",
+     "padrao": 0.9,
+     "atraso": 0.27,
+     "ganho": 0.2,
+     "se": "arquivo",
+     "sobre": "o ícone engole o arquivo e pulsa"
+    },
+    {
+     "som": "bloop",
+     "em": "campo:instalaEm",
+     "se": "instalar",
+     "sobre": "o cartão de instalação"
+    },
+    {
+     "som": "bloop",
+     "em": "campo:soltaEm",
+     "padrao": 0.9,
+     "atraso": 0.55,
+     "se": "instalar",
+     "seNao": "instalaEm",
+     "sobre": "o cartão de instalação"
+    },
+    {
+     "som": "success",
+     "em": "campo:instalaEm",
+     "atraso": 2.05,
+     "ganho": 0.3,
+     "se": "instalar",
+     "sobre": "instalado"
+    },
+    {
+     "som": "success",
+     "em": "campo:soltaEm",
+     "padrao": 0.9,
+     "atraso": 2.6,
+     "ganho": 0.3,
+     "se": "instalar",
+     "seNao": "instalaEm",
+     "sobre": "instalado"
+    }
+   ],
+   "tempos": [
+    "soltaEm",
+    "instalaEm"
+   ],
+   "cheia": true,
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "tarefa": {
    "nome": "Tarefa com pessoas",
    "campos": [
@@ -4695,16 +6288,14 @@
    ],
    "sons": [
     {
-     "som": "open",
+     "som": "bloop",
      "em": "entrada",
      "atraso": 0.05,
-     "ganho": 0.28,
      "sobre": "o cartão abre"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "a tarefa é marcada",
      "pedaco": "marcar"
     },
@@ -4815,10 +6406,9 @@
    ],
    "sons": [
     {
-     "som": "whoosh-soft",
+     "som": "air",
      "em": "entrada",
      "atraso": 0.25,
-     "ganho": 0.29,
      "sobre": "a câmera chega na tela"
     },
     {
@@ -5006,6 +6596,57 @@
     }
    }
   },
+  "titulo_brilho": {
+   "nome": "Título com brilho",
+   "campos": [
+    "texto",
+    "cor",
+    "riscos"
+   ],
+   "sons": [
+    {
+     "som": "air",
+     "em": "entrada",
+     "atraso": 0,
+     "sobre": "as letras chegando"
+    },
+    {
+     "som": "sparkle",
+     "em": "entrada",
+     "atraso": 0.55,
+     "ganho": 0.18,
+     "sobre": "o brilho acende"
+    }
+   ],
+   "tempos": [],
+   "lado": "centro",
+   "lugar": {
+    "x": 50,
+    "y": 24
+   },
+   "atrasDaPessoa": true,
+   "passagens": {
+    "entra": "corte",
+    "sai": "esmaecer"
+   },
+   "pedacos": {
+    "texto": {
+     "nome": "Título",
+     "tipo": "texto",
+     "campo": "texto",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "tomada": {
    "nome": "Tomada de produto",
    "campos": [
@@ -5021,17 +6662,15 @@
    ],
    "sons": [
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
      "padrao": 1.1,
-     "ganho": 0.5,
      "sobre": "o aperto"
     },
     {
-     "som": "whoosh-soft",
+     "som": "air",
      "em": "campo:recuoEm",
      "padrao": 1.55,
-     "ganho": 0.5,
      "sobre": "a câmera recua"
     }
    ],
@@ -5046,6 +6685,173 @@
    ],
    "pedacos": {},
    "tiposDasPecas": {}
+  },
+  "traco": {
+   "nome": "Traço à mão por cima",
+   "campos": [
+    "texto",
+    "seta",
+    "forma",
+    "comprimento",
+    "marca",
+    "largura",
+    "altura",
+    "cor",
+    "corpo",
+    "grossura",
+    "escrever",
+    "setaEm",
+    "marcaEm"
+   ],
+   "sons": [
+    {
+     "som": "blip-2",
+     "em": "campo:marcaEm",
+     "sobre": "o ✓ ou o ✗ à mão",
+     "seIgual": {
+      "campo": "marca",
+      "valores": [
+       "check",
+       "x"
+      ]
+     }
+    }
+   ],
+   "tempos": [
+    "setaEm",
+    "marcaEm"
+   ],
+   "sobreAImagem": true,
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
+  "videos": {
+   "nome": "Vitrine de vídeos",
+   "campos": [
+    "forma",
+    "itens",
+    "tom",
+    "troca",
+    "escureceEm"
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "em": "cada:itens",
+     "ganho": 0.3,
+     "seIgual": {
+      "campo": "forma",
+      "valores": [
+       "fila"
+      ],
+      "ausente": true
+     },
+     "sobre": "fila: o destaque corta para o cartão e o adesivo dele pousa"
+    },
+    {
+     "som": "blip-2",
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
+     "em": "cada:itens",
+     "seIgual": {
+      "campo": "forma",
+      "valores": [
+       "palco"
+      ]
+     },
+     "sobre": "palco: o assunto troca (o vídeo, a palavra e a cor do contorno)"
+    },
+    {
+     "som": "air",
+     "em": "entrada",
+     "seIgual": {
+      "campo": "forma",
+      "valores": [
+       "roda"
+      ]
+     },
+     "sobre": "roda: entra girando"
+    }
+   ],
+   "tempos": [
+    "itens[].em",
+    "escureceEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "itens",
+    "itens[].clipes"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
+  "visor": {
+   "nome": "Visor de câmera",
+   "campos": [
+    "imagem",
+    "proporcao",
+    "foco",
+    "zoom",
+    "zoomEm",
+    "rec",
+    "rotulo",
+    "alvo",
+    "alvoEm"
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "em": "campo:alvoEm",
+     "ganho": 0.24,
+     "sobre": "o alvo é marcado",
+     "se": "alvo",
+     "pedaco": "alvo"
+    }
+   ],
+   "tempos": [
+    "zoomEm",
+    "alvoEm"
+   ],
+   "cheia": true,
+   "pedacos": {
+    "alvo": {
+     "nome": "Alvo",
+     "tipo": "texto",
+     "campo": "alvo.texto",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "alvo": null
+     }
+    },
+    "rec": {
+     "nome": "REC",
+     "tipo": "texto",
+     "campo": "rec",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "rec": ""
+     }
+    }
+   },
+   "tiposDasPecas": {
+    "alvo.texto": {
+     "tipo": "texto"
+    },
+    "rec": {
+     "tipo": "texto"
+    }
+   }
   },
   "vitrine": {
    "nome": "Foto com painel",
@@ -5065,16 +6871,14 @@
    ],
    "sons": [
     {
-     "som": "open",
+     "som": "bloop",
      "em": "entrada",
      "atraso": 0.3,
-     "ganho": 0.28,
      "sobre": "a foto abre"
     },
     {
-     "som": "tap",
+     "som": "click",
      "em": "campo:apertoEm",
-     "ganho": 0.4,
      "sobre": "o botão é apertado",
      "pedaco": "botao"
     },

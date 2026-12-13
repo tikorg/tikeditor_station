@@ -3,13 +3,15 @@ import { AbsoluteFill, Audio, Freeze, getRemotionEnvironment, Img, Loop, Sequenc
 import { Shutter } from "../take";
 import { ChaoDaMarca } from "../telas/lamina/cheia";
 import { GradeDaFicha } from "../telas/vida_do_cartao";
-import { c, FPS, mix, useLayout } from "../theme";
+import { c, chaoComBrilho, FPS, mix, sombraComBrilho, useLayout } from "../theme";
 import { DESFOQUE, mascaraDasParadas, someDaFaixa } from "./camadas";
 import { Escurecido } from "./Escurecer";
 import { erroDoEscuro } from "./escuro";
 import { CorDaGravacao, VideoDaMidia } from "./cor";
 import { enderecoDe, useEnderecoFixo, useLinha } from "./contexto";
 import { Bipes } from "./Som";
+import { PessoaNaGravacao } from "./Pessoa";
+import { luzFeitaDo, quadrosDasPartes, type ParteDaLuz } from "./luz_feita";
 import { useFalhaDaMidia } from "./falhas";
 import { cobre, FILTRO, RAMPA_DO_SOM, transformDaJanela, type Camera, type Linha, type TrechoNaLinha } from "./linha";
 import type { Midia } from "./tipos";
@@ -36,10 +38,45 @@ import type { Midia } from "./tipos";
 const volumeDe = (t: TrechoNaLinha, volume: number, calado: Linha["caladoNoQuadro"]) => (f: number) =>
   calado(t.f0 + f) ? 0 : volume * Math.min(1, (f + 1) / (RAMPA_DO_SOM + 1), (t.n - f) / (RAMPA_DO_SOM + 1));
 
+/** (2026-12-11, CONTRATO_PEDIDOS 175) O arquivo iluminado sai do ffmpeg da estação: 8 bits, 4:2:0, faixa limitada
+    (container/tools/luz.py), então leva o mesmo conserto de cor da gravação (peca/cor.tsx). */
+const LUZ_FEITA: Pick<Midia, "faixaLimitada"> = { faixaLimitada: true };
+
+/** (175) Uma parte de um trecho com luz: o arquivo iluminado no relógio dele (ou a gravação, num buraco que nenhum
+    pedaço cobre), mudo: o som do trecho toca em `Sons`. */
+const ParteDaLuzNoTrecho: React.FC<{ t: TrechoNaLinha; parte: ParteDaLuz; midia: Midia; src: string; lugar: React.CSSProperties }> = ({ t, parte, midia, src, lugar }) => {
+  const dela = useEnderecoFixo(parte.url ? { url: parte.url } : undefined);
+  const arquivo = parte.url ? dela : src;
+  if (!arquivo) return null;
+  return <VideoDaMidia midia={parte.url ? LUZ_FEITA : midia} src={arquivo} muted trimBefore={Math.max(0, Math.round((parte.de - parte.inicio) * FPS))} playbackRate={t.velocidade} pauseWhenBuffering style={lugar} />;
+};
+
+/** A imagem de vídeo de um trecho: a gravação (com o som dela no player); ou, num trecho com `luz` que algum pedaço
+    iluminado cobre (luz_feita.ts, `luzFeitaDo`), cada parte do trecho no arquivo dela, em ordem, muda. */
+const VideoDoTrecho: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; volume: number; lugar: React.CSSProperties }> = ({ t, midia, src, volume, lugar }) => {
+  const calado = useLinha()!.caladoNoQuadro;
+  const partes = luzFeitaDo(t, midia);
+  if (!partes) return <VideoDaMidia midia={midia} src={src} muted={volume <= 0} volume={volumeDe(t, volume, calado)} trimBefore={Math.round(t.de * FPS)} playbackRate={t.velocidade} pauseWhenBuffering style={lugar} />;
+  // o player monta a próxima parte 1 s antes, como os trechos (`Trechos`)
+  const premontar = getRemotionEnvironment().isPlayer ? FPS : 0;
+  return (
+    <>
+      {/* (os quadros de cada parte são os que o caminho rápido do render lê: `imagemDaLuzNoQuadro`) */}
+      {quadrosDasPartes(t, partes, FPS).map(({ parte, from, ate }, i) => {
+        if (ate <= from) return null;
+        return (
+          <Sequence key={`${i}:${parte.url ?? ""}`} from={from} durationInFrames={ate - from} premountFor={premontar} name={`luz · ${t.id} · ${i + 1}`}>
+            <ParteDaLuzNoTrecho t={t} parte={parte} midia={midia} src={src} lugar={lugar} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
 /** A imagem de um trecho desenhada no tamanho em que cobre a caixa dele, e a câmera movendo e crescendo
     sobre ela (presa às bordas dela: linha.ts). */
 const Imagem: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; cam: Camera; dims: { W: number; H: number } | null; volume: number; seg?: number }> = ({ t, midia, src, cam, dims, volume, seg = 0 }) => {
-  const calado = useLinha()!.caladoNoQuadro;
   const b = t.caixa;
   const W = midia.largura && midia.altura ? midia.largura : dims?.W;
   const H = midia.largura && midia.altura ? midia.altura : dims?.H;
@@ -56,7 +93,10 @@ const Imagem: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; cam: Camer
   // (2026-11-27, o TRAVERSE do Cliente A) o fundo desfocado pronto, feito uma vez pelo motor do render
   // (`container/render/desfoque.mjs`): o desfoque de 40 px desenhado aqui a cada quadro era metade do tempo de um
   // quadro de tela dividida (0,75 s contra 0,36 s sem o fundo). Só no render: o player desfoca como sempre.
-  const desfocado = !parada && midia.desfocado && getRemotionEnvironment().isRendering ? staticFile(midia.desfocado) : undefined;
+  // (2026-12-11, CONTRATO_PEDIDOS 175) num trecho com a luz feita, o fundo desfocado é o da imagem iluminada, desfocada
+  // aqui (o pronto do motor é da gravação como veio)
+  const iluminado = !parada && !!luzFeitaDo(t, midia);
+  const desfocado = !parada && !iluminado && midia.desfocado && getRemotionEnvironment().isRendering ? staticFile(midia.desfocado) : undefined;
   // (2026-11-21, o dono: "ele usa o antigo em algumas e o novo em outras") a faixa da tela dividida sem imagem por
   // cima: a beira dela que encontra a parte livre (o fundo desfocado) some num degradê, sem linha reta. Com uma
   // imagem por cima nada muda (ela cobre a emenda e some sobre a gravação).
@@ -71,14 +111,22 @@ const Imagem: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; cam: Camer
     const sombra = `0 ${Math.round(b.width * 0.035)}px ${Math.round(b.width * 0.08)}px rgba(20, 8, 40, .30), 0 0 0 1px rgba(20, 8, 40, .08)`;
     return (
       <div data-trecho={t.id} data-janela style={{ position: "absolute", left: b.left, top: b.top, width: b.width, height: b.height, transformOrigin: "0 0", transform: transformDaJanela(b, cam, t.janela, seg), borderRadius: canto, boxShadow: sombra, overflow: "hidden", filter: filtro, background: "#fff" }}>
-        {parada ? <Img src={src} style={lugar} /> : <VideoDaMidia midia={midia} src={src} muted={volume <= 0} volume={volumeDe(t, volume, calado)} {...corte} style={lugar} />}
+        {parada ? <Img src={src} style={lugar} /> : <VideoDoTrecho t={t} midia={midia} src={src} volume={volume} lugar={lugar} />}
+        {/* (2026-12-08, CONTRATO_PEDIDOS 151) a pessoa recortada no lugar da gravação (Pessoa.tsx) */}
+        {!parada && <PessoaNaGravacao t={t} lugar={lugar} />}
         {t.escuro && !erroDoEscuro(t.escuro) && <Escurecido escuro={t.escuro} />}
       </div>
     );
   }
+  // (2026-12-11, CONTRATO_PEDIDOS 164) a pessoa numa moldura acesa (o visual com brilho, uma caixa solta): em volta o
+  // chão escuro com brilho no lugar do próprio desfoque, e a caixa com canto, o fio e o halo da marca (um box-shadow,
+  // nunca um filtro: fica fora do `overflow` da caixa). `u` = a escala do halo pela largura do quadro.
+  const moldura = t.moldura ? { canto: Math.round(layout.width * MOLDURA.canto), sombra: sombraComBrilho((layout.width / 1920) * MOLDURA.halo) } : null;
   return (
     <>
+      {moldura && <AbsoluteFill data-chao-da-moldura style={{ background: chaoComBrilho(seg - t.f0 / FPS) }} />}
       {t.fundoDesfocado &&
+        !moldura &&
         (desfocado ? (
           // (2026-11-27) no render o fundo vem pronto do motor: só esticar (o filtro do trecho por cima, como antes)
           <AbsoluteFill style={filtro ? { filter: filtro } : undefined}>
@@ -86,13 +134,17 @@ const Imagem: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; cam: Camer
           </AbsoluteFill>
         ) : (
           <AbsoluteFill style={{ filter: `blur(${DESFOQUE.raio}px) brightness(${DESFOQUE.brilho})${filtro ? ` ${filtro}` : ""}`, transform: `scale(${DESFOQUE.escala})` }}>
-            {parada ? <Img src={src} style={cheio} /> : <VideoDaMidia midia={midia} src={src} muted {...corte} style={cheio} />}
+            {parada ? <Img src={src} style={cheio} /> : iluminado ? <VideoDoTrecho t={t} midia={midia} src={src} volume={0} lugar={cheio} /> : <VideoDaMidia midia={midia} src={src} muted {...corte} style={cheio} />}
           </AbsoluteFill>
         ))}
-      <div data-trecho={t.id} style={{ position: "absolute", left: b.left, top: b.top, width: b.width, height: b.height, overflow: "hidden", filter: filtro, ...(mascara ? { WebkitMaskImage: mascara, maskImage: mascara } : null) }}>
+      <div data-trecho={t.id} data-moldura={moldura ? "" : undefined} style={{ position: "absolute", left: b.left, top: b.top, width: b.width, height: b.height, overflow: "hidden", filter: filtro, ...(mascara ? { WebkitMaskImage: mascara, maskImage: mascara } : null), ...(moldura ? { borderRadius: moldura.canto, boxShadow: moldura.sombra } : null) }}>
+        {/* (2026-12-11, CONTRATO_PEDIDOS 163) o túnel: os riscos atrás da imagem que chega de longe */}
+        {cam.tunel ? <Tunel w={b.width} h={b.height} tunel={cam.tunel} /> : null}
         {/* (2026-11-25) o borrão de um soco forte fica dentro da caixa: o zoom do soco é maior que ele, a beira nunca aparece */}
-        <div style={{ position: "absolute", left: 0, top: 0, width: b.width, height: b.height, transform: `translate(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px) scale(${cam.escala.toFixed(5)})`, transformOrigin: "0 0", ...(cam.borrao ? { filter: `blur(${(cam.borrao / cam.escala).toFixed(1)}px)` } : null) }}>
-          {parada ? <Img src={src} style={lugar} /> : <VideoDaMidia midia={midia} src={src} muted={volume <= 0} volume={volumeDe(t, volume, calado)} {...corte} style={lugar} />}
+        <div style={{ position: "absolute", left: 0, top: 0, width: b.width, height: b.height, transform: `translate(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px) scale(${cam.escala.toFixed(5)}${cam.tunel ? `, ${(cam.escala * cam.tunel.estica).toFixed(5)}` : ""})`, transformOrigin: "0 0", ...(cam.borrao ? { filter: `blur(${(cam.borrao / cam.escala).toFixed(1)}px)` } : null), ...(cam.tunel ? beiraDoTunel(cam.tunel.falta) : null) }}>
+          {parada ? <Img src={src} style={lugar} /> : <VideoDoTrecho t={t} midia={midia} src={src} volume={volume} lugar={lugar} />}
+          {/* (2026-12-08, CONTRATO_PEDIDOS 151) a pessoa recortada no lugar da gravação, com a câmera (Pessoa.tsx) */}
+          {!parada && <PessoaNaGravacao t={t} lugar={lugar} />}
         </div>
         {/* (2026-11-21) o escuro fica FORA da câmera: preso à caixa do trecho, o zoom anda por baixo dele */}
         {t.escuro && !erroDoEscuro(t.escuro) && <Escurecido escuro={t.escuro} />}
@@ -101,8 +153,67 @@ const Imagem: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; cam: Camer
   );
 };
 
+/** (CONTRATO_PEDIDOS 164) A moldura acesa da pessoa: o canto (fração da largura do quadro) e a força do halo (a
+    escala do `sombraComBrilho` num quadro de 1920 de largura). */
+export const MOLDURA = { canto: 0.008, halo: 1.6 };
+
+/** Um número de 0 a 1 de um inteiro e da semente: o mesmo em V8 e em JSC (o `ruido` de Veu.tsx). */
+const ruidoDoRisco = (n: number, semente: number) => {
+  let h = Math.imul((n | 0) ^ Math.imul(semente | 0, 0x9e3779b1), 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+};
+/** Os riscos do túnel: quantos, e a parte da maior distância do ponto ao canto que um risco anda enquanto o túnel dura. */
+const RISCOS = { n: 72, anda: 1.4 };
+
+/** (2026-12-11, CONTRATO_PEDIDOS 163) O fundo do túnel: preto, um brilho na cor da marca no ponto de onde a imagem vem e
+    riscos claros saindo dele (sempre os mesmos: a semente é o índice), cada vez mais longos e mais fracos enquanto a
+    imagem chega. Só SVG e degradês (nenhum `blur`). */
+const Tunel: React.FC<{ w: number; h: number; tunel: NonNullable<Camera["tunel"]> }> = ({ w, h, tunel }) => {
+  const px = (tunel.ponto.x / 100) * w;
+  const py = (tunel.ponto.y / 100) * h;
+  const R = Math.hypot(Math.max(px, w - px), Math.max(py, h - py));
+  const andou = 1 - tunel.falta;
+  const claro = mix(c.accent, "#ffffff", 0.75);
+  const riscos = Array.from({ length: RISCOS.n }, (_, i) => {
+    const ang = (i / RISCOS.n) * Math.PI * 2 + (ruidoDoRisco(i, 7) - 0.5) * 0.09;
+    const fase = (ruidoDoRisco(i, 11) + andou * RISCOS.anda) % 1;
+    const r0 = R * (0.04 + 0.96 * fase);
+    const r1 = r0 + R * (0.06 + 0.3 * tunel.falta) * (0.5 + ruidoDoRisco(i, 13));
+    const alfa = (0.25 + 0.6 * ruidoDoRisco(i, 17)) * Math.min(1, fase * 4);
+    const grosso = (1 + 3 * ruidoDoRisco(i, 19)) * (w / 1920);
+    return (
+      <line key={i} x1={(px + Math.cos(ang) * r0).toFixed(1)} y1={(py + Math.sin(ang) * r0).toFixed(1)} x2={(px + Math.cos(ang) * r1).toFixed(1)} y2={(py + Math.sin(ang) * r1).toFixed(1)}
+        stroke={i % 5 === 0 ? c.accent : claro} strokeOpacity={alfa.toFixed(3)} strokeWidth={grosso.toFixed(2)} strokeLinecap="round" />
+    );
+  });
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h, background: `radial-gradient(circle at ${tunel.ponto.x}% ${tunel.ponto.y}%, ${mix(c.accent, "#000000", 0.55)} 0%, #050507 ${(30 + 40 * andou).toFixed(1)}%, #000000 100%)`, opacity: Math.min(1, tunel.falta * 2.5) }}>
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", left: 0, top: 0 }}>{riscos}</svg>
+    </div>
+  );
+};
+
+/** (CONTRATO_PEDIDOS 163) As beiras da imagem que chega pelo túnel somem no escuro: a elipse que toca os lados dela,
+    nítida até 45% do raio e transparente na beira no corte; abrindo até passar dos cantos (√2 do raio) quando ela
+    assenta, sem salto no último quadro. */
+const beiraDoTunel = (falta: number) => {
+  const nitida = 145 - 100 * falta;
+  const some = 150 - 50 * falta;
+  const m = `radial-gradient(ellipse closest-side at 50% 50%, #000 ${nitida.toFixed(1)}%, transparent ${some.toFixed(1)}%)`;
+  return { WebkitMaskImage: m, maskImage: m };
+};
+
 /** Um trecho dentro da <Sequence> dele. Depois do último quadro (o vídeo que continua além do fim da
-    gravação) o último quadro fica, mudo. */
+    gravação, ou o quadro a mais antes de um trecho sem imagem) o último quadro fica, mudo.
+
+    (2026-12-11, dono: "quando rola o efeito sonoro parece até que corta a musica") O `Freeze` está SEMPRE em volta,
+    só ligado depois do último quadro (`active`). Antes ele só entrava ali: a árvore mudava, o React montava um
+    `<video>` novo sem nada carregado, e o player (`pauseWhenBuffering`) parava TODO o som ~20 ms esperando por ele
+    (medido no vídeo do Cliente C em 2,233 s: o quadro a mais do trecho 1, antes da narração). Ligado, o `Freeze`
+    deixa o vídeo mudo e parado sozinho (`isInsideFreeze`): o mesmo elemento, nada a carregar. */
 const UmTrecho: React.FC<{ t: TrechoNaLinha; volume: number }> = ({ t, volume }) => {
   const frame = useCurrentFrame();
   const linha = useLinha()!;
@@ -116,7 +227,11 @@ const UmTrecho: React.FC<{ t: TrechoNaLinha; volume: number }> = ({ t, volume })
   // a câmera é a do instante (o trecho lê o próprio quadro: dentro de um borrão de movimento cada amostra tem a sua)
   const cam = linha.camera((t.f0 + frame) / FPS);
   const imagem = (vol: number) => <Imagem t={t} midia={midia} src={src} cam={cam} dims={linha.dims} volume={vol} seg={(t.f0 + frame) / FPS} />;
-  return frame <= t.n - 1 ? imagem(volume) : <Freeze frame={t.n - 1}>{imagem(0)}</Freeze>;
+  return (
+    <Freeze frame={t.n - 1} active={frame > t.n - 1}>
+      {imagem(volume)}
+    </Freeze>
+  );
 };
 
 /** (2026-11-22, o filme de lançamento) O fundo vivo: o chão claro ou escuro, duas luzes nas cores da marca andando
@@ -217,8 +332,10 @@ const Sons: React.FC = () => {
   return (
     <>
       {linha.trechos.map(t => {
-        if (t.volume <= 0 || !(t.tipo === "audio" || (t.tipo === "video" && !noVideo))) return null;
         const midia = linha.midias[t.midia!];
+        // (175) no player, um trecho com a luz feita toca a imagem iluminada (muda): o som dele sai daqui
+        const iluminado = t.tipo === "video" && noVideo && !!luzFeitaDo(t, midia);
+        if (t.volume <= 0 || !(t.tipo === "audio" || (t.tipo === "video" && (!noVideo || iluminado)))) return null;
         if (!enderecoDe(midia)) return null;
         const montar = noVideo ? { premountFor: FPS, style: { pointerEvents: "none" as const } } : { layout: "none" as const };
         return (

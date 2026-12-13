@@ -133,10 +133,9 @@
   },
   "sons": [
     {
-      "som": "open",
+      "som": "bloop",
       "em": "entrada",
       "atraso": 0.1,
-      "ganho": 0.28,
       "sobre": "o cartão vira"
     },
     {
@@ -146,9 +145,8 @@
       "sobre": "a oferta é guardada"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:apertoEm",
-      "ganho": 0.4,
       "sobre": "o botão é apertado",
       "pedaco": "botao"
     },

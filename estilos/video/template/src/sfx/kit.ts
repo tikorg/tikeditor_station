@@ -16,6 +16,31 @@
    which the owner heard as fitting a phone's keyboard: `sfx/key.wav` stays here for the day something types
    on a phone. At 0.11 the keys sound as loud as the old tick at 0.14 (they are longer). */
 export const KIT = {
+  /* (2026-12-11, owner: "os efeitos sonoros usados, quero todos eles disponíveis no nosso editor e como
+     principais tbm") the main sounds: the kit of the Clínica Exemplo agenda tutorial (YouTube, 2026-12-10), measured
+     on three Claude product videos and made by scripts/sfx_tutorial.py (the click a Mixkit click reshaped,
+     LICENSE-mixkit.txt; the rest synthesised). Gains and leads are the tutorial's own: its voice sat at
+     -22.1 LUFS, the level the gains above are set for. The cards' clicks, cuts, arrivals and lit items play
+     these first (the screens' `sons`, `sons_da_tela.ts`); the older sounds stay for what has no match here.
+     `click`: a press and its release 124 ms later; `air-*`: a soft swell of air, `t` its middle (zoom cut,
+     a sheet or picture sliding, a big move); `bloop`: something lands; `blip-1..3`: a mark lights (low, mid,
+     high: a list takes them in turn); `detent-1..3`: the tick of a drag or a counter. */
+  /** (2026-12-12, CONTRATO_PEDIDOS 173) two clean ticks, the press on 2 ms and the release on 126 ms (the tutorial's
+      `click3`, measured against Claude's); the first cut played four (the Mixkit click's own bounce, twice) */
+  click: { file: "sfx/click.wav", gain: 0.25, lead: 0.002 },
+  "air-short": { file: "sfx/air-short.wav", gain: 0.028, lead: 0.2 },
+  air: { file: "sfx/air.wav", gain: 0.028, lead: 0.28 },
+  "air-long": { file: "sfx/air-long.wav", gain: 0.028, lead: 0.55 },
+  bloop: { file: "sfx/bloop.wav", gain: 0.28, lead: 0.005 },
+  "blip-1": { file: "sfx/blip-1.wav", gain: 0.2, lead: 0.005 },
+  "blip-2": { file: "sfx/blip-2.wav", gain: 0.2, lead: 0.005 },
+  "blip-3": { file: "sfx/blip-3.wav", gain: 0.2, lead: 0.005 },
+  "detent-1": { file: "sfx/detent-1.wav", gain: 0.09, lead: 0.0004 },
+  "detent-2": { file: "sfx/detent-2.wav", gain: 0.09, lead: 0.0004 },
+  "detent-3": { file: "sfx/detent-3.wav", gain: 0.09, lead: 0.0004 },
+  /** (2026-12-12, CONTRATO_PEDIDOS 169) a click's burst of particles: a tick on `t`, then a high shimmer
+      (~0.3 s), the short agenda tutorial's own gain; not the older `sparkle` below */
+  "sparkle-click": { file: "sfx/sparkle-click.wav", gain: 0.16, lead: 0.001 },
   pop: { file: "sfx/pop.wav", gain: 0.3, lead: 0 },
   bubble: { file: "sfx/bubble.wav", gain: 0.28, lead: 0 },
   chip: { file: "sfx/chip.wav", gain: 0.22, lead: 0 },

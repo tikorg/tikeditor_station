@@ -219,17 +219,15 @@
       "sobre": "a aba muda"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:apertoEm",
-      "ganho": 0.4,
       "sobre": "o botão é apertado",
       "pedaco": "botao"
     },
     {
-      "som": "swish-out",
+      "som": "air-short",
       "em": "campo:apertoEm",
       "atraso": 0.25,
-      "ganho": 0.3,
       "se": "feito",
       "sobre": "o cartão vira"
     }

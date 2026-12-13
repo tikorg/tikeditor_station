@@ -108,9 +108,8 @@
       "sobre": "uma pílula sobe"
     },
     {
-      "som": "swish-out",
+      "som": "air-short",
       "em": "campo:passaEm",
-      "ganho": 0.3,
       "sobre": "a próxima vem para a frente"
     },
     {

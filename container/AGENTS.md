@@ -108,7 +108,10 @@ Estas regras vieram do dono, depois de trabalhos que saíram errados. Valem semp
    a fala de quem está difícil de ouvir): ela entra sem o pedido pedir, só naquele trecho e só daquelas vozes.
 4. **Movimento tem que dizer alguma coisa.** Um zoom entra para mostrar algo ou para marcar uma virada.
    Zoom só para mexer é ruim.
-5. **Um cartão nunca cobre o rosto.** Ponha ao lado da pessoa ou embaixo.
+5. **Um cartão nunca cobre o rosto.** No vídeo deitado (YouTube), o cartão que mostra o que é dito fica sozinho
+   no meio do quadro, grande, com a pessoa desfocada atrás (`--escurece --lado centro`): aí ninguém vê o rosto.
+   Ao lado da pessoa ou embaixo quando o rosto precisa ser visto ali (uma emoção, uma história dela), e no
+   vídeo em pé.
 6. **Texto na tela tem que dar para ler**: curto, grande, tempo suficiente.
 7. **Nunca repita na tela o que acabou de ser dito por inteiro.** O cartão resume, nomeia, mostra o número.
 8. **Os tempos vêm da fala, nunca do seu palpite.** Escreva `fala:"palavras ditas"`, não segundos.
@@ -173,7 +176,7 @@ Antes de dizer que falta alguma coisa, e antes de inventar qualquer coisa, procu
 | Onde | O que tem | Como |
 | --- | --- | --- |
 | Os anexos | o que veio com o pedido | `entrada/ANEXOS.md` |
-| A Galeria | as fotos, os vídeos, as peças de antes e o mascote feito num pedido anterior (a base abre a lista e diz o id de cada outra pose) | a lista no `CONTEXTO.md`; `galeria buscar <palavras>`; `galeria pegar <id>` traz o arquivo para `entrada/galeria/` |
+| A Galeria | as fotos, os vídeos, as peças de antes e o mascote feito num pedido anterior (a base abre a lista e diz o id de cada outra pose) | a lista no `CONTEXTO.md`; `galeria buscar <palavras>` (busca também dentro das cenas dos vídeos); `galeria pegar <id>` traz o arquivo para `entrada/galeria/` e escreve as cenas de um vídeo |
 | A memória | o que o cliente já corrigiu e prefere | `conta/MEMORIA.md` |
 | A marca | nome, cores, logo, fundo, mascote, fonte, o estilo do produto | `conta/marca.json` e a seção da marca no `CONTEXTO.md` |
 | O clone e a voz | quem fala e com que voz | `PEDIDO.md`, "O clone deste pedido" e "As vozes deste pedido" |
@@ -423,7 +426,19 @@ quando o pedido pede esse acabamento; uma imagem que já é escura ali não prec
 gravação clara ali, é a imagem que escurece e a letra continua clara: você decide isso olhando o quadro, sem a
 pessoa pedir. `--escuro baixo:70:40` diz a
 força (0 a 100, sem ela 85) e até onde vai (% da altura, sem ela 30); num trecho que já existe,
-`projeto mudar <trecho> escuro=baixo` (`escuro=null` tira). A pessoa ajusta o mesmo no editor. **A narração sobre um print**: `--imagem` num trecho de áudio é o que se vê enquanto aquela
+`projeto mudar <trecho> escuro=baixo` (`escuro=null` tira). A pessoa ajusta o mesmo no editor.
+
+**A luz da gravação** (só a luz: o rosto, a boca e o cenário ficam os da gravação). `luz medir <gravação>` acha o
+quadro-chave e diz se a câmera fica parada (de graça). `luz previas <gravação>` faz as fotos dele em
+`dados/luz/<gravação>/`: como está, com a luz grátis e, com a câmera parada, com a luz da IA. A da IA é paga
+(~165 créditos, cobrados mesmo se ele escolher outra): quando ele já disse a grátis, `--sem-ia`. Pedido que
+pede luz melhor sem dizer qual: pergunte com as fotos, o item `{ "luz": "<gravação>" }` no `perguntar` (o cartão
+põe as fotos e as opções; um por cartão). Disse qual, ou respondeu: `projeto luz <trecho…> gratis|ia|nenhuma`,
+só nos trechos dessa gravação (a estação ilumina e cobra o tempo de máquina; o que não iluminar, o Baixar
+ilumina). Soma com `--filtro`. No editor, ele troca a luz de cada trecho em "Luz…". Pedido que não fala da luz:
+nada disso.
+
+**A narração sobre um print**: `--imagem` num trecho de áudio é o que se vê enquanto aquela
 fala toca. A fala continua a do áudio (`fala:"…"`, a legenda, `--trocas`), e o print se comporta como uma
 gravação de tela: `projeto zoom por --caixa` mira nele e um cartão `--segue imagem` anda com o zoom. Um
 trecho por print, trocando de print numa pausa da fala (`projeto falas --midia <id>` mostra as pausas). A
@@ -512,10 +527,11 @@ por cima s1: pimenta de 0.00s a 1.53s (o quadro inteiro), entra corte, sai empur
   errada. Um trecho com a tela `cena3d` dela mostra exatamente a coisa dita, na palavra dela, sem buscar.
   Gente, lugar e produto de verdade seguem do cliente, da Galeria ou do banco.
   Um objeto que existe (aquele carro, aquela cafeteira, o produto da loja) entra na cena como ele é: `imagem 3d
-  --frente <foto> --tras <foto> --nome <nome>` cria o arquivo 3D dele a partir de fotos de todos os lados (pago, 2 a
-  4 min). O produto redondo do cliente com uma foto só (um frasco, um pote, uma bisnaga) você desenha: um torno
-  com o rótulo copiado da foto (`kit.textura`), sem pedir mais fotos. A skill diz como achar as fotos, desenhar o
-  rótulo e conferir o objeto antes de usar.
+  --frente <foto> --tras <foto> --nome <nome>` cria o arquivo 3D dele a partir das fotos (pago, 2 a 4 min). Procure
+  antes as fotos dos outros lados; não achou, gere só com a frente e o lado que ela não mostra sai adivinhado. As
+  letras de um rótulo saem trocadas: o rótulo da foto vai por cima. O produto redondo do cliente com uma foto só (um
+  frasco, um pote, uma bisnaga) você desenha: um torno com o rótulo copiado da foto (`kit.textura`), sem pedir mais
+  fotos. A skill diz como achar as fotos, desenhar o rótulo e conferir o objeto antes de usar.
 - **O que o banco não tem, gere em vídeo.** O corpo por dentro (gordura, músculo, uma célula, a corrente do
   sangue), um remédio sendo aplicado, um processo, um sintoma desenhado: `imagem video "<a cena: o que
   aparece, como uma ilustração médica 3D ou uma cena filmada>" --movimento "<como se mexe>" --saida
@@ -528,6 +544,10 @@ por cima s1: pimenta de 0.00s a 1.53s (o quadro inteiro), entra corte, sai empur
   de uma vez: uma chamada por cena, em paralelo (`… & … & wait`). Antes de gerar, a estação procura no acervo:
   uma cena parecida já gerada = nada é gerado nem cobrado, e a resposta lista as opções (`banco pegar <n>`);
   `--nova` gera assim mesmo, só quando nenhuma serve.
+- **Um momento de uma cena desenhada que pede vida** (quando a skill Desenho animado está na sua lista: uma reação,
+  uma coisa que reage, um gesto curto): `imagem video "<em inglês: o que acontece>" --peca <id> --em <segundo> --saida
+  midias/<nome>.mp4` refaz 4 s daquele plano a partir dos quadros da própria cena e põe o clipe no cartão, no
+  lugar exato. A skill diz quando vale e quando não (`referencias/clipe.md`).
 - **Poucas buscas, poucas folhas.** Planeje antes de buscar: liste os assuntos da fala que pedem imagem e busque de 3 a 4 por vez, separados por `|`: `banco buscar "sleeping person | alarm clock | coffee cup"` devolve UMA lista (cada linha diz de qual assunto veio) e UMA folha para todos. Um vídeo de 1 minuto se resolve em 2 ou 3 buscas e 2 ou 3 folhas abertas; uma busca por assunto, com uma folha aberta a cada uma, custa dez vezes mais e não escolhe melhor. Com `--orientacao vertical` e poucas em pé, a lista vem completada com as deitadas (a linha diz). Os quadros que o `banco pegar` desenha (`<id>-quadros.jpg`) você abre só do vídeo cujo trecho vai escolher; uma foto, e um vídeo curto que entra inteiro, não precisam.
 - **O acervo primeiro, cada arquivo uma vez.** A lista do `banco` começa pelo acervo (`do acervo` na linha, `DO ACERVO` na folha): o que outros pedidos já trouxeram ou geraram, guardado por nós; vem na hora, sem baixar e sem gerar. Quando mostra a coisa dita, prefira. O mesmo clipe em duas cenas do mesmo vídeo faz o vídeo parecer feito de molde: a lista marca `já trazido neste pedido` e põe por último, e o `apoio` avisa quando o mesmo arquivo vira uma segunda cena; use de novo só quando o pedido pedir aquele arquivo. O que outro vídeo desta conta já usou nem aparece (quem segue o cliente já viu). Nada que sirva: troque as palavras ou peça a `--pagina 2`.
 
@@ -642,10 +662,10 @@ quando só pediu para acrescentar algo.
      ao fim. Fica a ênfase ("muito, muito importante") e a palavra repetida sozinha ("isso? Isso pode ser…").
      Não mexa no `de`/`ate` de um recomeço para tirar meia frase. Um recomeço longo (mais de 3 s) que a busca
      trouxe com `false` quase sempre são duas frases que só começam igual ("Gosto muito dos… / Gosto muito do…"):
-     fica. O `--aplicar` recusa o que tira fala que não é dita de novo.
+     fica. O `--trechos` recusa o que tira fala que não é dita de novo.
    - `remover`: `{ "parte": 1, "de": 12.3, "ate": 13.1, "motivo": "recomeço" }`, o que a busca não achou:
      uma frase refeita com outras palavras, um "peraí, vou de novo". Só o que é dito DE NOVO logo depois: o
-     `cortar --aplicar` recusa uma marca cujas palavras não voltam (isso é a fala, não repetição: "E o que
+     `cortar --trechos` recusa uma marca cujas palavras não voltam (isso é a fala, não repetição: "E o que
      pode ser isso? Isso pode ser lipedema" fica inteiro). Um trecho que o cliente pediu para tirar leva
      `"pedido": "<as palavras do pedido>"`. Os segundos são os da fala impressa.
    - `vicios`: o "tá?" e o "né?" que pedem um sim no fim da frase, e o "então assim" / "então vamos lá" que
@@ -653,7 +673,7 @@ quando só pediu para acrescentar algo.
      alguns ("tira os tá e né" é a mesma limpeza: o "então assim" sai junto). Uma pergunta de verdade ("né?"
      esperando resposta) troque para false; os que vêm com false ("pergunta?") leia na frase e decida.
    - **Poucos cortes, cada um entre duas frases.** Entre dois cortes sempre sobra uma frase inteira (1,5 s
-     de fala ou mais): o `cortar --aplicar` desfaz o corte miúdo que deixaria um pedacinho ("E isso," sozinho)
+     de fala ou mais): o `cortar --trechos` desfaz o corte miúdo que deixaria um pedacinho ("E isso," sozinho)
      e avisa "ficou". Um vício que fica não estraga o vídeo; uma frase picada estraga.
    - `manter`: um silêncio que precisa ficar (ele mostra algo calado).
    - `pausaMax` e `pausaFica`: "mais corrido" (e todo "tira as pausas") 0,45 e 0,25, o mínimo; "mais natural"
@@ -784,7 +804,8 @@ descrição boa para acertar de primeira, nunca para deixar de gerar o que o ped
 lista as opções (`banco pegar <n>`, na hora e sem custo); `--nova` gera assim mesmo, quando nenhuma serve. O gerador copia o
 que a referência mostra (a forma, a embalagem, a marca, o fundo): dê a ele, como `--ref`, a foto do que a imagem
 mostra (o produto, a pessoa), e nada além disso; descreva cada coisa pelo que ela é, nunca por uma cor. `recortar <foto> --saida midias/<nome>.png`
-tira o fundo de uma foto, em 5 s, sem custo (`--objeto`: recorta uma coisa, não uma pessoa).
+tira o fundo de uma foto, em 5 s, sem custo (`--objeto`: recorta uma coisa, não uma pessoa; `--inteiro`: no
+tamanho da foto, para a tela `isolar`).
 
 **Mudar a foto ou a arte que ele mandou** ("troca os braços de lugar", "tira o poste do fundo", "muda a cor
 da camisa", "me põe num escritório"): `imagem editar "<só o que muda>" --foto entrada/<foto> --saida
@@ -860,7 +881,8 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   clientes dela. Uma ideia por frase, frases curtas. Conte ~2,4 palavras por segundo: 30 s ≈ 70 palavras,
   60 s ≈ 140. Respeite a duração do pedido. Números por extenso na fala ("sete vezes"), em algarismos na tela. Sem cara de texto
   pronto: nada de "Não é X, é Y", "Sem X, sem Y", pergunta que rotula a resposta ("O resultado?"),
-  travessão, três adjetivos seguidos.
+  travessão, três adjetivos seguidos. Antes da primeira `voz`, abra `estilos/video/referencias/fala.md`: a 1ª frase, os
+  degraus, a virada e o fim.
 - **Várias vozes.** Cada pessoa que fala na peça é um papel com a sua voz, quantas o pedido pedir: a voz
   principal (o clone ou a voz pronta, `voz` sem `--quem`) e um papel para cada outra ("quem pergunta", "a
   recepcionista"). "As vozes deste pedido" (`PEDIDO.md`) diz a voz de cada papel. A frase de um papel:
@@ -945,8 +967,11 @@ Medido em 3 quadro(s): nenhum texto coberto nem cortado, nenhum cartão fora do 
 - **Onde a pessoa está.** Numa gravação com alguém falando, rode uma vez `recortar entrada/<gravação> --onde
   --saida out/pessoa.json` e `projeto pessoa --midia <id> --de out/pessoa.json`. Daí em diante o `projeto
   conferir` dá ERRO quando um cartão ou a legenda fica em cima do rosto ou perto dele (a menos de 3% do quadro):
-  nunca na cara da pessoa, nem colado no queixo. Mude o lugar (`--y`, o outro lado, em cima da cabeça), o
-  tamanho, abra espaço com `projeto zoom por --pessoa` ou ponha sobre uma imagem de apoio.
+  nunca na cara da pessoa, nem colado no queixo. No vídeo deitado, o primeiro jeito: o cartão no meio, grande,
+  com a pessoa desfocada atrás (`escurece=true lado=centro`). Só quando o rosto precisa ser visto ali, e no
+  vídeo em pé: mude o lugar (`--y`, o outro lado, em cima da cabeça), o tamanho, abra espaço com `projeto zoom
+  por --pessoa`, ponha sobre uma imagem de apoio, ou, em pé, se o cartão é o assunto da frase, deixe-o
+  sozinho no meio com a pessoa desfocada atrás.
 - **ERROS** você corrige sempre. **AVISOS** você lê e decide pelo pedido (o aviso acima não vale num vídeo
   narrado sem ninguém na câmera).
 - **Avisos que o `projeto conferir` dá e o que fazer com cada um:**
@@ -998,7 +1023,8 @@ Medido em 3 quadro(s): nenhum texto coberto nem cortado, nenhum cartão fora do 
   `--bloco <id>`, só ele (vale para um trecho também: `--bloco t2` mostra o meio dele). **Mais de 4 `frame` numa imagem (ou mais de 8 num vídeo) é empurra-empurra**:
   mexer 2% e olhar de novo não melhora a peça; decida e siga. Uma capa ou um post simples se resolve em 2
   ou 3 `frame`; um vídeo de 1 minuto, em 4 a 6. Não abra de novo uma imagem que você já abriu, nem os arquivos do cliente que o
-  `ANEXOS.md` e o `CONTEXTO.md` já descrevem, a não ser que vá usá-los.
+  `ANEXOS.md` e o `CONTEXTO.md` já descrevem, a não ser que vá usá-los. Um vídeo com cenas (no `ANEXOS.md`
+  ou no `galeria pegar`) já diz o que cada trecho mostra: escolha o trecho por elas e corte dentro de uma cena.
 - A peça está pronta quando o `projeto conferir` não tem erros e você olhou a folha depois da última
   mudança que se vê.
 

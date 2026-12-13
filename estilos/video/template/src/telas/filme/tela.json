@@ -1,0 +1,120 @@
+{
+  "id": "filme",
+  "nome": "Tira de filme que pula",
+  "resumo": "Uma tira de filme com os quadros do pedido e, em cima, o cartão que toca o vídeo, numa cena escura. A tira enche da esquerda para a direita e o cartão toca liso; os quadros do meio ficam na cor de alerta; depois eles apagam (só 1 a cada poucos fica) e o vídeo passa a pular: um anel salta de quadro aceso em quadro aceso e o cartão troca seco. O chip conta os quadros que sobraram.",
+  "quando": "A fala explica que um vídeo é feito de quadros e o que acontece quando faltam quadros: \"o vídeo trava\", \"fica picotado\", \"perde quadros\", \"pula\", a diferença entre liso e travado. Os quadros são seguidos do vídeo do cliente (o agente corta uns 12: `ffmpeg -ss <s> -i <vídeo> -vf fps=8,scale=480:-2 -frames:v 12 projetos/<peça>/public/f%02d.jpg`). `marcaEm` na palavra do problema, `pulaEm` na que diz o efeito (\"trava\"). Uma tela cheia de 3 a 5 s, sem a pessoa.",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "campos": {
+    "imagens": "[{ midia }]: os quadros em ordem (8 a 16; seguidos do vídeo do cliente). Sem nenhum, quadros na cor da marca",
+    "marcaEm": "o segundo em que os quadros do meio ficam na cor de alerta (fala:\"...\"); sem ele, 2,2 s depois de entrar",
+    "pulaEm": "o segundo em que os marcados apagam e o vídeo passa a pular (fala:\"trava\"); sem ele, 0,4 s depois de marcar",
+    "passo": "dos quadros marcados, 1 a cada quantos fica aceso (padrão 4)",
+    "rotulo": "o chip embaixo da tira, com {n} no lugar dos quadros acesos (\"{n} quadros\": conta para baixo quando pula) (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3.6
+  },
+  "tipos": {
+    "imagens": {
+      "tipo": "lista",
+      "rotulo": "Quadros",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Quadro"
+        }
+      }
+    },
+    "marcaEm": {
+      "tipo": "tempo"
+    },
+    "pulaEm": {
+      "tipo": "tempo"
+    },
+    "passo": {
+      "tipo": "numero",
+      "rotulo": "Intervalo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Chip"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.2,
+    "imagens": [
+      {
+        "midia": "telas/foto/balao-01.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-02.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-03.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-04.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-05.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-06.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-07.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-08.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-09.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-10.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-11.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-12.jpg"
+      }
+    ],
+    "marcaEm": 2.0,
+    "pulaEm": 2.5,
+    "passo": 3,
+    "rotulo": "quadros"
+  },
+  "sons": [
+    {
+      "som": "blip-2",
+      "em": "campo:pulaEm",
+      "sobre": "o vídeo passa a pular"
+    }
+  ],
+  "tempos": [
+    "marcaEm",
+    "pulaEm"
+  ],
+  "textos": [
+    "rotulo"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Chip",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "rotulo": ""
+      }
+    }
+  }
+}

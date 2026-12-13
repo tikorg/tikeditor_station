@@ -21,7 +21,7 @@ import { FPS } from "./theme";
                        { t: "tempo", s }   { t: "tocar" }   { t: "pausar" }   { t: "volume", v }  (v: 0 a 100)
                        { t: "pedacos", cartao }   (peças: o cartão escolhido no editor, ou null)
                        { t: "arquivo", midia, arquivo }   (2026-11-19: o arquivo de uma mídia, baixado inteiro pela página)
-     player → editor   { t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1 }   { t: "tempo", s } (tocando, a cada quadro)   { t: "fim" }
+     player → editor   { t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1, descida: 1 }   { t: "tempo", s } (tocando, a cada quadro)   { t: "fim" }
                        { t: "geometria", itens: [{ id, x, y, l, a }] }   { t: "erro", texto }
                        { t: "midia_falhou", src }   (2026-11-18: um arquivo do documento falhou ao carregar, um link
                        vencido talvez; o editor relê o projeto e manda links novos. Um editor de antes ignora)
@@ -43,6 +43,9 @@ import { FPS } from "./theme";
    antes não diz, e o editor não oferece "Forma" numa peça de um vídeo que toca nele.
    (legenda, 2026-12-09) `fica: 1`: neste player a legenda com `fixa: true` fica onde o documento diz, mesmo com um
    cartão na faixa dela; um pacote de antes não diz, e o editor arrasta a legenda dele como sempre (sem escrever a marca).
+   (descida, 2026-12-11, CONTRATO_PEDIDOS 165) `descida: 1`: este player faz a música entrar em `entraDur` e sair em
+   `saiDur` de cada bloco (0 = corte seco; `peca/descida_da_musica.ts`); um pacote de antes não diz, toca sempre 1 s e
+   1,5 s, e o editor não oferece "Entrada"/"Saída" nem as alças de uma música de um vídeo que toca nele.
    (carregando, 2026-11-19, dono: "sempre que o projeto abrir, tem que já carregar tudo daquele projeto") `arquivos: 1`:
    este player toca um vídeo ou áudio do arquivo que a página baixou inteiro (peca/arquivos.ts; um elemento que já está
    montado continua no link com que montou); `espera: 1`: este player diz quando para esperando um arquivo. As imagens
@@ -50,7 +53,7 @@ import { FPS } from "./theme";
 
 const CANAL = "tikeditor";
 
-type Saida = { t: "pronto"; pedacos: 1; cores: 1; arquivos: 1; espera: 1; sombra: 1; forma: 1; fica: 1 } | { t: "espera"; ativa: boolean } | { t: "tempo"; s: number } | { t: "fim" } | { t: "geometria"; itens: (Caixa | CaixaDePedaco)[] } | { t: "erro"; texto: string } | { t: "midia_falhou"; src: string };
+type Saida = { t: "pronto"; pedacos: 1; cores: 1; arquivos: 1; espera: 1; sombra: 1; forma: 1; fica: 1; descida: 1 } | { t: "espera"; ativa: boolean } | { t: "tempo"; s: number } | { t: "fim" } | { t: "geometria"; itens: (Caixa | CaixaDePedaco)[] } | { t: "erro"; texto: string } | { t: "midia_falhou"; src: string };
 
 /** Para o editor (a página de fora). Aberta sozinha (um teste, alguém olhando), as mensagens ficam em
     window.__tikeditor, sem voltar para ela mesma. */
@@ -131,7 +134,7 @@ const App: React.FC = () => {
       }
     };
     window.addEventListener("message", ouvir);
-    enviar({ t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1 });
+    enviar({ t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1, descida: 1 });
     return () => window.removeEventListener("message", ouvir);
   }, [pular]);
 

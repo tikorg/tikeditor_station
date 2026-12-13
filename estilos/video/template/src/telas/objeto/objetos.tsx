@@ -1,5 +1,6 @@
 import { bump, clamp01, count, ease, ramp, SPRINGS, spr } from "../../take";
-import { alpha, c, fonts, mix } from "../../theme";
+// (CONTRATO_PEDIDOS 164) a coisa tem a cor dela em qualquer visual da peça
+import { alpha, cDaCoisa as c, fonts, mix } from "../../theme";
 
 /* The objects of the `objeto` screen: each one is a thing of the world that carries what the speech says
    (a year on a calendar, an hour on a clock, a price on a tag, a weight on a scale, a temperature on a

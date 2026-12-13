@@ -46,10 +46,9 @@
       "sobre": "cartão"
     },
     {
-      "som": "tick",
+      "som": "blip-2",
       "em": "campo:marcadoEm",
       "atraso": 0.05,
-      "ganho": 0.2,
       "sobre": "marca-texto",
       "pedaco": "@titulo"
     }

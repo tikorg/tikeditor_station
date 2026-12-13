@@ -1,15 +1,20 @@
 import { Component, useMemo } from "react";
-import { useCurrentFrame } from "remotion";
+import { Freeze, useCurrentFrame } from "remotion";
 import { TELAS } from "../telas";
 import { comListas } from "../telas/listas";
 import { FPS, useLayout } from "../theme";
 import { batida, type EnfaseTipo } from "./enfase";
 import { BlocoCtx, useLinha, type Bloco } from "./contexto";
+import { LuzDoBloco } from "./luz_do_bloco";
 import { Levados } from "./Levados";
-import { camposNoTempo, pontoDaImagem, transformDaJanela } from "./linha";
+import { NoLado } from "./NoLado";
+import { Passa, temPassagemDaPeca } from "./passa";
+import { camposNoTempo, origensNoQuadro, pontoDaImagem, transformDaJanela } from "./linha";
 import type { Cartao } from "./tipos";
 import { PalcoCtx, type Palco } from "../telas/palco_contexto";
 import { IdentidadeCtx, type Identidade } from "../telas/identidade";
+import { LadoDaPessoaCtx } from "./atravessa";
+import { frenteEm } from "./recorte";
 
 const PALCO_ATIVO: Palco = { ativo: true };
 
@@ -102,6 +107,7 @@ const ComEnfase: React.FC<{ id: string; tipo: EnfaseTipo; em: number; x?: number
 };
 
 const UmCartao: React.FC<{ c: Cartao; estrito: boolean; aoErrar?: (texto: string) => void }> = ({ c, estrito, aoErrar }) => {
+  const frame = useCurrentFrame();
   const daTela = (TELAS as unknown as Record<string, { Tela: React.FC<Record<string, unknown>>; listas?: string[] }>)[c.tela];
   const Tela = daTela?.Tela;
   // (K8) uma lista declarada pela tela que não chegou como lista vira lista vazia: o quadro não quebra com
@@ -136,22 +142,86 @@ const UmCartao: React.FC<{ c: Cartao; estrito: boolean; aoErrar?: (texto: string
   ) : (
     desenho
   );
+  // (2026-12-07, CONTRATO_PEDIDOS 152) a passagem que nasce da peça, por fora da ênfase; sem ela, o de sempre
+  const passada = temPassagemDaPeca(c) ? <Passa c={c}>{tela}</Passa> : tela;
   return (
     <BlocoCtx.Provider value={bloco}>
-      {estrito ? tela : (
+      {/* (CONTRATO_PEDIDOS 153) o cartão que troca para o lado (sem `aoLado`, nada muda) */}
+      <NoLado aoLado={c.aoLado} em={c.em} x={x ?? 50} y={y ?? 50} t={frame / FPS}>
+      {/* (CONTRATO_PEDIDOS 150) o bloco que se desfaz em pontinhos e a luz que apaga: luz_do_bloco.tsx */}
+      <LuzDoBloco b={c} x={x} y={y}>
+      {estrito ? passada : (
         // os campos mudaram: a tela tenta de novo
         <Limite key={JSON.stringify([c.campos, c.pedacos ?? null])} id={c.id} tela={c.tela} aoErrar={aoErrar}>
-          {tela}
+          {passada}
         </Limite>
       )}
+      </LuzDoBloco>
+      </NoLado>
     </BlocoCtx.Provider>
   );
 };
 
+/** (2026-12-07, CONTRATO_PEDIDOS 152) As origens de quem nasce de uma peça (`linha.nascem`, um `vira` ou uma íris):
+    enquanto a passagem dura, uma CÓPIA escondida do cartão de origem fica na página, congelada no quadro antes do corte
+    (`Freeze` por fora: ela monta já parada), com o id "~<id>" (o editor não mede quem começa com "~", Peca.tsx), para a
+    passagem medir onde a peça estava (peca/passa.tsx, Veu.tsx). Ela é muda: nenhuma tela tem áudio, e ela não aparece. */
+const Origens: React.FC<{ estrito: boolean }> = ({ estrito }) => {
+  const linha = useLinha()!;
+  const frame = useCurrentFrame();
+  return (
+    <div data-origens style={{ position: "absolute", inset: 0, opacity: 0, pointerEvents: "none" }} aria-hidden>
+      {origensNoQuadro(linha, frame).map(o => (
+        <Freeze key={o.nasce} frame={o.congelaEm}>
+          <UmCartao c={o.copia} estrito={estrito} />
+        </Freeze>
+      ))}
+    </div>
+  );
+};
+
+/** Uma tela que atravessa a pessoa (`atravessa` no tela.json: a chuva; peca/atravessa.ts). */
+const atravessa = (tela: string) => (TELAS as unknown as Record<string, { atravessa?: boolean }>)[tela]?.atravessa === true;
+
+/** (2026-12-10) A metade de PERTO de cada tela que atravessa a pessoa, por cima da pessoa recortada (Peca.tsx, logo
+    depois de `PessoasNaFrente`); a de longe ficou entre os cartões. A cópia leva "~" no id: nunca é medida duas
+    vezes (Peca.tsx, `medir`), e a tela sorteia pelo id sem o "~" (as duas metades são da mesma chuva). Sem a pessoa
+    recortada, as duas metades ficam juntas sobre a gravação: no caminho rápido também (esta camada não depende dele). */
+export const NaFrenteDaPessoa: React.FC<{ estrito: boolean }> = ({ estrito }) => {
+  const linha = useLinha()!;
+  const frame = useCurrentFrame();
+  const atravessam = linha.pilha.filter(c => atravessa(c.tela));
+  const legendas = legendaPorCima(linha, frame) ? linha.pilha.filter(c => c.tela === LEGENDA && !linha.cheias.some(x => x.id === c.id)) : [];
+  if (!atravessam.length && !legendas.length) return null;
+  return (
+    <>
+      {atravessam.length > 0 && <LadoDaPessoaCtx.Provider value="frente">{atravessam.map(c => <UmCartao key={`~${c.id}`} c={{ ...c, id: `~${c.id}` }} estrito={estrito} />)}</LadoDaPessoaCtx.Provider>}
+      {legendas.map(c => <UmCartao key={c.id} c={c} estrito={estrito} />)}
+    </>
+  );
+};
+
+const LEGENDA = "legenda";
+
+/** (2026-12-11) A legenda é lida: com a pessoa recortada na frente dos cartões (o título que passa para trás dela, as
+    cartas), ela sai de entre os cartões e é desenhada por cima da pessoa (`NaFrenteDaPessoa`), nunca atrás do peito
+    dela. Só nos quadros em que um pedaço recortado desenha (`frenteEm`); fora deles, entre os cartões, como sempre. */
+const legendaPorCima = (linha: NonNullable<ReturnType<typeof useLinha>>, frame: number) => frenteEm(linha.pessoas, frame / FPS, FPS) > 0;
+
 export const Cartoes: React.FC<{ estrito: boolean; aoErrar?: (texto: string) => void; sobreAsCheias?: React.ReactNode }> = ({ estrito, aoErrar, sobreAsCheias }) => {
   const linha = useLinha()!;
+  const frame = useCurrentFrame();
   const cheias = new Set(linha.cheias.map(c => c.id));
-  const um = (c: Cartao) => <UmCartao key={c.id} c={c} estrito={estrito} aoErrar={aoErrar} />;
+  // a legenda por cima da pessoa na frente vai em `NaFrenteDaPessoa`, não aqui
+  const porCima = legendaPorCima(linha, frame);
+  const um = (c: Cartao) =>
+    atravessa(c.tela) ? (
+      <LadoDaPessoaCtx.Provider key={c.id} value="atras">
+        <UmCartao c={c} estrito={estrito} aoErrar={aoErrar} />
+      </LadoDaPessoaCtx.Provider>
+    ) : (
+      <UmCartao key={c.id} c={c} estrito={estrito} aoErrar={aoErrar} />
+    );
   return (
     <>
       {/* as telas cheias por baixo: a legenda e o selo ficam por cima de toda cena (linha.ts, pilhaDe) */}
@@ -160,7 +230,9 @@ export const Cartoes: React.FC<{ estrito: boolean; aoErrar?: (texto: string) => 
       {sobreAsCheias}
       {/* o que uma tela cheia leva para a outra numa viagem: por cima das duas, por baixo dos cartões soltos */}
       {linha.levas.length > 0 && <Levados />}
-      {linha.pilha.filter(c => !cheias.has(c.id)).map(um)}
+      {/* (152) as origens de quem nasce de uma peça, escondidas e paradas */}
+      {linha.nascem.length > 0 && <Origens estrito={estrito} />}
+      {linha.pilha.filter(c => !cheias.has(c.id) && !(porCima && c.tela === LEGENDA)).map(um)}
     </>
   );
 };

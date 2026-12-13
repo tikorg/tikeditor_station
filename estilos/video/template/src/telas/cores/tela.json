@@ -1,0 +1,143 @@
+{
+  "id": "cores",
+  "nome": "Painel de cores",
+  "resumo": "O painel de cores numa cena escura: a prévia com a imagem do pedido; uma linha de varredura atravessa a prévia e cada cor lida acende num anel quando a linha passa; as pílulas de cor entram em fila com o nome; as barras enchem com o número contando, na ordem da fala.",
+  "quando": "A fala fala de COR, de tom, de paleta ou de proporção de cores numa imagem: \"as cores do seu vídeo\", \"a pele fica mais quente\", \"70% do quadro é o fundo\", \"a paleta da marca\". A imagem é um quadro do vídeo do cliente ou uma foto dele; cada `amostra` é uma cor LIDA dessa imagem no ponto (o agente lê o pixel: `ffmpeg -i <img> -vf \"crop=1:1:<x>:<y>\" -f rawvideo -pix_fmt rgb24 - | xxd -p`), nunca inventada. `varreEm` na palavra que olha as cores; cada barra no segundo em que a fala diz o número. Uma tela cheia de 3 a 6 s, sem a pessoa.",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "campos": {
+    "imagem": "a imagem: o id de uma mídia do projeto (um quadro do vídeo do cliente, uma foto)",
+    "amostras": "[{ x, y, cor, nome }]: as cores lidas na imagem (até 6): onde, em % da imagem, a cor em #rrggbb e um nome curto opcional (\"pele\", \"fundo\"; sem nome, o código da cor)",
+    "barras": "[{ rotulo, valor, em }]: as barras (até 5): o rótulo, o valor de 0 a 100 (%) e o segundo em que enche (fala:\"...\"; sem ele, uma a cada 0,5 s depois das pílulas). A cor de cada barra é a da amostra de mesma ordem",
+    "varreEm": "o segundo em que a linha atravessa a prévia (fala:\"...\"); sem ele, 0,5 s depois de entrar"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "imagem": {
+      "tipo": "midia",
+      "rotulo": "Imagem"
+    },
+    "amostras": {
+      "tipo": "lista",
+      "rotulo": "Cores",
+      "itens": {
+        "x": {
+          "tipo": "numero",
+          "rotulo": "X"
+        },
+        "y": {
+          "tipo": "numero",
+          "rotulo": "Y"
+        },
+        "cor": {
+          "tipo": "cor",
+          "rotulo": "Cor"
+        },
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        }
+      }
+    },
+    "barras": {
+      "tipo": "lista",
+      "rotulo": "Barras",
+      "itens": {
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        },
+        "valor": {
+          "tipo": "numero",
+          "rotulo": "Valor"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "varreEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.0,
+    "imagem": "telas/foto/paisagem.jpg",
+    "amostras": [
+      {
+        "x": 55,
+        "y": 30,
+        "cor": "#a0bfc2",
+        "nome": "céu"
+      },
+      {
+        "x": 41,
+        "y": 46,
+        "cor": "#e24b40",
+        "nome": "balão"
+      },
+      {
+        "x": 75,
+        "y": 72,
+        "cor": "#4f8a74",
+        "nome": "morro"
+      }
+    ],
+    "barras": [
+      {
+        "rotulo": "Céu",
+        "valor": 48,
+        "em": 2.0
+      },
+      {
+        "rotulo": "Balão",
+        "valor": 6,
+        "em": 2.5
+      },
+      {
+        "rotulo": "Morro",
+        "valor": 46,
+        "em": 3.0
+      }
+    ],
+    "varreEm": 0.6
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "campo:varreEm",
+      "padrao": 0.5,
+      "atraso": 0.35,
+      "ganho": 0.3,
+      "sobre": "as cores acendem na varredura"
+    },
+    {
+      "som": "pop",
+      "em": "cada:barras",
+      "ganho": 0.18,
+      "sobre": "uma barra enche"
+    }
+  ],
+  "tempos": [
+    "varreEm",
+    "barras[].em"
+  ],
+  "pedacos": {
+    "amostras[]": {
+      "nome": "Cor",
+      "tipo": "texto",
+      "campo": "amostras[].nome",
+      "apagar": "item"
+    },
+    "barras[]": {
+      "nome": "Barra",
+      "tipo": "texto",
+      "campo": "barras[].rotulo",
+      "apagar": "item"
+    }
+  }
+}

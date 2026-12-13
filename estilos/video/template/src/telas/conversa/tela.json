@@ -127,6 +127,18 @@
         "som": {
           "tipo": "opcao",
           "opcoes": [
+            "click",
+            "air-short",
+            "air",
+            "air-long",
+            "bloop",
+            "blip-1",
+            "blip-2",
+            "blip-3",
+            "detent-1",
+            "detent-2",
+            "detent-3",
+            "sparkle-click",
             "pop",
             "bubble",
             "chip",
@@ -287,10 +299,9 @@
       "sobre": "mensagem"
     },
     {
-      "som": "swish-out",
+      "som": "air-short",
       "em": "campo:rodapeEm",
       "atraso": 0.05,
-      "ganho": 0.24,
       "se": "rodape",
       "sobre": "rodapé",
       "pedaco": "rodape"

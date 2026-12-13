@@ -1,0 +1,103 @@
+{
+  "id": "chuva",
+  "nome": "Chuva",
+  "resumo": "Muitas coisas iguais caindo pelo quadro inteiro, em profundidade: as de longe pequenas e desfocadas, as de perto grandes, rápidas e fora de foco, todas girando em 3D (a nota vira e plana; a moeda e o comprimido caem pesados). Chove uma nota de dinheiro, moeda, comprimido, cápsula, confete, um desenho dos adesivos, ou qualquer imagem sem fundo. Com a pessoa recortada na frente no mesmo tempo (projeto pessoa por --frente), parte cai atrás dela e parte na frente.",
+  "quando": "Quando o cliente pede (\"faça chover X\": X é o que chove; sem desenho pronto, uma imagem sem fundo de X) ou quando a fala diz MUITO de uma coisa que se vê: dinheiro entrando (\"faturei 100 mil\", \"chovendo cliente\"), uma comemoração (confete), um exagero de remédio (comprimidos). Uma chuva por vídeo, de 1,5 a 4 s, a partir da palavra; nunca de enfeite. Ela é uma das poucas coisas que passam pelo rosto (as outras: o cartão no meio com a pessoa desfocada e o título com brilho da abertura). Para cair atrás e na frente dela: projeto pessoa por --em <o mesmo em> --ate <o mesmo ate> --frente --entra 0 --sai 0 (~17 s de máquina por segundo); sozinha no tempo dela (outro cartão ali ficaria atrás da pessoa).",
+  "campos": {
+    "coisa": "\"nota\" (padrão: uma nota de dinheiro verde, de nenhum país), \"moeda\", \"comprimido\", \"capsula\" (na cor da marca), \"confete\" (nas cores da marca), ou um desenho dos adesivos: \"brilho\", \"estrela\", \"coracao\", \"camera\", \"foguete\", \"raio\", \"trofeu\"",
+    "imagem": "uma imagem sem fundo (PNG) que chove no lugar do desenho: o que o pedido trouxe, do banco, ou feita com a ferramenta imagem (opcional)",
+    "quantidade": "\"pouca\" (~10 no quadro), \"media\" (padrão, ~18) ou \"muita\" (~30)"
+  },
+  "origem": "geral",
+  "atravessa": true,
+  "lugar": {
+    "x": 50,
+    "y": 50
+  },
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "previa": {
+    "quadro": 1.2
+  },
+  "tipos": {
+    "coisa": {
+      "tipo": "opcao",
+      "opcoes": [
+        "nota",
+        "moeda",
+        "comprimido",
+        "capsula",
+        "confete",
+        "brilho",
+        "estrela",
+        "coracao",
+        "camera",
+        "foguete",
+        "raio",
+        "trofeu"
+      ],
+      "rotulo": "Objeto"
+    },
+    "imagem": {
+      "tipo": "midia",
+      "rotulo": "Imagem"
+    },
+    "quantidade": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pouca",
+        "media",
+        "muita"
+      ],
+      "rotulo": "Quantidade"
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 3,
+    "lado": "centro",
+    "coisa": "nota",
+    "quantidade": "media"
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "sobre": "a chuva começa"
+    },
+    {
+      "som": "coins",
+      "em": "entrada",
+      "atraso": 0.35,
+      "ganho": 0.35,
+      "sobre": "o dinheiro cai",
+      "seIgual": {
+        "campo": "coisa",
+        "valores": [
+          "nota",
+          "moeda"
+        ],
+        "ausente": true
+      }
+    },
+    {
+      "som": "sparkle",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.3,
+      "sobre": "o brilho da festa",
+      "seIgual": {
+        "campo": "coisa",
+        "valores": [
+          "confete",
+          "brilho",
+          "estrela"
+        ]
+      }
+    }
+  ],
+  "tempos": [],
+  "pedacos": {}
+}

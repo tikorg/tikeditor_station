@@ -36,11 +36,37 @@ export type Midia = {
   desfocado?: string;
   /** os picos do som, 0..1, ~8 por segundo (um áudio, um vídeo com som): o nível de um efeito que é arquivo */
   onda?: number[];
+  /** (2026-12-08, CONTRATO_PEDIDOS 151) a pessoa recortada de pedaços DESTE vídeo, feita uma vez (`recortar <gravação>
+      --pessoa`) e guardada: `de`/`ate` em segundos do arquivo (não da peça: corte, ordem e velocidade não desalinham),
+      `url` = um H.264 comum com a pessoa sobre preto numa metade e a máscara na outra (peca/recorte.ts, `metades`).
+      Lido pelos blocos `pessoas` da peça; o que faltar, o motor do render faz antes de desenhar. */
+  pessoaRecortada?: { de: Seg; ate: Seg; url: string }[];
+  /** (2026-12-11, CONTRATO_PEDIDOS 175) a luz melhorada DESTE vídeo: `feitas` = os pedaços já iluminados, `de`/`ate` em
+      segundos do arquivo, `url` = a imagem da gravação quadro a quadro (o relógio do arquivo dela começa em `de`), só
+      com a luz mudada, sem som. Lido pelos trechos com `luz` (peca/luz_feita.ts); o que faltar, o motor do render faz
+      antes de desenhar. O resto (a receita, as fotos da janela) só o editor e a estação leem. */
+  luz?: { feitas?: { tipo: LuzDoTrecho; de: Seg; ate: Seg; url?: string }[] };
 };
+
+/** (175) A luz de um trecho: `gratis` (a conta feita na estação) ou `ia` (a da prévia paga). */
+export type LuzDoTrecho = "gratis" | "ia";
 
 /** `soco`: entra 10% mais perto e assenta; `clarao`: um clarão branco na virada; `descida`: a `viagem` para baixo (o bloco seguinte sobe de baixo: a câmera desce até ele); `viagem`: desliza com
     borrão, entre dois blocos que enchem o quadro. */
-export type Passagem = "corte" | "empurrar" | "esmaecer" | "soco" | "clarao" | "viagem" | "descida" | "preto" | "queimado" | "luz" | "dissolver" | "apagao" | "forma";
+export type Passagem = "corte" | "empurrar" | "esmaecer" | "soco" | "clarao" | "viagem" | "descida" | "preto" | "queimado" | "luz" | "dissolver" | "apagao" | "forma"
+  // (2026-12-07, CONTRATO_PEDIDOS 152, a edição dinâmica) `vira`: só entrada, o bloco cresce de `entraDe`; `quadradinhos`:
+  // entra ou sai quadradinho a quadradinho; `amassar`: só saída, o bloco vira uma bolinha de papel
+  | "vira" | "quadradinhos" | "amassar"
+  // (2026-12-07, CONTRATO_PEDIDOS 150) a luz: `estouro`, `holofote`, `lampejo` (no corte) e `particulas` (só num bloco)
+  | "estouro" | "holofote" | "lampejo" | "particulas"
+  // (2026-12-11, CONTRATO_PEDIDOS 163) `tunel`: só no corte de um trecho (no 1º, a abertura): a gravação vem de longe,
+  // esticada, sobre riscos que saem do meio, e assenta
+  | "tunel";
+
+/** (2026-12-07, CONTRATO_PEDIDOS 152) De onde uma entrada nasce: um bloco no quadro naquele segundo (um cartão ou uma
+    imagem por cima) e, se quiser, uma peça do cartão (a chave do `data-pedaco`); ou um ponto do quadro (% dele). O
+    `vira` cresce dessa caixa; a `forma` cobre o quadro a partir do meio dela e deixa a peça parada por cima. */
+export type EntraDe = { bloco: string; peca?: string } | { x: number; y: number };
 
 /** Um jeito de ver a imagem: preto e branco, ou escura e fria. */
 export type Filtro = "pb" | "noite";
@@ -68,6 +94,9 @@ export type Trecho = {
       perto (`socoDaForca`). Só o `soco` que o corte toca a lê; ausente = a da peça. */
   entraForca?: number;
   saiForca?: number;
+  /** (2026-12-07, CONTRATO_PEDIDOS 152) de onde nasce a `forma` do corte em que ele começa, e a cor dela */
+  entraDe?: EntraDe;
+  entraCor?: string;
   /** (2026-11-20, CONTRATO_PEDIDOS 96, a tela dividida) a caixa do quadro em que a imagem é desenhada, cobrindo-a: o
       meio e o tamanho em % do quadro; `foco` = o ponto da imagem que fica à vista (% dela). Ausente = a do formato. */
   quadro?: { x: number; y: number; l: number; a: number; foco?: { x: number; y: number } };
@@ -77,6 +106,9 @@ export type Trecho = {
       de 2×). `inclina`: os graus em repouso (x = para trás, y = de lado; ausente: 7 e −14). Sem `quadro`, a janela
       ocupa 74% da largura, no meio. */
   janela?: { inclina?: { x: number; y: number } };
+  /** (2026-12-11, CONTRATO_PEDIDOS 175) a luz melhorada neste trecho: a imagem é a do arquivo iluminado (só a luz muda:
+      rosto, boca e cenário são os da gravação), o som o da gravação. Ausente: a gravação como veio. */
+  luz?: LuzDoTrecho;
 };
 
 type NoTempo = { id: string; em: Seg; ate: Seg; off?: boolean };
@@ -94,6 +126,9 @@ export type Zoom = NoTempo & {
   curva?: CurvaDoZoom;
   /** segundos para voltar ao quadro inteiro no `ate` (ausente: a `chegada`; 0 = volta seca) */
   volta?: Seg;
+  /** (2026-12-08, CONTRATO_PEDIDOS 154) o jeito de zoom no rosto que fez este zoom (`animado`, `seco`); só o painel
+      e a ferramenta leem (trocar o jeito refaz só os que têm). O player não lê */
+  jeito?: "animado" | "seco";
 };
 export type CurvaDoZoom = "suave" | "direta" | "constante";
 
@@ -122,9 +157,32 @@ export type Cartao = NoTempo & {
   saiDur?: Seg;
   /** (2026-11-25) a força do `soco` de entrada, 5 a 100 (`soco.ts`); ausente = a de sempre (1,1×) */
   entraForca?: number;
+  /** (2026-12-07, CONTRATO_PEDIDOS 152) de onde a entrada nasce (`vira`, `forma`) e a cor da `forma`: CSS, `marca`,
+      `marca2`; ausente = do meio, na cor da marca */
+  entraDe?: EntraDe;
+  entraCor?: string;
   /** (peças, 2026-11-15) o que a pessoa mudou numa peça DENTRO do cartão, pela chave da peça (telas/base.tsx, `Pedaco`) */
   pedacos?: Record<string, PedacoDoCartao>;
+  /** (CONTRATO_PEDIDOS 153) como o vídeo fica por baixo dele, com `escurece` (sob.ts) */
+  sob?: Sob;
+  /** (CONTRATO_PEDIDOS 153) a troca centro ↔ lado no tempo (ao_lado.ts) */
+  aoLado?: AoLado;
+  /** (CONTRATO_PEDIDOS 150) a luz apaga: dali (s, do `em` do bloco) o que é claro e sem cor no bloco vai ao
+      escuro da marca em `LUZ_APAGA.dura`; o que tem cor ou já é escuro fica (luz_do_bloco.tsx) */
+  luzApagaEm?: Seg;
 };
+
+/** (CONTRATO_PEDIDOS 153) O vídeo por baixo de um bloco com `escurece`. Sem ele, o de sempre (`SOB`, linha.ts):
+    8 quadros, 14 px, brilho ×0,5. Com ele, o desfoque anda com a passagem do bloco (`entraDur`/`saiDur`, senão a da
+    passagem; no mínimo 4 quadros) e a luz leva o dobro (medido na referência a 1080p). `tom` "claro": o vidro fosco (desfoca,
+    clareia até um cinza claro e tira a cor). `desfoque` e `luz`: 0..100, 50 = o de sempre (14 px; ×0,5). */
+export type Sob = { tom?: "escuro" | "claro"; desfoque?: number; luz?: number };
+
+/** (CONTRATO_PEDIDOS 153) O bloco troca de lugar no tempo: a 1ª troca (segundos do `em` do bloco) vai para o
+    LADO (menor e inclinado, com a pessoa nítida), a 2ª volta para o centro (o lugar do bloco), e assim por diante.
+    `x`, `y`: o meio do lado em % do quadro; `tamanho`: % do tamanho do bloco; `inclina`: graus. Ausentes: os do
+    formato (`LADO_DO_FORMATO`, ao_lado.ts). */
+export type AoLado = { trocas: { em: Seg }[]; x?: number; y?: number; tamanho?: number; inclina?: number };
 
 /** (peças) Uma peça mudada dentro de um cartão: o `Pedaco` do contrato (contracts/projeto.ts da estação). */
 export type PedacoDoCartao = {
@@ -159,6 +217,12 @@ export type Sobreposta = NoTempo & {
   sai: Passagem;
   /** (2026-11-25) a força do `soco` de entrada, 5 a 100 (`soco.ts`); ausente = a de sempre (1,1×) */
   entraForca?: number;
+  /** (2026-12-07, CONTRATO_PEDIDOS 152) quanto a entrada e a saída levam (s), como no cartão; ausente = a de sempre */
+  entraDur?: Seg;
+  saiDur?: Seg;
+  /** (2026-12-07, CONTRATO_PEDIDOS 152) como no cartão */
+  entraDe?: EntraDe;
+  entraCor?: string;
   /** solta sobre o vídeo: sem o fundo escuro atrás nem o canto arredondado (um logo, um selo) */
   solta?: boolean;
   filtro?: Filtro;
@@ -175,12 +239,28 @@ export type Sobreposta = NoTempo & {
   movimento?: { em: Seg; x: number; y: number; tamanho: number; dur?: Seg };
   /** (CONTRATO_PEDIDOS 84) o grupo da linha do tempo em que está (só o painel lê) */
   emGrupo?: string;
+  /** (CONTRATO_PEDIDOS 153) o vídeo escurece e desfoca embaixo dele, como embaixo de um cartão: ele fica nítido */
+  escurece?: boolean;
+  sob?: Sob;
+  aoLado?: AoLado;
+  /** (CONTRATO_PEDIDOS 150) a luz apaga, como no cartão */
+  luzApagaEm?: Seg;
 };
 
-export type Musica = NoTempo & { midia: string; inicio: Seg; volume: number };
+/** (2026-12-11, CONTRATO_PEDIDOS 165) `entraDur` / `saiDur`: quanto a música leva para entrar e para sair (s; sem dizer,
+    1 e 1,5; 0 = corte seco), só nas pontas que não emendam com outro bloco da mesma música (`descida_da_musica.ts`). */
+export type Musica = NoTempo & { midia: string; inicio: Seg; volume: number; entraDur?: Seg; saiDur?: Seg };
 /** (2026-11-29, CONTRATO_PEDIDOS 134) O bipe de TV: de `em` a `ate` (no relógio da peça) nenhum trecho soa e toca o tom
     de 1 kHz (`BIPE`, linha.ts); a imagem segue. */
 export type Bipe = NoTempo;
+/** (2026-12-08, CONTRATO_PEDIDOS 151) Um bloco da pessoa recortada: de `em` a `ate`, a pessoa da gravação e o que fica
+    atrás dela tratados de jeitos diferentes. `fundo` e `pessoa`: `luz` em % do que era (0 a 100; 100 = igual),
+    `desfoque` em px (0 a 40), `cor` em % (0 = preto e branco, 100 = igual, até 200). `nivel: "frente"`: a pessoa sobe
+    acima dos cartões (o cartão fica atrás dela); ausente, ela fica no lugar da gravação. `entra`/`sai`: segundos para
+    chegar e para voltar, dentro do bloco (ausente: 0,9 e 0,8; na frente, 0). Ex.: o fundo escurece com a pessoa acesa
+    = `{ fundo: { luz: 22 }, pessoa: { luz: 92 } }`; a pessoa na frente de uma tela = `{ nivel: "frente" }`. */
+export type AjusteDaPessoa = { luz?: number; desfoque?: number; cor?: number };
+export type Pessoa = NoTempo & { fundo?: AjusteDaPessoa; pessoa?: AjusteDaPessoa; nivel?: "frente"; entra?: Seg; sai?: Seg };
 /** `midia` (2026-11-18): um áudio de `midias` (um som de um banco) que toca no lugar do arquivo do kit; `nome` é o
     som do kit mais parecido, o que toca quando o arquivo não veio. */
 export type Efeito = { id: string; nome: string; midia?: string; grupo: string; em: Seg; volume: number; off?: boolean };
@@ -199,6 +279,8 @@ export type PecaVideo = {
   volumeDosEfeitos?: number;
   /** o que fica atrás de tudo: uma cor CSS, "transparente" ou "midia:<id>"; ausente = preto */
   fundo?: string;
+  /** (2026-12-11, CONTRATO_PEDIDOS 164) o visual da peça inteira: "brilho" = o escuro com brilho (theme.ts); ausente = o de sempre */
+  visual?: "brilho";
   nota?: number;
   motivo?: string;
   pacote?: string;
@@ -210,6 +292,8 @@ export type PecaVideo = {
   efeitos: Efeito[];
   /** (CONTRATO_PEDIDOS 134) os bipes de TV; ausente = nenhum */
   bipes?: Bipe[];
+  /** (CONTRATO_PEDIDOS 151) os blocos da pessoa recortada; ausente = nenhum */
+  pessoas?: Pessoa[];
 };
 
 /* Uma peça de slides, como o desenho de slide a lê (slide_desenho.ts: o mesmo código do editor de imagem

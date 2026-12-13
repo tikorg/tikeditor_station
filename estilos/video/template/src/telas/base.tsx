@@ -6,7 +6,7 @@ import { initials, MARCA } from "../marca";
 import { MarcaCtx, marcaDaCaixa, useArquivo, useBloco, useLinha } from "../peca/contexto";
 import { BORRAO_DO_SOCO, forcaValida, SOCO, socoDaForca } from "../peca/soco";
 import type { PedacoDoCartao } from "../peca/tipos";
-import { alpha, c, FPS, fonts, logoDaMarca, luminance, mix, shadow, useLayout, type EstiloDaConta, type Layout } from "../theme";
+import { alpha, c, FPS, fonts, logoDaMarca, luminance, mix, shadow, sombraComBrilho, useLayout, visualDaPeca, type EstiloDaConta, type Layout } from "../theme";
 import { cantoDa, useIdentidade } from "./identidade";
 import { Icone } from "./icones";
 
@@ -53,7 +53,13 @@ export const useEntrada = (em: number, ate: number, capa = false) => {
   const desliza = (p: string) => p === "empurrar" || p === "viagem" || p === "descida";
   // (2026-11-17) os véus (preto, queimado, luz) entram e saem no corte como o clarão: o véu é da peça; o
   // "dissolver" num cartão aparece e some como o "esmaecer"
-  const seco = (p: string) => p === "corte" || p === "soco" || p === "clarao" || p === "preto" || p === "queimado" || p === "luz" || p === "forma";
+  // (2026-12-07, CONTRATO_PEDIDOS 152) as que nascem da peça também: quem as desenha é a camada em volta do cartão
+  // (peca/passa.tsx); a tela entra e sai no corte
+  const seco = (p: string) => p === "corte" || p === "soco" || p === "clarao" || p === "preto" || p === "queimado" || p === "luz" || p === "forma"
+    || p === "vira" || p === "quadradinhos" || p === "amassar"
+    // (CONTRATO_PEDIDOS 150) os véus de luz com desfoque também; e o bloco que se desfaz em pontinhos some inteiro no
+    // `ate` (a saída dele é o último segundo DENTRO do bloco: peca/luz_do_bloco.tsx)
+    || p === "estouro" || p === "holofote" || p === "lampejo" || p === "particulas";
   const visivel = frame >= at && frame < out + (seco(sai) ? 0 : F(saida));
   // `capa` (H2): quem começa com o vídeo já está inteiro no quadro 0, que é a capa padrão de quem posta (a
   // faixa do título de um corte entrava animada a partir de 0 e a capa saía sem ela)
@@ -184,7 +190,7 @@ export const Cartao: React.FC<{ titulo?: string; children?: React.ReactNode; sty
   const k = useTons();
   const ficha = useIdentidade();
   return (
-    <div style={{ background: k.fundo, borderRadius: k.canto === undefined ? s(22) : s(cantoDa(ficha, 22)), padding: `${s(26)}px ${s(28)}px`, boxShadow: k.canto !== undefined || k.sombra ? (k.sombra ?? "none") : shadow, border: `1px solid ${k.linha}`, color: k.texto, fontFamily: fonts.text, display: "flex", flexDirection: "column", gap: s(16), ...style }}>
+    <div style={{ background: k.fundo, borderRadius: k.canto === undefined ? s(22) : s(cantoDa(ficha, 22)), padding: `${s(26)}px ${s(28)}px`, boxShadow: k.canto !== undefined || k.sombra ? (k.sombra ?? "none") : visualDaPeca() === "brilho" ? sombraComBrilho(s(100) / 100) : shadow, border: `1px solid ${k.linha}`, color: k.texto, fontFamily: fonts.text, display: "flex", flexDirection: "column", gap: s(16), ...style }}>
       {titulo && (
         <Pedaco id="titulo">
           <div style={{ fontFamily: fonts.display, fontWeight: ficha?.titulo?.peso ?? 800, fontSize: s(34), lineHeight: 1.12, letterSpacing: 0 }}>{titulo}</div>

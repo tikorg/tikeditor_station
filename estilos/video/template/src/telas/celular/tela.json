@@ -1,0 +1,69 @@
+{
+  "id": "celular",
+  "nome": "Celular com vídeo",
+  "resumo": "Um celular em pé com o vídeo do cliente enchendo a tela e a interface de uma rede por cima (o @ embaixo, curtir, comentar e enviar na coluna da direita, sem a marca de nenhuma rede). No segundo de cada item o clipe troca num corte seco e faíscas na cor da marca estouram em volta do aparelho.",
+  "quando": "Quando a fala fala do que se posta (\"esse vídeo bombou\", \"posta assim\", \"o Reels que trouxe 30 pacientes\"): o aparelho mostra o vídeo do cliente como ele aparece na rede. Um item por vídeo, cada um entrando na palavra que o apresenta. Fica no meio; põe `--escurece` quando ele é o assunto do quadro.",
+  "campos": {
+    "itens": "os vídeos (ou imagens) do cliente que passam na tela [{ midia, em }]: cada um entra no seu `em` com uma leva de faíscas",
+    "perfil": "o @ da interface; sem ele, o nome da marca"
+  },
+  "origem": "geral",
+  "lugar": {
+    "x": 50,
+    "y": 50
+  },
+  "previa": {
+    "quadro": 1.4
+  },
+  "tipos": {
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Vídeos",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Vídeo"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "perfil": {
+      "tipo": "texto",
+      "rotulo": "Perfil"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4,
+    "itens": [
+      {
+        "em": 0.2
+      },
+      {
+        "em": 2.0
+      }
+    ],
+    "perfil": "@clinicaprado"
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "cada:itens",
+      "sobre": "o clipe troca"
+    },
+    {
+      "som": "sparkle",
+      "em": "cada:itens",
+      "atraso": 0.08,
+      "ganho": 0.22,
+      "sobre": "as faíscas estouram em volta"
+    }
+  ],
+  "tempos": [
+    "itens[].em"
+  ],
+  "pedacos": {},
+  "naFrente": true
+}

@@ -1,0 +1,410 @@
+{
+  "id": "chat",
+  "nome": "Pedido num chat",
+  "resumo": "A janela de chat de um programa, redesenhada (nunca um print): o logo do programa no alto e o compositor embaixo. O arquivo pode chegar arrastado pela mão (a barra ganha o contorno tracejado de soltar e vira o compositor com o anexo); o pedido é digitado no tempo da fala, com marca-texto atrás das palavras pedidas e as palavras-chave virando chips coloridos com ícone no meio da linha; a câmera chega perto e segue o cursor de texto; ao enviar, o texto sobe e some, o balão aparece e, se quiser, a resposta do programa com o spinner.",
+  "quando": "A fala conta o que se pede a um programa (\"eu mando o vídeo e peço…\", \"escrevo pra IA…\"): `texto` é o pedido dito, com *asteriscos* no trecho que a fala destaca; cada palavra-chave que a fala enumera vira um chip (`chips`, cada um no segundo em que é dita). O programa, o logo e o arquivo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória). `enviaEm` quando a fala diz \"enviei\", \"mando\", e `resposta` quando ela diz o que o programa faz em seguida. De 3 a 6 s.",
+  "cheia": true,
+  "tomDoChao": {
+    "campo": "chao",
+    "padrao": "escuro"
+  },
+  "origem": "geral",
+  "campos": {
+    "programa": "{ nome, logo, cor }: o programa do chat. `logo` é o id de uma imagem do projeto (o logo oficial que veio no pedido ou que você trouxe), mostrado no alto da janela; sem ele, o logo da conta; sem os dois, as iniciais do nome. `cor`: o fundo do ícone pequeno da resposta (#rrggbb)",
+    "chao": "\"escuro\" (padrão: a cor da marca quase preta) ou \"claro\" (papel)",
+    "anexo": "{ nome, tipo, rotulo, detalhe, cor }: o arquivo anexado ao pedido (opcional). `tipo`: \"video\", \"imagem\", \"documento\" (padrão), \"audio\", \"planilha\" ou \"pdf\"; `rotulo`: até 8 letras no pé da folha (\"MP4\"); `detalhe`: a linha de baixo (\"MP4 · 0:58\"); `cor`: a da folha (#rrggbb)",
+    "anexoEm": "o segundo em que a mão SOLTA o arquivo na barra (fala:\"...\"); ela o traz do alto em 1,2 s. Sem ele, o anexo já está no compositor desde o começo",
+    "texto": "o pedido digitado, como foi dito; *entre asteriscos* o trecho com o marca-texto atrás (opcional)",
+    "chips": "[{ palavra, cor, icone, em }]: as palavras do `texto` que viram chips, na ordem em que aparecem nele. `palavra` como está no texto (pode ser mais de uma), `cor` \"amarelo\", \"cinza\", \"roxo\", \"marrom\", \"vermelho\", \"verde\", \"azul\" ou \"marca\", `icone` um ícone da biblioteca, `em` o segundo em que a fala diz a palavra (a digitação anda até ela nesse segundo)",
+    "digitaEm": "o segundo em que começa a digitar (fala:\"...\"); sem ele, 0,4 s depois de a tela entrar (ou de o anexo chegar)",
+    "digitar": "quantos segundos a digitação leva (sem ele, ~26 letras por segundo); os chips com `em` mandam no meio do caminho",
+    "enviaEm": "o segundo em que o pedido é enviado: o botão afunda, a mensagem sai da caixa e vira o balão da conversa (fala:\"...\"). Sem ele, o pedido fica no compositor",
+    "resposta": "a linha do programa depois de enviar, ao lado do spinner (\"Criando…\", \"Analisando o vídeo…\") (opcional)",
+    "dica": "o texto apagado do compositor vazio (\"Pergunte qualquer coisa\") (opcional)"
+  },
+  "pedacos": {},
+  "previa": {
+    "quadro": 3.9
+  },
+  "tipos": {
+    "programa": {
+      "tipo": "grupo",
+      "rotulo": "Programa",
+      "campos": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "logo": {
+          "tipo": "midia",
+          "rotulo": "Logo"
+        },
+        "cor": {
+          "tipo": "cor",
+          "rotulo": "Cor"
+        }
+      }
+    },
+    "chao": {
+      "tipo": "opcao",
+      "rotulo": "Chão",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ]
+    },
+    "anexo": {
+      "tipo": "grupo",
+      "rotulo": "Anexo",
+      "campos": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "tipo": {
+          "tipo": "opcao",
+          "rotulo": "Tipo",
+          "opcoes": [
+            "video",
+            "imagem",
+            "documento",
+            "audio",
+            "planilha",
+            "pdf"
+          ]
+        },
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        },
+        "detalhe": {
+          "tipo": "texto",
+          "rotulo": "Detalhe"
+        },
+        "cor": {
+          "tipo": "cor",
+          "rotulo": "Cor"
+        }
+      }
+    },
+    "anexoEm": {
+      "tipo": "tempo"
+    },
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Pedido"
+    },
+    "chips": {
+      "tipo": "lista",
+      "rotulo": "Chips",
+      "itens": {
+        "palavra": {
+          "tipo": "texto",
+          "rotulo": "Palavra"
+        },
+        "cor": {
+          "tipo": "opcao",
+          "rotulo": "Cor",
+          "opcoes": [
+            "amarelo",
+            "cinza",
+            "roxo",
+            "marrom",
+            "vermelho",
+            "verde",
+            "azul",
+            "marca"
+          ]
+        },
+        "icone": {
+          "tipo": "opcao",
+          "rotulo": "Ícone",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ]
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "digitaEm": {
+      "tipo": "tempo"
+    },
+    "digitar": {
+      "tipo": "numero",
+      "rotulo": "Digitação"
+    },
+    "enviaEm": {
+      "tipo": "tempo"
+    },
+    "resposta": {
+      "tipo": "texto",
+      "rotulo": "Resposta"
+    },
+    "dica": {
+      "tipo": "texto",
+      "rotulo": "Dica"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.8,
+    "programa": {
+      "nome": "Atende"
+    },
+    "chao": "escuro",
+    "anexo": {
+      "nome": "consulta-gravada.mp4",
+      "tipo": "video",
+      "rotulo": "MP4",
+      "detalhe": "MP4 · 0:58"
+    },
+    "anexoEm": 1.5,
+    "texto": "Resuma *os pontos principais* desta consulta em um vídeo curto",
+    "chips": [
+      {
+        "palavra": "vídeo curto",
+        "cor": "roxo",
+        "icone": "video",
+        "em": 3.7
+      }
+    ],
+    "digitaEm": 1.9,
+    "enviaEm": 4.4,
+    "resposta": "Criando…",
+    "dica": "Pergunte qualquer coisa"
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "campo:anexoEm",
+      "atraso": -1.2,
+      "se": "anexo",
+      "sobre": "a mão traz o arquivo"
+    },
+    {
+      "som": "pop",
+      "em": "campo:anexoEm",
+      "ganho": 0.26,
+      "se": "anexo",
+      "sobre": "o arquivo entra na barra"
+    },
+    {
+      "som": "key",
+      "em": "campo:digitaEm",
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "campo:anexoEm",
+      "atraso": 0.4,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "seNao": "digitaEm",
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "entrada",
+      "atraso": 0.4,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "seNao": [
+        "digitaEm",
+        "anexoEm"
+      ],
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "campo:digitaEm",
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.3333333333333333
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "campo:anexoEm",
+      "atraso": 0.4,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.3333333333333333
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "seNao": "digitaEm",
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "entrada",
+      "atraso": 0.4,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.3333333333333333
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "seNao": [
+        "digitaEm",
+        "anexoEm"
+      ],
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "campo:digitaEm",
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.6666666666666666
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "campo:anexoEm",
+      "atraso": 0.4,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.6666666666666666
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "seNao": "digitaEm",
+      "sobre": "digita"
+    },
+    {
+      "som": "key",
+      "em": "entrada",
+      "atraso": 0.4,
+      "mais": {
+        "campo": "digitar",
+        "padrao": 1.2,
+        "vezes": 0.6666666666666666
+      },
+      "ganho": 0.14,
+      "se": "texto",
+      "seNao": [
+        "digitaEm",
+        "anexoEm"
+      ],
+      "sobre": "digita"
+    },
+    {
+      "som": "chip",
+      "em": "cada:chips",
+      "ganho": 0.2,
+      "sobre": "a palavra vira chip"
+    },
+    {
+      "som": "click",
+      "em": "campo:enviaEm",
+      "sobre": "envia"
+    },
+    {
+      "som": "bubble",
+      "em": "campo:enviaEm",
+      "atraso": 0.12,
+      "ganho": 0.28,
+      "sobre": "o balão do pedido"
+    }
+  ],
+  "tempos": [
+    "anexoEm",
+    "digitaEm",
+    "enviaEm",
+    "chips[].em"
+  ]
+}

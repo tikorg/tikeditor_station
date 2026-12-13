@@ -1,0 +1,265 @@
+{
+  "id": "cabos",
+  "nome": "Cabos até o programa",
+  "resumo": "As coisas que se juntam num programa, como chips coloridos com ícone, cada um com uma porta: de cada porta sai um cabo com o plugue na ponta, os cabos se curvam e convergem num nó que pulsa, um cabo só vai do nó ao ícone do programa e encaixa; a corrente na cor da marca corre dos chips ao ícone e a pílula de pronto (\"Conectado\") nasce embaixo dele.",
+  "quando": "A fala conta que várias coisas se ligam a um programa ou viram uma coisa só (\"junto a iluminação, as sombras e os cortes numa skill\", \"conecto a agenda, o WhatsApp e o pagamento\"): um chip por coisa, na ordem em que a fala diz. O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória). `ligaEm` quando a fala diz o verbo (junta, liga, conecta), `pronto` quando ela diz que ficou pronto. Depois da `chat` com os mesmos chips, continua a ideia. De 3 a 5 s.",
+  "cheia": true,
+  "tomDoChao": {
+    "campo": "chao",
+    "padrao": "escuro"
+  },
+  "origem": "geral",
+  "campos": {
+    "programa": "{ nome, logo, cor }: o programa que recebe os cabos. `logo` é o id de uma imagem do projeto (o logo oficial); sem ele, o logo da conta; sem os dois, as iniciais do nome. `cor`: o fundo do ícone (#rrggbb)",
+    "chao": "\"escuro\" (padrão: a cor da marca quase preta) ou \"claro\" (papel)",
+    "chips": "[{ texto, cor, icone }]: 2 a 6 coisas ligadas, em fila. `cor` \"amarelo\", \"cinza\", \"roxo\", \"marrom\", \"vermelho\", \"verde\", \"azul\" ou \"marca\"; `icone` um ícone da biblioteca, depois do texto",
+    "ligaEm": "o segundo em que os cabos começam a sair das portas (fala:\"...\"); chegam ao nó em ~1 s e ao ícone em ~1,8 s. Sem ele, 0,8 s depois de a tela entrar",
+    "correnteEm": "o segundo em que a corrente corre dos chips ao ícone (fala:\"...\"); sem ele, 2 s depois de os cabos começarem",
+    "pronto": "a pílula de pronto embaixo do ícone, com o ponto verde (\"Conectado\", \"Pronto\") (opcional)",
+    "prontoEm": "o segundo em que a pílula nasce (fala:\"...\"); sem ele, 1 s depois da corrente"
+  },
+  "pedacos": {},
+  "previa": {
+    "quadro": 3.5
+  },
+  "tipos": {
+    "programa": {
+      "tipo": "grupo",
+      "rotulo": "Programa",
+      "campos": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "logo": {
+          "tipo": "midia",
+          "rotulo": "Logo"
+        },
+        "cor": {
+          "tipo": "cor",
+          "rotulo": "Cor"
+        }
+      }
+    },
+    "chao": {
+      "tipo": "opcao",
+      "rotulo": "Chão",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ]
+    },
+    "chips": {
+      "tipo": "lista",
+      "rotulo": "Chips",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "cor": {
+          "tipo": "opcao",
+          "rotulo": "Cor",
+          "opcoes": [
+            "amarelo",
+            "cinza",
+            "roxo",
+            "marrom",
+            "vermelho",
+            "verde",
+            "azul",
+            "marca"
+          ]
+        },
+        "icone": {
+          "tipo": "opcao",
+          "rotulo": "Ícone",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ]
+        }
+      }
+    },
+    "ligaEm": {
+      "tipo": "tempo"
+    },
+    "correnteEm": {
+      "tipo": "tempo"
+    },
+    "pronto": {
+      "tipo": "texto",
+      "rotulo": "Pronto"
+    },
+    "prontoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.6,
+    "programa": {
+      "nome": "Atende"
+    },
+    "chao": "escuro",
+    "chips": [
+      {
+        "texto": "agenda",
+        "cor": "amarelo",
+        "icone": "calendar"
+      },
+      {
+        "texto": "WhatsApp",
+        "cor": "verde",
+        "icone": "chat"
+      },
+      {
+        "texto": "pagamento",
+        "cor": "roxo",
+        "icone": "wallet"
+      },
+      {
+        "texto": "lembretes",
+        "cor": "cinza",
+        "icone": "bell"
+      }
+    ],
+    "ligaEm": 0.9,
+    "pronto": "Conectado"
+  },
+  "sons": [
+    {
+      "som": "chip",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.2,
+      "sobre": "os chips entram"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.32,
+      "ganho": 0.26,
+      "sobre": "o ícone do programa"
+    },
+    {
+      "som": "switch",
+      "em": "campo:ligaEm",
+      "padrao": 0.8,
+      "atraso": 1.8,
+      "ganho": 0.3,
+      "sobre": "o cabo encaixa no ícone"
+    },
+    {
+      "som": "rise",
+      "em": "campo:correnteEm",
+      "ganho": 0.12,
+      "sobre": "a corrente corre"
+    },
+    {
+      "som": "rise",
+      "em": "campo:ligaEm",
+      "padrao": 0.8,
+      "atraso": 2,
+      "ganho": 0.12,
+      "seNao": "correnteEm",
+      "sobre": "a corrente corre"
+    },
+    {
+      "som": "success",
+      "em": "campo:prontoEm",
+      "ganho": 0.3,
+      "se": "pronto",
+      "sobre": "pronto"
+    },
+    {
+      "som": "success",
+      "em": "campo:correnteEm",
+      "atraso": 1,
+      "ganho": 0.3,
+      "se": "pronto",
+      "seNao": "prontoEm",
+      "sobre": "pronto"
+    },
+    {
+      "som": "success",
+      "em": "campo:ligaEm",
+      "padrao": 0.8,
+      "atraso": 3,
+      "ganho": 0.3,
+      "se": "pronto",
+      "seNao": [
+        "prontoEm",
+        "correnteEm"
+      ],
+      "sobre": "pronto"
+    }
+  ],
+  "tempos": [
+    "ligaEm",
+    "correnteEm",
+    "prontoEm"
+  ]
+}

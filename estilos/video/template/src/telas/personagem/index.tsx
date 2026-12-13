@@ -6,6 +6,7 @@ import { useEntrada, type TelaBase } from "../base";
 import { Efeitos, type Efeito, type EfeitoTipo, type Palco } from "./efeitos";
 import { LADO, lugares, poseNo, type Pose, type Tamanho } from "./lugar";
 import { corpo, wrap, type MovimentoTipo, type Trecho } from "./movimentos";
+import { FundoDaLuz, luzNo, SombraDaLuz, type Luz } from "./luz";
 
 export { LADO, lugares, poseNo, type Pose } from "./lugar";
 
@@ -28,7 +29,7 @@ export { LADO, lugares, poseNo, type Pose } from "./lugar";
    - Tudo é função do quadro dentro da volta: o último quadro emenda no primeiro quando o gesto termina
      em repouso na pose em que começou. */
 
-export type PersonagemProps = TelaBase & {
+export type PersonagemProps = TelaBase & Luz & {
   /** `base` é obrigatória; as outras são as posições do gesto */
   poses: Record<string, Pose>;
   /** a partir de `em`, essa pose */
@@ -48,7 +49,7 @@ export type PersonagemProps = TelaBase & {
 };
 
 /** O personagem: poses de um gesto, o corpo com o pivô nos pés, a sombra e os efeitos, numa volta que fecha. */
-export const Personagem: React.FC<PersonagemProps> = ({ em, ate, poses, trocas = [], movimentos = [], efeitos = [], centro = 256, pe = 470, altura = 400, pulo = 60, sombra = true }) => {
+export const Personagem: React.FC<PersonagemProps> = ({ em, ate, poses, trocas = [], movimentos = [], efeitos = [], centro = 256, pe = 470, altura = 400, pulo = 60, sombra = true, luz, apagaEm, sombraEm, solEm, solFimEm }) => {
   const layout = useLayout();
   const bloco = useBloco();
   // a versão final do personagem, em QUADROS (o render do "Baixar", onde a estação tem o EffectCraft): quem a põe
@@ -92,17 +93,22 @@ export const Personagem: React.FC<PersonagemProps> = ({ em, ate, poses, trocas =
   const lift = pulo > 0 ? Math.min(1, Math.max(0, -corpoNo.y / pulo)) : 0;
   const shadowW = altura * 0.58 * (1 - 0.45 * lift) * corpoNo.sx;
 
+  // (dynamic edit F35) a luz: o fundo do quadro, o sol e a sombra que gira; no tempo do vídeo, nunca no laço
+  const estado = luz === "sol" ? luzNo(frame / FPS, { luz, apagaEm, sombraEm, solEm, solFimEm }, em) : null;
+  const lugarDaPose = onde[nome];
+
   const menor = Math.min(layout.width, layout.height);
   const k = (bloco?.tamanho ?? 100) / 100;
   const x = bloco?.x ?? 50;
   const y = bloco?.y ?? 50;
-  return (
+  const cartao = (
     // fora do tempo dele o cartão não desenha nada, mas as poses continuam montadas (carregadas uma vez só)
     <div {...(visivel ? marcaDaCaixa(bloco?.id, k, bloco?.x !== undefined && bloco?.y !== undefined ? { x, y } : undefined) : {})} style={{ position: "absolute", left: `${x}%`, top: `${y}%`, width: menor, height: menor, transform: `translate(-50%, -50%) scale(${k})`, display: visivel ? undefined : "none" }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: LADO, height: LADO, transformOrigin: "0 0", transform: `scale(${menor / LADO})`, opacity: prontas ? opacidade : 0 }}>
         {sombra && (
           <div style={{ position: "absolute", left: centro - shadowW / 2, top: pe + 2 - shadowW * 0.08, width: shadowW, height: shadowW * 0.16, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(20,20,40,0.26), rgba(20,20,40,0))", opacity: 1 - 0.5 * lift }} />
         )}
+        {estado && <SombraDaLuz estado={estado} src={fontes[nome]} lugar={lugarDaPose && { ...lugarDaPose, left: lugarDaPose.left + corpoNo.x, top: lugarDaPose.top + corpoNo.y }} centro={centro + corpoNo.x} pe={pe + corpoNo.y} />}
         <Efeitos efeitos={noLaco.efeitos} f={f} palco={palco} frente={false} />
         {finalQuadros && (
           <Img src={staticFile(`${finalQuadros.pasta}/q_${String(Math.min(finalQuadros.quadros - 1, Math.round(f))).padStart(5, "0")}.png`)} style={{ position: "absolute", left: 0, top: 0, width: LADO, height: LADO }} />
@@ -144,5 +150,12 @@ export const Personagem: React.FC<PersonagemProps> = ({ em, ate, poses, trocas =
         <Efeitos efeitos={noLaco.efeitos} f={f} palco={palco} frente />
       </div>
     </div>
+  );
+  if (!estado) return cartao;
+  return (
+    <>
+      {visivel && <FundoDaLuz estado={estado} w={layout.width} h={layout.height} opacidade={prontas ? opacidade : 0} />}
+      {cartao}
+    </>
   );
 };

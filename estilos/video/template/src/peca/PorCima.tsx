@@ -10,6 +10,9 @@ import { ChaoDoSlide, SlideHtml } from "./Slide";
 import { Escurecido } from "./Escurecer";
 import { erroDoEscuro } from "./escuro";
 import { eSeloSolto, quadrosDaSobre, sobreDoFfmpeg, type Parada } from "./camadas";
+import { NoLado } from "./NoLado";
+import { PassaSobre, temPassagemDaPeca } from "./passa";
+import { LuzDoBloco } from "./luz_do_bloco";
 
 /* "Por cima": uma imagem, um vídeo ou um slide de uma peça de slides, no tempo dele (o som da gravação
    continua por baixo). Uma que enche o quadro é a imagem de apoio de sempre: entra e sai por corte,
@@ -165,8 +168,10 @@ const Movida: React.FC<{ s: SobreNaLinha }> = ({ s }) => {
         <ChaoDaMarca />
       </AbsoluteFill>
     )}
-    <AbsoluteFill {...(voa ? { "data-tela-do-item": s.id } : null)} style={{ background: partiu ? undefined : s.cobre ? "#000" : s.solta ? undefined : "rgba(16,14,19,.9)", ...passa, ...(voa && passou ? { visibility: "hidden" } : null) }}>
+    {/* (CONTRATO_PEDIDOS 153) a que `escurece` não tem fundo escuro: o vídeo embaixo escurece e desfoca (Peca.tsx) */}
+    <AbsoluteFill {...(voa ? { "data-tela-do-item": s.id } : null)} style={{ background: partiu ? undefined : s.cobre ? "#000" : s.solta || s.escurece === true ? undefined : "rgba(16,14,19,.9)", ...passa, ...(voa && passou ? { visibility: "hidden" } : null) }}>
       <AbsoluteFill style={escala === 1 && !borrao ? undefined : { ...(escala === 1 ? null : { transform: `scale(${escala.toFixed(5)})` }), ...(borrao ? { filter: `blur(${(borrao / escala).toFixed(1)}px)` } : null) }}>
+        <NoLado aoLado={s.aoLado} em={s.em} x={agora.x} y={agora.y} t={t}>
         {borda.papel && <div style={{ position: "absolute", ...forma, ...borda.papel }} />}
         {/* a sombra fica POR BAIXO da imagem que sangra: escurece só o alto da gravação */}
         {borda.sombra && <div data-sombra-da-emenda style={{ position: "absolute", left: caixa.left, width: caixa.width ?? undefined, pointerEvents: "none", ...borda.sombra }} />}
@@ -189,6 +194,7 @@ const Movida: React.FC<{ s: SobreNaLinha }> = ({ s }) => {
           )}
           {s.escuro && !erroDoEscuro(s.escuro) && <Escurecido escuro={s.escuro} />}
         </div>
+        </NoLado>
       </AbsoluteFill>
     </AbsoluteFill>
     </>
@@ -197,25 +203,42 @@ const Movida: React.FC<{ s: SobreNaLinha }> = ({ s }) => {
 
 const Sobre: React.FC<{ s: SobreNaLinha }> = ({ s }) => {
   const t = (F(s.em) + useCurrentFrame()) / FPS;
+  // (2026-12-07, CONTRATO_PEDIDOS 152) a passagem que nasce da peça, em volta da imagem; sem ela, o de sempre
+  const passa = temPassagemDaPeca(s);
   // o borrão de movimento só existe no render (várias amostras por quadro); o player desliza limpo
-  return !getRemotionEnvironment().isPlayer && emViagem(s, t) ? (
+  const corpo = !getRemotionEnvironment().isPlayer && emViagem(s, t) ? (
     <Shutter>
-      <Movida s={s} />
+      {passa ? (
+        <PassaSobre s={s}>
+          <Movida s={s} />
+        </PassaSobre>
+      ) : (
+        <Movida s={s} />
+      )}
     </Shutter>
+  ) : passa ? (
+    <PassaSobre s={s}>
+      <Movida s={s} />
+    </PassaSobre>
   ) : (
     <Movida s={s} />
   );
+  // (CONTRATO_PEDIDOS 150) o bloco que se desfaz em pontinhos e a luz que apaga, por fora do borrão: luz_do_bloco.tsx
+  return <LuzDoBloco b={s} quadro0={F(s.em)}>{corpo}</LuzDoBloco>;
 };
 
-export const PorCima: React.FC<{ soltas?: boolean; semVideos?: boolean }> = ({ soltas = false, semVideos = false }) => {
+/** `escurecem` (CONTRATO_PEDIDOS 153): só as que escurecem o vídeo embaixo, desenhadas FORA do desfoque
+    (Peca.tsx); sem ele, só as outras. */
+export const PorCima: React.FC<{ soltas?: boolean; semVideos?: boolean; escurecem?: boolean }> = ({ soltas = false, semVideos = false, escurecem = false }) => {
   const linha = useLinha()!;
   const premontar = getRemotionEnvironment().isPlayer ? FPS : 0;
   // (o caminho rápido do render: `semVideos`) um vídeo por cima é desenhado pelo ffmpeg, por baixo dos cartões
   return (
     <>
-      {linha.sobre.filter(s => eSeloSolto(s) === soltas && !(semVideos && sobreDoFfmpeg(s))).map(s => (
+      {linha.sobre.filter(s => eSeloSolto(s) === soltas && (s.escurece === true) === escurecem && !(semVideos && sobreDoFfmpeg(s))).map(s => (
         // (K7: a imagem de onde uma foto voa fica na página até o voo pousar, 3 quadros depois da viagem)
-        <Sequence key={s.id} from={F(s.em)} durationInFrames={Math.max(quadrosDaSobre(s), ...linha.levas.filter(l => l.deSobre && l.cartao === s.id).map(l => F(l.em) + F(l.dura) - F(s.em)))} premountFor={premontar} name={`por cima · ${s.desenho ? s.desenho.peca.id : s.midia}`}>
+        // (152) e até a saída que nasce da peça acabar (`linha.saidasDaPeca`: depois do `ate`)
+        <Sequence key={s.id} from={F(s.em)} durationInFrames={Math.max(quadrosDaSobre(s), ...linha.levas.filter(l => l.deSobre && l.cartao === s.id).map(l => F(l.em) + F(l.dura) - F(s.em)), linha.saidasDaPeca[`sobre:${s.id}`] ? F(linha.saidasDaPeca[`sobre:${s.id}`]!.ate) - F(s.em) : 0)} premountFor={premontar} name={`por cima · ${s.desenho ? s.desenho.peca.id : s.midia}`}>
           <Sobre s={s} />
         </Sequence>
       ))}

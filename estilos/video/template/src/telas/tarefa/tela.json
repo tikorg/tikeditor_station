@@ -160,16 +160,14 @@
   },
   "sons": [
     {
-      "som": "open",
+      "som": "bloop",
       "em": "entrada",
       "atraso": 0.05,
-      "ganho": 0.28,
       "sobre": "o cartão abre"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:apertoEm",
-      "ganho": 0.4,
       "sobre": "a tarefa é marcada",
       "pedaco": "marcar"
     },

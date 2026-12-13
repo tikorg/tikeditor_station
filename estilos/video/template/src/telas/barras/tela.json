@@ -62,10 +62,10 @@
       "sobre": "cartão"
     },
     {
-      "som": "tick",
+      "som": "blip-2",
+      "alterna": ["blip-2", "blip-1", "blip-3"],
       "em": "cada:itens",
       "atraso": 0.12,
-      "ganho": 0.22,
       "sobre": "barra"
     }
   ],

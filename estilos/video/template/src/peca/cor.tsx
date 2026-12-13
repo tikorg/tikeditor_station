@@ -115,7 +115,9 @@ const medir = () =>
 
 /** Mede (uma vez por aba) e põe o filtro na página. Fica na raiz da gravação, fora de tudo que desliza. */
 export const CorDaGravacao: React.FC<{ midias: Record<string, Midia> }> = ({ midias }) => {
-  const precisa = !getRemotionEnvironment().isPlayer && Object.values(midias).some(m => m?.faixaLimitada);
+  // (2026-12-11, CONTRATO_PEDIDOS 175) um pedaço com a luz feita é sempre de faixa limitada (peca/Gravacao.tsx,
+  // `LUZ_FEITA`), também sobre uma gravação de faixa cheia ou de 10 bits, que o motor não marca
+  const precisa = !getRemotionEnvironment().isPlayer && Object.values(midias).some(m => m?.faixaLimitada || m?.luz?.feitas?.some(f => f.url));
   const tabela = useTabela();
   const [espera] = useState(() => (precisa && medida === undefined ? delayRender("a cor da gravação (a rampa de cinzas)") : null));
   useEffect(() => {
@@ -151,4 +153,12 @@ export const VideoDaMidia: React.FC<React.ComponentProps<typeof OffthreadVideo> 
   const filtro = corrige ? [`url(#${FILTRO_ID})`, style?.filter].filter(Boolean).join(" ") : style?.filter;
   if (fora) return null;
   return <OffthreadVideo {...resto} {...(aoFalhar ? { onError: aoFalhar } : {})} style={filtro ? { ...style, filter: filtro } : style} />;
+};
+
+/** (2026-12-08, CONTRATO_PEDIDOS 151) O mesmo conserto num DESENHO feito dos quadros de um vídeo da mídia (a tela da
+    pessoa recortada, Pessoa.tsx: o recorte sai na faixa da gravação, então o conserto da gravação é o dele): o filtro
+    a pôr no desenho, ou nada. */
+export const useCorDoQuadro = (midia: Pick<Midia, "faixaLimitada"> | undefined) => {
+  const tabela = useTabela();
+  return !!midia?.faixaLimitada && !!tabela && !getRemotionEnvironment().isPlayer ? `url(#${FILTRO_ID})` : undefined;
 };

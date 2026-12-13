@@ -63,7 +63,9 @@
 //      below), lays over it the videos on top ("OVERLAYS", 2026-11-27: a still picture or a slide on top is
 //      drawn with the cards) and the cards, and encodes (crf 18, `veryfast`: the old cuts' own setting), in
 //      pieces, several at a time, each starting when its pictures are drawn. The page's frames (a film burn, a
-//      light leak, a strong punch's blur: "THE PAGE'S FRAMES") are drawn whole by the page and spliced in.
+//      light leak, a strong punch's blur: "THE PAGE'S FRAMES") are drawn whole by the page and spliced in. A
+//      trecho with its light made better (2026-12-12, CONTRATO_PEDIDOS 175) is read from its lit files: each
+//      frame's crop names the file and its second, as the page plays it ("THE LIGHT MADE BETTER", below).
 //   4. beside 1 to 3, the sound: cut from the file with the trecho's volume and its 2-frame ramps — or, in a
 //      piece with music or sound effects or a trecho at another speed (2026-11-27; they were a reason to go
 //      the usual way), the WHOLE
@@ -121,7 +123,24 @@ import {
 } from './desfoque.mjs'
 
 import { facesEmDados } from './faces_do_catalogo.mjs'
+import { fundoPeloObjeto } from './objeto3d.mjs'
+import {
+  ligar,
+  ligarRecortes,
+  RECORTE_NO_RENDER_MAX_S,
+  recortarPedaco,
+  recusaDaPessoa,
+  segundosDe
+} from './pessoa_recortada.mjs'
 import { pacoteEm, pastaDaChamada } from './pacote.mjs'
+import {
+  iluminarPedacos,
+  ligarLuzes,
+  LUZ_NO_RENDER_MAX_S,
+  receitaDe,
+  recusaDaLuz,
+  segundosDe as segundosDeLuz
+} from './luz_feita.mjs'
 
 const run = promisify(execFile)
 // The decoded frames <OffthreadVideo> keeps. Remotion's default is half the memory it sees, ~2 GB of the
@@ -1115,6 +1134,55 @@ try {
     navegadorAberto = null
   }
   const doNavegador = navegador ? { puppeteerInstance: navegador } : {}
+  /** The ground of a 3D piece with none (above, where it is used): `{fundo, luz}`, or `{erro}`. */
+  const medirFundoDoObjeto = async () => {
+    const pasta = path.join(work, 'fundo-do-objeto')
+
+    try {
+      const { renderFrames } = await load('@remotion/renderer')
+      const transparente = await selectComposition({
+        serveUrl,
+        id: compositionId,
+        ...doNavegador,
+        inputProps
+      })
+
+      mkdirSync(pasta, { recursive: true })
+      await renderFrames({
+        composition: transparente,
+        serveUrl,
+        inputProps,
+        ...doNavegador,
+        ...gl3d,
+        timeoutInMilliseconds: DELAY_RENDER_MS,
+        imageFormat: 'png',
+        outputDir: pasta,
+        scale: 0.25,
+        frameRange: [0, 0],
+        concurrency: 1,
+        onStart: () => {},
+        onFrameUpdate: () => {}
+      })
+      const quadro = readdirSync(pasta).find(nome => nome.endsWith('.png'))
+
+      if (!quadro) return { erro: 'o primeiro quadro não saiu' }
+      const { stdout } = await run(process.env.TIK_PYTHON || 'python3', [
+        path.join(import.meta.dirname, 'midia.py'),
+        'fundo-do-objeto',
+        '--entrada',
+        path.join(pasta, quadro)
+      ]).catch(error => ({ stdout: String(error?.stdout ?? '') }))
+      const linha = JSON.parse(String(stdout).trim().split('\n').at(-1) || '{}')
+
+      return linha.tipo === 'ok'
+        ? linha.resultado
+        : { erro: linha.erro?.mensagem ?? 'não medi o objeto' }
+    } catch (error) {
+      return { erro: String(error?.message ?? error).slice(0, 300) }
+    } finally {
+      rmSync(pasta, { recursive: true, force: true })
+    }
+  }
 
   marca(doGuardado ? 'bundle (guardado)' : 'bundle')
   // the document's media that are files of this machine go into the bundle's public/ (the page only
@@ -1122,6 +1190,10 @@ try {
   let inputProps
   // the videos whose blurred ground ffmpeg made ("THE BLURRED GROUND, MADE ONCE"): `ok` says them
   const desfocadas = []
+  // (CONTRATO_PEDIDOS 151) the stretches of a recording whose person this render cut: `ok` says them
+  const recortadas = []
+  // (CONTRATO_PEDIDOS 175) the stretches of a recording this render lit: `ok` says them
+  const iluminadas = []
   if (document) {
     const midias = {}
     // the videos shown over their own blur, and the frame they fill
@@ -1200,6 +1272,142 @@ try {
       }
       midias[id] = rest
     }
+    // (2026-12-08, CONTRATO_PEDIDOS 151) the person cut out: each cut with its file linked like a media, and the
+    // stretches under a block no cut covers cut here (`pessoa_recortada.mjs`), into `recortes/` next to the output,
+    // said in `ok` (`recortadas`: the caller keeps them in the project, so the next render cuts nothing); past
+    // RECORTE_NO_RENDER_MAX_S of recording the render is refused (the time counts in the render's limit). A Prévia
+    // (quick, free, drawn from the light copy) cuts nothing: a block with no cut yet is drawn without its effect
+    const pessoa = ligarRecortes(
+      { ...document, midias },
+      {
+        raiz: null,
+        publica: path.join(bundleDir, 'public'),
+        pasta: 'midia/recortes'
+      }
+    )
+    if (pessoa.faltam.length && !previa) {
+      if (segundosDe(pessoa.faltam) > RECORTE_NO_RENDER_MAX_S) {
+        const recusa = recusaDaPessoa(pessoa.faltam)
+        emit({ tipo: 'erro', erro: recusa })
+        process.exit(1)
+      }
+      const pasta = path.join(path.dirname(output), 'recortes')
+      for (const f of pessoa.faltam) {
+        const url = pessoa.midias[f.midia]?.url
+        const gravacao =
+          typeof url === 'string' && !/^[a-z][a-z0-9+.-]*:/i.test(url)
+            ? path.join(bundleDir, 'public', url)
+            : null
+        if (!gravacao || !existsSync(gravacao)) {
+          fail(
+            `a gravação "${f.midia}" não está nesta máquina: a pessoa de ${f.de.toFixed(1)} a ${f.ate.toFixed(1)} s não foi recortada`
+          )
+        }
+        let feito
+        try {
+          feito = await recortarPedaco(gravacao, f, pasta)
+        } catch (error) {
+          fail(
+            `a pessoa da gravação "${f.midia}" de ${f.de.toFixed(1)} a ${f.ate.toFixed(1)} s não foi recortada: ${error.message}`
+          )
+        }
+        const rel = `midia/recortes/${path.basename(feito.arquivo)}`
+        ligar(feito.arquivo, path.join(bundleDir, 'public', rel))
+        const m = pessoa.midias[f.midia]
+        pessoa.midias[f.midia] = {
+          ...m,
+          pessoaRecortada: [
+            ...(m.pessoaRecortada ?? []),
+            { de: feito.de, ate: feito.ate, url: rel }
+          ]
+        }
+        recortadas.push({
+          midia: f.midia,
+          de: feito.de,
+          ate: feito.ate,
+          arquivo: path.relative(path.dirname(output), feito.arquivo)
+        })
+      }
+      marca('recortes')
+    }
+    Object.assign(midias, pessoa.midias)
+    // (2026-12-11, CONTRATO_PEDIDOS 175) the light made better: each lit stretch with its file linked like a media,
+    // and the parts of the lit trechos no stretch covers lit here from the recording's recipe (`luz_feita.mjs`), into
+    // `luzes/` next to the output, said in `ok` (`iluminadas`: the caller keeps them in the project, so the next
+    // render lights nothing); past LUZ_NO_RENDER_MAX_S of recording the render is refused. A Prévia lights nothing:
+    // a trecho with no lit stretch yet is drawn as the recording
+    const luz = ligarLuzes(
+      { ...document, midias },
+      {
+        raiz: null,
+        publica: path.join(bundleDir, 'public'),
+        pasta: 'midia/luz'
+      }
+    )
+    if (luz.faltam.length && !previa) {
+      if (segundosDeLuz(luz.faltam) > LUZ_NO_RENDER_MAX_S) {
+        emit({ tipo: 'erro', erro: recusaDaLuz(luz.faltam) })
+        process.exit(1)
+      }
+      const pasta = path.join(path.dirname(output), 'luzes')
+      const grupos = new Map()
+      for (const f of luz.faltam) {
+        const chave = `${f.midia}\u0000${f.tipo}`
+        grupos.set(chave, [...(grupos.get(chave) ?? []), f])
+      }
+      for (const pedacos of grupos.values()) {
+        const { midia: id, tipo } = pedacos[0]
+        const url = luz.midias[id]?.url
+        const gravacao =
+          typeof url === 'string' && !/^[a-z][a-z0-9+.-]*:/i.test(url)
+            ? path.join(bundleDir, 'public', url)
+            : null
+        const receita = receitaDe(luz.midias[id])
+        if (!gravacao || !existsSync(gravacao) || !receita) {
+          fail(
+            `a ${!receita ? 'receita da luz' : 'gravação'} de "${id}" não está nesta máquina: a luz de ${pedacos
+              .map(p => `${p.de.toFixed(1)} a ${p.ate.toFixed(1)} s`)
+              .join(', ')} não foi feita`
+          )
+        }
+        let feitos
+        try {
+          feitos = await iluminarPedacos(
+            gravacao,
+            receita,
+            tipo,
+            pedacos,
+            pasta
+          )
+        } catch (error) {
+          fail(`a luz da gravação "${id}" não foi feita: ${error.message}`)
+        }
+        for (const feito of feitos) {
+          const rel = `midia/luz/${path.basename(feito.arquivo)}`
+          ligar(feito.arquivo, path.join(bundleDir, 'public', rel))
+          const m = luz.midias[id]
+          luz.midias[id] = {
+            ...m,
+            luz: {
+              ...m.luz,
+              feitas: [
+                ...(m.luz?.feitas ?? []),
+                { tipo, de: feito.de, ate: feito.ate, url: rel }
+              ]
+            }
+          }
+          iluminadas.push({
+            midia: id,
+            tipo,
+            de: feito.de,
+            ate: feito.ate,
+            arquivo: path.relative(path.dirname(output), feito.arquivo)
+          })
+        }
+      }
+      marca('luzes')
+    }
+    Object.assign(midias, luz.midias)
     // (H1) the catalogue families a slides piece over this video is written in, with their files
     const faces = facesEmDados(document.pecas)
     inputProps = {
@@ -1211,6 +1419,20 @@ try {
     }
   }
   marca('midias')
+  // (2026-12-12, the owner: "pode ser a opção B") the 3D piece with no ground (`objeto3d.mjs`): an mp4 has no
+  // transparency and came out on black whatever the product. Its first frame is drawn small with its alpha, and
+  // the ground `midia.py fundo-do-objeto` picks from what it draws goes under the whole video: a light product
+  // on a dark ground, a dark one on a light ground. A loop never (no 3D piece is one); nothing measured = as before.
+  let fundoDoObjeto = null
+  if (inputProps && !laco && fundoPeloObjeto(document.peca)) {
+    fundoDoObjeto = await medirFundoDoObjeto()
+    if (fundoDoObjeto?.fundo)
+      inputProps = {
+        ...inputProps,
+        peca: { ...inputProps.peca, fundo: fundoDoObjeto.fundo }
+      }
+    marca('fundo do objeto')
+  }
   const composition = await selectComposition({
     serveUrl,
     id: compositionId,
@@ -1288,9 +1510,14 @@ try {
     // (2026-11-27) the frames only the page draws, whole ("THE PAGE'S FRAMES"): [de, ate) ranges of the piece
     let faixasDaPagina = []
 
+    // (2026-12-12, CONTRATO_PEDIDOS 175) the lit file a frame's picture comes from (the template's `recorteDoQuadro`,
+    // `luz.url`) goes by its own id, `luz:<url>`: measured and read like a media
+    const DA_LUZ = 'luz:'
     // where each media's file is: the bundle's copy, or the link the document gave
     const arquivoDe = id => {
-      const url = inputProps.midias?.[id]?.url
+      const url = id.startsWith(DA_LUZ)
+        ? id.slice(DA_LUZ.length)
+        : inputProps.midias?.[id]?.url
 
       if (typeof url !== 'string' || !url) return null
       if (/^https?:\/\//i.test(url)) return url
@@ -1504,7 +1731,12 @@ try {
 
               if (
                 linha.rs.length === total &&
-                linha.rs.every(r => r && arquivoDe(r.midia)) &&
+                linha.rs.every(
+                  r =>
+                    r &&
+                    arquivoDe(r.midia) &&
+                    (!r.luz?.url || arquivoDe(DA_LUZ + r.luz.url))
+                ) &&
                 Array.isArray(ss) &&
                 ss.length === total &&
                 ss.every(
@@ -1933,7 +2165,63 @@ try {
         decidida.catch(() => {})
       }
 
-      // 3. the recording: one stretch per framing, straight from the file
+      // (2026-12-12, CONTRATO_PEDIDOS 175; the owner: "temos que ensinar já agora") THE LIGHT MADE BETTER. A frame of a
+      // lit trecho says its picture apart (`luz`: the lit file and ITS second, the page's own arithmetic,
+      // `imagemDaLuzNoQuadro`; a hole no lit stretch covers: the recording at the page's second). The picture is read
+      // from there, its rectangle brought from the recording's pixels to the lit file's (the page stretches the file
+      // into the same box: `objectFit: fill`); the sound stays the recording's (`recortes`, cut above)
+      const luzes = [
+        ...new Set(
+          recortes.flatMap(r => (r.luz?.url ? [DA_LUZ + r.luz.url] : []))
+        )
+      ]
+
+      await medirMidias(luzes)
+
+      const deQuem = new Map(
+        recortes.flatMap(r =>
+          r.luz?.url ? [[DA_LUZ + r.luz.url, r.midia]] : []
+        )
+      )
+
+      for (const id of luzes) {
+        const feita = tamanhos.get(id)
+        const midia = inputProps.midias[deQuem.get(id)]
+
+        if (
+          !(midia?.largura && midia?.altura) ||
+          Math.abs(
+            (feita.largura / feita.altura) * (midia.altura / midia.largura) - 1
+          ) > 0.01
+        )
+          return (
+            (lento = `a luz feita "${id.slice(DA_LUZ.length)}" tem ${feita.largura}×${feita.altura} e a gravação ${midia?.largura}×${midia?.altura}`),
+            null
+          )
+      }
+
+      const figuras = recortes.map(r => {
+        if (!r.luz) return r
+        if (!r.luz.url) return { ...r, segundo: r.luz.segundo }
+
+        const id = DA_LUZ + r.luz.url
+        const feita = tamanhos.get(id)
+        const midia = inputProps.midias[r.midia]
+        const kx = feita.largura / midia.largura
+        const ky = feita.altura / midia.altura
+
+        return {
+          ...r,
+          midia: id,
+          segundo: r.luz.segundo,
+          x: r.x * kx,
+          y: r.y * ky,
+          l: r.l * kx,
+          a: r.a * ky
+        }
+      })
+
+      // 3. the recording: one stretch per framing, straight from the file (a lit frame: from its lit file)
       const mesmoArquivo = (a, b) =>
         a.midia === b.midia &&
         a.volume === b.volume &&
@@ -1950,7 +2238,7 @@ try {
       // window only jumps (a zoom that cuts in) is a plan per framing, as before.
       const corridas = []
 
-      recortes.forEach((r, i) => {
+      figuras.forEach((r, i) => {
         const corrida = corridas.at(-1)
 
         if (
@@ -1963,7 +2251,7 @@ try {
       })
 
       const planos = corridas.flatMap(corrida => {
-        const janelas = recortes.slice(corrida.de, corrida.de + corrida.n)
+        const janelas = figuras.slice(corrida.de, corrida.de + corrida.n)
 
         if (
           janelas.some(
@@ -2020,7 +2308,7 @@ try {
           null
         )
 
-      const usadas = [...new Set(recortes.map(r => r.midia))]
+      const usadas = [...new Set(figuras.map(r => r.midia))]
 
       await medirMidias(usadas)
 
@@ -2105,14 +2393,14 @@ try {
           return Array.from({ length: k }, (_, i) => de + i * n)
             .filter(q => q < ate)
             .map(q => ({
-              r: recortes[q],
+              r: figuras[q],
               de: q,
               n: Math.min(n, ate - q),
               e,
               // (a moving camera: each frame's own window)
               ...(plano.anda
                 ? {
-                    janelas: recortes.slice(q, q + Math.min(n, ate - q)),
+                    janelas: figuras.slice(q, q + Math.min(n, ate - q)),
                     pequena: plano.pequena
                   }
                 : {})
@@ -2122,10 +2410,10 @@ try {
       // (a stretch of a piece, from its frame `de`: the recording's own facts at that frame)
       const trechoDoPedaco = (pedaco, de, n) => ({
         ...pedaco,
-        r: recortes[de],
+        r: figuras[de],
         de,
         n,
-        ...(pedaco.janelas ? { janelas: recortes.slice(de, de + n) } : {})
+        ...(pedaco.janelas ? { janelas: figuras.slice(de, de + n) } : {})
       })
       // …and of ONE set of videos on top, each in one place and on its own clock: cut where that changes
       const sobreDe = q =>
@@ -2679,7 +2967,9 @@ try {
 
       // what reached the video: the files the layers read (the conferência's `entradas`)
       for (const id of [...usadas, ...porCima]) {
-        const url = inputProps.midias[id].url
+        const url = id.startsWith(DA_LUZ)
+          ? id.slice(DA_LUZ.length)
+          : inputProps.midias[id].url
 
         if (!/^https?:\/\//i.test(url))
           loaded.add(
@@ -3147,6 +3437,10 @@ try {
       ...(rapido ? rapido : lento ? { caminho: 'inteiro', porque: lento } : {}),
       // the videos whose blurred ground ffmpeg made (`desfoque.mjs`)
       ...(desfocadas.length ? { desfocadas } : {}),
+      ...(recortadas.length ? { recortadas } : {}),
+      // the 3D piece's ground (`{fundo, luz}`; `{erro}`: it stayed as the piece is)
+      ...(fundoDoObjeto ? { fundoDoObjeto } : {}),
+      ...(iluminadas.length ? { iluminadas } : {}),
       ...(filmagem
         ? {
             filmagem: filmagem.tomadas,

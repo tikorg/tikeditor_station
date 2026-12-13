@@ -1,0 +1,153 @@
+{
+  "id": "camera",
+  "nome": "Painel de câmera",
+  "resumo": "O painel de uma câmera numa cena escura: a prévia com a imagem do pedido, a escada de enquadramento (do aberto ao fechado, o degrau de agora aceso), o número do zoom que rola e o gráfico do zoom desenhado ao vivo. Cada momento da fala mexe em tudo junto: aproxima salta numa mola, afasta desce em meio segundo, corte é um degrau seco, com um balão no gráfico.",
+  "quando": "A fala explica um movimento de câmera ou de zoom na edição: \"aqui a gente aproxima\", \"afasta pra mostrar o todo\", \"e corta seco\", \"o zoom acompanha a fala\", \"plano aberto, médio e fechado\". A imagem é um quadro do vídeo do cliente (`ffmpeg -ss <s> -i <vídeo> -frames:v 1 projetos/<peça>/public/<nome>.jpg`), `foco` no rosto ou no que importa. Cada momento no segundo da palavra que o nomeia. Uma tela cheia de 3 a 6 s, sem a pessoa.",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "campos": {
+    "imagem": "a imagem da prévia: o id de uma mídia do projeto (um quadro do vídeo do cliente)",
+    "foco": "{ x, y }: para onde o zoom aproxima, em % da imagem (padrão o meio)",
+    "degraus": "[{ texto }]: os degraus da escada, 3 (no máximo 4), do mais aberto ao mais fechado (\"Corpo\", \"Busto\", \"Rosto\"); o aceso segue o zoom (padrão \"Longe\", \"Meio\", \"Perto\")",
+    "momentos": "[{ tipo, zoom, em, rotulo }]: o que a câmera faz, em ordem: `tipo` \"aproxima\" (mola), \"afasta\" (desce em 0,5 s) ou \"corte\" (degrau seco), `zoom` até quanto (1 a 3), `em` o segundo (fala:\"...\"), `rotulo` o balão no gráfico (padrão o tipo)",
+    "rotulo": "o nome do número (padrão \"Zoom\")"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3.2
+  },
+  "tipos": {
+    "imagem": {
+      "tipo": "midia",
+      "rotulo": "Imagem"
+    },
+    "foco": {
+      "tipo": "grupo",
+      "rotulo": "Foco",
+      "campos": {
+        "x": {
+          "tipo": "numero",
+          "rotulo": "X"
+        },
+        "y": {
+          "tipo": "numero",
+          "rotulo": "Y"
+        }
+      }
+    },
+    "degraus": {
+      "tipo": "lista",
+      "rotulo": "Degraus",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Degrau"
+        }
+      }
+    },
+    "momentos": {
+      "tipo": "lista",
+      "rotulo": "Momentos",
+      "itens": {
+        "tipo": {
+          "tipo": "opcao",
+          "opcoes": [
+            "aproxima",
+            "afasta",
+            "corte"
+          ],
+          "rotulo": "Movimento"
+        },
+        "zoom": {
+          "tipo": "numero",
+          "rotulo": "Zoom"
+        },
+        "em": {
+          "tipo": "tempo"
+        },
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Balão"
+        }
+      }
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.4,
+    "imagem": "telas/foto/paisagem.jpg",
+    "foco": {
+      "x": 41,
+      "y": 50
+    },
+    "degraus": [
+      {
+        "texto": "Paisagem"
+      },
+      {
+        "texto": "Céu"
+      },
+      {
+        "texto": "Balão"
+      }
+    ],
+    "momentos": [
+      {
+        "tipo": "aproxima",
+        "zoom": 1.7,
+        "em": 1.4,
+        "rotulo": "aproxima"
+      },
+      {
+        "tipo": "afasta",
+        "zoom": 1.2,
+        "em": 2.8,
+        "rotulo": "afasta"
+      },
+      {
+        "tipo": "corte",
+        "zoom": 2.3,
+        "em": 4.0,
+        "rotulo": "corte seco"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "cada:momentos",
+      "sobre": "a câmera aproxima, afasta ou corta"
+    }
+  ],
+  "tempos": [
+    "momentos[].em"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Nome do número",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "degraus[]": {
+      "nome": "Degrau",
+      "tipo": "texto",
+      "campo": "degraus[].texto",
+      "apagar": "item"
+    },
+    "momentos[]": {
+      "nome": "Balão",
+      "tipo": "texto",
+      "campo": "momentos[].rotulo",
+      "apagar": "item"
+    }
+  }
+}

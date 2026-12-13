@@ -181,9 +181,8 @@
       "sobre": "um aviso cai"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:lidoEm",
-      "ganho": 0.4,
       "sobre": "o cursor aperta"
     },
     {

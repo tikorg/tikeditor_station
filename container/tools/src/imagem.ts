@@ -62,6 +62,7 @@ export const USAGE = [
   'imagem editar "<o que muda na foto>" --foto <imagem> [--ref <arquivo>]… --saida <imagem.png>',
   'imagem video "<a cena>" [--movimento "<como ela se mexe>"] [--formato paisagem|retrato] --saida <apoio.mp4> [--nova]',
   'imagem video "<em inglês: o que o personagem faz>" --de <a cena do personagem: quadros/personagem-<trecho>.jpg> [--formato retrato|paisagem] --saida <x.mp4>',
+  'imagem video "<em inglês: o que acontece no trecho>" --peca <id> --em <segundo da peça> [--cartao <id>] --saida <x.mp4>',
   'imagem 3d --frente <foto> [--tras <foto>] [--esquerda <foto>] [--direita <foto>] --nome <nome>'
 ].join('\n     ')
 
@@ -88,6 +89,9 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       nome?: string
       nova?: boolean
       de?: string
+      peca?: string
+      em?: string
+      cartao?: string
     }
     positionals: string[]
   }
@@ -112,7 +116,11 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
         // (2026-11-29) generate although the acervo has a close one
         nova: { type: 'boolean' },
         // (2026-12-02) a drawn character moving, from its own picture
-        de: { type: 'string' }
+        de: { type: 'string' },
+        // (2026-12-11) a 3D scene's stretch made again from its own frames
+        peca: { type: 'string' },
+        em: { type: 'string' },
+        cartao: { type: 'string' }
       },
       strict: true,
       allowPositionals: true
@@ -160,11 +168,8 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       fotos[lado] = rel
     }
 
-    if (Object.keys(fotos).length < 2)
-      throw new UsageError(
-        'uma foto só não basta: passe a frente e pelo menos mais um lado (--tras, --esquerda, --direita), fotos do MESMO objeto'
-      )
-
+    // (2026-12-11) one photo is the station's call: it goes once the order
+    // looked for the other sides (the station knows; this command does not)
     const nome = values.nome?.trim() ?? ''
 
     if (!OBJETO3D_NOME.test(nome))
@@ -186,6 +191,51 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
     const cena = words.join(' ').trim()
 
     if (!cena) throw new UsageError('descreva a cena: o que aparece nela')
+
+    // (2026-12-11) a 3D scene's stretch: the piece and the second, never a picture
+    if (values.peca !== undefined) {
+      if (
+        values.de !== undefined ||
+        values.formato ||
+        values.movimento ||
+        values.nova ||
+        values.ref?.length ||
+        values.fundo ||
+        values.tamanho ||
+        values.arquivo
+      )
+        throw new UsageError(
+          'imagem video --peca leva só o que acontece, --em, --cartao e --saida: os quadros e o formato são os da peça'
+        )
+
+      if ([...cena].length > IMAGEM_VIDEO_MAX_DESCRICAO)
+        throw new UsageError(
+          `o que acontece tem ${[...cena].length} caracteres (máximo ${IMAGEM_VIDEO_MAX_DESCRICAO})`
+        )
+
+      const em = Number(values.em)
+
+      if (values.em === undefined || !Number.isFinite(em) || em < 0)
+        throw new UsageError(
+          'passe --em <segundo da peça em que o trecho começa>'
+        )
+
+      if (!values.saida) throw new UsageError('passe --saida <clipe.mp4>')
+
+      requireExtension(values.saida, ['.mp4'])
+
+      return {
+        acao: 'video' as const,
+        descricao: cena,
+        peca: values.peca,
+        em,
+        ...(values.cartao ? { cartao: values.cartao } : {}),
+        saida: toWorkPath(values.saida, env, cwd)
+      }
+    }
+
+    if (values.em !== undefined || values.cartao !== undefined)
+      throw new UsageError('--em e --cartao são do imagem video --peca')
 
     if ([...cena].length > IMAGEM_VIDEO_MAX_DESCRICAO) {
       throw new UsageError(
@@ -261,8 +311,17 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
 
   if (!editing && values.foto) throw new UsageError('--foto é do imagem editar')
 
-  if (values.movimento || values.formato || values.de !== undefined)
-    throw new UsageError('--movimento, --formato e --de são do imagem video')
+  if (
+    values.movimento ||
+    values.formato ||
+    values.de !== undefined ||
+    values.peca !== undefined ||
+    values.em !== undefined ||
+    values.cartao !== undefined
+  )
+    throw new UsageError(
+      '--movimento, --formato, --de, --peca, --em e --cartao são do imagem video'
+    )
 
   if (
     values.frente ||
@@ -375,9 +434,26 @@ if (import.meta.main) {
     if ('modelo' in result) {
       const mb = (result.bytes / 1024 / 1024).toFixed(1).replace('.', ',')
 
+      // (2026-12-11) one photo: the sides it does not show are guessed, and
+      // another generation with the same photo guesses them again
+      const umaFoto = result.fotos === 1
+
       console.error(
-        `imagem: objeto em 3D de ${result.fotos} fotos, ${mb} MB${result.doCache ? ' (já tinha sido criado com estas fotos: nada foi cobrado)' : ` · ${result.feitos}º objeto criado no pedido`}. Na cena: kit.modelo('${result.modelo}'). O arquivo entra no projeto quando você registra a tela (projeto tela nova cena3d, depois de escrever a cena). Confira o objeto de todos os lados, ao lado das fotos (referencias/objeto.md, "Conferir o objeto"): um lado inventado ou errado = gere de novo com outra foto desse lado`
+        `imagem: objeto em 3D de ${umaFoto ? '1 foto' : `${result.fotos} fotos`}, ${mb} MB${result.doCache ? ' (já tinha sido criado com estas fotos: nada foi cobrado)' : ` · ${result.feitos}º objeto criado no pedido`}. Na cena: kit.modelo('${result.modelo}'). O arquivo entra no projeto quando você registra a tela (projeto tela nova cena3d, depois de escrever a cena). Confira o objeto de todos os lados, ao lado das fotos (referencias/objeto.md, "Conferir o objeto"): ${umaFoto ? 'os lados que a foto não mostra saíram adivinhados (diga isso na resposta); gerar de novo com a mesma foto adivinha de novo' : 'um lado inventado ou errado = gere de novo com outra foto desse lado'}`
       )
+
+      return
+    }
+
+    // (the light preview is asked by `luz previas`, never by this command)
+    if ('acao' in result && result.acao === 'luz') return
+
+    if ('clipe' in result && result.clipe) {
+      console.error(
+        `imagem: clipe de ${result.segundos} s, ${result.largura}×${result.altura}, sem som · o quadro da cena de onde ele parte: ${absoluteWorkPath(result.quadro, env)}`
+      )
+
+      for (const nota of result.clipe.notas) console.error(`imagem: ${nota}`)
 
       return
     }

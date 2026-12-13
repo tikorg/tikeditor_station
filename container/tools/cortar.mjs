@@ -276,7 +276,7 @@ const transcricaoDe = file => {
 };
 
 const ler = args => {
-  if (!args.length || args.some(a => a.startsWith("--"))) die("uso: cortar <gravação> [<gravação 2> …]  ·  cortar --aplicar [--so-cortes]");
+  if (!args.length || args.some(a => a.startsWith("--"))) die("uso: cortar <gravação> [<gravação 2> …]  ·  cortar --trechos  ·  cortar --aplicar [--so-cortes]");
   const partes = [];
   fs.mkdirSync(SAIDA, { recursive: true });
   args.forEach((gravacao, i) => {
@@ -287,7 +287,7 @@ const ler = args => {
     partes.push({ video: path.resolve(gravacao), transcricao });
   });
   const config = { pausaMax: 0.7, pausaFica: 0.35, partes, recomecos: [], vicios: [], remover: [], manter: [] };
-  console.log(`Trechos que podem sair (edite ${CONFIG} e depois: cortar --aplicar)\n`);
+  console.log(`Trechos que podem sair (edite ${CONFIG} e depois: cortar --trechos)\n`);
   partes.forEach((p, pi) => {
     const { palavras, frases } = transcricaoDe(p.transcricao);
     if (!palavras.length) die(`${p.transcricao}: a transcrição não tem palavras`);
@@ -315,7 +315,7 @@ const ler = args => {
     console.log("");
   });
   fs.writeFileSync(CONFIG, JSON.stringify(config, null, 1) + "\n");
-  console.log(`Gravei ${CONFIG}. Se está certo: cortar --aplicar`);
+  console.log(`Gravei ${CONFIG}. Se está certo: cortar --trechos (a lista do que fica, para o projeto; nenhum vídeo é gravado)`);
 };
 
 /** Os trechos quietos longos que saem, sem nenhum que tenha uma palavra inteira dentro. */

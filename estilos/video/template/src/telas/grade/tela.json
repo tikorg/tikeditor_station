@@ -205,23 +205,21 @@
   },
   "sons": [
     {
-      "som": "open",
+      "som": "bloop",
       "em": "entrada",
       "atraso": 0.05,
-      "ganho": 0.28,
       "sobre": "a grade abre"
     },
     {
-      "som": "tick",
+      "som": "blip-2",
+      "alterna": ["blip-2", "blip-1", "blip-3"],
       "em": "cada:itens",
       "no": "ligadoEm",
-      "ganho": 0.2,
       "sobre": "um item acende"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:abertoEm",
-      "ganho": 0.4,
       "sobre": "o item é apertado"
     },
     {

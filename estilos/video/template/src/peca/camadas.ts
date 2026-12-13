@@ -1,6 +1,9 @@
 import { FPS } from "../theme";
 import { erroDoEscuro } from "./escuro";
-import { cobre, PASSAGEM, SAIDA_DO_CARTAO, type Linha, type SobreNaLinha } from "./linha";
+import { trocasDe } from "./ao_lado";
+import { cobre, daPeca, duracaoDaPeca, PASSAGEM, SAIDA_DO_CARTAO, type Linha, type SobreNaLinha } from "./linha";
+import { apagadoEm, desfazendo } from "./luz";
+import { imagemDaLuzNoQuadro, luzFeitaDo } from "./luz_feita";
 
 /* O caminho rápido do render (`container/render/remotion.mjs`, "FAST PATH"; a prova WP9, defeito 14: um
    corte de 60 s de uma gravação levava 15 s no motor antigo, de ffmpeg, e 2 min aqui, com o navegador
@@ -19,6 +22,11 @@ export type Recorte = {
       caixa dele no quadro, em px; o resto do quadro é o desfoque do mesmo arquivo (Gravacao.tsx). `some`: a beira
       da faixa de uma tela dividida que some no desfoque (`someDaFaixa`) */
   caixa?: { x: number; y: number; l: number; a: number; some?: Parada[] };
+  /** (2026-12-12, CONTRATO_PEDIDOS 175) num trecho com a luz feita, a IMAGEM deste quadro: o arquivo iluminado (`url`;
+      sem ela, a gravação, num buraco que nenhum pedaço cobre) e o segundo dele que a página mostra
+      (`imagemDaLuzNoQuadro`). O retângulo segue em px da gravação (o render o leva ao tamanho do arquivo), e o
+      `segundo` acima segue o da gravação: o som do trecho é o dela */
+  luz?: { url?: string; segundo: number };
 };
 
 /** O desfoque atrás de um trecho que não enche o quadro, como o Gravacao.tsx o desenha: o render lê daqui. */
@@ -28,17 +36,62 @@ export const DESFOQUE = { raio: 40, brilho: 0.7, escala: 1.15 };
     quadros INTEIROS pela página, a mesma do caminho de sempre, e os emenda entre os pedaços do ffmpeg (remotion.mjs,
     "THE PAGE'S FRAMES"). São os poucos quadros de uma coisa que a camada dos cartões não carrega: o filme
     queimando e a luz vazando (misturam-se ao quadro de baixo, num corte da gravação ou na entrada de um cartão) e o
-    borrão de um soco forte. Lidos das mesmas funções que os desenham (`veuEm`, `camera`). */
+    borrão de um soco forte; e (2026-12-08, CONTRATO_PEDIDOS 151) um bloco da pessoa recortada (o véu e a pessoa
+    vão sobre a gravação desenhada pela página: Pessoa.tsx). Lidos das mesmas funções que os desenham (`veuEm`,
+    `camera`, `pessoaEm`).
+    (CONTRATO_PEDIDOS 153) E o vídeo desfocado embaixo de um bloco que escurece (`sobEm` e `sobAgora`, as do
+    `SobOCartao`: a gravação inteira passa pelo filtro), a vida inteira de um Por cima que escurece (ele fica fora do
+    desfoque, sem o chão escuro) e um vídeo por cima que troca de lado, da 1ª troca ao fim dele (o ffmpeg não o gira
+    nem o diminui no tempo). Antes, um cartão que escurece mandava a peça INTEIRA para a página.
+    (CONTRATO_PEDIDOS 152) E as passagens que nascem da peça (`janelasDaPeca`). Antes, uma delas mandava a peça INTEIRA
+    para a página: num vídeo deitado de 10 min, 53 min de render em vez de 6. */
 export const quadrosDoNavegador = (linha: Linha): [number, number][] => {
+  const F = (s: number) => Math.round(s * FPS);
+  const daPecaJanelas = janelasDaPeca(linha);
+  const deles = [
+    ...linha.sobre.filter(s => s.escurece === true).map((s): [number, number] => [F(s.em), F(s.em) + quadrosDaSobre(s)]),
+    ...linha.sobre
+      .filter(s => s.aoLado !== undefined && sobreDoFfmpeg(s))
+      .flatMap((s): [number, number][] => {
+        const trocas = trocasDe(s.aoLado, s.em);
+        return trocas.length ? [[F(trocas[0]!), F(s.em) + quadrosDaSobre(s)]] : [];
+      }),
+  ];
+  // (CONTRATO_PEDIDOS 164) a pessoa numa moldura acesa: o chão escuro em volta e o halo são da página
+  const molduras = linha.trechos.filter(t => t.moldura).map((t): [number, number] => [t.f0, t.f0 + t.n]);
   const faixas: [number, number][] = [];
   for (let q = 0; q < linha.total; q++) {
-    const v = linha.veuEm(q / FPS);
-    if (!v.queimado && !v.luz && !linha.camera(q / FPS).borrao) continue;
+    const t = q / FPS;
+    const v = linha.veuEm(t);
+    const desfoca = linha.sobEm(t) > 0 || linha.sobAgora(t) !== null || deles.some(([de, ate]) => q >= de && q < ate) || molduras.some(([de, ate]) => q >= de && q < ate);
+    // (CONTRATO_PEDIDOS 150) os véus de luz desfocam o quadro de baixo (`brilho`), o bloco que se desfaz em
+    // pontinhos passa da caixa dele e um vídeo por cima com a luz apagando é um filtro da página: quadros da página também
+    const luz = !!v.brilho || desfazendo([...linha.cartoes, ...linha.sobre], t) || videoApagadoNoQuadro(linha, q);
+    const nasce = daPecaJanelas.some(([de, ate]) => q >= de && q < ate);
+    // (CONTRATO_PEDIDOS 163) o túnel de um corte (a imagem pequena e esticada sobre os riscos): a página desenha
+    if (!v.queimado && !v.luz && !linha.camera(t).borrao && !linha.camera(t).tunel && !desfoca && !linha.pessoaEm(t).length && !luz && !nasce) continue;
     const ultima = faixas[faixas.length - 1];
     if (ultima && ultima[1] === q) ultima[1] = q + 1;
     else faixas.push([q, q + 1]);
   }
   return faixas;
+};
+
+/** (CONTRATO_PEDIDOS 152) As janelas [de, até) de quadros das passagens que nascem da peça, com 1 quadro de folga de
+    cada lado: nelas a página mede o bloco em cada quadro (peca/passa.tsx) e monta a cópia escondida da origem
+    (Cartoes.tsx, `Origens`, só dentro da janela de quem nasce). São quem nasce de uma origem (`nascem`: o `vira` e a
+    íris de um bloco, também num corte da gravação), as saídas depois do `ate` (`saidasDaPeca`: o amassar e os
+    quadradinhos, a que chega ao fim do vídeo já anda para dentro) e as entradas `vira` e `quadradinhos` de um cartão
+    ou de um bloco por cima (o `vira` sem origem nasce do meio e não está nas `nascem`). Fora delas o bloco é o de
+    sempre: um cartão na camada dos cartões, um vídeo por cima parado na caixa dele, desenhado pelo ffmpeg. */
+export const janelasDaPeca = (linha: Linha): [number, number][] => {
+  const F = (s: number) => Math.round(s * FPS);
+  const folga = (de: number, ate: number): [number, number] => [Math.max(0, F(de) - 1), Math.min(linha.total, F(ate) + 1)];
+  return [
+    ...linha.nascem.map(n => folga(n.de, n.ate)),
+    ...Object.values(linha.saidasDaPeca).map(s => folga(s.de, s.ate)),
+    ...[...linha.cartoes, ...linha.sobre].flatMap(b => (b.entra === "vira" || b.entra === "quadradinhos" ? [folga(b.em, b.em + duracaoDaPeca(b.entra, "entra", b.entraDur))] : [])),
+  ];
 };
 
 /** Uma parada de um degradê de alfa de cima para baixo: [px do alto da caixa, alfa 0..1]. */
@@ -79,6 +132,8 @@ export const foraDoCaminhoRapido = (linha: Linha): string | null => {
     // (2026-11-27) a velocidade: o ffmpeg mostra o mesmo quadro do arquivo que o navegador (remotion.mjs, `noRelogio`), e
     // o som é o da peça inteira, mixado pelo próprio Remotion (`trilhaDaPeca`)
     if (t.filtro) return `o trecho ${t.id} tem filtro`;
+    // (2026-12-12, CONTRATO_PEDIDOS 175; o dono: "temos que ensinar já agora") um trecho com a luz feita vai: o
+    // recorte de cada quadro diz o arquivo iluminado e o segundo dele (`recorteDoQuadro`, `luz`)
     if (!(t.figura.largura && t.figura.altura)) return `a mídia do trecho ${t.id} não tem tamanho`;
     const b = t.caixa;
     // um trecho que não enche o quadro só serve sobre o próprio desfoque (sem ele, aparece o fundo da peça)
@@ -95,10 +150,13 @@ export const foraDoCaminhoRapido = (linha: Linha): string | null => {
   // (2026-11-27) música e efeitos sonoros são só som: o render faz o som da peça inteira pelo próprio Remotion, sem
   // imagem (`trilhaDaPeca`), e a imagem segue o caminho rápido
   if (linha.fundo.midia) return "o fundo é uma mídia";
-  if (linha.cartoes.some(c => c.escurece === true)) return "um cartão escurece a gravação";
+  // (CONTRATO_PEDIDOS 153) um cartão que escurece a gravação: os quadros do desfoque dele são da página
+  // (`quadrosDoNavegador`), o resto da peça segue o caminho rápido
   // (2026-11-17) o filme queimando e a luz vazando de um cartão clareiam o quadro de BAIXO (mistura): desde 2026-11-27, os
   // quadros deles são da página (`quadrosDoNavegador`)
   if (linha.levas.length) return "uma tela leva um item para outra";
+  // (CONTRATO_PEDIDOS 152) uma passagem que nasce da peça (o `vira`, os quadradinhos, o amassar, a íris de um bloco):
+  // os quadros dela são da página (`janelasDaPeca`), o resto da peça segue o caminho rápido
   return null;
 };
 
@@ -124,8 +182,19 @@ export const quadrosDaSobre = (s: SobreNaLinha) => Math.max(1, Math.round((s.ate
 const CORTES_DO_VIDEO = ["corte", "clarao"];
 /** As que nenhuma sobreposta leva pelo caminho rápido: deslizar (a que enche o quadro empurra a gravação; e o
     documento sozinho não diz qual enche), o véu que clareia o quadro de baixo (uma mistura) e os outros véus (na
-    camada dos cartões ainda não saem iguais aos de sempre: 2026-11-27, um cartão que sai no `preto` também não). */
+    camada dos cartões ainda não saem iguais aos de sempre: 2026-11-27, um cartão que sai no `preto` também não; a
+    íris de uma imagem por cima também não). (CONTRATO_PEDIDOS 152) As que nascem da peça vão: os quadros delas são da
+    página (`janelasDaPeca`). */
 const PASSAGENS_FORA = ["empurrar", "viagem", "descida", "queimado", "luz", "preto", "apagao", "forma"];
+/** (CONTRATO_PEDIDOS 150) As passagens de luz de um bloco por cima: os quadros delas são da página
+    (`quadrosDoNavegador`: o véu do quadro inteiro, o bloco que se desfaz); fora deles um vídeo fica parado na caixa,
+    como num corte. */
+const LUZ_POR_CIMA = ["estouro", "holofote", "lampejo", "particulas"];
+
+/** (CONTRATO_PEDIDOS 150) Um vídeo por cima com a luz apagando ou apagada no quadro `q` (o filtro da página que o
+    ffmpeg não faz: `LuzDoBloco`, com o mesmo `apagadoEm`). */
+const videoApagadoNoQuadro = (linha: Linha, q: number) =>
+  linha.sobre.some(s => sobreDoFfmpeg(s) && q >= Math.round(s.em * FPS) && q < Math.round(s.em * FPS) + quadrosDaSobre(s) && apagadoEm(s, q / FPS) > 0);
 
 const foraPorCimaJa = new WeakMap<Linha, string | null>();
 /** Por que o que vai por cima não pode ir pelo caminho rápido, ou null (a peça inteira; `Camada` pergunta a cada quadro). */
@@ -137,8 +206,12 @@ const motivoPorCima = (linha: Linha): string | null => {
   const F = (s: number) => Math.round(s * FPS);
   for (const s of linha.sobre) {
     if ([s.entra, s.sai].some(p => PASSAGENS_FORA.includes(p))) return `o bloco por cima ${s.id} entra ou sai deslizando ou num véu`;
+    // (CONTRATO_PEDIDOS 153) o que desfoca a gravação embaixo dele, ou troca de lado no tempo: os quadros dele são da
+    // página (`quadrosDoNavegador`)
     if (!sobreDoFfmpeg(s)) continue;
-    if ([s.entra, s.sai].some(p => !CORTES_DO_VIDEO.includes(p))) return `o vídeo por cima ${s.id} entra ou sai mexendo (só no corte ou no clarão)`;
+    // (CONTRATO_PEDIDOS 152) as que nascem da peça, como as de luz: a página desenha a janela, fora dela o vídeo fica
+    // parado na caixa, como num corte
+    if ([s.entra, s.sai].some(p => !CORTES_DO_VIDEO.includes(p) && !LUZ_POR_CIMA.includes(p) && !daPeca(p))) return `o vídeo por cima ${s.id} entra ou sai mexendo (só no corte ou no clarão)`;
     if (s.forma === "circulo") return `o vídeo por cima ${s.id} é um círculo`;
     if (s.borda === "rasgada") return `o vídeo por cima ${s.id} tem a beira rasgada`;
     if (s.escuro !== undefined) return `o vídeo por cima ${s.id} escurece de uma beira`;
@@ -173,8 +246,13 @@ export const recorteDoQuadro = (linha: Linha, frame: number): Recorte | null => 
   const m = trecho?.figura;
   if (!trecho || !m || !m.largura || !m.altura || !trecho.midia) return null;
   const b = trecho.caixa;
-  const cam = linha.camera(frame / FPS);
+  // (CONTRATO_PEDIDOS 163) a janela do arquivo é a da câmera sem o túnel: os quadros do túnel são da página
+  const cam = linha.cameraDoArquivo(frame / FPS);
   const c = cobre(b, m.largura, m.altura, trecho.quadro?.foco);
+  const k = Math.min(frame - trecho.f0, trecho.n - 1);
+  // (175) a imagem iluminada do quadro, como a página a toca (Gravacao.tsx)
+  const partes = luzFeitaDo(trecho, m);
+  const daLuz = partes ? imagemDaLuzNoQuadro(trecho, partes, k, FPS) : null;
   // um ponto do arquivo (sx, sy) aparece em cam.x + cam.escala * (c.dx + sx * c.k): o que cabe na caixa é
   return {
     midia: trecho.midia,
@@ -182,7 +260,7 @@ export const recorteDoQuadro = (linha: Linha, frame: number): Recorte | null => 
     // `trimBefore` em Gravacao.tsx; um `de` de fala:"…" quase nunca cai num quadro) e anda `velocidade` quadros
     // do arquivo a cada quadro da peça (2026-11-27: o `playbackRate`; o Remotion pede ao arquivo o instante
     // (trimBefore + quadro × velocidade) / FPS, `getMediaTime`; em 9 casas: o render acha o quadro do arquivo por ele)
-    segundo: Math.round(((Math.round(trecho.de * FPS) + Math.min(frame - trecho.f0, trecho.n - 1) * trecho.velocidade) / FPS) * 1e9) / 1e9,
+    segundo: Math.round(((Math.round(trecho.de * FPS) + k * trecho.velocidade) / FPS) * 1e9) / 1e9,
     ...(trecho.velocidade !== 1 ? { velocidade: trecho.velocidade } : {}),
     x: r2((-cam.x / cam.escala - c.dx) / c.k),
     y: r2((-cam.y / cam.escala - c.dy) / c.k),
@@ -190,6 +268,7 @@ export const recorteDoQuadro = (linha: Linha, frame: number): Recorte | null => 
     a: r2(b.height / cam.escala / c.k),
     volume: trecho.volume,
     ...(trecho.fundoDesfocado ? { caixa: { x: r2(b.left), y: r2(b.top), l: r2(b.width), a: r2(b.height), ...someDoRecorte(trecho, linha) } } : {}),
+    ...(daLuz ? { luz: { ...(daLuz.url ? { url: daLuz.url } : {}), segundo: Math.round(daLuz.segundo * 1e9) / 1e9 } } : {}),
   };
 };
 const someDoRecorte = (trecho: Parameters<typeof someDaFaixa>[0], linha: Linha) => {

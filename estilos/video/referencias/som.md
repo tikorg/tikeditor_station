@@ -23,8 +23,16 @@ animada", "a música que mandei" valem mais que tudo aqui.
 - **Num vídeo longo e falado, baixo e pouco.** Se o vídeo tem muitas telas e os sons ficam um em cima do
   outro, fique com o sopro dos empurrões e ponha os cartões do trecho cheio com `--sem-som`. Um pedido sem
   efeito nenhum: `--sem-som` em tudo (`projeto cartao por`, `projeto sobre por`). Um efeito solto:
-  `projeto efeito por --nome <pop|chip|tap|key|knock|whoosh-soft|…> --em …`; tirar um: `projeto tirar
+  `projeto efeito por --nome <click|air|bloop|blip-2|pop|key|…> --em …`; tirar um: `projeto tirar
   <id>` (os ids no `projeto ver`).
+- **Os sons principais** (os do tutorial da agenda, que o dono escolheu): `click` (o clique do mouse, aperta
+  e solta: dois tiques limpos, 124 ms entre eles), `air-short` / `air` / `air-long` (um sopro de ar macio: um corte de zoom, algo que desliza, um
+  movimento grande; o meio do sopro cai no `--em`), `bloop` (algo que pousa ou chega), `blip-1` / `blip-2` /
+  `blip-3` (algo que acende ou é marcado: grave, médio, agudo; numa lista, um de cada vez, para nunca soar a
+  mesma nota duas vezes seguidas) e `detent-1` / `detent-2` / `detent-3` (o tique de algo arrastado ou de um
+  contador, um a cada passo) e `sparkle-click` (o brilho de um clique que decide: um tique e um cintilar agudo
+  curto, quando partículas saem do que foi clicado; o `--em` é o clique). Para um clique, um corte, algo que chega
+  ou acende, use estes antes dos outros.
 - Um efeito do banco no lugar do som do kit (`banco buscar "<termos em inglês>" --tipo efeito`, `banco pegar`,
   `projeto midia por`): `projeto efeito por --midia <id> --nome <o som do kit mais parecido> --em …`. O mesmo
   critério dos outros: um por coisa que acontece, baixo num vídeo falado.
@@ -61,6 +69,12 @@ e explicação: piano, ambiente, calmo, "hopeful". Energia (academia, um produto
 1. `banco buscar "<clima, em inglês>" --tipo musica` ("calm piano", "ambient hopeful", "upbeat
    corporate"). A folha desenha a onda de cada faixa: escolha uma que se mantém ou cresce, sem buraco.
    `banco pegar <n>`. A música que o cliente mandou (em `entrada/`) vem antes do banco.
+   **A música do tipo do vídeo.** Num pedido de um tipo de vídeo (Vlog, Documentário…), a lista abre com até 3
+   linhas `estilo <clima> · combina com <tipo>`: músicas separadas para esse tipo, que vêm mesmo quando as suas
+   palavras não as acham. O estilo de cada uma é o clima dela: fique com uma delas quando o estilo é o clima
+   que o pedido e o vídeo pedem; quando nenhuma tem esse clima, escolha nas outras linhas. O aviso da busca
+   diz quais estilos as músicas desse tipo têm e qual nenhuma delas tem ("nenhuma é calma"): esse clima só
+   vem das outras linhas.
    **Direito autoral.** Cada linha diz `com direito autoral` ou `sem direito autoral`. Uma música com
    direito autoral num vídeo do YouTube gera reclamação e o vídeo não monetiza. Peça do YouTube, ou
    pedido que fala em "sem direito autoral", "monetizar" ou "pode usar no YouTube": busque com

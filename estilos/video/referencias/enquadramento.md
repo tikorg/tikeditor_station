@@ -1,6 +1,6 @@
 # Enquadrar a pessoa
 
-Abra antes de pôr o primeiro cartão ao lado da pessoa e sempre que uma tela, um título ou um apoio for disputar o quadro com a
+Abra antes de pôr o primeiro cartão e sempre que uma tela, um título ou um apoio for disputar o quadro com a
 pessoa. É o que um editor sabe fazer, não uma regra: **o pedido manda**. Se o cliente pediu de outro jeito
 ("me deixa no meio", "sem zoom", "me põe pequeno no canto", "igual ao vídeo que mandei"), faça como ele
 pediu, mesmo que aqui diga outra coisa. Sem pedido, escolha a forma que serve àquele trecho.
@@ -26,9 +26,16 @@ então nunca aparece borda preta. Quanto a pessoa do meio anda com `--pessoa dir
 do que a imagem cresceu (1,1 → 5% da largura, 1,16 → 8%, 1,24 → 12%, 1,3 → 15%); e ela fica maior na mesma
 medida.
 
+**No YouTube, a primeira é a 5b: o cartão sozinho no meio, grande, com a pessoa desfocada atrás**
+(`projeto cartao por … --lado centro --escurece`, `tamanho` de 150 a 185). A tela toma o quadro e a voz
+continua; o rosto, desfocado, não conta para a distância. É o que os vídeos que explicam no YouTube fazem
+hoje, e o dono preferiu assim (12-10). As formas de lado (1 e 2) ficam para quando o rosto precisa ser
+visto naquele trecho: uma emoção, uma história dela, uma reação, por poucos segundos. No vídeo em pé, nada
+muda: a forma 6 e a faixa de baixo.
+
 1. **Abrir espaço: a pessoa vai para o lado.** O cartão entra de um lado, a pessoa vai para o outro e
-   volta quando ele sai. Num corte seco, na palavra em que o cartão entra, parece outra câmera. É o que os
-   vídeos de autoridade do YouTube fazem. Com `--chegada` de 0,3 a 0,6 s parece a câmera andando, o que
+   volta quando ele sai. Num corte seco, na palavra em que o cartão entra, parece outra câmera. Com
+   `--chegada` de 0,3 a 0,6 s parece a câmera andando, o que
    chama mais atenção: use pouco. O vídeo que o Cliente A publicou (11-09) fez assim: 1,16 a partir da
    borda, corte seco, a pessoa uns 8% para o lado, de volta quando o cartão saiu.
 
@@ -45,13 +52,33 @@ medida.
    quadro dizem): a tela vai para o outro lado e nada mais muda. É o jeito mais calmo.
 3. **Aproximar na ênfase (punch-in).** Do meio (`--pessoa meio`), de 1,1 a 1,25, num corte seco na frase
    forte ("e isso é o mais importante"), e de volta depois. Também esconde o salto de um corte de pausa
-   (`projeto zoom alternar`). Não abre espaço: o rosto fica maior e no meio.
+   (`projeto zoom alternar`). Não abre espaço: o rosto fica maior e no meio. Para o vídeo todo, `projeto zoom
+   alternar --jeito seco` faz isso em cada corte e em cada pausa.
 4. **Movimento lento (push-in).** `--chegada` de 2 a 6 s, de 1 a 1,06–1,1: dá tensão numa história ou
-   numa revelação. Um ou dois num vídeo.
+   numa revelação. Um ou dois num vídeo. Para o vídeo todo, o `--jeito animado` empurra antes de cada tela
+   cheia e segura o último até o fim; o `--jeito seco` aproxima devagar um fechado em cada três.
+4b. **Aproximar e escurecer.** Na frase mais forte de uma ideia, o rosto chega perto, o fundo escurece e a
+   pessoa fica acesa; o resto some e só ela fica. Se um cartão vem com a frase, ele entra só depois.
+   - O zoom: `projeto zoom por --em <t> --ate <o fim> --pessoa meio --escala 1.2 --chegada 0.82 --volta 0.43`,
+     e `projeto mudar <o zoom> curva=constante` (chega por igual, sem frear).
+   - O escuro: `projeto pessoa por --em <o mesmo t> --ate <o mesmo fim> --escurece 78` (forma 6b).
+   - O cartão, quando há, entra uns 0,8 s depois do `<t>`, quando o zoom já chegou, e o `<o fim>` é a saída dele.
 5. **A tela sozinha no quadro, a voz continuando.** Um apoio (`projeto sobre por`), ou um cartão grande
    sobre um fundo, para uma lista longa, uma tabela, um gráfico. A pessoa volta quando o assunto volta. A
    tela `titulo` nomeia o que um apoio mostra: em cima da pessoa ela atravessa a testa (o `projeto
    conferir` avisa).
+5b. **O cartão no meio, e ao lado.** O cartão que toma o quadro (`--escurece --lado centro`) tem a gravação
+   escurecida e desfocada embaixo, que chega com ele e sai com ele.
+   - **O chão embaixo**, um só no vídeo: o escuro em todos os cartões, ou o vidro fosco em todos (`projeto mudar
+     <cartão> sob=claro`: o vídeo desfoca e clareia até um cinza sem cor). A força (`sob.desfoque`, `sob.luz`, de
+     0 a 100, 50 = o de sempre) só muda quando o pedido ou a referência pedem.
+   - **Ao lado.** A fala sai do que o cartão mostra (uma história dela, o rosto que precisa ser visto) e depois
+     volta a ele: o cartão vai para o lado, menor e inclinado, e a pessoa fica nítida: `projeto mudar <cartão>
+     troca='fala:"<1ª palavra da frase>"'`. A troca seguinte traz o cartão de volta ao centro, com o desfoque.
+     Cada troca no começo de uma frase; uma ida e uma volta por ideia.
+   - O lado de cada formato: no YouTube, à esquerda (`aoLado.x=75` põe à direita); no Reels, no Feed e no
+     quadrado, embaixo do rosto, nunca subindo. Confira num quadro (`frame`) se o rosto ficou livre.
+   - A troca é calada, como o zoom. Um "por cima" que já se move (`vai=`) não troca de lado.
 6. **A tela dividida.** A coisa dita numa parte do quadro e a pessoa na outra, as duas o tempo todo: o jeito
    dos reels de autoridade (o assunto em cima, o rosto embaixo, a legenda na emenda), e de quem mostra um
    site, um documento ou um exame enquanto fala. Cada trecho da gravação tem o lugar dele no quadro:
@@ -143,6 +170,28 @@ medida.
    projeto mudar t6 quadro=null entra=soco
    projeto cartao legenda --campos '{"caixaAlta":true,"fonte":"Anton","tamanho":80,"contorno":3,"cor":"#FFD400","altura":0.5,"fortes":["lipedema","não resolvem"],"impacto":["inflamada"]}'
    ```
+6b. **A pessoa separada do fundo.** A estação recorta a pessoa da gravação só no pedaço que você marca
+   (`projeto pessoa por --em <t> --ate <t>`): ~17 s de máquina por segundo, então poucos segundos, de 1 a 8 s
+   por bloco. Três jeitos:
+   - **O fundo escurece e ela fica acesa** (`--escurece 78`): na frase mais forte de uma ideia, tudo em volta
+     some e só ela fica. Quase sempre com o zoom no mesmo segundo: forma 4b.
+   - **O fundo desfoca ou perde a cor** (`--desfoque 12`, `--cor 0`): o fundo fica para trás sem sumir, numa
+     lembrança, numa dúvida, numa hipótese.
+   - **Ela na frente da tela** (`--frente`): um cartão em tela cheia ou um cenário entra atrás dela (a `roda`
+     da tela `videos`, o produto em volta dela), e ela continua falando na frente. O cartão entra com o mesmo
+     `--em` ou um pouco antes.
+     O arranjo mais forte é o das `cartas` com uma imagem em cada (`midia`: a foto da coisa dita, do `banco` ou
+     do cliente): elas sobem sozinhas para cima dos ombros dela, todas acesas e um pouco desfocadas, e ela fala
+     no meio. A câmera fica perto do rosto o bloco inteiro (`projeto zoom por --em <o mesmo t> --ate <o mesmo
+     fim> --pessoa meio --escala 1.6 --chegada 0`): de longe, as mãos e a borda de baixo do recorte aparecem
+     sobre as cartas, e o `projeto conferir` avisa. No visual com brilho e com uma tela cheia atrás dela, a
+     sombra escura em volta dela e o escuro da parte de baixo do quadro entram sozinhos (o que estiver
+     embaixo, atrás dela, escurece junto); na frente da própria gravação (a chuva), nada disso.
+   - Entra em 0,9 s e sai em 0,8 s; `--entra 0` ou `--sai 0` para um corte seco. O bloco acaba antes do fim do
+     trecho, ou junto com ele.
+   - Nunca numa gravação sem pessoa, numa tela gravada, numa foto, nem embaixo de um apoio que cobre o quadro.
+   - Tire um quadro (`frame`) no meio do bloco: o cabelo e as mãos inteiros, sem um contorno claro em volta.
+     Borda ruim (o fundo da cor da roupa, uma mão rápida): troque por um zoom ou por um cartão.
 7. **Deixar como está.** O @ ou os botões no canto de baixo raramente tocam o rosto, e um título curto
    acima da cabeça também não. Um aviso do `projeto conferir` pode ficar quando o pedido ou a referência
    querem assim: escreva no `HISTORICO.md` por quê.

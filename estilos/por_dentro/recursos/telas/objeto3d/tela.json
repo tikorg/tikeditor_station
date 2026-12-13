@@ -1,0 +1,32 @@
+{
+  "id": "objeto3d",
+  "nome": "Objeto 3D",
+  "resumo": "O produto de verdade em 3D, sozinho na tela, dando uma volta inteira no tempo do cartão: limpo, sem nada em volta, o fundo é o da peça. No editor o cliente gira o objeto para todos os lados com o dedo e baixa a imagem do ângulo que quiser; o vídeo começa no ângulo que ele deixou.",
+  "quando": "Quando o pedido é apresentar UM produto que existe (o frasco, o pote, a caixa, o aparelho do cliente) girando, limpo, como um anúncio de produto, ou quando o cliente quer o produto em 3D para girar e baixar imagens. Depois de `imagem 3d` (o `.glb` fica em telas/cena3d/modelos/<nome>.glb), registre com `projeto tela nova objeto3d --de estilos/por_dentro/recursos/telas/objeto3d` e faça uma peça de vídeo só com ele: um trecho vazio do tempo da volta, UM cartão desta tela do começo ao fim, nada por cima e o fundo `transparente` (o cliente escolhe o fundo depois, pelo chat). Uma peça assim abre no editor como o objeto 3D, sem player nem linha do tempo. Nunca junte outro cartão, legenda ou música nela: vira um vídeo comum.",
+  "cheia": true,
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "campos": {
+    "modelo": "o arquivo .glb do objeto em public/ do projeto, como `imagem 3d` respondeu: \"telas/cena3d/modelos/<nome>.glb\"",
+    "foto": "a foto do produto cujo rótulo vai por cima da frente (o rótulo que o 3D gerou sai com as letras trocadas): um caminho em public/ do projeto ou \"midia:<id>\" de uma mídia do pedido (opcional, só com caixa e rotulo)",
+    "caixa": "o produto na foto: [x0, y0, x1, y1] em pixels da foto (opcional, com foto)",
+    "rotulo": "o rótulo na foto: [x0, y0, x1, y1] em pixels da foto (opcional, com foto)",
+    "girar": "o giro, em radianos, que põe a frente do objeto para a câmera (o mesmo `girar` de kit.modelo: a folha de todos os lados mostra; padrão 0)",
+    "tamanho": "o lado maior do objeto na cena (só o enquadramento lê; padrão 2.5)",
+    "angulo": "de onde a câmera olha no começo da volta: { polar: graus a partir de cima (90 = na altura do objeto), azimute: graus em volta (0 = a frente), zoom: 1 = enquadrado }. Quem escreve é o editor, quando o cliente gira; sem ele, de frente (opcional)",
+    "escala": "quanto do quadro final o 3D desenha antes de o navegador ampliar: 0,5 (~3× mais rápido) até 1 (nítido, padrão; o rótulo pede nítido) (opcional)"
+  },
+  "origem": "Por dentro",
+  "previa": {
+    "quadro": 0
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 6,
+    "modelo": "telas/objeto3d/exemplo.glb"
+  },
+  "sons": [],
+  "pedacos": {}
+}

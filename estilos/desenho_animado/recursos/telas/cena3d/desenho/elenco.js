@@ -30,6 +30,22 @@ function estouro(p, u, cor) {
   p.poly(estrela(150 * k, 88 * k, 11, 0.4 + u * 0.35), '#ffffff', 0);
 }
 
+/** A ideia (nossa): a lâmpada que acende em cima da cabeça. Nasce num pulo (um quarto do tempo), acende com os raios
+ *  piscando e some no fim. Num canvas de 400 x 400; u de 0 a 1. */
+function ideia(p, u) {
+  const nasce = 1 - (1 - Math.min(1, u / 0.25)) ** 3, some = u > 0.8 ? Math.max(0, 1 - (u - 0.8) / 0.2) : 1, k = nasce * some;
+  if (k < 0.02) return;
+  const cx = 200, cy = 175, R = 72 * k, acesa = u > 0.22;
+  if (acesa) for (let i = 0; i < 9; i++) {
+    const a = Math.PI + (i * Math.PI) / 8, r0 = R * 1.3, r1 = R * (1.62 + 0.12 * Math.sin(u * 40 + i * 2.1));
+    p.line([[cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)], [cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)]], '#ffd23f', 11 * k);
+  }
+  p.ell(cx, cy, R, R * 1.02, acesa ? '#fff2a0' : '#eeeee6', 7);
+  if (acesa) p.ell(cx - R * 0.3, cy - R * 0.35, R * 0.2, R * 0.28, '#ffffff', 0);
+  p.poly([[cx - R * 0.42, cy + R * 0.82], [cx + R * 0.42, cy + R * 0.82], [cx + R * 0.36, cy + R * 1.42], [cx - R * 0.36, cy + R * 1.42]], '#a3a8b0', 6);
+  for (const f of [1.0, 1.2]) p.stroke([[cx - R * 0.38, cy + R * f], [cx + R * 0.38, cy + R * f]], 5);
+}
+
 const ORCAMENTO = 120e6;                 // bytes de imagem guardados por elenco (pixels × 4); as deste quadro nunca saem
 export const SU = 0.00216;               // metros por unidade do desenho: 1000 unidades = 2,16 m
 const FPS = 30;
@@ -86,7 +102,7 @@ class Cartao {
     this.mesh = new THREE.Mesh(CORPO, this.mat);
     this.mesh.customDepthMaterial = this.dmat;
     this.mesh.onBeforeRender = r => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; };
-    this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.visible = false;
+    this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.visible = false; this.mesh.userData.lod = true;
     this.mesh.rotation.order = 'YXZ'; this.mesh.renderOrder = 1; this.mesh.layers.set(SEM_TINTA);
     this.r = null;
     pai.add(this.mesh);
@@ -99,7 +115,7 @@ class Efeito {
     this.suave = new THREE.MeshBasicMaterial({ map: vazio(), transparent: true, depthWrite: false, side: THREE.DoubleSide });
     this.mancha = blobMaterial(vazio());
     this.mesh = new THREE.Mesh(QUADRADO, this.mat);
-    this.mesh.visible = false; this.mesh.layers.set(SEM_TINTA);
+    this.mesh.visible = false; this.mesh.layers.set(SEM_TINTA); this.mesh.userData.lod = true;
     this.r = null;
     pai.add(this.mesh);
   }
@@ -117,7 +133,7 @@ const hh = (i, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.545
 const PALPEBRA = [0.5, 1, 1, 0.5];
 /** 0 aberto .. 1 fechado: uma piscada de 4 quadros a cada 0,5–2,3 s, com o ritmo próprio de cada personagem, e
  *  uma piscada em cada troca de expressão (os quadros fechados escondem a troca) */
-function palpebra(t, i, trocas = []) {
+export function palpebra(t, i, trocas = []) {
   const f = Math.round(t * FPS);
   for (const ts of trocas) { const k = f - Math.round(ts * FPS) + 2; if (k >= 0 && k < 4) return PALPEBRA[k]; }
   let s = Math.round(-60 * hh(i, 9));
@@ -131,7 +147,7 @@ function palpebra(t, i, trocas = []) {
 /** a boca de quem fala: abre e fecha no ritmo das sílabas (~7 por segundo) enquanto `falando` (true ou [[de, ate], …]
  *  em segundos: os trechos da fala dele), com a boca fechada nas pausas entre palavras */
 const ABERTAS = ['o', 'grin', 'smileWide', 'grin'];
-function boca(t, falando, i) {
+export function boca(t, falando, i) {
   if (!falando) return null;
   if (Array.isArray(falando) && !falando.some(([a, b]) => t >= a && t < b)) return null;
   const s = Math.floor(t * 7 + i * 0.37), h = hh(s, i + 3);
@@ -215,6 +231,7 @@ export function criarElenco(raiz, op = {}) {
      */
     quadro(cam, t, lista = [], fx = []) {
       cam.updateMatrixWorld();
+      { const ant = raiz.userData.elencoQuadro, n = lista.filter(it => it && it.quem && it.escala !== 0).length; raiz.userData.elencoQuadro = { t, n: (ant && ant.t === t ? ant.n : 0) + n, quem: ant && ant.t === t ? ant.quem : undefined }; }  // quem entrou no quadro (a conta dos planos: conferir.js)
       const corDaCena = raiz.userData && raiz.userData.desenho && raiz.userData.desenho.cor;
       if (corDaCena && SOMBRA[corDaCena]) nomeLuz = corDaCena;
       direita.setFromMatrixColumn(cam.matrixWorld, 0); cima.setFromMatrixColumn(cam.matrixWorld, 1);
@@ -303,6 +320,7 @@ function desenhoDeEfeito(f) {
     case 'nota': { const k = f.qual || 0; return { chave: 'nota' + k + (f.cor || ''), cw: 220, ch: 260, desenhar: p => fxNote(p, k, f.cor || '#1f2a44') }; }
     case 'anel': return { chave: 'anel' + u, cw: 600, ch: 600, desenhar: p => fxRing(p, u) };
     case 'rangido': return { chave: 'rangido' + u, cw: 300, ch: 300, desenhar: p => fxCreak(p, u) };
+    case 'ideia': return { chave: 'ideia' + u, cw: 400, ch: 400, desenhar: p => ideia(p, u) };
     default: return null;
   }
 }

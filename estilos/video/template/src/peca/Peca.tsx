@@ -2,18 +2,21 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import { AbsoluteFill, continueRender, delayRender, getRemotionEnvironment, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { FacesCtx, MarcaCtx } from "./contexto";
 import { SOB } from "./linha";
+import { filtroDoSob } from "./sob";
 import { clipped, covered, sized, typing } from "../take/sonda";
 import { fonteDaMarca } from "../fonts";
 import { TELAS } from "../telas";
 import { FPS, fonts, OrientacaoCtx, TamanhoCtx, usarMarca } from "../theme";
 import { caixaPintada, DESFOQUE, digitalDe, foraDoCaminhoRapido, quadrosDoNavegador, recorteDoQuadro } from "./camadas";
-import { Cartoes } from "./Cartoes";
+import { Cartoes, NaFrenteDaPessoa } from "./Cartoes";
 import { LinhaCtx, useLinha } from "./contexto";
 import { slideMarca } from "./slide_desenho";
 import { Gravacao } from "./Gravacao";
+import { PessoasNaFrente } from "./Pessoa";
 import { linhaDe } from "./linha";
 import { fixosDasSobres, PorCima, sobresDoQuadro } from "./PorCima";
 import { Veus } from "./Veu";
+import { ComDesfoque } from "./brilho";
 import { Efeitos, Musicas } from "./Som";
 import type { Caixa, CaixaDePedaco, PecaProps } from "./tipos";
 
@@ -217,11 +220,14 @@ const Camada: React.FC<{ marco: React.RefObject<HTMLDivElement | null> }> = ({ m
 };
 
 /** A gravação e o que vai por cima dela, escurecidos e desfocados enquanto um cartão com `escurece` está
-    aberto (o cartão fica nítido por cima). A caixa existe sempre: a árvore não muda no meio do vídeo. */
+    aberto (o cartão fica nítido por cima). A caixa existe sempre: a árvore não muda no meio do vídeo.
+    (CONTRATO_PEDIDOS 153) Um bloco com `sob` ou `aoLado`, ou um Por cima que escurece, dá o filtro dele
+    (sob.ts); sem nenhum, o de sempre, escrito igual. */
 const SobOCartao: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const linha = useLinhaAqui();
-  const sob = linha.sobEm(useCurrentFrame() / FPS);
-  return <AbsoluteFill style={sob > 0 ? { filter: `blur(${(SOB.desfoque * sob).toFixed(2)}px) brightness(${(1 - SOB.brilho * sob).toFixed(3)})` } : undefined}>{children}</AbsoluteFill>;
+  const t = useCurrentFrame() / FPS;
+  const filtro = filtroDoSob(linha.sobEm(t), linha.sobAgora(t), SOB);
+  return <AbsoluteFill style={filtro ? { filter: filtro } : undefined}>{children}</AbsoluteFill>;
 };
 
 /** O clarão branco de uma passagem `clarao`, por cima de tudo. */
@@ -259,7 +265,8 @@ const PecaInteira: React.FC<Props> = props => {
   const linha = useMemo(() => linhaDe({ peca, midias, pecas }, TELAS), [peca, midias, pecas]);
   const marco = useRef<HTMLDivElement>(null);
   // a marca do documento vale para todas as telas daqui para baixo (theme.ts)
-  usarMarca(marca);
+  // (2026-12-11, CONTRATO_PEDIDOS 164) e o visual da peça (o escuro com brilho), na mesma paleta
+  usarMarca(marca, peca?.visual);
   // (cores, 2026-11-18) a fonte que a peça de um cartão pede começa a carregar antes do primeiro quadro (o render espera
   // por ela, como pela da marca); uma que não é das FONTES fica de fora (o <Pedaco> a descarta)
   for (const cartao of peca?.cartoes ?? []) for (const p of Object.values(cartao?.pedacos ?? {})) if (p && typeof p === "object" && p.fonte !== "marca") fonteDaMarca(p.fonte);
@@ -284,12 +291,21 @@ const PecaInteira: React.FC<Props> = props => {
           <FacesCtx.Provider value={faces ?? null}>
           <AbsoluteFill data-formato={linha.formato} style={slideMarca(marca?.fonte) as React.CSSProperties}>
             <div ref={marco} style={{ display: "none" }} />
+            {/* (CONTRATO_PEDIDOS 150) o que um véu de luz desfoca: tudo o que fica embaixo dele */}
+            <ComDesfoque>
             <SobOCartao>
               <Gravacao som={audio === "full" || audio === "voice"} semImagem={soCartoes} />
               {/* (o caminho rápido: os vídeos por cima são do ffmpeg; as fotos e os slides por cima vão com os cartões) */}
               <PorCima semVideos={soCartoes} />
             </SobOCartao>
-            <Cartoes estrito={estrito} aoErrar={aoErrar} sobreAsCheias={<SobOCartao><PorCima soltas semVideos={soCartoes} /></SobOCartao>} />
+            {/* (CONTRATO_PEDIDOS 153) o Por cima que escurece o vídeo embaixo fica nítido, fora do desfoque */}
+            <PorCima escurecem semVideos={soCartoes} />
+            <Cartoes estrito={estrito} aoErrar={aoErrar} sobreAsCheias={<><SobOCartao><PorCima soltas semVideos={soCartoes} /></SobOCartao><PorCima soltas escurecem semVideos={soCartoes} /></>} />
+            {/* (2026-12-08, CONTRATO_PEDIDOS 151) a pessoa recortada na frente dos cartões; o clarão e os véus por cima dela */}
+            {!soCartoes && <PessoasNaFrente />}
+            {/* (2026-12-10) a metade de perto de uma tela que atravessa a pessoa (a chuva): por cima dela */}
+            <NaFrenteDaPessoa estrito={estrito} />
+            </ComDesfoque>
             <Clarao />
             <Veus />
             {soCartoes && <Camada marco={marco} />}

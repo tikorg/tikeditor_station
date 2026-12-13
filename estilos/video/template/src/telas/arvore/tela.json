@@ -1,0 +1,388 @@
+{
+  "id": "arvore",
+  "nome": "Árvore de passos",
+  "resumo": "Um trabalho dividido em etapas e passos, com o check um por um: começa de perto no cartão da raiz (o ícone do programa e o nome do trabalho), a câmera recua e da raiz descem as linhas que abrem nos ramos; as colunas descem do desfoque em cascata, cada uma com o título, o ícone e os passos numerados; as linhas acendem na cor da marca e cada passo ganha o check na cor da sua coluna, no segundo em que a fala o diz. Deitado as colunas ficam lado a lado; em pé, uma embaixo da outra, com a câmera descendo atrás do check.",
+  "quando": "A fala conta como um trabalho se divide em partes e passos (\"primeiro ele analisa o vídeo, depois corta, depois…\", \"a skill tem três etapas\"): uma coluna por etapa (2 a 4), os passos na ordem da fala, cada um com a coluna dele e o segundo em que é dito (`em`). A raiz é o nome do trabalho e o programa que o faz (o logo é uma imagem do projeto, nunca desenhado de memória). De 4 a 8 s; com mais de 9 passos, divida em duas.",
+  "cheia": true,
+  "tomDoChao": {
+    "campo": "chao",
+    "padrao": "escuro"
+  },
+  "origem": "geral",
+  "campos": {
+    "programa": "{ nome, logo, cor }: o programa do trabalho, o ícone no cartão da raiz. `logo` é o id de uma imagem do projeto; sem ele, o logo da conta; sem os dois, as iniciais do nome. `cor`: o fundo do ícone (#rrggbb)",
+    "chao": "\"escuro\" (padrão: a cor da marca quase preta) ou \"claro\" (papel)",
+    "raiz": "{ titulo, rotulo }: o cartão do alto. `titulo`: o nome do trabalho (sem ele, o nome do programa); `rotulo`: a palavra pequena no canto (\"SKILL\", \"v2\") (opcional)",
+    "numero": "o número grande ao lado das colunas (\"1\", quando o vídeo mostra várias árvores) (opcional)",
+    "total": "a contagem embaixo do número, só deitado (\"9 passos\") (opcional)",
+    "colunas": "[{ titulo, cor, icone }]: as etapas, da esquerda para a direita (em pé, de cima para baixo), 2 a 4. `cor` \"amarelo\", \"cinza\", \"roxo\", \"marrom\", \"vermelho\", \"verde\", \"azul\" ou \"marca\" (sem ela: azul, verde, roxo, amarelo); `icone` um ícone da biblioteca",
+    "passos": "[{ texto, icone, coluna, em }]: os passos, na ordem da fala. `coluna`: o número da etapa, a partir de 1; `icone` (opcional) no fim da linha; `em`: o segundo do check (fala:\"...\"). Sem `em`, os checks seguem um ao outro a partir de `confereEm` (0,2 s na mesma coluna, 0,4 s ao mudar de coluna) e saem sem som: dê o `em` de cada passo",
+    "abreEm": "o segundo em que a câmera recua da raiz e a árvore abre (fala:\"...\"); sem ele, 0,2 s depois de a tela entrar",
+    "confereEm": "o segundo do 1º check dos passos sem `em`; sem ele, 1,6 s depois de abrir"
+  },
+  "pedacos": {
+    "raiz": {
+      "nome": "Nome do trabalho",
+      "tipo": "texto",
+      "campo": "raiz.titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "colunas[]": {
+      "nome": "Etapa",
+      "tipo": "texto",
+      "campo": "colunas[].titulo"
+    },
+    "passos[]": {
+      "nome": "Passo",
+      "tipo": "texto",
+      "campo": "passos[].texto",
+      "apagar": "item"
+    }
+  },
+  "previa": {
+    "quadro": 3.2
+  },
+  "tipos": {
+    "programa": {
+      "tipo": "grupo",
+      "rotulo": "Programa",
+      "campos": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "logo": {
+          "tipo": "midia",
+          "rotulo": "Logo"
+        },
+        "cor": {
+          "tipo": "cor",
+          "rotulo": "Cor"
+        }
+      }
+    },
+    "chao": {
+      "tipo": "opcao",
+      "rotulo": "Chão",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ]
+    },
+    "raiz": {
+      "tipo": "grupo",
+      "rotulo": "Raiz",
+      "campos": {
+        "titulo": {
+          "tipo": "texto",
+          "rotulo": "Título"
+        },
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        }
+      }
+    },
+    "numero": {
+      "tipo": "texto",
+      "rotulo": "Número"
+    },
+    "total": {
+      "tipo": "texto",
+      "rotulo": "Contagem"
+    },
+    "colunas": {
+      "tipo": "lista",
+      "rotulo": "Etapas",
+      "itens": {
+        "titulo": {
+          "tipo": "texto",
+          "rotulo": "Título"
+        },
+        "cor": {
+          "tipo": "opcao",
+          "rotulo": "Cor",
+          "opcoes": [
+            "amarelo",
+            "cinza",
+            "roxo",
+            "marrom",
+            "vermelho",
+            "verde",
+            "azul",
+            "marca"
+          ]
+        },
+        "icone": {
+          "tipo": "opcao",
+          "rotulo": "Ícone",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ]
+        }
+      }
+    },
+    "passos": {
+      "tipo": "lista",
+      "rotulo": "Passos",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "icone": {
+          "tipo": "opcao",
+          "rotulo": "Ícone",
+          "opcoes": [
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ]
+        },
+        "coluna": {
+          "tipo": "numero",
+          "rotulo": "Etapa"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "abreEm": {
+      "tipo": "tempo"
+    },
+    "confereEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 6.2,
+    "programa": {
+      "nome": "Atende"
+    },
+    "chao": "escuro",
+    "raiz": {
+      "titulo": "Primeira consulta",
+      "rotulo": "ROTEIRO"
+    },
+    "numero": "1",
+    "total": "7 passos",
+    "colunas": [
+      {
+        "titulo": "Antes",
+        "cor": "azul",
+        "icone": "calendar"
+      },
+      {
+        "titulo": "Na consulta",
+        "cor": "verde",
+        "icone": "pessoa"
+      },
+      {
+        "titulo": "Depois",
+        "cor": "roxo",
+        "icone": "chat"
+      }
+    ],
+    "passos": [
+      {
+        "texto": "Confirma o horário",
+        "coluna": 1,
+        "icone": "clock",
+        "em": 2.1
+      },
+      {
+        "texto": "Manda o endereço",
+        "coluna": 1,
+        "icone": "local",
+        "em": 2.3
+      },
+      {
+        "texto": "Recebe o paciente",
+        "coluna": 2,
+        "em": 2.7
+      },
+      {
+        "texto": "Registra a anamnese",
+        "coluna": 2,
+        "icone": "documento",
+        "em": 2.9
+      },
+      {
+        "texto": "Faz a receita",
+        "coluna": 2,
+        "icone": "pill",
+        "em": 3.1
+      },
+      {
+        "texto": "Envia o resumo",
+        "coluna": 3,
+        "icone": "message",
+        "em": 3.5
+      },
+      {
+        "texto": "Marca o retorno",
+        "coluna": 3,
+        "icone": "repeat",
+        "em": 3.7
+      }
+    ],
+    "abreEm": 0.5
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "campo:abreEm",
+      "padrao": 0.2,
+      "sobre": "a câmera recua e a árvore abre"
+    },
+    {
+      "som": "rise",
+      "em": "campo:abreEm",
+      "padrao": 0.2,
+      "atraso": 1.2,
+      "ganho": 0.12,
+      "sobre": "as linhas acendem"
+    },
+    {
+      "som": "blip-2",
+      "alterna": ["blip-2", "blip-1", "blip-3"],
+      "em": "cada:passos",
+      "sobre": "o check de um passo"
+    }
+  ],
+  "tempos": [
+    "abreEm",
+    "confereEm",
+    "passos[].em"
+  ]
+}

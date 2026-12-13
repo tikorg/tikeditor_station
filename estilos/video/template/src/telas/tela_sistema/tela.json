@@ -52,7 +52,7 @@
             "midia": { "tipo": "midia", "rotulo": "Imagem" },
             "altura": { "tipo": "numero", "rotulo": "Altura" },
             "em": { "tipo": "tempo" },
-            "som": { "tipo": "opcao", "opcoes": ["pop", "chip", "tap", "nenhum"], "rotulo": "Som" }
+            "som": { "tipo": "opcao", "opcoes": ["pop", "chip", "click", "tap", "nenhum"], "rotulo": "Som" }
           },
           "pessoa": {
             "nome": { "tipo": "texto", "rotulo": "Nome" },
@@ -173,10 +173,9 @@
   },
   "sons": [
     {
-      "som": "whoosh-soft",
+      "som": "air",
       "em": "entrada",
       "atraso": 0.25,
-      "ganho": 0.29,
       "sobre": "a câmera chega na tela"
     },
     {

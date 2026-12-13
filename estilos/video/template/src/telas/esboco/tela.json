@@ -1,0 +1,50 @@
+{
+  "id": "esboco",
+  "nome": "Esboço a lápis que vira a peça",
+  "resumo": "Uma folha branca entra; um lápis desenha o contorno do quadro (o 9:16 de um reel, o 16:9 de um vídeo) e rabisca, de cima para baixo, um esboço em grafite de uma imagem do projeto; na palavra dita o lápis sai, a folha se endireita e o esboço ganha a cor da imagem: a ideia virou a peça.",
+  "quando": "A fala passa da ideia para a coisa pronta (\"tudo começa num rascunho\", \"você imagina o vídeo… e ele fica assim\", \"do papel para a tela\"). `midia`: a imagem que fica pronta (um quadro do vídeo, uma foto, um print do resultado); `proporcao` a do que se mostra; `colorirEm` na palavra da virada (\"assim\", \"pronto\"). O desenho leva ~2 s: entre ao menos 2 s antes da virada. Uma vez no vídeo.",
+  "campos": {
+    "midia": "a imagem que o lápis esboça e que aparece colorida no fim: o id de uma imagem do projeto",
+    "proporcao": "a proporção do quadro que o lápis desenha: \"9:16\" (padrão), \"16:9\", \"4:5\" ou \"1:1\"",
+    "colorirEm": "o segundo em que o esboço ganha a cor (opcional: sem ele, logo depois de o lápis terminar, ~2 s depois de a folha entrar)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 1.6
+  },
+  "tipos": {
+    "midia": { "tipo": "midia", "rotulo": "Imagem" },
+    "proporcao": { "tipo": "opcao", "opcoes": ["9:16", "16:9", "4:5", "1:1"], "rotulo": "Proporção" },
+    "colorirEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5,
+    "lado": "centro",
+    "midia": "telas/esboco/cena.png",
+    "proporcao": "9:16",
+    "colorirEm": 2.6
+  },
+  "sons": [
+    {
+      "som": "paper",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.22,
+      "sobre": "a folha pousa"
+    },
+    {
+      "som": "sparkle",
+      "em": "campo:colorirEm",
+      "ganho": 0.16,
+      "sobre": "o esboço ganha cor",
+      "pedaco": "imagem"
+    }
+  ],
+  "tempos": [
+    "colorirEm"
+  ],
+  "pedacos": {
+    "imagem": { "nome": "Imagem", "tipo": "imagem", "campo": "midia" }
+  }
+}

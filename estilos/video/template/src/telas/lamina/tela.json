@@ -58,9 +58,8 @@
   },
   "sons": [
     {
-      "som": "whoosh",
+      "som": "air-short",
       "em": "entrada",
-      "ganho": 0.3,
       "sobre": "corte para a lâmina"
     },
     {

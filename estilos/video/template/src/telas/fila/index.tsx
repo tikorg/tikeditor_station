@@ -19,10 +19,13 @@ export type FilaProps = TelaBase & {
   passaEm?: number;
   /** o segundo em que o cartão em foco cresce e os outros somem */
   abreEm?: number;
+  /** (2026-12-07, o D13 de um vídeo de referência) como a fila anda no `passaEm`: "desliza" (padrão: o cursor arrasta e ela desliza 24
+      quadros) ou "seco" (num corte seco ela está uma casa adiante, com o foco já no cartão novo, sem cursor) */
+  anda?: "desliza" | "seco";
 };
 
 /** Uma fila de cartões de foto com um em foco: é trazida de lado, o cursor arrasta para o próximo, o do meio abre. */
-export const Fila: React.FC<FilaProps> = ({ em, ate, lado, casca, saida, itens, foco = 2, passaEm, abreEm }) => {
+export const Fila: React.FC<FilaProps> = ({ em, ate, lado, casca, saida, itens, foco = 2, passaEm, abreEm, anda: jeito }) => {
   const frame = useCurrentFrame();
   const { p, layout } = useFolha();
   const pele = useCasca(casca);
@@ -35,13 +38,16 @@ export const Fila: React.FC<FilaProps> = ({ em, ate, lado, casca, saida, itens, 
   const passo = w + p(36);
   // a fila é trazida de fora do quadro: o conjunto inteiro desliza, ninguém aparece do nada
   const traz = spr(frame, F(em), SPRINGS.glide);
-  const anda = passaEm === undefined ? 0 : ramp(frame, F(passaEm), F(passaEm) + 24, ease.inOut);
+  // ("seco": a casa toda no quadro do `passaEm`, um degrau; o D13 mediu um corte seco de 1 quadro)
+  const seco = jeito === "seco";
+  const anda = passaEm === undefined ? 0 : seco ? (frame >= F(passaEm) ? 1 : 0) : ramp(frame, F(passaEm), F(passaEm) + 24, ease.inOut);
   const abre = abreEm === undefined ? 0 : ramp(frame, F(abreEm), F(abreEm) + 16, ease.inOut);
   const meio = Math.max(0, Math.min(lista.length - 1, foco - 1)) + (lista.length > 1 ? Math.min(anda, lista.length - 1 - Math.max(0, Math.min(lista.length - 1, foco - 1))) : 0);
   return (
     <Moldura em={em} ate={ate} lado={lado} largura={deitado ? 1520 : 900}>
       <div style={{ ...mov.style, position: "relative", height: h + p(20) }}>
-        <CursorDoCartao toques={[{ em: passaEm, x: 76, y: 52 }]} tamanho={p(58)} />
+        {/* (no corte seco ninguém arrasta: sem cursor) */}
+        {!seco && <CursorDoCartao toques={[{ em: passaEm, x: 76, y: 52 }]} tamanho={p(58)} />}
         {lista.map((item, i) => {
           const longe = Math.min(1, Math.abs(i - meio));
           const m = spr(frame, F(em + 0.75 + i * 0.14), SPRINGS.pop);

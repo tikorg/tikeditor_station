@@ -1,0 +1,153 @@
+{
+  "id": "visor",
+  "nome": "Visor de câmera",
+  "resumo": "Uma imagem do pedido vira o quadro de uma câmera, numa cena escura: o quadro pousa, os quatro cantos do visor entram de fora para dentro com o REC piscando e o relógio correndo, e a câmera de dentro aproxima do foco devagar no começo e cada vez mais depressa até o fim. Com `alvo`, colchetes pequenos pousam no ponto que a fala nomeia, com uma pílula do que é.",
+  "quando": "A fala fala de FILMAR, de uma câmera, de aproximar, de um enquadramento ou de olhar de perto algo de uma imagem: \"a câmera se aproxima\", \"olha de perto\", \"o detalhe aqui\". A imagem é do pedido: uma foto do cliente ou um quadro do vídeo dele (`ffmpeg -ss <s> -i <vídeo> -frames:v 1 projetos/<peça>/public/<nome>.jpg` e `midia` com esse caminho). `foco` é onde está o que importa, em % da imagem; `zoomEm` na palavra que pede o movimento. Uma tela cheia de 2 a 4 s, sem a pessoa. Para uma imagem que só aparece, um por cima; para a mesma imagem em outro formato (16:9 → 9:16), a `enquadre`.",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "campos": {
+    "imagem": "a imagem: o id de uma mídia do projeto (a foto do cliente, um quadro do vídeo dele)",
+    "proporcao": "a forma do quadro: \"16:9\", \"9:16\", \"4:5\" ou \"1:1\" (a imagem é cortada como capa; sem ela, 16:9 no YouTube e 4:5 em pé e no Feed)",
+    "foco": "{ x, y }: para onde a câmera aproxima, em % da imagem (x da esquerda, y do alto; padrão o meio)",
+    "zoom": "até quantas vezes a câmera chega no fim do cartão, de 1,2 a 3 (padrão 1,8)",
+    "zoomEm": "o segundo em que a câmera começa a aproximar (fala:\"se aproximando\"); sem ele, 1 s depois de entrar",
+    "rec": "o texto ao lado do ponto que pisca (padrão \"REC\"; \"\" tira o REC e o relógio) (opcional)",
+    "rotulo": "um nome antes do número do zoom no chip do alto (\"Zoom\") (opcional)",
+    "alvo": "{ texto, x, y }: o que a fala nomeia na imagem e onde (em % da imagem): colchetes em volta e a pílula com o texto (\"o balão\") (opcional, com `alvoEm`)",
+    "alvoEm": "o segundo em que o alvo é marcado (fala:\"...\")"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2.6
+  },
+  "tipos": {
+    "imagem": {
+      "tipo": "midia",
+      "rotulo": "Imagem"
+    },
+    "proporcao": {
+      "tipo": "opcao",
+      "opcoes": [
+        "16:9",
+        "9:16",
+        "4:5",
+        "1:1"
+      ],
+      "rotulo": "Forma"
+    },
+    "foco": {
+      "tipo": "grupo",
+      "rotulo": "Foco",
+      "campos": {
+        "x": {
+          "tipo": "numero",
+          "rotulo": "X"
+        },
+        "y": {
+          "tipo": "numero",
+          "rotulo": "Y"
+        }
+      }
+    },
+    "zoom": {
+      "tipo": "numero",
+      "rotulo": "Zoom"
+    },
+    "zoomEm": {
+      "tipo": "tempo"
+    },
+    "rec": {
+      "tipo": "texto",
+      "rotulo": "REC"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "alvo": {
+      "tipo": "grupo",
+      "rotulo": "Alvo",
+      "campos": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "x": {
+          "tipo": "numero",
+          "rotulo": "X"
+        },
+        "y": {
+          "tipo": "numero",
+          "rotulo": "Y"
+        }
+      }
+    },
+    "alvoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 3.6,
+    "imagem": "telas/foto/paisagem.jpg",
+    "foco": {
+      "x": 41,
+      "y": 48
+    },
+    "zoom": 1.9,
+    "zoomEm": 1.1,
+    "alvo": {
+      "texto": "o balão",
+      "x": 41,
+      "y": 52
+    },
+    "alvoEm": 1.6
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "campo:alvoEm",
+      "ganho": 0.24,
+      "sobre": "o alvo é marcado",
+      "se": "alvo",
+      "pedaco": "alvo"
+    }
+  ],
+  "tempos": [
+    "zoomEm",
+    "alvoEm"
+  ],
+  "textos": [
+    "rec",
+    "rotulo",
+    "alvo.texto"
+  ],
+  "pedacos": {
+    "alvo": {
+      "nome": "Alvo",
+      "tipo": "texto",
+      "campo": "alvo.texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "alvo": null
+      }
+    },
+    "rec": {
+      "nome": "REC",
+      "tipo": "texto",
+      "campo": "rec",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "rec": ""
+      }
+    }
+  }
+}

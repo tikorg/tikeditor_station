@@ -171,21 +171,62 @@ const paleta = (marca: Pick<Marca, "cores">) => {
     muted: "#6a6878",
     good: "#22c55e",
     bad: "#ef4444",
+    /** (2026-12-11, CONTRATO_PEDIDOS 164) a cor do brilho do visual escuro: a da marca clareada, mais numa marca escura
+        (um azul-marinho ou um preto brilhando com a própria cor não se vê sobre o chão escuro) */
+    glow: mix(ACCENT, "#ffffff", luminance(ACCENT) < 0.08 ? 0.5 : luminance(ACCENT) < 0.2 ? 0.3 : 0.12),
   };
 };
 type Paleta = ReturnType<typeof paleta>;
+
+/* (2026-12-11, CONTRATO_PEDIDOS 164) O VISUAL ESCURO COM BRILHO da peça (`peca.visual: "brilho"`; o dono, do vídeo
+   do Cliente A: "visual escuro com brilho … tudo isso é importante"). Uma chave da PEÇA, nunca de um cartão: o vídeo
+   inteiro num tom só. Sem ela, a paleta de sempre, byte a byte.
+   - a paleta: o claro das telas (a folha, o cartão claro, a pílula) vira um quase preto puxado para a marca, e a letra
+     escura vira clara. Toda tela que pinta com `c.light` e `c.ink` vira junto;
+   - o chão das telas cheias (`chaoComBrilho`): quase preto, um brilho largo da marca no meio e a grade de pontos;
+   - a caixa (`sombraComBrilho`): a folha e o cartão da casa ganham um fio fino na cor do brilho e um halo dela em volta.
+   A ficha da conta (`marca.estilo`) vale por cima, como sempre: o cartão dela é o dela. */
+export type VisualDaPeca = "brilho";
+let visualAtual: VisualDaPeca | null = null;
+/** O visual da peça que está valendo, ou null (o de sempre). */
+export const visualDaPeca = () => visualAtual;
+const comBrilho = (p: Paleta): Paleta => ({
+  ...p,
+  light: mix(p.accent, "#0c0b12", 0.9),
+  ink: "#f5f4fa",
+  muted: "#a9a7b7",
+  card: mix(p.accent, "#07060c", 0.9),
+  cardLine: alpha(p.glow, 0.45),
+});
+/** O fio e o halo de uma caixa no visual com brilho (a folha das telas de dados, o cartão da casa); `u` = a escala. */
+export const sombraComBrilho = (u = 1) =>
+  `0 0 0 ${Math.max(1, 2 * u).toFixed(2)}px ${alpha(atual.glow, 0.75)}, 0 0 ${Math.round(56 * u)}px ${alpha(atual.glow, 0.42)}, 0 ${Math.round(30 * u)}px ${Math.round(80 * u)}px rgba(0,0,0,.55)`;
+/** O chão escuro com brilho (um fundo CSS do quadro inteiro): o brilho largo e fraco da marca no meio, a grade de
+    pontos e o quase preto da marca. É o chão de TODA tela cheia no visual com brilho (as folhas, as cenas escuras de
+    `telas/escuro.tsx`, a vitrine): um tom só no vídeo inteiro. (2026-12-11, o dono: "chão preto"; o da referência
+    mede ~6 de 255 nos cantos: o brilho saiu de 0,2 para 0,1 e o fundo ficou mais perto do preto.) `vida` = segundos
+    desde a entrada da tela (o brilho respira devagar). */
+export const chaoComBrilho = (vida = 0) => {
+  const respira = 0.88 + 0.12 * Math.sin(vida * 0.9);
+  return `radial-gradient(rgba(255,255,255,.06) 1.6px, transparent 1.6px) 0 0 / 44px 44px, radial-gradient(62% 52% at 50% 40%, ${alpha(atual.glow, 0.1 * respira)} 0%, ${alpha(atual.glow, 0)} 100%), ${mix(atual.accent, "#040307", 0.96)}`;
+};
 
 /* A marca é dado: a do documento (peca/Peca.tsx chama usarMarca antes de desenhar as telas), ou a
    deste projeto (marca.json). As telas continuam lendo `c.accent`, `c.card`…: `c` devolve sempre a cor
    da marca que está valendo. Uma página desenha um documento só, então uma marca só. */
 let atual: Paleta = paleta(MARCA);
+let semVisual: Paleta = atual;
 const cor = (valor: unknown): valor is string => typeof valor === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(valor);
 
 /** A marca que vale a partir de agora: a do documento (as cores que não forem #rgb / #rrggbb saem), ou a do projeto. */
-export const usarMarca = (marca?: { cores?: unknown; fonte?: unknown; logo?: unknown; nome?: unknown; estilo?: unknown } | null) => {
+export const usarMarca = (marca?: { cores?: unknown; fonte?: unknown; logo?: unknown; nome?: unknown; estilo?: unknown } | null, visual?: unknown) => {
   estiloAtual = lerEstilo(marca ? marca.estilo : MARCA.estilo);
   const cores = Array.isArray(marca?.cores) ? marca.cores.filter(cor) : [];
-  atual = paleta(cores.length ? { cores } : MARCA);
+  const base = paleta(cores.length ? { cores } : MARCA);
+  // (CONTRATO_PEDIDOS 164) o visual da peça: só "brilho" muda alguma coisa
+  visualAtual = visual === "brilho" ? "brilho" : null;
+  semVisual = base;
+  atual = visualAtual ? comBrilho(base) : base;
   const familia = fonteDaMarca(marca ? marca.fonte : MARCA.fonte);
   fontesAtuais = familia ? { display: familia, text: familia, brand: familia } : DA_CASA;
   const logo = marca ? marca.logo : MARCA.logo;
@@ -247,6 +288,10 @@ let logoAtual: string | null = MARCA.logo;
 export const logoDaMarca = () => (logoAtual ? (/^([a-z][a-z0-9+.-]*:|\/)/i.test(logoAtual) ? logoAtual : staticFile(logoAtual)) : null);
 
 export const c: Paleta = new Proxy({} as Paleta, { get: (_, chave) => atual[chave as keyof Paleta], ownKeys: () => Reflect.ownKeys(atual), getOwnPropertyDescriptor: (_, chave) => ({ enumerable: true, configurable: true, value: atual[chave as keyof Paleta] }) });
+/** (2026-12-11, CONTRATO_PEDIDOS 164) A paleta da marca SEM o visual da peça: a de uma coisa do mundo desenhada (o
+    relógio, o frasco, a balança), que tem a cor dela em qualquer chão (no escuro com brilho, a tinta dos ponteiros
+    viraria a cor clara da letra e sumiria no mostrador branco). */
+export const cDaCoisa: Paleta = new Proxy({} as Paleta, { get: (_, chave) => semVisual[chave as keyof Paleta], ownKeys: () => Reflect.ownKeys(semVisual), getOwnPropertyDescriptor: (_, chave) => ({ enumerable: true, configurable: true, value: semVisual[chave as keyof Paleta] }) });
 
 /** A mesma paleta no formato que os componentes antigos esperam. */
 export const brand: BrandColors = {

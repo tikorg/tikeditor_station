@@ -75,14 +75,52 @@ Cada uma é `--entra <passagem>` ou `--sai <passagem>` num `projeto sobre por` (
 | `preto` | fim de capítulo, o tempo passou | YouTube longo, assunto sério, o fim do vídeo | 0,47 s | nenhum | só nas trocas de capítulo |
 | `queimado` (filme queimando) | analógico, memória, estilo | Reels de estilo de vida, academia, história pessoal | 0,5 s | sopro no corte | no máximo 1 a cada 15–20 s |
 | `luz` (luz vazando) | calor, esperança | depoimento, resultado, a boa notícia | 0,8 s | nenhum | idem |
+| `estouro` (estouro de luz) | um capítulo novo começa | a troca de capítulo de um vídeo falado, a virada da fala | 0,43 s | nenhum | nas trocas de capítulo, o mesmo em todas |
+| `holofote` (luz do alto) | entra na coisa que vai mostrar | a fala anuncia o que vem e a próxima imagem é uma tela cheia; antes, um empurrão no rosto (abaixo) | 0,43 s | nenhum | um por ideia |
+| `lampejo` | desfaz, volta, pula | sair de um estado (um preto e branco, um zoom num vídeo por cima), esconder a troca de uma tela para outra | 0,37 s | sopro antes do corte (vem sozinho) | poucas; nunca na troca de capítulo |
+| `tunel` (a entrada esticada) | começou, energia, "presta atenção" | a abertura de um vídeo falado com energia (um YouTube que explica, um Reels animado): só no corte da gravação, `projeto mudar <1º trecho> entra=tunel`; a pessoa vem de longe, esticada, sobre riscos, e assenta | 0,5 s | um impacto que sobe e bate (vem sozinho) | uma no vídeo, a abertura; nunca num depoimento ou vídeo calmo |
+| `particulas` (vira partículas) | a ideia fechou, a próxima vem | uma ideia que se resume e sai de cena; só num cartão ou num "por cima", nunca no corte da gravação | sai no último 1 s do bloco, entra nos primeiros 0,6 s | nenhum | um por ideia |
+| `vira` (vira a cena) | a coisa dita ganha a cena | a fala cita uma coisa que está na tela (um ícone, um chip, um título) e a cena seguinte é sobre ela: o bloco novo nasce da caixa dela e cresce até o lugar dele. Só entrada, num cartão ou num "por cima" | 0,5 s | nenhum | um por ideia |
+| `forma` com `--entra-de` (a íris) | entrar numa coisa da tela | troca de seção que parte de um objeto da tela: o círculo nasce dele, cobre o quadro e abre na cena nova. No corte da gravação, no cartão e no "por cima" | cobre em 5 quadros, abre em 6 | sopro antes do corte (vem sozinho) | um por ideia |
+| `quadradinhos` | monta ou desmonta, digital, carregando | um sistema, um dado, uma tela que se monta; na saída, algo que se apaga. Entrada e saída, num cartão ou num "por cima" | entra 1,2 s, sai 0,4 s | dois cliques na entrada (vêm sozinhos) | um por ideia |
+| `amassar` | descartado, ficou para trás | a fala deixa uma ideia para trás (o caderno de papel que a clínica largou, o caminho errado): o bloco amassa numa bolinha e some, depois do `ate`. Só saída | 1 s | nenhum | um por ideia |
 
 - **`dissolver`** é entre duas imagens que enchem o quadro: a segunda com `--entra dissolver` no segundo exato em
   que a primeira acaba (`--sai corte`). A segunda aparece por cima da primeira, sem a pessoa entre as duas. Sobre
-  a pessoa (sem imagem antes), ele é um `esmaecer`.
+  a pessoa (sem imagem antes), ele é um `esmaecer`; num cartão com `--escurece`, o desfoque embaixo cresce junto
+  com ele (curto: `projeto mudar <cartão> entraDur=0.2`).
 - **`preto`, `queimado`, `luz` e `clarao`** cobrem um corte seco: o bloco entra (ou sai) no corte e o véu, por
   cima de tudo, esconde a emenda. O mais forte do véu cai no quadro do corte. Ponha esse corte no respiro, nunca
   sob uma palavra (o `preto` cobre 0,47 s: o respiro da seção precisa caber nele).
-- **Nunca**: giro, glitch, cortina, íris, cubo, página virando, estrela. É "transição de PowerPoint". Se o
+- **`estouro`, `holofote` e `lampejo`** também cobrem um corte seco, e **desfocam o quadro inteiro**: a imagem de
+  antes perde o foco uns 4 a 8 quadros antes do corte, a de depois entra desfocada e fica nítida, e a luz é das
+  cores da marca. Valem no corte da gravação (`entra`/`sai` do trecho), no cartão e no "por cima". O desfoque
+  começa antes do corte: ponha o corte no respiro.
+- **O `holofote` vem depois de um empurrão no rosto**: a câmera entra, a imagem desfoca, a luz cobre e a tela
+  cheia aparece. O `projeto zoom alternar --jeito animado` (`SKILL.md`, "Muitos cortes") já empurra antes de
+  cada tela cheia. Sem ele: `projeto zoom por --em <uns 0,9 s antes do corte> --ate <o corte> --pessoa meio
+  --escala 1.2 --chegada 0.9 --volta 0`.
+- **As `particulas` acontecem dentro do bloco**: ele some inteiro no `ate`, como num corte. Dê ao bloco pelo
+  menos 1 s a mais do que ele precisa ficar inteiro.
+- **A luz apaga, sem corte** (`luzApagaEm` num cartão ou num "por cima"): nesse segundo, contado do começo do
+  bloco, em 0,6 s o chão claro, o papel e o texto fino vão ao escuro da marca; o que tem cor (o ícone, o botão)
+  fica aceso até o bloco acabar. O texto escuro some junto: use quando o recado já foi lido, ou num bloco em que
+  ele está no que tem cor. Marca uma fase nova sem cortar (a explicação que vira a prática). `projeto mudar c2
+  luzApagaEm=1.2`: o segundo da palavra menos o `em` do bloco.
+- **De onde nasce** o `vira` e a íris (`--entra-de` no `projeto cartao por` e no `projeto sobre por`, ou
+  `projeto mudar <id> entraDe=…`): `c1` (um cartão ou um "por cima" inteiro), `c1:titulo` (uma peça dele: as
+  "Peças" de cada tela no catálogo) ou `30,60` (um ponto do quadro, em %: o rosto, um objeto da gravação).
+  - Corte na palavra que cita a coisa: o bloco novo nasce dela no instante em que ela é dita.
+  - A origem tem que estar no quadro antes do corte. Se não estiver, o bloco nasce do meio e o `projeto
+    conferir` avisa.
+  - No `vira`, a origem some no corte: acabe-a no `em` do bloco novo (o `ate` dela = o `em` dele).
+  - Na íris, a peça de origem fica desenhada parada por cima até o corte. A cor do círculo: `--entra-cor
+    marca2` (ou uma cor); sem ela, a da marca.
+- **As saídas `quadradinhos` e `amassar` acontecem depois do `ate`**: o bloco para no último quadro e se desfaz
+  (0,4 s) ou amassa (1 s) por cima do que vem. Ponha o `ate` na palavra em que a ideia acaba. Perto do fim do
+  vídeo, a saída entra no bloco, para terminar antes do fim.
+- **Nunca**: giro, glitch, cortina, cubo, página virando, estrela. É "transição de PowerPoint". A íris só
+  nascendo de uma coisa da tela (`forma` com `--entra-de`), nunca do meio por enfeite. Se o
   pedido ou a referência pedir uma que não está na tabela, diga na resposta o que fez no lugar.
 
 ## As regras
@@ -91,10 +129,12 @@ Cada uma é `--entra <passagem>` ou `--sai <passagem>` num `projeto sobre por` (
 - **Poucos jeitos.** Uma ou duas passagens com efeito no vídeo, repetidas nas trocas de seção (o swipe nas
   trocas e o `clarao` na virada, por exemplo). Um tipo diferente a cada corte é o erro clássico. Dentro da
   seção, corte seco.
-- **Curta.** Num vídeo falado, nenhuma passagem passa de 0,6 s, a não ser o `preto` do fim e a `luz`.
+- **Curta.** Num vídeo falado, nenhuma passagem passa de 0,6 s, a não ser o `preto` do fim, a `luz` e as que
+  acontecem no próprio bloco (`quadradinhos`, `amassar`, `particulas`).
 - **No máximo 3 ou 4 passagens com efeito em 60 s.** Num vídeo longo, só nas trocas de capítulo.
 - **Pelo tom:** assunto sério (risco, doença) pede corte, `dissolver` ou `preto`. Explicação neutra pede corte
-  ou `viagem`. Estilo de vida e energia pedem `queimado`, `luz` ou `viagem`.
+  ou `viagem`. Estilo de vida e energia pedem `queimado`, `luz` ou `viagem`. Um vídeo falado com capítulos
+  pode ter o `estouro` em toda troca de capítulo; nos pulos dentro dele, o corte seco de sempre.
 - **O som da passagem** tem o pico no quadro do corte e fica debaixo da voz. Num vídeo calmo, corte, esmaecer,
   dissolver, preto e luz não têm som. Corte na frase, não na batida da música.
 - **Num corte da gravação** (`entra`/`sai` do trecho), o som da passagem é um efeito na faixa Som, com o
@@ -118,7 +158,8 @@ Cada uma é `--entra <passagem>` ou `--sai <passagem>` num `projeto sobre por` (
 1. Os cortes dos erros e das pausas são jump cuts: esconda com `projeto zoom alternar` ou com um apoio.
 2. Apoios com `empurrar` em todos (o vídeo que o Cliente A publicou, 11-09).
 3. Troca de capítulo: a tela `pergunta`, um respiro de 0,8 a 1,2 s (`--pausa 1` na voz, ou a pausa da
-   gravação). Um `preto` só se o capítulo fecha um assunto pesado.
+   gravação). Um `preto` só se o capítulo fecha um assunto pesado; o `estouro`, se o vídeo quer as trocas
+   marcadas (o mesmo em todas).
 
 ## Olhe
 

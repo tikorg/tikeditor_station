@@ -1,0 +1,93 @@
+{
+  "id": "nota",
+  "nome": "Nota de papel com checklist",
+  "resumo": "Uma folha arrancada de um bloco (a borda de cima rasgada), presa por um clipe e levemente torta: o título, um subtítulo e os itens separados por linhas tracejadas, cada um com uma caixinha e, se quiser, uma miniatura redonda. Cada item entra na palavra dele; depois uma caneta marca as caixinhas uma a uma com um ✓ à mão, e um carimbo bate no canto.",
+  "quando": "A fala dá uma lista de coisas a conferir, preparar ou cumprir (\"o que você precisa ter antes de gravar\", \"os 4 documentos\", \"o checklist do pós-operatório\") e depois diz que está tudo certo (\"pronto\", \"com isso você está liberado\"). Cada item com as palavras da fala, curto (até ~6 palavras), entrando na palavra dele; `checkEm` na palavra em que a fala dá tudo por feito; o carimbo (\"PRONTO\", \"APROVADO\", \"OK\") no fim, com `carimboEm` na palavra dele. Sem checklist, uma lista simples é a `lista`.",
+  "campos": {
+    "titulo": "o título da nota, curto (\"Antes de gravar\")",
+    "subtitulo": "uma linha pequena embaixo do título (\"o que deixar pronto\") (opcional)",
+    "itens": "[{ texto, em, midia? }]: até 7 itens, na ordem da fala. `texto` curto; `em` quando a pessoa diz o item (fala:\"palavras do item\"); `midia`: o id de uma imagem do projeto, que vira a miniatura redonda do item (opcional)",
+    "checkEm": "o segundo em que a caneta começa a marcar as caixinhas, uma a cada 0,2 s, de cima para baixo (opcional: sem ele, nenhuma é marcada)",
+    "carimbo": "a palavra do carimbo, curta (\"PRONTO\") (opcional)",
+    "carimboEm": "o segundo em que o carimbo bate (opcional: sem ele, 0,5 s depois do último ✓, sem som)",
+    "cor": "a cor do carimbo: \"marca\" (padrão), \"vermelho\", \"verde\" ou \"cinza\""
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3.6
+  },
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "subtitulo": { "tipo": "texto", "rotulo": "Subtítulo" },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Item" },
+        "em": { "tipo": "tempo" },
+        "midia": { "tipo": "midia", "rotulo": "Imagem" }
+      }
+    },
+    "checkEm": { "tipo": "tempo" },
+    "carimbo": { "tipo": "texto", "rotulo": "Carimbo" },
+    "carimboEm": { "tipo": "tempo" },
+    "cor": { "tipo": "opcao", "opcoes": ["marca", "vermelho", "verde", "cinza"], "rotulo": "Cor" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6,
+    "lado": "centro",
+    "titulo": "Antes de gravar",
+    "subtitulo": "o que deixar pronto",
+    "itens": [
+      { "texto": "Luz de frente", "em": 0.7 },
+      { "texto": "Celular na horizontal", "em": 1.2 },
+      { "texto": "Roteiro em tópicos", "em": 1.7 },
+      { "texto": "Água por perto", "em": 2.2 }
+    ],
+    "checkEm": 2.7,
+    "carimbo": "Pronto",
+    "carimboEm": 3.4
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.28,
+      "sobre": "o papel"
+    },
+    {
+      "som": "pop",
+      "em": "cada:itens",
+      "atraso": 0.03,
+      "ganho": 0.14,
+      "minimo": 0.15,
+      "sobre": "um item entra"
+    },
+    {
+      "som": "blip-2",
+      "em": "campo:checkEm",
+      "sobre": "a caneta marca as caixinhas"
+    },
+    {
+      "som": "stamp",
+      "em": "campo:carimboEm",
+      "ganho": 0.34,
+      "se": "carimbo",
+      "sobre": "o carimbo bate",
+      "pedaco": "carimbo"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "checkEm",
+    "carimboEm"
+  ],
+  "pedacos": {
+    "titulo": { "nome": "Título", "tipo": "texto", "campo": "titulo", "cores": ["cor"], "fonte": true, "sombra": true },
+    "subtitulo": { "nome": "Subtítulo", "tipo": "texto", "campo": "subtitulo", "apagar": { "subtitulo": null }, "cores": ["cor"], "fonte": true, "sombra": true },
+    "itens[]": { "nome": "Item", "tipo": "texto", "campo": "itens[].texto", "apagar": "item" },
+    "carimbo": { "nome": "Carimbo", "tipo": "texto", "campo": "carimbo", "apagar": { "carimbo": null }, "cores": ["cor"], "fonte": true, "sombra": true }
+  }
+}

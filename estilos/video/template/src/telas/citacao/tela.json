@@ -10,7 +10,11 @@
     "marcadoEm": "o segundo em que o trecho é citado: o marca-texto passa aí (opcional; sem ele o trecho não é pintado)",
     "nome": "quem disse",
     "cargo": "o que a pessoa é (\"Presidente da associação\") (opcional)",
-    "fonte": "onde ou quando disse (\"em entrevista, 2025\") (opcional)"
+    "fonte": "onde ou quando disse (\"em entrevista, 2025\") (opcional)",
+    "grande": "true: sem cartão, a frase em letra grande e grossa, as aspas na cor da marca; cada palavra entra (de cinza para acesa) quando é DITA (a ferramenta acha os segundos na fala e guarda em `palavrasEm`), e quando outra citação grande entra esta esmaece para cinza. A frase inteira vai em `texto`, com o trecho do marca-texto entre *asteriscos* (\"*A agenda cheia* começa numa boa conversa.\"); `nome` é opcional; ponha o cartão ao lado do que a frase cita (`--x --y`: o centro do texto). Duas ou três citações grandes uma embaixo da outra mostram um padrão (\"todas começam assim\") (opcional)",
+    "palavrasEm": "com `grande`: o segundo em que CADA palavra de `texto` entra, na ordem ([{ \"em\": fala:\"…\" }, …], uma por palavra). Sem ele a ferramenta preenche pela fala; só escreva para mudar isso (opcional)",
+    "acendeEm": "com `grande`: o segundo em que esta citação, esmaecida pela seguinte, volta a acender (a fala junta as duas: \"você percebe o padrão\") (opcional)",
+    "corpo": "com `grande`: o tamanho da letra, em % do lado menor do quadro (opcional, padrão 5,2)"
   },
   "origem": "geral",
   "previa": {
@@ -23,7 +27,11 @@
     "marcadoEm": { "tipo": "tempo" },
     "nome": { "tipo": "texto", "rotulo": "Nome" },
     "cargo": { "tipo": "texto", "rotulo": "Cargo" },
-    "fonte": { "tipo": "texto", "rotulo": "Fonte" }
+    "fonte": { "tipo": "texto", "rotulo": "Fonte" },
+    "grande": { "tipo": "simnao", "rotulo": "Grande" },
+    "palavrasEm": { "tipo": "lista", "rotulo": "Palavras", "itens": { "em": { "tipo": "tempo" } } },
+    "acendeEm": { "tipo": "tempo" },
+    "corpo": { "tipo": "numero", "rotulo": "Letra" }
   },
   "exemplo": {
     "em": 0.3,
@@ -46,17 +54,24 @@
       "sobre": "cartão"
     },
     {
-      "som": "tick",
+      "som": "blip-2",
       "em": "campo:marcadoEm",
       "atraso": 0.05,
-      "ganho": 0.2,
       "sobre": "marca-texto",
       "pedaco": "@citacao"
     }
   ],
   "tempos": [
-    "marcadoEm"
+    "marcadoEm",
+    "palavrasEm[].em",
+    "acendeEm"
   ],
+  "ditas": {
+    "texto": "texto",
+    "campo": "palavrasEm",
+    "se": "grande",
+    "completaEm": 4
+  },
   "pedacos": {
     "@aspas": {"nome": "Aspas", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
     "@citacao": {"nome": "Citação", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},

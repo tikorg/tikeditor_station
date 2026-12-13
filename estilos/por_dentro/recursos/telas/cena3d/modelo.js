@@ -58,7 +58,8 @@ export function abrirModelo(arquivo, endereco) {
     if (caixa.isEmpty() || !isFinite(caixa.min.x + caixa.max.x)) { abertos.set(endereco, { erro: 'O modelo ' + arquivo + ' não tem tamanho (a caixa dele saiu vazia).' }); return; }
     // um modelo gerado pode vir em diagonal (feito de fotos de 3/4, ele nasce virado ~45°): acha o giro em que a caixa
     // dele no chão fica menor e endireita, para "o lado comprido ao longo de z" valer de verdade
-    const giro = endireitar(cena);
+    // um pacote de peças (`kit.modelo.pecas`) fica como veio: as peças moram todas na origem e o giro viraria todas
+    const giro = cena.userData && cena.userData.medidas ? 0 : endireitar(cena);
     if (giro) { const reto = new THREE.Group(); reto.add(cena); reto.rotation.y = giro; reto.updateMatrixWorld(true); abertos.set(endereco, { cena: reto, caixa: new THREE.Box3().setFromObject(reto, true) }); return; }
     abertos.set(endereco, { cena, caixa });
   }).catch(e => {
@@ -156,9 +157,36 @@ export function fazerModelo(endereco, kit) {
     g.userData.modelo = { arquivo, dim: { largura: (deitar ? tam.z : tam.x) * esc, altura: tam.y * esc, comprimento: (deitar ? tam.x : tam.z) * esc } };
     return g;
   }
+  /**
+   * kit.modelo.pecas(arquivo): um PACOTE de peças (um .glb com muitas peças prontas, cada uma já em metros; os da
+   * biblioteca ficam em telas/cena3d/pecas/). Devolve `peca(nome, { x, y, z, rumo, escala })`: uma cópia da peça
+   * pousada onde pedido (`rumo` em graus em volta do eixo de pé), com sombra. `peca.nomes` lista as peças e
+   * `peca.medidas(nome)` dá [largura x, altura y, fundo z] em metros.
+   */
+  modelo.pecas = (arquivo, op = {}) => {
+    const onde = endereco ? endereco(arquivo) : arquivo;
+    const aberto = abertos.get(onde);
+    if (!aberto) throw new ModeloPendente(arquivo, onde);
+    if (aberto.erro) throw new Error(aberto.erro);
+    const raiz = aberto.cena, medidas = (raiz.userData && raiz.userData.medidas) || {};
+    const peca = (nome, o = {}) => {
+      const fonte = raiz.children.find(c => c.name === 'peca_' + nome);
+      if (!fonte) throw new Error('O pacote ' + arquivo + ' não tem a peça "' + nome + '". Tem: ' + Object.keys(medidas).join(', ') + '.');
+      const c = fonte.clone(true); c.position.set(0, 0, 0);
+      c.traverse(m => { if (m.isMesh) { m.castShadow = o.sombra !== false; m.receiveShadow = true; if (op.material) m.material = op.material(m.material); } });
+      const g = new THREE.Group(); g.add(c); g.name = nome;
+      g.position.set(o.x || 0, o.y || 0, o.z || 0); g.rotation.y = THREE.MathUtils.degToRad(o.rumo || 0);
+      if (o.escala) g.scale.setScalar(o.escala);
+      return g;
+    };
+    peca.nomes = Object.keys(medidas);
+    peca.medidas = nome => medidas[nome] || null;
+    return peca;
+  };
   modelo.vidro = (alvo, op) => vidro(alvo, kit, op);
   modelo.recortar = recortar;
   modelo.rodas = rodas;
+  modelo.rotulo = (alvo, arquivo, op) => rotulo(alvo, arquivo, op, endereco);
   return modelo;
 }
 
@@ -171,7 +199,7 @@ export function fazerModelo(endereco, kit) {
 function vidro(alvo, kit, op = {}) {
   const leite = new THREE.MeshPhysicalMaterial({ color: op.cor != null ? op.cor : 0xe9f1ff, transparent: true, opacity: op.opaco != null ? op.opaco : 0.2, roughness: 0.25, depthWrite: false, side: THREE.DoubleSide });
   const borda = kit.material.raiox(op.cor != null ? op.cor : 0xcfe4ff, { forca: op.borda != null ? op.borda : 0.16 });
-  const malhas = []; alvo.traverse(o => { if (o.isMesh && !o.userData.bordaDoVidro) malhas.push(o); });
+  const malhas = []; alvo.traverse(o => { if (o.isMesh && !o.userData.bordaDoVidro && !o.userData.rotulo) malhas.push(o); });
   for (const m of malhas) {
     m.material = leite; m.renderOrder = 2;
     const b = new THREE.Mesh(m.geometry, borda); b.renderOrder = 3; b.userData.bordaDoVidro = true; m.add(b);
@@ -179,13 +207,111 @@ function vidro(alvo, kit, op = {}) {
   return alvo;
 }
 
+/**
+ * kit.modelo.rotulo(modelo, arquivo, { caixa, rotulo })
+ * O rótulo da FOTO na frente do objeto gerado. O gerador de 3D troca as letras de um rótulo (medido em 2026-12-11: um
+ * frasco de "ISDIN" saiu "ISIDIN"); esta peça põe por cima, na frente do modelo, o pedaço da foto onde está o rótulo,
+ * como a foto mostra, com a borda esfumada. Vale numa frente reta ou quase (um frasco chato, uma caixa, uma bisnaga
+ * de frente); o produto redondo segue "O produto redondo de uma foto só" (referencias/objeto.md).
+ *   modelo   o que kit.modelo(...) devolveu, com a frente olhando para +z (a câmera): o `girar` certo
+ *   arquivo  a foto em public/ do projeto ('telas/cena3d/texturas/frente.jpg'): a MESMA foto que gerou o objeto
+ *   caixa    [x0, y0, x1, y1] em pixels da foto: o produto inteiro, de uma borda à outra e da tampa à base
+ *   rotulo   [x0, y0, x1, y1] em pixels da foto: o pedaço que vai por cima, com uma folga em volta de todo o texto e
+ *            os desenhos da frente (o kit ainda põe uma folga dele em volta, e a borda esfumada fica nela)
+ * O pedaço vai no mesmo lugar do produto: a caixa da foto é a frente do modelo. Devolve a malha do rótulo, já dentro do
+ * modelo (gira e anda com ele). A foto abre como a do kit.textura: a primeira chamada interrompe o `montar`.
+ * Em volta do rotulo vai mais um pouco da mesma foto (ROTULO_FOLGA da caixa de cada lado, sem passar da caixa): o
+ * gerador não põe as letras dele exatamente onde a foto põe, e um rotulo justo deixava as letras trocadas aparecerem
+ * logo fora dele (2026-12-11: um "ISDIN" borrado em cima do rótulo, com o rotulo 25 pixels acima do texto).
+ */
+const ROTULO_BORDA = 0.03, ROTULO_FOLGA = 0.06;
+function rotulo(alvo, arquivo, op = {}, endereco) {
+  if (typeof arquivo !== 'string' || !arquivo) throw new Error('kit.modelo.rotulo pede a foto, por exemplo kit.modelo.rotulo(frasco, "telas/cena3d/texturas/frente.jpg", { caixa, rotulo }).');
+  const quatro = v => Array.isArray(v) && v.length === 4 && v.every(n => typeof n === 'number' && isFinite(n)) && v[2] > v[0] && v[3] > v[1];
+  const c = op.caixa, pedido = op.rotulo;
+  if (!quatro(c) || !quatro(pedido)) throw new Error('kit.modelo.rotulo pede caixa e rotulo, cada um [x0, y0, x1, y1] em pixels da foto (x1 > x0, y1 > y0).');
+  if (pedido[0] < c[0] || pedido[1] < c[1] || pedido[2] > c[2] || pedido[3] > c[3]) throw new Error('kit.modelo.rotulo: o rotulo tem que caber dentro da caixa do produto (os dois em pixels da mesma foto).');
+  const malhas = assar(alvo, 'kit.modelo.rotulo');
+  const onde = endereco ? endereco(arquivo) : arquivo;
+  const aberta = imagens.get(onde);
+  if (!aberta) throw new ModeloPendente(arquivo, onde, abrirTextura);
+  if (aberta.erro) throw new Error(aberta.erro);
+  const img = aberta.textura.image, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if (pedido[2] > iw + 0.5 || pedido[3] > ih + 0.5) throw new Error('kit.modelo.rotulo: o rotulo passa da foto (' + iw + ' × ' + ih + ' pixels): confira se a caixa e o rotulo são desta foto.');
+  const fx = (c[2] - c[0]) * ROTULO_FOLGA, fy = (c[3] - c[1]) * ROTULO_FOLGA;
+  const r = [Math.max(c[0], 0, pedido[0] - fx), Math.max(c[1], 0, pedido[1] - fy), Math.min(c[2], iw, pedido[2] + fx), Math.min(c[3], ih, pedido[3] + fy)];
+  // a caixa da foto é a frente do modelo: o rótulo vai na mesma fração da largura e da altura (a altura de baixo para cima)
+  const box = new THREE.Box3();
+  for (const m of malhas) { m.geo.computeBoundingBox(); box.union(m.geo.boundingBox); }
+  const L = box.max.x - box.min.x, A = box.max.y - box.min.y;
+  const X0 = box.min.x + L * (r[0] - c[0]) / (c[2] - c[0]), X1 = box.min.x + L * (r[2] - c[0]) / (c[2] - c[0]);
+  const Y0 = box.min.y + A * (c[3] - r[3]) / (c[3] - c[1]), Y1 = box.min.y + A * (c[3] - r[1]) / (c[3] - c[1]);
+  const meio = (box.min.z + box.max.z) / 2;
+  // os triângulos da frente (olhando para +z, na metade da frente), cortados nas bordas do rótulo (um modelo de poucas
+  // faces também leva: a frente de uma caixa são 2 triângulos), na própria superfície: levantado da frente, o rótulo
+  // passava da borda do objeto visto de lado (uma linha do frasco inteiro entre 80° e 95°, medido em 2026-12-12), e
+  // empurrado pela normal de cada triângulo abria frestas (2026-12-11); o polygonOffset do material o segura na frente
+  const pos = [], uv = [], a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), n = new THREE.Vector3(), e = new THREE.Vector3();
+  const cortar = (poli, eixo, lim, dentroSeMaior) => {
+    const fora = [], em = v => (dentroSeMaior ? v[eixo] >= lim : v[eixo] <= lim);
+    for (let k = 0; k < poli.length; k++) {
+      const p = poli[k], q = poli[(k + 1) % poli.length], ep = em(p), eq = em(q);
+      if (ep) fora.push(p);
+      if (ep !== eq) { const s = (lim - p[eixo]) / (q[eixo] - p[eixo]); fora.push(p.clone().lerp(q, s)); }
+    }
+    return fora;
+  };
+  for (const { geo } of malhas) {
+    const p = geo.attributes.position, idx = geo.index;
+    for (let i = 0; i + 2 < idx.count; i += 3) {
+      a.fromBufferAttribute(p, idx.getX(i)); b.fromBufferAttribute(p, idx.getX(i + 1)); d.fromBufferAttribute(p, idx.getX(i + 2));
+      if (a.z < meio || b.z < meio || d.z < meio) continue;
+      if (Math.max(a.x, b.x, d.x) <= X0 || Math.min(a.x, b.x, d.x) >= X1 || Math.max(a.y, b.y, d.y) <= Y0 || Math.min(a.y, b.y, d.y) >= Y1) continue;
+      n.subVectors(b, a).cross(e.subVectors(d, a));
+      if (n.lengthSq() === 0) continue;
+      n.normalize(); if (n.z < 0.05) continue;
+      let poli = [a.clone(), b.clone(), d.clone()];
+      poli = cortar(poli, 'x', X0, true); if (poli.length < 3) continue;
+      poli = cortar(poli, 'x', X1, false); if (poli.length < 3) continue;
+      poli = cortar(poli, 'y', Y0, true); if (poli.length < 3) continue;
+      poli = cortar(poli, 'y', Y1, false); if (poli.length < 3) continue;
+      for (let k = 1; k + 1 < poli.length; k++) for (const v of [poli[0], poli[k], poli[k + 1]]) {
+        pos.push(v.x, v.y, v.z); uv.push((v.x - X0) / (X1 - X0), (v.y - Y0) / (Y1 - Y0));
+      }
+    }
+  }
+  if (!pos.length) throw new Error('kit.modelo.rotulo não achou a frente do modelo dentro do rótulo: a frente tem que olhar para a câmera (+z; confira o `girar` na vistoria) e a caixa e o rotulo têm que ser da foto que gerou o modelo.');
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.computeVertexNormals();
+  // o pedaço da foto pela própria foto (offset e repeat), sem ler os pixels: a página do editor do cliente deixa pintar a
+  // foto mas não deixa lê-la; a borda esfumada vem de um desenho nosso (alphaMap)
+  const mapa = aberta.textura.clone();
+  mapa.offset.set(r[0] / iw, 1 - r[3] / ih); mapa.repeat.set((r[2] - r[0]) / iw, (r[3] - r[1]) / ih);
+  mapa.anisotropy = 8; mapa.needsUpdate = true;
+  const lado = Math.min(r[2] - r[0], r[3] - r[1]) * ROTULO_BORDA, bx = lado / (r[2] - r[0]), by = lado / (r[3] - r[1]);
+  const tela = document.createElement('canvas'); tela.width = tela.height = 128;
+  const ctx = tela.getContext('2d'), px = ctx.createImageData(128, 128);
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) {
+    const u = (x + 0.5) / 128, v = (y + 0.5) / 128, k = Math.max(0, Math.min(1, u / bx, (1 - u) / bx, v / by, (1 - v) / by));
+    const o = (y * 128 + x) * 4; px.data[o] = px.data[o + 1] = px.data[o + 2] = Math.round(k * 255); px.data[o + 3] = 255;
+  }
+  ctx.putImageData(px, 0, 0);
+  const borda = new THREE.CanvasTexture(tela);
+  const malha = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: mapa, alphaMap: borda, transparent: true, depthWrite: false, roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.2, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  malha.renderOrder = 1; malha.userData.rotulo = true;
+  alvo.add(malha);
+  return malha;
+}
+
 /* As malhas de um modelo com a geometria já no espaço do modelo (pousado, alinhado, no tamanho, já com o `girar`). */
-function assar(g) {
-  if (!g || !g.userData || !g.userData.modelo) throw new Error('kit.modelo.recortar pede o que kit.modelo(...) devolveu.');
+function assar(g, quem = 'kit.modelo.recortar') {
+  if (!g || !g.userData || !g.userData.modelo) throw new Error(quem + ' pede o que kit.modelo(...) devolveu.');
   g.updateMatrixWorld(true);
   const volta = new THREE.Matrix4().copy(g.matrixWorld).invert(), malhas = [];
   g.traverse(o => {
-    if (!o.isMesh || o.userData.bordaDoVidro) return;
+    if (!o.isMesh || o.userData.bordaDoVidro || o.userData.rotulo) return;
     const geo = o.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(volta, o.matrixWorld));
     if (!geo.index) geo.setIndex(Array.from({ length: geo.attributes.position.count }, (_, i) => i));
     malhas.push({ geo, material: o.material });

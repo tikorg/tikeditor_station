@@ -1,6 +1,6 @@
 import { useCurrentFrame } from "remotion";
 import { count, F, fadeIn, ramp, SPRINGS, spr, squash } from "../../take";
-import { c, fonts } from "../../theme";
+import { alpha, c, fonts, visualDaPeca } from "../../theme";
 import { Pedaco, tonsDoCartao, type TelaBase } from "../base";
 import { cantoDa, useIdentidade } from "../identidade";
 import { pesoDoTexto, pesoDoTitulo } from "../peso_da_ficha";
@@ -59,7 +59,7 @@ export const Numero: React.FC<NumeroProps> = ({ em, ate, lado, valor, texto, val
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: p(18) }}>
         <Folha style={sublinha ? { maxWidth: "100%", borderRadius: p(44), padding: `${p(26)}px ${p(64)}px ${p(40)}px`, textAlign: "center", ...naPele(44) } : { alignSelf: "stretch", padding: `${p(34)}px ${p(48)}px ${p(40)}px`, textAlign: "center", ...naPele(32) }}>
           <Pedaco id="@numero" em={pousa / 30}>
-          <div style={{ minHeight: conta ? undefined : p(130), fontFamily: fonts.display, fontWeight: pesoDoTitulo(ficha, 800), fontSize: p(corpo), lineHeight: sublinha ? 1.05 : 1, letterSpacing: sublinha ? "-0.04em" : undefined, color: c.accent, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", transform: sublinha ? `scale(${bate.sx}, ${bate.sy})` : `scale(${incha})`, transformOrigin: sublinha ? "center bottom" : "center" }}>
+          <div style={{ minHeight: conta ? undefined : p(130), fontFamily: fonts.display, fontWeight: pesoDoTitulo(ficha, 800), fontSize: p(corpo), lineHeight: sublinha ? 1.05 : 1, letterSpacing: sublinha ? "-0.04em" : undefined, color: visualDaPeca() === "brilho" ? c.glow : c.accent, textShadow: visualDaPeca() === "brilho" ? `0 0 ${p(30)}px ${alpha(c.glow, 0.55)}` : undefined, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", transform: sublinha ? `scale(${bate.sx}, ${bate.sy})` : `scale(${incha})`, transformOrigin: sublinha ? "center bottom" : "center" }}>
             {prefixo && <span style={{ fontSize: "0.34em", marginRight: "0.12em", verticalAlign: "0.9em" }}>{prefixo.trim()}</span>}
             {n}
             {sufixo}

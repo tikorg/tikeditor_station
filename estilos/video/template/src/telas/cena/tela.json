@@ -498,10 +498,9 @@
   },
   "sons": [
     {
-      "som": "whoosh-soft",
+      "som": "air",
       "em": "entrada",
       "atraso": 0.06,
-      "ganho": 0.29,
       "sobre": "a cena entra"
     }
   ],

@@ -108,16 +108,14 @@
   },
   "sons": [
     {
-      "som": "open",
+      "som": "bloop",
       "em": "entrada",
       "atraso": 0.3,
-      "ganho": 0.28,
       "sobre": "a foto abre"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:apertoEm",
-      "ganho": 0.4,
       "sobre": "o botão é apertado",
       "pedaco": "botao"
     },

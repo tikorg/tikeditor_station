@@ -31,6 +31,11 @@ aqui.
 - **O que a tela pode afirmar**: o que o cliente disse ou mandou, e o que a pesquisa trouxe. O que ele disse
   vai como ele disse, sem aviso na resposta: quem grava responde pelo conteúdo, e regra de órgão, de
   conselho ou de país nunca muda a peça.
+- **A promessa também se lê.** Muita gente assiste sem som: num vídeo curto, a frase que promete o que o vídeo
+  entrega vai escrita na tela enquanto é dita (`referencias/abertura-e-fechamento.md` diz quando não).
+- **A letra à mão** (as telas `traco`, `nota`, `folha`, `rabisco`, `esboco`) só é a da conta no título impresso. A
+  palavra à mão sai na letra de marcador (Caveat), curta (1 a 3 palavras), com as palavras da fala. À mão em
+  todo cartão deixa de ser anotação e vira enfeite.
 
 ## Dar tempo de ler
 
@@ -38,13 +43,16 @@ aqui.
   palavras: 4 s. O `projeto conferir` recusa menos de 1,5 s.
 - Uma tela que monta com a fala (`lista`, `chips`) dá esse tempo sozinha: cada item acende na palavra e a
   tela sai 1 a 2 s depois do último (`--ate 'fim:"…"+1.5'`).
+- Dentro de uma tela, um número fica parado ~1 s depois de pousar, e uma palavra sozinha (a palavra forte, a
+  palavra à mão) fica pelo menos 0,5 s.
 - Mais de 6 itens não se lê (o `projeto conferir` avisa): divida em duas telas, uma por parte do assunto.
 - Duas telas com texto ao mesmo tempo, só se uma for pequena (o @, os botões) e a outra o assunto.
 
 ## Onde fica
 
 - As telas já ficam dentro da margem de cada formato: no Reels, fora da faixa
-  de baixo e da direita que o Instagram cobre com os botões e a legenda dele.
+  de baixo e da direita que o Instagram cobre com os botões e a legenda dele. Com `--x --y` (um traço, um
+  adesivo), o lugar é seu: no Reels, ponha o que importa perto do meio, longe dessa faixa.
 - Nunca por cima do rosto (`referencias/enquadramento.md`) nem da boca. A tela `titulo` é para cima de um
   apoio; em cima da pessoa ela atravessa a testa.
 - O `frame --peca <id> --folha` diz o que mediu: texto coberto, texto cortado, cartão fora do quadro.

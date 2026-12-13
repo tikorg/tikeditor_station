@@ -7,14 +7,17 @@ import { staticFile } from "remotion";
    document asks for it (`fonteDaMarca`), from the same files a slide is drawn with: a slide's own
    faces (`TE …`, peca/slide_desenho.ts) are declared over these very files of public/fonts (Playfair
    Display, Bebas Neue and Caveat included, byte copies of container/fonts). */
-const load = (family: string, file: string, weight = "100 900") => {
+const load = (family: string, file: string, weight = "100 900", style: "normal" | "italic" = "normal") => {
   // a render waits for the file (loadFont holds the frame); the player draws as soon as it lands
-  if (typeof document !== "undefined") void loadFont({ family, url: staticFile(`fonts/${file}`), weight }).catch(() => undefined);
+  if (typeof document !== "undefined") void loadFont({ family, url: staticFile(`fonts/${file}`), weight, style }).catch(() => undefined);
   return family;
 };
 export const SORA = load("Sora", "Sora.ttf");
 export const INTER = load("Inter", "Inter.ttf");
 export const MANROPE = load("Manrope", "Manrope.ttf");
+/** (2026-12-11) the opening title's own face (`titulo_brilho`): Playfair Display Italic, a byte copy of
+    container/fonts/biblioteca/playfairdisplay. Its own family name, so a slide's roman Playfair never picks it. */
+export const PLAYFAIR_ITALICA = load("Titulo Playfair Italica", "PlayfairDisplay-Italic[wght].ttf", "400 900", "italic");
 
 /** The file of each font an account may pick (the contract's FONTES but "marca"). */
 const ARQUIVOS_DA_MARCA = {

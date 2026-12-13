@@ -1,0 +1,152 @@
+{
+  "id": "videos",
+  "nome": "Vitrine de vídeos",
+  "resumo": "Uma cena escura com cartões em pé (9:16), cada um com um vídeo do cliente tocando. Três formas. \"fila\": os cartões lado a lado, UMA palavra em cada; no segundo de um item a câmera corta seco para ele, que ganha o contorno e o brilho da marca enquanto os outros escurecem, e um adesivo pousa em cima dele com um salto; um cartão pode ter vários vídeos que trocam num corte; em `tom: \"claro\"` os mesmos cartões viram rascunho, traço preto no papel branco. \"palco\": UM cartão grande entre luzes desfocadas; a cada item o vídeo e a palavra trocam e o contorno que brilha muda de cor (uma cor por assunto), e o adesivo do item pousa em volta. \"roda\": um carrossel 3D de cartões que gira devagar e sem parar, o da frente grande e reto, as pontas giradas e escuras, o chão refletindo; escurece pela metade no `escureceEm`.",
+  "quando": "Quando a fala mostra os vídeos, os posts ou os trabalhos do cliente. \"fila\" quando ela passa por eles um por um (\"o primeiro…, o segundo…\"): de 2 a 6 cartões, uma palavra por cartão (a da fala), o `em` de cada item na palavra que fala dele; vários vídeos num cartão (`clipes`) quando a fala diz \"vários\", \"todo dia\", \"um atrás do outro\"; o rascunho é um segundo cartão com os mesmos itens e `tom: \"claro\"`, em corte na palavra que fala de rascunho, roteiro ou ideia. \"palco\" quando a fala passa por assuntos de UM trabalho (\"a luz, o som, a edição\"): um item por assunto. \"roda\" quando a fala fala de muitos vídeos de uma vez (\"centenas de vídeos\", \"todo o conteúdo\"): de 4 a 12 itens, sem palavras; `escureceEm` na palavra em que um adesivo ou outro cartão entra por cima.",
+  "cheia": true,
+  "tomDoChao": {
+    "campo": "tom",
+    "padrao": "escuro"
+  },
+  "campos": {
+    "forma": "\"fila\" (padrão): os cartões lado a lado, o destaque que anda; \"palco\": um cartão grande que troca de vídeo e de cor a cada item; \"roda\": o carrossel 3D que gira",
+    "itens": "os cartões (fila e palco: de 2 a 6; roda: de 4 a 12) [{ midia, palavra, em, clipes, adesivo }]: `midia` o vídeo (ou a imagem) do cliente; `palavra` UMA palavra curta da fala; `em` o segundo em que o cartão vira o destaque (opcional: sem `em` em nenhum, a fila fica inteira à vista); `clipes` mais vídeos que trocam no cartão; `adesivo` o desenho que pousa em cima dele no destaque: \"brilho\", \"estrela\", \"coracao\", \"camera\", \"dinheiro\", \"foguete\", \"raio\" ou \"trofeu\"",
+    "tom": "\"escuro\" (padrão) ou \"claro\": o rascunho, os mesmos cartões em traço preto no papel branco",
+    "troca": "segundos entre uma troca de clipe e a próxima, um cartão por vez (padrão 0,3; com um cartão só, 0,5)",
+    "escureceEm": "só na roda: o segundo em que ela escurece pela metade (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 2.2
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "fila",
+        "palco",
+        "roda"
+      ],
+      "rotulo": "Forma"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Cartões",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Vídeo"
+        },
+        "palavra": {
+          "tipo": "texto",
+          "rotulo": "Palavra"
+        },
+        "em": {
+          "tipo": "tempo"
+        },
+        "clipes": {
+          "tipo": "lista",
+          "rotulo": "Clipes",
+          "itens": {
+            "tipo": "midia",
+            "rotulo": "Vídeo"
+          }
+        },
+        "adesivo": {
+          "tipo": "opcao",
+          "opcoes": [
+            "brilho",
+            "estrela",
+            "coracao",
+            "camera",
+            "dinheiro",
+            "foguete",
+            "raio",
+            "trofeu"
+          ],
+          "rotulo": "Adesivo"
+        }
+      }
+    },
+    "tom": {
+      "tipo": "opcao",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ],
+      "rotulo": "Tom"
+    },
+    "troca": {
+      "tipo": "numero",
+      "rotulo": "Troca"
+    },
+    "escureceEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.2,
+    "forma": "fila",
+    "itens": [
+      {
+        "palavra": "receita",
+        "em": 1.4,
+        "adesivo": "camera"
+      },
+      {
+        "palavra": "bastidor",
+        "em": 2.6,
+        "adesivo": "brilho"
+      },
+      {
+        "palavra": "resultado",
+        "em": 3.5,
+        "adesivo": "estrela"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "cada:itens",
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "fila"
+        ],
+        "ausente": true
+      },
+      "sobre": "fila: o destaque corta para o cartão e o adesivo dele pousa"
+    },
+    {
+      "som": "blip-2",
+      "alterna": ["blip-2", "blip-1", "blip-3"],
+      "em": "cada:itens",
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "palco"
+        ]
+      },
+      "sobre": "palco: o assunto troca (o vídeo, a palavra e a cor do contorno)"
+    },
+    {
+      "som": "air",
+      "em": "entrada",
+      "seIgual": {
+        "campo": "forma",
+        "valores": [
+          "roda"
+        ]
+      },
+      "sobre": "roda: entra girando"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "escureceEm"
+  ],
+  "pedacos": {}
+}

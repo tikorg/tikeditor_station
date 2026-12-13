@@ -1,0 +1,187 @@
+{
+  "id": "miniaturas",
+  "nome": "Miniaturas que contam",
+  "resumo": "Uma grade de quadros pequenos (as imagens do pedido, repetidas até encher) numa cena escura, que nasce e conta: uma a uma em fila, ou do meio para fora com o chip contando até o total. Opcionais: a chave em cima (\"um segundo de vídeo\"), a lupa que salta de casa em casa acendendo as que visita, as outras que apagam, e o recolher até um cartão.",
+  "quando": "A fala fala de QUANTIDADE de imagens ou de quadros: \"um vídeo são 30 fotos por segundo\", \"900 imagens em 30 segundos\", \"escolhemos as melhores entre centenas\", \"olhamos quadro a quadro\". As imagens são quadros do vídeo do cliente (o agente corta uns 8 a 12 com ffmpeg: `ffmpeg -i <vídeo> -vf fps=2,scale=480:-2 projetos/<peça>/public/q%02d.jpg`) ou fotos dele. `contaEm` na palavra do número, `lupaEm` na que procura (\"olhamos\", \"escolhemos\"), `apagaEm` na que descarta, `recolheEm` quando a fala fica com uma. Uma tela cheia de 2 a 6 s, sem a pessoa.",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "campos": {
+    "imagens": "[{ midia }]: as imagens (quadros do vídeo do cliente, fotos), na ordem; se repetem até encher a grade (sem nenhuma, casas na cor da marca)",
+    "total": "o número que o chip mostra no fim (30, 900); padrão: quantas casas a grade tem",
+    "colunas": "quantas colunas (padrão: 10 no YouTube e 5 em pé; com \"meio\", 16 e 8) (opcional)",
+    "linhas": "quantas linhas (padrão: 3 no YouTube e 6 em pé; com \"meio\", 9 e 14) (opcional)",
+    "enche": "\"fila\" (uma a uma na ordem de leitura, calado; padrão) ou \"meio\" (do meio para fora em 1 s, contando, com um sopro)",
+    "rotulo": "o texto do chip embaixo, com {n} no lugar do número (padrão \"{n} quadros\")",
+    "chave": "o rótulo da chave que abraça a grade por cima depois que ela enche (\"um segundo de vídeo\") (opcional)",
+    "contaEm": "o segundo em que a grade começa a encher (fala:\"...\"); sem ele, ao entrar",
+    "lupaEm": "o segundo em que a lupa começa a passar de casa em casa (fala:\"olhamos\") (opcional)",
+    "visitas": "quantas casas a lupa visita e acende (padrão 8; uma a cada 0,28 s)",
+    "apagaEm": "o segundo em que as casas não visitadas apagam e a lupa sai (fala:\"descartamos\") (opcional)",
+    "recolheEm": "o segundo em que a grade recolhe e fica só um cartão no meio (a primeira visitada) (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 3.1
+  },
+  "tipos": {
+    "imagens": {
+      "tipo": "lista",
+      "rotulo": "Imagens",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Imagem"
+        }
+      }
+    },
+    "total": {
+      "tipo": "numero",
+      "rotulo": "Total"
+    },
+    "colunas": {
+      "tipo": "numero",
+      "rotulo": "Colunas"
+    },
+    "linhas": {
+      "tipo": "numero",
+      "rotulo": "Linhas"
+    },
+    "enche": {
+      "tipo": "opcao",
+      "opcoes": [
+        "fila",
+        "meio"
+      ],
+      "rotulo": "Como enche"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Chip"
+    },
+    "chave": {
+      "tipo": "texto",
+      "rotulo": "Chave"
+    },
+    "contaEm": {
+      "tipo": "tempo"
+    },
+    "lupaEm": {
+      "tipo": "tempo"
+    },
+    "visitas": {
+      "tipo": "numero",
+      "rotulo": "Paradas"
+    },
+    "apagaEm": {
+      "tipo": "tempo"
+    },
+    "recolheEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 6.2,
+    "imagens": [
+      {
+        "midia": "telas/foto/balao-01.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-02.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-03.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-04.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-05.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-06.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-07.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-08.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-09.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-10.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-11.jpg"
+      },
+      {
+        "midia": "telas/foto/balao-12.jpg"
+      }
+    ],
+    "total": 30,
+    "rotulo": "fotos",
+    "chave": "um segundo de vídeo",
+    "contaEm": 0.3,
+    "lupaEm": 2.1,
+    "visitas": 8,
+    "apagaEm": 4.6,
+    "recolheEm": 5.2
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "campo:contaEm",
+      "padrao": 0,
+      "sobre": "a grade enche do meio, contando",
+      "seIgual": {
+        "campo": "enche",
+        "valores": [
+          "meio"
+        ]
+      }
+    },
+    {
+      "som": "rise",
+      "em": "campo:lupaEm",
+      "ganho": 0.2,
+      "sobre": "a lupa passa de casa em casa"
+    }
+  ],
+  "tempos": [
+    "contaEm",
+    "lupaEm",
+    "apagaEm",
+    "recolheEm"
+  ],
+  "textos": [
+    "rotulo",
+    "chave"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Chip",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "chave": {
+      "nome": "Chave",
+      "tipo": "texto",
+      "campo": "chave",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "chave": ""
+      }
+    }
+  }
+}

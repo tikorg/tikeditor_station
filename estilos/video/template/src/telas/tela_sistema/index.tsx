@@ -27,7 +27,7 @@ export type Bloco =
   /** a foto do assunto dentro da tela (o produto, o prato, o lugar): uma mídia de imagem do projeto, cobrindo
       uma faixa da largura da coluna com `altura` px do desenho (padrão 300) */
   /* (`som`: o som de a foto pousar, quando ela tem `em`; quem lê é a regra de sons do tela.json, `doItem`) */
-  | { tipo: "imagem"; midia: string; altura?: number; em?: number; som?: "pop" | "chip" | "tap" | "nenhum" }
+  | { tipo: "imagem"; midia: string; altura?: number; em?: number; som?: "pop" | "chip" | "click" | "tap" | "nenhum" }
   /** uma pessoa: as iniciais, o nome e uma linha embaixo */
   | { tipo: "pessoa"; nome: string; detalhe?: string }
   /** as abas de uma tela: a primeira acende em `em` */

@@ -13,7 +13,8 @@
     "cor": "a cor da letra, \"#rrggbb\" (opcional, padrão a tinta escura)",
     "fundo": "a cor do fundo do campo, \"#rrggbb\": cobre o que estava escrito ali (opcional; sem ele, só as letras)",
     "fonte": "uma família da biblioteca de fontes (opcional; padrão a fonte de texto da marca)",
-    "autor": "quem digita, numa etiqueta pequena colada no cursor de texto enquanto ele escreve: \"IA\", \"Você\" (opcional)"
+    "autor": "quem digita, numa etiqueta pequena colada no cursor de texto enquanto ele escreve: \"IA\", \"Você\" (opcional)",
+    "marcado": "um trecho do `texto` (as mesmas palavras) que ganha o marca-texto na cor da marca: o fundo cresce atrás das letras dele enquanto são digitadas, e fica. Só a palavra-chave do que se pede (\"horário de amanhã\"), nunca o texto inteiro (opcional)"
   },
   "origem": "geral",
   "previa": {
@@ -67,6 +68,10 @@
     "autor": {
       "tipo": "texto",
       "rotulo": "Quem digita"
+    },
+    "marcado": {
+      "tipo": "texto",
+      "rotulo": "Trecho marcado"
     }
   },
   "exemplo": {

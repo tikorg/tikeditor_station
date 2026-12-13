@@ -22,6 +22,8 @@ import { Qr } from "./qr";
 import qrJson from "./qr/tela.json";
 import { Titulo } from "./titulo";
 import tituloJson from "./titulo/tela.json";
+import { TituloBrilho } from "./titulo_brilho";
+import tituloBrilhoJson from "./titulo_brilho/tela.json";
 import { Numero } from "./numero";
 import numeroJson from "./numero/tela.json";
 import { Barras } from "./barras";
@@ -98,6 +100,61 @@ import { Orbita } from "./orbita";
 import orbitaJson from "./orbita/tela.json";
 import { Tomada } from "./tomada";
 import tomadaJson from "./tomada/tela.json";
+import { Visor } from "./visor";
+import visorJson from "./visor/tela.json";
+import { Enquadre } from "./enquadre";
+import enquadreJson from "./enquadre/tela.json";
+import { Miniaturas } from "./miniaturas";
+import miniaturasJson from "./miniaturas/tela.json";
+import { Filme } from "./filme";
+import filmeJson from "./filme/tela.json";
+import { Cartas } from "./cartas";
+import cartasJson from "./cartas/tela.json";
+import { Prancha } from "./prancha";
+import pranchaJson from "./prancha/tela.json";
+import { Camera } from "./camera";
+import cameraJson from "./camera/tela.json";
+import { Cores } from "./cores";
+import coresJson from "./cores/tela.json";
+import { Soltar } from "./soltar";
+import soltarJson from "./soltar/tela.json";
+import { Chat } from "./chat";
+import chatJson from "./chat/tela.json";
+import { Cabos } from "./cabos";
+import cabosJson from "./cabos/tela.json";
+import { Arvore } from "./arvore";
+import arvoreJson from "./arvore/tela.json";
+import { Caminho } from "./caminho";
+import caminhoJson from "./caminho/tela.json";
+import { EditorVideo } from "./editor_video";
+import editorVideoJson from "./editor_video/tela.json";
+import { Traco } from "./traco";
+import tracoJson from "./traco/tela.json";
+import { Nota } from "./nota";
+import notaJson from "./nota/tela.json";
+import { FolhaDeRoteiro } from "./folha";
+import folhaJson from "./folha/tela.json";
+import { Rabisco } from "./rabisco";
+import rabiscoJson from "./rabisco/tela.json";
+import { Esboco } from "./esboco";
+import esbocoJson from "./esboco/tela.json";
+import { Videos } from "./videos";
+import videosJson from "./videos/tela.json";
+import { Adesivo } from "./adesivo";
+import adesivoJson from "./adesivo/tela.json";
+import { Chuva } from "./chuva";
+import chuvaJson from "./chuva/tela.json";
+import { Placar } from "./placar";
+import placarJson from "./placar/tela.json";
+import { Comparar } from "./comparar";
+import compararJson from "./comparar/tela.json";
+import { Canal } from "./canal";
+import canalJson from "./canal/tela.json";
+import { Celular } from "./celular";
+import celularJson from "./celular/tela.json";
+// (2026-12-08, CONTRATO_PEDIDOS 151) isolar: a coisa de uma foto do cliente se separa dela, com um contorno que brilha
+import { Isolar } from "./isolar";
+import isolarJson from "./isolar/tela.json";
 import { sonsDe, type TelaJson } from "./registro";
 import { listasDeclaradas } from "./listas";
 
@@ -120,7 +177,7 @@ import { listasDeclaradas } from "./listas";
    As 20 telas com `"vazia": true` no tela.json têm a linha aqui e a pasta, e ainda não têm desenho
    (cada tela.json diz o pacote que a escreve). Elas não entram no catálogo. */
 
-const tela = <P,>(Tela: React.FC<P>, json: TelaJson) => ({ Tela, listas: listasDeclaradas(json.tipos, Array.isArray(json.duasFormas) ? (json.duasFormas as string[]) : []), sons: sonsDe(json.sons), tempos: json.tempos ?? [], vazia: json.vazia === true, cheia: json.cheia === true, longa: json.longa === true, sobreAImagem: json.sobreAImagem === true, cheiaSe: json.cheiaSe, tomDoChao: json.tomDoChao });
+const tela = <P,>(Tela: React.FC<P>, json: TelaJson) => ({ Tela, listas: listasDeclaradas(json.tipos, Array.isArray(json.duasFormas) ? (json.duasFormas as string[]) : []), sons: sonsDe(json.sons), tempos: json.tempos ?? [], vazia: json.vazia === true, cheia: json.cheia === true, longa: json.longa === true, sobreAImagem: json.sobreAImagem === true, atravessa: json.atravessa === true, cheiaSe: json.cheiaSe, tomDoChao: json.tomDoChao });
 
 export const TELAS = {
   busca: tela(Busca, buscaJson),
@@ -134,6 +191,7 @@ export const TELAS = {
   pergunta: tela(Pergunta, perguntaJson),
   qr: tela(Qr, qrJson),
   titulo: tela(Titulo, tituloJson),
+  titulo_brilho: tela(TituloBrilho, tituloBrilhoJson),
   numero: tela(Numero, numeroJson),
   barras: tela(Barras, barrasJson),
   conversa: tela(Conversa, conversaJson),
@@ -173,6 +231,33 @@ export const TELAS = {
   pilha: tela(Pilha, pilhaJson),
   grade: tela(Grade, gradeJson),
   tomada: tela(Tomada, tomadaJson),
+  visor: tela(Visor, visorJson),
+  enquadre: tela(Enquadre, enquadreJson),
+  miniaturas: tela(Miniaturas, miniaturasJson),
+  filme: tela(Filme, filmeJson),
+  cartas: tela(Cartas, cartasJson),
+  prancha: tela(Prancha, pranchaJson),
+  camera: tela(Camera, cameraJson),
+  cores: tela(Cores, coresJson),
+  soltar: tela(Soltar, soltarJson),
+  chat: tela(Chat, chatJson),
+  cabos: tela(Cabos, cabosJson),
+  arvore: tela(Arvore, arvoreJson),
+  caminho: tela(Caminho, caminhoJson),
+  editor_video: tela(EditorVideo, editorVideoJson),
+  traco: tela(Traco, tracoJson),
+  nota: tela(Nota, notaJson),
+  folha: tela(FolhaDeRoteiro, folhaJson),
+  rabisco: tela(Rabisco, rabiscoJson),
+  esboco: tela(Esboco, esbocoJson),
+  videos: tela(Videos, videosJson),
+  adesivo: tela(Adesivo, adesivoJson),
+  chuva: tela(Chuva, chuvaJson),
+  placar: tela(Placar, placarJson),
+  comparar: tela(Comparar, compararJson),
+  canal: tela(Canal, canalJson),
+  celular: tela(Celular, celularJson),
+  isolar: tela(Isolar, isolarJson),
 } as const;
 
 export type TelaId = keyof typeof TELAS;

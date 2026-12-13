@@ -56,8 +56,8 @@
   "sons": [
     { "som": "pop", "em": "entrada", "atraso": 0.03, "ganho": 0.28, "sobre": "as colunas" },
     { "som": "pop", "em": "cada:itens", "atraso": 0.03, "ganho": 0.26, "minimo": 0.15, "sobre": "o item aparece grande" },
-    { "som": "whoosh-soft", "em": "cada:itens", "no": "vaiEm", "ganho": 0.22, "sobre": "o item voa para a coluna" },
-    { "som": "tap", "em": "cada:itens", "no": "vaiEm", "atraso": 0.55, "ganho": 0.3, "sobre": "o item pousa na coluna" }
+    { "som": "air", "em": "cada:itens", "no": "vaiEm", "sobre": "o item voa para a coluna" },
+    { "som": "bloop", "em": "cada:itens", "no": "vaiEm", "atraso": 0.55, "sobre": "o item pousa na coluna" }
   ],
   "tempos": [
     "itens[].em",

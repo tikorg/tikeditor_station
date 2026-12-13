@@ -185,15 +185,14 @@
       "sobre": "a marca aparece"
     },
     {
-      "som": "tick",
+      "som": "blip-2",
+      "alterna": ["blip-2", "blip-1", "blip-3"],
       "em": "cada:itens",
-      "ganho": 0.22,
       "sobre": "um item se liga"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:apertoEm",
-      "ganho": 0.4,
       "sobre": "o item é apertado"
     },
     {

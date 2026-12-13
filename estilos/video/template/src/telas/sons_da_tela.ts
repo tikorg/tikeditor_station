@@ -63,6 +63,12 @@
  *           its own sound ("mensagens": [{ …, "som": "notify" }]): a sound
  *           of the kit plays in the place of `som`, at the kit's own
  *           volume; "nenhum" = that item is silent; anything else = `som`
+ *   alterna (2026-12-11) only with "cada:": the sounds the items take in
+ *           turn, the first item that sounds the first ("blip-2", "blip-1",
+ *           "blip-3": a list that lights item by item never rings the same
+ *           note twice in a row), at the line's own volume; `som` is the
+ *           first of them, for a reader of before that does not know this
+ *           field (an item's own `doItem` sound still wins)
  *   pedaco  (peças, 2026-11-15) the piece of the card the sound belongs to
  *           (a key of the screen's `pedacos`: "@logo", "@nome", "frase"):
  *           the piece taken out (`apagado` in the card's `pedacos`) is
@@ -99,6 +105,7 @@ export type SomDaTela = {
   seNao?: string | string[]
   seIgual?: { campo: string; valores: unknown[]; ausente?: boolean }
   doItem?: string
+  alterna?: string[]
   pedaco?: string
   sobre?: string
 }
@@ -185,16 +192,22 @@ export function palavraMarcadaEm(
 /** The sounds of a picture laid over the video, by how it comes and goes. */
 export type Passagens = Record<string, number>
 
+/** (2026-12-11) The kit's level of `air` and `air-short` (the tutorial's). */
+const AR = 0.028
+
 /**
  * The sounds of ONE block that comes in or goes out by a passage (a picture
  * over the video; `cobre`: it fills the frame): what the hand-made scores of
- * the old templates did at each of these moments.
+ * the old templates did at each of these moments. (2026-12-11, CONTRATO_PEDIDOS
+ * 162: the soft whoosh is the agenda tutorial's swell of air, `air` on a
+ * slide or a trip and `air-short` on a cut, at its own level; a piece with
+ * the order's bundle plays the whoosh of before, `PRINCIPAL_NO_PACOTE`.)
  *
- *   empurrar   a soft whoosh in the middle of the slide, in and out (low)
- *   viagem     coming in: a soft whoosh at 0,7 of the trip (the
+ *   empurrar   a swell of air in the middle of the slide, in and out
+ *   viagem     coming in: a swell of air at 0,7 of the trip (the
  *              camera travels to it). Going out is silent: what arrives
  *              makes the sound (a screen that enters by `viagem` has its own)
- *   soco, clarao   coming in: a soft whoosh on the cut (a part of the
+ *   soco, clarao   coming in: a short swell of air on the cut (a part of the
  *              film starts). A block that opens the piece (`em` under 0,2 s)
  *              is no passage: silent
  *   queimado   the same, with the kit's fire (`fire`, its loudest point on
@@ -209,27 +222,35 @@ export type Passagens = Record<string, number>
  * how many blocks came in by the same covering passage before it.
  */
 export function sonsDaPassagem(
-  bloco: { em: number; ate: number; entra?: string; sai?: string },
+  bloco: {
+    em: number
+    ate: number
+    entra?: string
+    sai?: string
+    entraDe?: unknown
+    entraDur?: number
+  },
   duracao: Passagens,
   cobre = true,
   ordem = 0
 ): SomTocado[] {
   const tocados: SomTocado[] = []
   const d = (passagem: string | undefined) => duracao[passagem ?? ''] ?? 0
-  const forte = cobre ? 0.29 : 0.14
+  // (the kit's `air` and `air-short`: half on a picture that does not fill the frame)
+  const forte = cobre ? AR : AR / 2
 
   if (bloco.entra === 'empurrar')
     tocados.push({
       t: bloco.em + d('empurrar') / 2,
-      som: 'whoosh-soft',
-      ganho: 0.14,
+      som: 'air',
+      ganho: AR,
       sobre: 'empurra'
     })
   else if (bloco.entra === 'viagem' || bloco.entra === 'descida')
     tocados.push({
       // (late in the trip: the old scores put it where the camera is fastest and about to land)
       t: bloco.em + d('viagem') * 0.7,
-      som: 'whoosh-soft',
+      som: 'air',
       ganho: forte,
       sobre: 'viagem'
     })
@@ -239,17 +260,19 @@ export function sonsDaPassagem(
   )
     tocados.push({
       t: bloco.em,
-      som: 'whoosh-soft',
+      som: 'air-short',
       ganho: forte,
       sobre: 'começa uma parte'
     })
+  else if (bloco.entra === 'quadradinhos' || nasceNaIris(bloco))
+    tocados.push(...sonsDaPeca(bloco, cobre))
   else tocados.push(...sonsDoVeu(bloco, cobre, ordem))
 
   if (bloco.sai === 'empurrar')
     tocados.push({
       t: bloco.ate - d('empurrar') / 2,
-      som: 'whoosh-soft',
-      ganho: 0.14,
+      som: 'air',
+      ganho: AR,
       sobre: 'empurra'
     })
 
@@ -267,7 +290,13 @@ export function sonsDaPassagem(
  */
 export const FAMILIA_DO_VEU: Record<string, readonly string[]> = {
   apagao: ['puff', 'swoosh', 'crackle'],
-  queimado: ['shutter', 'snap', 'air-hit']
+  queimado: ['shutter', 'snap', 'air-hit'],
+  // (CONTRATO_PEDIDOS 150) the flash that undoes a state: a strong
+  // whoosh that rises into the white (measured: it starts ~0.35 s before the
+  // peak); the estouro and the holofote are silent, as in the reference.
+  // (176) the whoosh is the tutorial's long swell of air, `air-long`: a piece
+  // with a bundle of before plays its whoosh (`PRINCIPAL_NO_PACOTE`)
+  lampejo: ['air-long', 'rise', 'swoosh']
 }
 
 /** Seconds from a passage's hit to its cut. */
@@ -308,11 +337,72 @@ export function sonsDoVeu(
           t: Math.max(0, bloco.em - GOLPE_ANTES_DO_CORTE),
           som,
           ...(cobre ? {} : { ganho: 0.1 }),
-          sobre: bloco.entra === 'apagao' ? 'apagão' : 'filme queimando'
+          sobre:
+            bloco.entra === 'apagao'
+              ? 'apagão'
+              : bloco.entra === 'lampejo'
+                ? 'lampejo'
+                : 'filme queimando'
         }
       ]
     : []
 }
+
+/**
+ * (2026-12-07, CONTRATO_PEDIDOS 152, measured in a reference video) The
+ * passages born from a block's piece:
+ *
+ *   quadradinhos   coming in: two short low clicks while it builds (the
+ *              kit's `tick` until 176, now the tutorial's `blip-2`, at 7% and
+ *              31% of the build: 0,09 s and 0,38 s of its 1,2 s); going out:
+ *              silent
+ *   forma with `entraDe` (the iris)   a short low whoosh as the circle
+ *              starts (the kit's `puff`), its hit before the cut like the
+ *              veils'
+ *   vira, amassar   silent. An exit happens after the block's end and
+ *              never sounds
+ *
+ * A block that opens the piece (`em` under 0,2 s) is no passage: silent.
+ */
+export function sonsDaPeca(
+  bloco: { em: number; entra?: string; entraDe?: unknown; entraDur?: number },
+  cobre = true
+): SomTocado[] {
+  if (bloco.em < 0.2) return []
+  if (bloco.entra === 'quadradinhos') {
+    const dura =
+      typeof bloco.entraDur === 'number' && bloco.entraDur > 0
+        ? bloco.entraDur
+        : MONTA_EM_QUADRADINHOS
+
+    return [0.07, 0.31].map(parte => ({
+      t: bloco.em + parte * dura,
+      som: 'blip-2',
+      ...(cobre ? {} : { ganho: 0.1 }),
+      sobre: 'monta em quadradinhos'
+    }))
+  }
+
+  return nasceNaIris(bloco)
+    ? [
+        {
+          t: Math.max(0, bloco.em - GOLPE_ANTES_DO_CORTE),
+          som: 'puff',
+          ...(cobre ? {} : { ganho: 0.2 }),
+          sobre: 'a íris'
+        }
+      ]
+    : []
+}
+
+/** Seconds the `quadradinhos` entrance takes when `entraDur` says none. */
+export const MONTA_EM_QUADRADINHOS = 1.2
+
+/** The shape's iris: a `forma` entrance with `entraDe`. */
+const nasceNaIris = (bloco: { entra?: string; entraDe?: unknown }) =>
+  bloco.entra === 'forma' &&
+  typeof bloco.entraDe === 'object' &&
+  bloco.entraDe !== null
 
 /** The old name of {@link sonsDoVeu}. */
 export const sonsDoQueimado = sonsDoVeu
@@ -342,6 +432,8 @@ export type TrechoDoCorte = {
   velocidade?: number
   entra?: string
   sai?: string
+  /** (152) where the shape's iris on its starting cut is born */
+  entraDe?: unknown
 }
 
 /** A trecho on the piece's clock: its first frame and how many it lasts. */
@@ -354,6 +446,8 @@ export type CorteDaGravacao = {
   id: string
   ponta: 'entra' | 'sai'
   abre: boolean
+  /** (152) a `forma` born from a block or a point (`entraDe`): the iris */
+  iris?: true
 }
 
 /** A cut's sound: the block of the Som track it is. */
@@ -415,7 +509,14 @@ export function cortesDosTrechos(
     const t = trecho.f0 / FPS_DOS_CORTES
 
     if (entra)
-      cortes.push({ t, tipo: entra, id: trecho.id, ponta: 'entra', abre: !i })
+      cortes.push({
+        t,
+        tipo: entra,
+        id: trecho.id,
+        ponta: 'entra',
+        abre: !i,
+        ...(nasceNaIris(trecho) ? { iris: true as const } : {})
+      })
     else if (sai && antes)
       cortes.push({ t, tipo: sai, id: antes.id, ponta: 'sai', abre: false })
   })
@@ -460,11 +561,22 @@ export function segundoDoGrupo(
 }
 
 /**
+ * (2026-12-11, CONTRATO_PEDIDOS 163) The tunnel's sound, seconds after its
+ * cut: ONE per cut, like every passage (`refazerSonsDosCortes` keeps one
+ * block per cut). The kit's `impact` is the whole move: the air rises over
+ * its first 0,42 s (its `lead`) while the picture rushes in, and hits as it
+ * settles (`PASSAGEM.tunel`, 0,5 s).
+ */
+export const SOM_DO_TUNEL = { som: 'impact', depois: 0.45 } as const
+
+/**
  * The sound of each cut. One that opens the video, or sits in its first
- * 0,2 s, is silent. The film burn and the blackout play one of their family
+ * 0,2 s, is silent, but for the tunnel (`SOM_DO_TUNEL`: it is the
+ * opening). The film burn and the blackout play one of their family
  * by the cut's ORDER among the cuts of the same passage (two burns in a row
  * never sound the same), its hit `GOLPE_ANTES_DO_CORTE` before the cut; the
- * punch and the flash a soft whoosh on the cut; the other passages none.
+ * punch and the flash a short swell of air on the cut (`air-short`; a soft
+ * whoosh until 2026-12-11); the other passages none.
  * The level is the kit's (the block's volume 100).
  */
 export function sonsDosCortes(
@@ -473,18 +585,29 @@ export function sonsDosCortes(
   const ordem = new Map<string, number>()
 
   return cortes
-    .filter(corte => !corte.abre && corte.t >= 0.2)
-    .flatMap(corte => {
+    .filter(corte => corte.tipo === 'tunel' || (!corte.abre && corte.t >= 0.2))
+    .flatMap((corte): SomDoCorte[] => {
       const n = ordem.get(corte.tipo) ?? 0
 
       ordem.set(corte.tipo, n + 1)
 
-      const daFamilia = somDoVeu(corte.tipo, n)
+      // (2026-12-11, CONTRATO_PEDIDOS 163) the tunnel, the opening's too: the
+      // rush while the picture comes and the hit as it settles, in one sound
+      if (corte.tipo === 'tunel')
+        return [
+          {
+            t: corte.t + SOM_DO_TUNEL.depois,
+            som: SOM_DO_TUNEL.som,
+            grupo: grupoDoCorte(corte),
+            sobre: 'passagem tunel'
+          }
+        ]
+
+      // (152) the iris: a short low whoosh before the cut, like a veil's
+      const daFamilia = corte.iris ? 'puff' : somDoVeu(corte.tipo, n)
       const som =
         daFamilia ??
-        (corte.tipo === 'soco' || corte.tipo === 'clarao'
-          ? 'whoosh-soft'
-          : null)
+        (corte.tipo === 'soco' || corte.tipo === 'clarao' ? 'air-short' : null)
 
       return som
         ? [
@@ -619,9 +742,19 @@ export function refazerSonsDosCortes(
 }
 
 /**
+ * (2026-12-11, CONTRATO_PEDIDOS 162) The sound a cut played before the
+ * tutorial's swell of air took its place: a document of before keeps it.
+ */
+const DO_PLAYER_DE_ANTES: Record<string, string> = {
+  'air-short': 'whoosh-soft',
+  air: 'whoosh-soft'
+}
+
+/**
  * The cuts' sounds a document that never had them is missing (a piece made
  * before 2026-11-25, when the player made them itself): the rule's sound of
- * every cut with no block, at the player's own second and level.
+ * every cut with no block, at the player's own second and level, as that
+ * player played it (the soft whoosh of a punch, never today's air).
  */
 export function sonsQueFaltam(
   efeitos: readonly EfeitoDoCorte[],
@@ -632,7 +765,11 @@ export function sonsQueFaltam(
 
   return sonsDosCortes(cortesDosTrechos(quadrosDosTrechos(trechos), passagens))
     .filter(som => !comBloco.has(som.grupo))
-    .map(som => ({ grupo: som.grupo, nome: som.som, em: milesimo(som.t) }))
+    .map(som => ({
+      grupo: som.grupo,
+      nome: DO_PLAYER_DE_ANTES[som.som] ?? som.som,
+      em: milesimo(som.t)
+    }))
 }
 
 const cheio = (v: unknown) =>
@@ -701,12 +838,15 @@ export function sonsDaRegra(
             ? (campos[s.mais.campo] as number)
             : s.mais.padrao) * s.mais.vezes
         : 0)
+    // (2026-12-11) the line's own sounds: `som`, and those it takes in turn
+    const daLinha = (som: string) =>
+      som === s.som || (s.alterna?.includes(som) ?? false)
     const um = (quando: number, som = s.som): SomTocado => ({
       t: quando + depois,
       som,
       // (an item's own sound plays at the kit's volume: the line's was
       // tuned for the line's sound)
-      ...(som !== s.som || s.ganho === undefined ? {} : { ganho: s.ganho }),
+      ...(!daLinha(som) || s.ganho === undefined ? {} : { ganho: s.ganho }),
       ...(s.sobre ? { sobre: s.sobre } : {})
     })
 
@@ -736,6 +876,8 @@ export function sonsDaRegra(
       )
     } else if (s.em.startsWith('cada:')) {
       const itens = campos[s.em.slice(5)]
+      const vez = (s.alterna ?? []).filter(noKit)
+      let soaram = 0
 
       for (const item of Array.isArray(itens) ? itens : []) {
         if (!item || typeof item !== 'object') continue
@@ -755,8 +897,15 @@ export function sonsDaRegra(
 
         if (dele === SOM_NENHUM) continue
 
+        // (an item with its own sound takes no turn: the next one goes on
+        // from where the line was)
+        const proprio = typeof dele === 'string' && noKit(dele)
+
         tocados.push(
-          um(quando, typeof dele === 'string' && noKit(dele) ? dele : s.som)
+          um(
+            quando,
+            proprio ? dele : vez.length ? vez[soaram++ % vez.length]! : s.som
+          )
         )
       }
     } else if (s.em.startsWith('campo:')) {

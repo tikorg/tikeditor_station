@@ -9,8 +9,10 @@ entra, mostra o mecanismo e o resultado, com uma voz explicando. Serve ao vídeo
 qualquer outro vídeo (alguém falando e, por 4 s, o coração por dentro; um tutorial que mostra a peça girando): a
 tela `cena3d` entra como um cartão na peça que já existe. Serve também no lugar de uma imagem de banco quando o
 banco não filma a coisa dita (o corpo por dentro, uma máquina aberta, um mecanismo): um plano 3D em vez de uma
-imagem genérica. Gente, lugar e produto de verdade seguem do cliente ou do banco. Não é o Ilustrado (desenho 2D de
-objetos do dia a dia) nem o Animado (o produto do cliente funcionando na tela).
+imagem genérica. E quando o pedido quer um produto ou um objeto desenhado em 3D, sozinho, para ver de todos os
+lados, a entrega é a peça 3D: o objeto girando, que o cliente gira no editor e baixa em imagem e em vídeo
+(`referencias/objeto.md`). Gente, lugar e produto de verdade seguem do cliente ou do banco. Não é o Ilustrado
+(desenho 2D de objetos do dia a dia) nem o Animado (o produto do cliente funcionando na tela).
 
 ## Como um profissional faz
 
@@ -98,4 +100,4 @@ uma ou duas peças por plano.
 | --- | --- |
 | `referencias/caminho.md` | sempre: as partes do caminho, o ritmo, o painel, a metáfora |
 | `referencias/estudio.md` | sempre: cada ferramenta do estúdio e os exemplos |
-| `referencias/objeto.md` | SEMPRE que o pedido nomeia UM objeto que existe (aquele carro, aquela câmera, aquela cafeteira, o produto da loja), antes de desenhar qualquer coisa: o objeto de verdade é o lado de fora e nasce de fotos de todos os lados (`imagem 3d`); o produto redondo do cliente com uma foto só (frasco, pote, bisnaga) é um torno com o rótulo copiado da foto (`kit.textura`); o que vai dentro você desenha dentro dele, de vidro, com as peças e o contador |
+| `referencias/objeto.md` | SEMPRE que o pedido nomeia UM objeto que existe (aquele carro, aquela câmera, aquela cafeteira, o produto da loja), antes de desenhar qualquer coisa: o objeto de verdade é o lado de fora e nasce de fotos (`imagem 3d`): procure os outros lados antes; não achou, gere com a foto que tem e o lado que ela não mostra sai adivinhado; as letras do rótulo saem trocadas: o rótulo da foto vai por cima (`kit.modelo.rotulo`); o produto redondo do cliente com uma foto só (frasco, pote, bisnaga) é um torno com o rótulo copiado da foto (`kit.textura`); o que vai dentro você desenha dentro dele, de vidro, com as peças e o contador; o produto sozinho girando, para o cliente girar e baixar, é a peça 3D (a tela `objeto3d`, um cartão só) |

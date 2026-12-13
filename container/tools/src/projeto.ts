@@ -61,14 +61,15 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
 
   PEÇAS
   peca nova --formato youtube|reels|feed|quadrado [--nome "…"] [--id <id>] [--fundo "#0f172a" | transparente | <mídia de imagem ou vídeo>]
-            [--saida gif [--fundo-do-gif "#eaf7f6"] [--primeiro 1.6]] [--efeitos 145] [--nota 8.5 --motivo "por que este corte"]
-            (--primeiro: só com --saida gif; o segundo do laço em que o GIF, a figurinha e a capa abrem: o gesto no auge. --efeitos: o nível dos efeitos sonoros da peça, 100 = o da biblioteca)
+            [--saida gif [--fundo-do-gif "#eaf7f6"] [--primeiro 1.6]] [--efeitos 145] [--visual brilho] [--nota 8.5 --motivo "por que este corte"]
+            (--visual brilho: o vídeo inteiro escuro com brilho, folhas e cartões escuros com fio e halo da cor da marca, telas cheias num chão escuro com pontos; --visual normal tira.
+            --primeiro: só com --saida gif; o segundo do laço em que o GIF, a figurinha e a capa abrem: o gesto no auge. --efeitos: o nível dos efeitos sonoros da peça, 100 = o da biblioteca)
             (--fundo-do-gif: só com --saida gif e só quando o pedido pede uma cor; sem ele o GIF sai sobre branco; é a cor atrás do GIF e do vídeo do laço de uma peça transparente; a figurinha continua sem fundo)
   peca nova --tipo slides --formato feed|quadrado|stories|youtube|livre [--tamanho 1000x260] [--nome "…"] [--id <id>] [--unica] [--fundo …]
             [--cores '<json>'] [--papel logo|mascote] [--grupo <nome>] [--pontos "#111,50,95" | "marca,8,93.5,esquerda"]
   peca copiar <id> --formato <formato> [--tamanho LxA] [--nome "…"] [--id <id>] [--grupo <nome>]   (imagem: copia e reescala, NÃO rearruma: abra o quadro da cópia e redistribua; as duas ficam no mesmo grupo)
   peca mudar <id> [--nome "…"] [--formato <formato>]
-            vídeo:  [--fundo "#0f172a" | vivo | vivo:escuro (a luz da marca andando devagar, sobre claro ou escuro) | transparente | <mídia>] [--saida gif|mp4] [--fundo-do-gif "#eaf7f6" | --fundo-do-gif "" (tira)] [--primeiro 1.6 | --primeiro 0 (tira)] [--efeitos 145] [--nota 8.5 --motivo "…"]
+            vídeo:  [--fundo "#0f172a" | vivo | vivo:escuro (a luz da marca andando devagar, sobre claro ou escuro) | transparente | <mídia>] [--saida gif|mp4] [--fundo-do-gif "#eaf7f6" | --fundo-do-gif "" (tira)] [--primeiro 1.6 | --primeiro 0 (tira)] [--efeitos 145] [--visual brilho|normal] [--nota 8.5 --motivo "…"]
             imagem: [--tamanho LxA] [--cores '<json>'] [--papel logo|mascote] [--grupo <nome>] [--pontos …] [--dados '<json>']
   peca tirar <id>
 
@@ -102,9 +103,23 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
            --caixa x,y,l,a | --alvo x,y --escala 2          (pixels da gravação: o canto, a largura e a altura; ou o ponto)
            --caixa <a caixa do TEXTO> --letra 18            (a altura da letra em px da gravação: aproxima até ela se ler, 3% da altura do quadro, e mostra o começo do texto)
            --pessoa direita|esquerda|meio [--escala 1.16]   ·   --x 50 --y 40 --escala 1.2
+           [--conjunto | --conjunto=s1,s2]  os "por cima" que ficam do começo ao fim (todos, ou esses) crescem junto com a imagem,
+                                         partidos no --em e no --ate: a tela e o círculo da câmera aproximam juntos. Só seco
+                                         (--chegada 0 --volta 0) e calado (o pulo pede uma passagem, que tem o som dela)
   zoom alternar [--escalas 1,1.1]            dois enquadramentos trocando a cada corte
+  zoom alternar --jeito animado|seco         o zoom no rosto de um jeito, pela fala e pelos cortes (o rosto fica parado):
+                                             animado = parado, um empurrão animado antes de cada gráfico, volta seca na pausa,
+                                             abre na volta do gráfico; seco = aberto e fechado trocados secos nos cortes e nas
+                                             pausas. Refaz só os zooms de um jeito; os feitos à mão ficam. O cliente troca o
+                                             jeito no editor
+  zoom seguir [--midia <gravação>] [--em <t> --ate <t>] [--escala 1.3]
+                                             a câmera da gravação de tela segue os cliques e os campos digitados que o
+                                             tela leu: chega em 0,4 s, passa de um ponto ao outro em 0,3 s e abre quando
+                                             a tela muda, num corte ou numa parada. Calada. Rodar de novo refaz só os
+                                             zooms "segue a tela"; os outros ficam e nenhum passa por cima deles
   cartao por --tela <tela> --em <t> --ate <t> (--campos '<json>' | --campos-de <arquivo.json>) [--lado esquerda|direita|centro|embaixo]
              [--x 50 --y 40] [--tamanho 120] [--entra <passagem>] [--sai <passagem>] [--escurece] [--segue imagem|quadro] [--sem-som | --cala <som,som>] [--devolve <cartão>:<item>:<alvo>] [--leva <cartão>:<item>:<alvo>] [--grupo "<nome>"]
+             (--atras auto|<t>|nao: o cartão entra na frente da pessoa e passa para TRÁS dela (a pessoa recortada na frente dos cartões a partir da troca). auto acha o momento: quando ela sai da frente do cartão, num corte seco que já está ali, ou na pausa da fala com um zoom seco no rosto que esconde a troca (--sem-zoom: sem ele). A titulo_brilho faz isso sozinha; --atras nao: fica na frente)
              (as telas e os campos de cada uma: biblioteca/src/telas/CATALOGO.md; --segue imagem pede --x e --y, em % da imagem do trecho, e acompanha o zoom)
              (--leva c3:mensagens.7:horarios.1: numa tela cheia que chega em --entra viagem e tem o campo leva, o item do cartão c3 voa durante a viagem e pousa no alvo deste;
               --leva s2:imagem:blocos.0: a FOTO da imagem em tela cheia s2 voa e pousa no bloco imagem deste cartão)
@@ -117,21 +132,32 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
                                                         enche a parte que a gravação deixa livre (a tela dividida: projeto mudar <trecho> quadro=embaixo);
                                                         sobre uma faixa da gravação ela já some em degradê na emenda e entra com um sopro (--borda seca: linha reta)
             [--vai 28,27,30 | --vai-para <pílula> [--vai-tamanho 47]] --vai-em <t> [--vai-dur 0.55]] [--grupo "<nome>"]
-            (--vai x,y,tamanho: em --vai-em ele vai UMA vez, num arco, para esse lugar e tamanho e fica lá até o fim do bloco; soa um sopro na saída e um toque no pouso.
+            (--vai x,y,tamanho: em --vai-em ele vai UMA vez, num arco, para esse lugar e tamanho e fica lá até o fim do bloco; soa um sopro na saída e um bloop no pouso.
              --vai-para <cartão>: o lugar embaixo da pílula, a estação calcula: um abaixo do outro na coluna dela, no grupo dela.
              --grupo "<nome>": junta blocos que são uma coisa só na linha do tempo, que fecha o grupo numa linha; o grupo nasce com o primeiro bloco que o nomeia)
+  sobre partir <por cima> --em 'fala:"…"'    um "por cima" vira dois nesse segundo do vídeo (o vídeo dele continua de onde estava): mude só um
+            dos dois (projeto mudar <o novo> filtro=pb, outro x/y/tamanho); entre os dois, um corte seco
   logo por --em <t> --ate <t> [--x 88 --y 12 --tamanho 30] [--entra esmaecer] [--sai esmaecer]    o logo da conta solto sobre o vídeo
   logo animar --movimento pulo|entrada --em <t> --ate <t> [--logo <peça de logo do projeto>] [--x --y --tamanho]
   musica por --midia <id> [--em <t>] [--ate <t>] [--volume 20 | --abaixo 18 | --abaixa-na-fala] [--inicio <s>]
             (numa peça do YouTube, música com direito autoral é recusada: banco buscar … --tipo musica --sem-direito; --com-direito-autoral só quando o cliente pediu essa música)
   bipe por --palavra <palavra> [--depois-de <começo dito>] [--vez N]   o bipe de TV em cada vez que a palavra é dita (só o resto dela com --depois-de)
   bipe por --em <t> --ate <t>                o bipe de TV num pedaço: a fala some, toca o tom de 1 kHz, a imagem segue (nada é cortado)
+  pessoa por --em <t> --ate <t> [--escurece 78] [--desfoque 12] [--cor 0] [--frente] [--entra 0.9] [--sai 0.8]
+            a pessoa recortada da gravação: o fundo escurece (78 = fica com 22% da luz; ela fica acesa), desfoca ou perde a cor; --frente = ela na frente dos cartões. A estação recorta só esse pedaço (~17 s de máquina por segundo), uma vez
+  luz <trecho…> gratis|ia|nenhuma [--peca <id>]
+            a luz melhorada da gravação nesses trechos (só a luz: rosto, boca e cenário ficam os da gravação). gratis = sem custo;
+            ia = a da prévia paga (luz previas, só em câmera parada); nenhuma = a gravação como veio. A estação mede a luz se ninguém
+            mediu (de graça) e ilumina cada trecho (4 a 9 s de máquina por segundo, até 120 s por chamada); o que não ilumina, o render ilumina
   efeito por --nome <som> --em <t> [--volume 100]
   efeito por --midia <id> --em <t> [--nome <som do kit mais parecido>] [--volume 100]   um som do banco (banco buscar … --tipo efeito)
   efeitos teclas [--midia <id>]              as teclas e os cliques que o \`tela\` leu da gravação
   efeitos digitar <cartão>                   uma tecla por letra de um cartão que digita o texto (busca, digitado)
   tela nova <id> [--de <pasta>]              registra uma tela: a que você escreveu em biblioteca/src/telas/<id>/, ou uma pronta (--de estilos/<skill>/recursos/telas/<id>)
-  passagem: corte | empurrar | esmaecer | soco | clarao | viagem | descida | preto | queimado | luz | dissolver | apagao | forma
+  passagem: corte | empurrar | esmaecer | soco | clarao | viagem | descida | preto | queimado | luz | dissolver | apagao | forma | vira | quadradinhos | amassar | estouro | holofote | lampejo | particulas | tunel
+            (cartao por e sobre por: [--entra-de <bloco>[:<peça>] | x,y] de onde nasce o vira ou a íris da forma; [--entra-cor marca2 | #hex] a cor da forma)
+            (estouro, holofote, lampejo: luz com desfoque do quadro inteiro, nas cores da marca, no corte; particulas: só num bloco, ele se desfaz em pontinhos no último segundo, ou chega deles no primeiro)
+            (tunel: só num trecho, projeto mudar <trecho> entra=tunel: a gravação vem de longe, esticada, sobre riscos que saem do meio, e assenta em 0,5 s; no 1º trecho é a abertura do vídeo)
 
   IMAGEM (slides). Unidades: x, y, largura, altura em % do slide (o canto de cima à esquerda da caixa); tamanho, raio,
   contorno, borda e sombra em px de um slide de 1080 de largura. Toda resposta traz a CAIXA MEDIDA do que entrou.
@@ -175,16 +201,21 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
         (ex.: mudar c2 ate='fim:"o terceiro"+1.5' campos.titulo="Novo" lado=direita off=true)
         cartão:     em= ate= (segundos do vídeo ou fala:"…") · x=50 y=30 (o centro, em % do quadro) · tamanho=120 (% do tamanho padrão: 100 = como está)
                     · lado= · campos.<campo>= · tela= · entra= sai= (passagem) · escurece=true · segue=imagem · off=true · grupo="<nome>"
+                    · luzApagaEm=1.2 (o segundo, do começo do cartão, em que a luz apaga: o claro e sem cor vai ao escuro da marca e fica; o mesmo cartão segue, nada pula)
+                    · atras=auto (o cartão que já está no vídeo passa para TRÁS da pessoa, como em cartao por --atras; atras=3.2 nesse segundo; sem-zoom=true sem o zoom seco; atras=nao volta para a frente)
+        cartão e "por cima": sob=claro (com escurece: o vídeo embaixo vira vidro fosco) · sob.desfoque=60 sob.luz=40 (50 = o de sempre) · sob=null
+                    · troca='fala:"…"' (vai para o lado, menor e inclinado; a seguinte volta ao centro) · trocas=12.4,15.1 · trocas=null · aoLado.x=25 aoLado.inclina=-3
         "por cima": em= ate= x= y= tamanho= (% da largura do quadro) entra= sai= off= · midia= peca= slide= · inicio=3 (s do arquivo) · solta=true
-                    · filtro=pb · escuro=baixo|cima|ambos (escuro=baixo:70:40 = força e altura; escuro=null tira) · aproxima=7 (0 a 20) · forma=circulo · largura=100 · borda=degrade|rasgada (borda=null = seca) · vai=28,27,30 (ou vai-para=<pílula>) vai-em=<t> vai-dur=0.55 (vai=null tira) · grupo="<nome>" (grupo=null tira)
+                    · escurece=true (o vídeo embaixo desfoca e escurece, como num cartão) · filtro=pb · escuro=baixo|cima|ambos (escuro=baixo:70:40 = força e altura; escuro=null tira) · aproxima=7 (0 a 20) · forma=circulo · largura=100 · borda=degrade|rasgada (borda=null = seca) · vai=28,27,30 (ou vai-para=<pílula>) vai-em=<t> vai-dur=0.55 (vai=null tira) · grupo="<nome>" (grupo=null tira)
+                    · luzApagaEm=1.2 (o segundo, do começo do bloco, em que a luz apaga; luzApagaEm=null tira)
         trecho:     de= ate= (segundos DA GRAVAÇÃO; de='fala:"para minimizar"' começa na palavra, com o respiro) · velocidade=2 · volume=80 (0 a 100)
                     · midia= · encaixe=inteiro|cobrir · filtro=pb|noite (filtro=null tira) · escuro=baixo|cima|ambos (a imagem escurece aos poucos a partir da beira; escuro=baixo:70:40 = força e altura; escuro=null tira) · trecho vazio: só ate=0.5 (quanto dura)
                     · trecho de áudio: imagem=<id de uma imagem> (o que se vê enquanto a narração toca; imagem=null tira)
                     · quadro=embaixo (a gravação na metade de baixo, cortada para cobrir: a tela dividida) · embaixo:40 · emcima[:45] · x,y,l,a (% do quadro)
                       · quadro=null (o quadro inteiro) · foco=50,30 (o ponto da gravação à vista na caixa, % dela; sem ele, a estação mede a pessoa e põe o rosto no meio da largura e o alto da cabeça logo abaixo de onde a imagem de cima some)
-                    · entra=soco (a passagem no corte onde ele começa: corte, preto, queimado, apagao, luz, clarao, soco; o do 1º abre o vídeo) · sai= (onde ele acaba)
-                      · queimado, apagao, clarao e soco põem o som do corte na faixa Som: um efeito com grupo entra:<trecho> ou sai:<trecho> (troque nome= ou volume=, ou tire, como qualquer efeito; ele segue o corte)
-        zoom:       em= ate= · escala=1.4 (vezes: 1 = sem zoom) · x= y= (o ponto da gravação no centro, %) · chegada=0.5 (s) · nome=
+                    · entra=soco (a passagem no corte onde ele começa: corte, preto, queimado, apagao, luz, clarao, soco, forma, estouro, holofote, lampejo; o do 1º abre o vídeo) · sai= (onde ele acaba)
+                      · queimado, apagao, lampejo, clarao e soco põem o som do corte na faixa Som: um efeito com grupo entra:<trecho> ou sai:<trecho> (troque nome= ou volume=, ou tire, como qualquer efeito; ele segue o corte)
+        zoom:       em= ate= · escala=1.4 (vezes: 1 = sem zoom) · x= y= (o ponto da gravação no centro, %) · chegada=0.5 (s) · curva=suave|direta|constante · volta=0.4 (s para voltar; 0 = seca) · nome=
         música:     em= ate= · volume=40 (0 a 100) · inicio=12 (s da música) · midia=
         efeito:     em= · nome=pop · volume=80 (0 a 200) · off=true
         uma chave que não existe é recusada com as que existem e a unidade de cada uma
@@ -214,7 +245,13 @@ export function parse(argv: string[]): Args {
     // (peças) the account's logo in the place of a piece
     'logo-da-conta',
     // (107) `marca nova "<nome>" --principal`
-    'principal'
+    'principal',
+    // (154, B7) `zoom por --conjunto` (the blocks by name: --conjunto=s1,s2)
+    'conjunto',
+    // (2026-12-08, CONTRATO_PEDIDOS 151) `pessoa por --frente`
+    'frente',
+    // (2026-12-11) `cartao por --atras … --sem-zoom`
+    'sem-zoom'
   ])
 
   for (let i = 0; i < argv.length; i++) {
@@ -704,6 +741,19 @@ export function pedidoDe(argv: string[], env: Env): ProjetoRequest {
       }
     // falls through
     case 'pessoa':
+      // (2026-12-08, CONTRATO_PEDIDOS 151) the person cut out of the recording, on the piece's clock
+      if (coisa === 'pessoa' && verbo === 'por') {
+        // `--escurece` takes no value in `cartao por`, so the reader left the number apart: here it is the %
+        const numero = resto.length === 1 && /^\d+([.,]\d+)?$/.test(resto[0]!)
+
+        if (resto.length && !(flags.escurece === true && numero))
+          throw new UsageError(
+            'pessoa por --em <t> --ate <t> [--escurece 78] [--desfoque 12] [--cor 0] [--frente] [--entra 0.9] [--sai 0.8]'
+          )
+
+        return op('pessoa.por', numero ? { escurece: resto[0] } : {})
+      }
+
       if (!texto(flags, 'midia') || !texto(flags, 'de'))
         throw new UsageError(`${coisa} --midia <id> --de <arquivo.json>`)
 
@@ -713,6 +763,23 @@ export function pedidoDe(argv: string[], env: Env): ProjetoRequest {
         midia: texto(flags, 'midia')!,
         arquivo: toWorkPath(texto(flags, 'de')!, env)
       }
+    case 'luz': {
+      // (2026-12-11, CONTRATO_PEDIDOS 175) the light of trechos of the recording: `luz t1 t2 gratis|ia|nenhuma`
+      const palavras = [verbo, ...resto].filter(
+        (p): p is string => typeof p === 'string' && p !== ''
+      )
+      const tipo = palavras.at(-1)
+
+      if (
+        palavras.length < 2 ||
+        !['gratis', 'ia', 'nenhuma'].includes(tipo ?? '')
+      )
+        throw new UsageError(
+          'luz <trecho…> gratis|ia|nenhuma [--peca <id>] (ex.: projeto luz t1 t2 gratis)'
+        )
+
+      return op('luz.por', { trechos: palavras.slice(0, -1), tipo })
+    }
     case 'peca': {
       const v = pedirVerbo('peca', verbo, [
         'nova',
@@ -831,11 +898,28 @@ export function pedidoDe(argv: string[], env: Env): ProjetoRequest {
       }
     }
     case 'zoom':
-      return op(`zoom.${pedirVerbo('zoom', verbo, ['por', 'alternar'])}`)
+      // (154, B7) `--conjunto s1,s2` would leave the list behind as a loose
+      // word and grow every block: the list goes joined, `--conjunto=s1,s2`
+      if (flags.conjunto === true && resto.length)
+        throw new UsageError(
+          `--conjunto ${resto.join(' ')}: os por cima vão juntos, com =: --conjunto=${resto.join(',').replace(/\s+/g, '')} (sem lista, todos os que ficam do começo ao fim do zoom)`
+        )
+
+      return op(
+        `zoom.${pedirVerbo('zoom', verbo, ['por', 'alternar', 'seguir'])}`
+      )
     case 'cartao':
       return op(`cartao.${pedirVerbo('cartao', verbo, ['por', 'legenda'])}`)
     case 'sobre':
-      pedirVerbo('sobre', verbo, ['por'])
+      pedirVerbo('sobre', verbo, ['por', 'partir'])
+
+      // (CONTRATO_PEDIDOS 153) one "por cima" becomes two at a second of the video
+      if (verbo === 'partir') {
+        if (!resto[0])
+          throw new UsageError('sobre partir <por cima> --em <s | fala:"…">')
+
+        return op('sobre.partir', { id: resto[0] })
+      }
 
       return op('sobre.por')
     case 'musica':

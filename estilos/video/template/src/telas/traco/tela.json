@@ -1,0 +1,63 @@
+{
+  "id": "traco",
+  "nome": "Traço à mão por cima",
+  "resumo": "Uma palavra escrita à mão letra a letra, uma seta que se desenha saindo dela e/ou uma marca à mão (✓, ✗, um círculo em volta, um sublinhado), por cima do que já está no quadro: um cartão, uma foto, a gravação de uma tela, a pessoa. Sem cartão em volta, preso ao ponto do cartão.",
+  "quando": "A fala aponta uma coisa que já está na tela e dá um nome a ela (\"esse é o antes\", \"presta atenção aqui\", \"30 segundos\"), aprova ou recusa uma coisa (✓, ✗) ou pede o olho num pedaço (círculo, sublinhado). A palavra é a da fala, curta (1 a 3 palavras); a seta sai dela e aponta o que ela nomeia. Ponha o cartão perto do que aponta (`--x --y`: o centro da palavra, em % do quadro; sobre a gravação de uma tela, `--segue imagem`), com `seta` virada para a coisa, e entrando na palavra dita. Fica por cima do outro cartão de propósito. Tinta: sem dizer, segue o chão (branca sobre a pessoa e sobre fundo escuro, escura sobre o claro); sobre um cartão branco, `cor` escura. Uma ou duas vezes no vídeo, não em todo cartão.",
+  "sobreAImagem": true,
+  "campos": {
+    "texto": "a palavra escrita à mão, curta, com as palavras da fala (opcional: sem ela, só a seta ou só a marca, saindo do ponto)",
+    "seta": "para onde a seta aponta, saindo da palavra: \"baixo\", \"cima\", \"esquerda\", \"direita\", \"baixo-direita\", \"baixo-esquerda\", \"cima-direita\", \"cima-esquerda\" ou \"nenhuma\" (padrão)",
+    "forma": "o desenho da seta: \"curva\" (o gancho, padrão), \"onda\" (a linha ondulada) ou \"reta\"",
+    "comprimento": "o comprimento da seta, em % do lado menor do quadro (opcional, padrão 11)",
+    "marca": "a marca à mão: \"check\" (✓), \"x\" (✗), \"circulo\" (em volta da palavra, ou sem palavra de uma caixa de `largura` × `altura`), \"sublinhado\" (embaixo da palavra) ou \"nenhuma\" (padrão)",
+    "largura": "só o círculo sem palavra: a largura da caixa em volta da qual ele passa, em % do quadro (ou da imagem, com --segue imagem) (opcional, padrão 20)",
+    "altura": "só o círculo sem palavra: a altura dessa caixa, em % (opcional, padrão 10)",
+    "cor": "a tinta: \"#rrggbb\" (opcional; sem dizer, segue o chão: branca sobre vídeo e fundo escuro, escura sobre o claro)",
+    "corpo": "o tamanho da letra, em % do lado menor do quadro (opcional, padrão 7)",
+    "grossura": "\"marcador\" (padrão, o traço grosso) ou \"caneta\" (o fino)",
+    "escrever": "quanto a palavra leva para ser escrita, em segundos (opcional; sem ele ~1 letra por quadro, no máximo 0,8 s)",
+    "setaEm": "o segundo em que a seta começa a se desenhar (opcional; sem ele, logo depois da palavra)",
+    "marcaEm": "o segundo em que a marca se faz (opcional; sem ele, logo depois da seta ou da palavra)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 1.6
+  },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Palavra" },
+    "seta": { "tipo": "opcao", "opcoes": ["nenhuma", "baixo", "cima", "esquerda", "direita", "baixo-direita", "baixo-esquerda", "cima-direita", "cima-esquerda"], "rotulo": "Seta" },
+    "forma": { "tipo": "opcao", "opcoes": ["curva", "onda", "reta"], "rotulo": "Forma" },
+    "comprimento": { "tipo": "numero", "rotulo": "Comprimento" },
+    "marca": { "tipo": "opcao", "opcoes": ["nenhuma", "check", "x", "circulo", "sublinhado"], "rotulo": "Marca" },
+    "largura": { "tipo": "numero", "rotulo": "Largura" },
+    "altura": { "tipo": "numero", "rotulo": "Altura" },
+    "cor": { "tipo": "cor", "rotulo": "Tinta" },
+    "corpo": { "tipo": "numero", "rotulo": "Letra" },
+    "grossura": { "tipo": "opcao", "opcoes": ["marcador", "caneta"], "rotulo": "Traço" },
+    "escrever": { "tipo": "numero", "rotulo": "Escrita" },
+    "setaEm": { "tipo": "tempo" },
+    "marcaEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0.4,
+    "ate": 6,
+    "texto": "ATENÇÃO",
+    "seta": "baixo-direita",
+    "forma": "curva",
+    "cor": "#16161a",
+    "corpo": 8
+  },
+  "sons": [
+    {
+      "som": "blip-2",
+      "em": "campo:marcaEm",
+      "sobre": "o ✓ ou o ✗ à mão",
+      "seIgual": { "campo": "marca", "valores": ["check", "x"] }
+    }
+  ],
+  "tempos": [
+    "setaEm",
+    "marcaEm"
+  ],
+  "pedacos": {}
+}

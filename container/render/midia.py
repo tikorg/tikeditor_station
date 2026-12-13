@@ -5,7 +5,8 @@
 #   python3 midia.py foto --entrada <file> --saida <out.jpg> [--lado 1024] [--vertical] [--qualidade 85]
 #   python3 midia.py jpeg --entrada <file.png> --saida <out.jpg> --max-bytes <n>
 #   python3 midia.py fala --entrada <file> --saida <out.mp3>
-#   python3 midia.py capa --entrada <still.png> --saida <out.jpg> [--largura 540] [--fundo #rrggbb]
+#   python3 midia.py capa --entrada <still.png> --saida <out.jpg> [--largura 540] [--fundo #rrggbb] [--fundo-do-objeto]
+#   python3 midia.py fundo-do-objeto --entrada <still.png>
 #   python3 midia.py video --entrada <file> --saida <out.mp4> [--lado 3840]
 #   python3 midia.py imagem --entrada <bytes from the web> --saida <out without extension> [--lado 2400]
 #   python3 midia.py cena --entrada <pose.png> (--fundo <scene> | --cor <css>) --saida <out.jpg> --largura W --altura H
@@ -27,6 +28,12 @@
 #
 # `capa`: a still of a piece as the Galeria's picture (2026-11-15, `capas` in `baixar.ts`): what the still
 # leaves transparent painted with `--fundo` (white by default), at most `--largura` wide, a JPEG.
+# `--fundo-do-objeto` (2026-12-12): the ground is the 3D piece's, below; `--fundo` only when the still draws nothing.
+#
+# `fundo-do-objeto` (2026-12-12, the owner: "pode ser a opção B"): the ground of the 3D piece's video and of its
+# cover, by the light of what a still with alpha draws (the product): a light product on a dark ground, a dark
+# one on a light ground. Answers `{fundo, luz}`. ONE rule, read by `remotion.mjs` (the video of a 3D piece whose
+# ground is `transparente`) and by `capa --fundo-do-objeto` (the Galeria's picture of it).
 #
 # `video` (2026-11-18): a paid bank's video as the station's other bank files are: H.264, yuv420p, no sound, the
 # longer side at most `--lado`, +faststart (Magnific hands the studio original: a 9,6 s clip was ProRes 4444
@@ -272,6 +279,45 @@ def jpeg(args):
     return fail("grande", f"a imagem não coube em {args.max_bytes} bytes")
 
 
+# `fundo-do-objeto`: past this light (0 to 1, the mean grey of what the still draws) the product is light
+OBJETO_CLARO = 0.5
+# (12-12, the owner: "o preto não precisava ser tão preto") a graphite, not black
+FUNDO_DO_OBJETO_CLARO = "#2a2a2d"
+FUNDO_DO_OBJETO_ESCURO = "#f5f5f5"
+
+
+def luz_do_objeto(picture):
+    """The mean grey (0 to 1) of what an RGBA picture draws (alpha from 128), None when it draws nothing."""
+    from PIL import ImageStat
+
+    drawn = picture.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
+    if drawn.getbbox() is None:
+        return None
+    return ImageStat.Stat(picture.convert("L"), drawn).mean[0] / 255
+
+
+def fundo_do_objeto_de(picture):
+    luz = luz_do_objeto(picture)
+    if luz is None:
+        return None, None
+    return (FUNDO_DO_OBJETO_CLARO if luz > OBJETO_CLARO else FUNDO_DO_OBJETO_ESCURO), luz
+
+
+def fundo_do_objeto(args):
+    from PIL import Image
+
+    try:
+        with Image.open(args.entrada) as source:
+            picture = source.convert("RGBA")
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"a imagem não abre: {type(error).__name__}")
+
+    fundo, luz = fundo_do_objeto_de(picture)
+    if fundo is None:
+        return fail("vazio", "a imagem não desenha nada")
+    return answer({"fundo": fundo, "luz": round(luz, 3)})
+
+
 def capa(args):
     from PIL import Image
 
@@ -285,6 +331,9 @@ def capa(args):
     except Exception as error:  # Pillow raises many kinds for a file it cannot read
         return fail("ilegivel", f"a imagem não abre: {type(error).__name__}")
 
+    if args.fundo_do_objeto:
+        fundo = fundo_do_objeto_de(picture)[0] or fundo
+
     ground = Image.new("RGBA", picture.size, tuple(int(fundo[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
     flat = Image.alpha_composite(ground, picture).convert("RGB")
     if flat.size[0] > args.largura:
@@ -292,7 +341,7 @@ def capa(args):
         flat = flat.resize((args.largura, height), Image.LANCZOS)
     flat.save(args.saida, "JPEG", quality=85, optimize=True, progressive=True)
 
-    return answer({"largura": flat.size[0], "altura": flat.size[1], "bytes": os.path.getsize(args.saida)})
+    return answer({"largura": flat.size[0], "altura": flat.size[1], "bytes": os.path.getsize(args.saida), "fundo": fundo})
 
 
 def fala(args):
@@ -524,6 +573,9 @@ def main():
     c.add_argument("--saida", required=True)
     c.add_argument("--largura", type=int, default=540)
     c.add_argument("--fundo")
+    c.add_argument("--fundo-do-objeto", action="store_true")
+    fo = sub.add_parser("fundo-do-objeto")
+    fo.add_argument("--entrada", required=True)
     v = sub.add_parser("video")
     v.add_argument("--entrada", required=True)
     v.add_argument("--saida", required=True)
@@ -552,7 +604,7 @@ def main():
     if args.acao == "cena" and args.fundo and not os.path.isfile(args.fundo):
         return fail("ilegivel", "o fundo não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
-            "imagem": imagem, "glb": glb, "cena": cena}[args.acao](args)
+            "imagem": imagem, "glb": glb, "cena": cena, "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
 
 
 if __name__ == "__main__":

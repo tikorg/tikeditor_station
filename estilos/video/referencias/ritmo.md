@@ -13,8 +13,9 @@ que vem.
 1. **Os capítulos.** Quase toda explicação tem perguntas que ela responde, ditas ou não ("por que cai?",
    "como corrigir?", "quanto tempo usar?"). Cada capítulo pode abrir com a tela `pergunta`, com as
    palavras da pessoa. É o que segura quem assiste de um assunto para o outro.
-2. **O que se enumera, monta.** Causas, sintomas, passos, quem pode e quem não pode: `lista` (um cartão,
-   2 a 6 itens) ou `chips` (pílulas soltas, mais leve). Cada item acende na palavra em que é dito.
+2. **O que se enumera, monta.** Causas, sintomas, passos, quem pode e quem não pode: a tela pelo que os itens
+   são (a tabela do `SKILL.md`: `cartas`, `chips`, `lista`, `rabisco`). Cada item acende na palavra em que é
+   dito. Um dado no meio deles (a dose, o prazo) e um mito que a pessoa desmente ganham a tela deles.
 3. **A frase que tem que ficar**, a conclusão do capítulo: `destaque`. Poucas no vídeo, uma por capítulo
    no máximo.
 4. **O que dá para ver**: uma imagem de apoio (`referencias/apoio.md`).
@@ -44,9 +45,10 @@ Nem toda fala tem tudo. Uma fala sem perguntas não ganha `pergunta` inventada; 
 
 ## A cada quanto tempo
 
-- **YouTube, vídeo que explica (5 a 15 min):** uma coisa nova a cada 10 a 20 s (um cartão, um item que
-  acende, um apoio, uma troca de enquadramento). Um cartão pode ficar enquanto os itens dele acendem; o que
-  cansa é o quadro igual por mais de 20 s.
+- **YouTube, vídeo que explica (5 a 15 min):** a pessoa sozinha no quadro menos da metade do tempo; uma coisa
+  nova a cada 6 a 12 s (uma tela cheia, um cartão no meio com ela desfocada atrás, um item que acende, uma troca
+  de enquadramento). Um cartão pode ficar enquanto os itens dele acendem; o que cansa é o quadro igual por mais
+  de 20 s. O rosto volta depois de uma ou duas telas cheias: rosto, tela, rosto; nunca o vídeo inteiro coberto.
 - **Reels e Feed (15 a 90 s):** uma coisa nova a cada 2 a 4 s: um corte de enquadramento, um apoio curto,
   um cartão de uma linha. A primeira já no primeiro segundo.
 - **Uma conversa, um depoimento, uma história:** menos. A pessoa é o assunto: aproximações nas frases
@@ -69,8 +71,10 @@ Nem toda fala tem tudo. Uma fala sem perguntas não ganha `pergunta` inventada; 
    remédio: chips com 4 itens · …". Cada linha com o motivo.
 4. Olhe os buracos: um trecho de explicação de mais de 20 s sem nada novo (o `projeto conferir` avisa os de 25 s).
    Ali cabe um item, um apoio ou uma aproximação. Se nada ali tem motivo, deixe: enfeite é pior que nada.
-5. Um jeito para cada tipo de coisa, o vídeo todo: as perguntas sempre na `pergunta`, as listas sempre do
-   mesmo lado, os apoios sempre entrando do mesmo jeito. Quem assiste aprende o código e lê mais rápido.
+5. O código fica, a tela muda: as perguntas sempre na `pergunta`, os cartões sempre no mesmo lugar, os apoios
+   sempre entrando do mesmo jeito; quem assiste aprende o código e lê mais rápido. Mas a tela de cada cartão
+   sai do que a frase faz, e a mesma caixa voltando cansa como o quadro parado: releia a lista, e duas
+   seguidas da mesma tela, ou uma tela em mais de um terço dos cartões, pedem outra olhada na frase.
 
 ## Nunca
 

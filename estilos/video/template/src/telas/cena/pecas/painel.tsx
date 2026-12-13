@@ -51,9 +51,10 @@ export const painel = peca<Painel>({
   protege: p => [{ x0: 0, y0: 0, x1: p.largura ?? 860, y1: head(p) }],
   sons: p => [
     ...p.linhas.map(l => ({ t: l.em, kind: "pop" as const, on: l.rotulo })),
-    ...p.linhas.filter(l => typeof l.valor === "number").map(l => ({ t: l.pousaEm ?? l.em + 0.5, kind: "tick" as const, on: `${l.rotulo} pousa` })),
+    // (2026-12-11) a value lands: the tutorial's blips, low, mid and high in turn
+    ...p.linhas.filter(l => typeof l.valor === "number").map((l, i) => ({ t: l.pousaEm ?? l.em + 0.5, kind: (["blip-2", "blip-1", "blip-3"] as const)[i % 3]!, on: `${l.rotulo} pousa` })),
     ...(p.chip ? [{ t: p.chip.em, kind: "chip" as const, on: p.chip.texto }] : []),
-    ...(p.rodape ? [{ t: p.rodape.em + 0.05, kind: "tick" as const, on: p.rodape.texto }] : []),
+    ...(p.rodape ? [{ t: p.rodape.em + 0.05, kind: "blip-2" as const, on: p.rodape.texto }] : []),
   ],
   numero: p => p.linhas.some(l => typeof l.valor === "number"),
   Desenho: ({ p, f, escuro }) => {

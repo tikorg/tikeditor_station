@@ -76,7 +76,7 @@ LONGEST_MIN = 40
 def probe(path):
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
-         "stream=width,height,r_frame_rate,nb_read_packets,color_transfer,color_space:stream_side_data=rotation:"
+         "stream=width,height,r_frame_rate,nb_read_packets,color_transfer,color_space,color_range:stream_side_data=rotation:"
          "format=duration", "-of", "json", path],
         capture_output=True, text=True, check=True,
     ).stdout
@@ -96,6 +96,7 @@ def probe(path):
         "frames": int(stream.get("nb_read_packets") or 0), "audio": audio or None,
         "duration": float(parsed.get("format", {}).get("duration") or 0),
         "transfer": stream.get("color_transfer"), "space": stream.get("color_space"),
+        "range": stream.get("color_range"),
     }
 
 
@@ -213,12 +214,13 @@ class Matte:
       the old ground out of an edge pixel, so no rim of the old wall comes over the new ground.
     """
 
-    def __init__(self, width, height):
+    def __init__(self, width, height, side=None):
+        """`side`: MODNet's short side when not `MATTE_SIDE` (the light reads it at 384: its edge is soft)."""
         import onnxruntime as ort
 
         scale = WORK / max(width, height)
         self.w, self.h = max(2, round(width * scale)), max(2, round(height * scale))
-        k = MATTE_SIDE / min(self.w, self.h)
+        k = (side or MATTE_SIDE) / min(self.w, self.h)
         self.mw, self.mh = max(32, round(self.w * k / 32) * 32), max(32, round(self.h * k / 32) * 32)
         modelo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos", "modnet.onnx")
         if not os.path.isfile(modelo):
@@ -242,9 +244,10 @@ class Matte:
         matte = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)).resize((self.w, self.h), Image.BILINEAR)
         return np.asarray(matte, np.float32) / 255
 
-    def __call__(self, small, raw=None, still=True):
+    def __call__(self, small, raw=None, still=True, cores=True):
         """The person's share of a work-size frame, and the colours beside its edge. `raw`: a matte already
-        made for this frame (a 60 fps recording reads the model every other frame)."""
+        made for this frame (a 60 fps recording reads the model every other frame). `cores=False` (the light
+        needs only the matte): no colours, None."""
         from scipy import ndimage as ndi
 
         raw = self.raw(small) if raw is None else raw
@@ -260,7 +263,7 @@ class Matte:
             self.nobody += 1
         # the edge a little inside the person: the matte's soft skirt is the old ground
         a = np.clip((a - CHOKE[0]) / (CHOKE[1] - CHOKE[0]), 0, 1)
-        return a, colours(small, a)
+        return a, (colours(small, a) if cores else None)
 
 
 def guided(guide, matte):
@@ -327,16 +330,18 @@ def compose(frame, alpha, lack, plate):
     return out
 
 
-def frames_of(path, info, width, height, start=None, count=None):
+def frames_of(path, info, width, height, start=None, count=None, first=False):
+    """`first`: `start` is half a frame before the wanted frame (`pessoa_between`), and that frame is the output's 0."""
     cmd = ["ffmpeg", "-v", "error"]
     if start is not None:
-        cmd += ["-ss", f"{start:.3f}"]
+        cmd += ["-ss", f"{start:.6f}"]
     cmd += ["-i", path]
     if count is not None:
         cmd += ["-frames:v", str(count)]
     # constant frames at the stream's rate: the same frames for a prepared recording, and a phone's variable-rate
     # clip keeps its sound in step (the encoder writes at that rate)
-    cmd += ["-vf", f"{sdr_filter(info)}scale={width}:{height}:flags=lanczos,format=rgb24", "-fps_mode", "cfr",
+    cmd += ["-vf", f"{'setpts=PTS-STARTPTS,' if first else ''}{sdr_filter(info)}scale={width}:{height}:flags=lanczos,"
+                   "format=rgb24", "-fps_mode", "cfr",
             "-r", info["rate"], "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     return subprocess.Popen(cmd, stdout=subprocess.PIPE)
 
@@ -620,6 +625,156 @@ def where(entrada, saida, every=WHERE_EVERY):
     print(saida)
     print(f"recortar --onde: {len(out)} quadros, um a cada {every:.3g} s, a pessoa em {len(found)}, o rosto em {len(rostos)} · "
           f"{time.time() - started:.0f} s", file=sys.stderr)
+    return 0
+
+
+# (2026-12-07, dynamic edit: the person lit over a darkened ground, the person in front of a screen; CONTRATO_PEDIDOS 151)
+# `--pessoa`: a stretch of the recording cut ONCE into one plain H.264 file the page composes (peca/Pessoa.tsx):
+# two halves side by side along the frame's SHORT side (a landscape frame stacks them top and bottom, a portrait
+# one left and right: both sides stay ≤ 4096, what a phone decodes), the first the person already multiplied by
+# her matte over black (the edge's old ground taken out, `colours`), the second the matte in grey. No alpha codec:
+# WebM with alpha plays nowhere on an iPhone, and HEVC with alpha is made only on a Mac. Same rate as the
+# recording, from `de` (the file's 0 s is the recording's `de`), its matrix (BT.709 or BT.601) and its range (a
+# full-range phone file gives a full-range cut): the render's colour mend of the recording (`faixaLimitada`, cor.tsx)
+# then fits the cut too.
+PESSOA_MAX_S = 60
+
+
+def halves(width, height):
+    """Where the second half (the matte) starts in the cut's file: (x, y) in px, and the file's size."""
+    if width >= height:
+        return (0, height), (width, height * 2)
+    return (width, 0), (width * 2, height)
+
+
+def premultiplied(frame, alpha, lack):
+    """The person times her matte, over black: an edge pixel gets back the person's colour the old ground took
+    (`compose`'s rule), so a light wall never rings the hair over a dark screen."""
+    from PIL import Image
+
+    height, width = frame.shape[:2]
+    a = np.asarray(Image.fromarray((alpha * 255 + 0.5).astype(np.uint8)).resize((width, height), Image.BILINEAR))
+    k = a.astype(np.float32)[..., None] / 255
+    out = (frame.astype(np.float32) * k)
+    ys, xs = np.nonzero((a > 1) & (a < 254))
+    h, w = lack.shape[:2]
+    ke = k[ys, xs]
+    seen = frame[ys, xs].astype(np.float32)
+    beside = lack[ys * h // height, xs * w // width]
+    own = np.where(beside[:, 3:] < 0, seen, beside[:, 3:])
+    person = np.clip(seen + (1 - ke) * beside[:, :3], np.minimum(seen, own), np.maximum(seen, own))
+    out[ys, xs] = person * ke
+    return np.clip(out + 0.5, 0, 255).astype(np.uint8), a
+
+
+def matrix_of(info):
+    """The recording's matrix as ffmpeg names it (the cut keeps it: the page mends both the same way)."""
+    return "smpte170m" if info.get("space") in ("smpte170m", "bt470bg") else "bt709"
+
+
+def pessoa_between(entrada, saida, start, end):
+    """The person of `start` to `end` of the recording, cut into one file (see `halves`). stdout: one JSON line (the
+    file, `de` = `start` on the recording's frame grid, `ate`, frames, rate, size); stderr: one line with the
+    frames, the seconds and the share of frames with somebody."""
+    started = time.time()
+    try:
+        info = probe(entrada)
+    except Exception as error:
+        print(f"recortar: o vídeo não abre: {type(error).__name__}", file=sys.stderr)
+        return 1
+    duration = info["duration"] or info["frames"] / max(1.0, info["fps"])
+    end = min(end, duration)
+    # `de` on the recording's own frame grid: the cut's frame 0 is exactly a frame of the recording (the page plays
+    # the two on one clock; a start between frames would put the person a frame off her picture). The seek goes
+    # half a frame early, so that frame is the first one kept whatever the rounding.
+    start = round(start * info["fps"]) / info["fps"]
+    if not end > start:
+        print("recortar: o trecho está fora do vídeo", file=sys.stderr)
+        return 1
+    if end - start > PESSOA_MAX_S:
+        print(f"recortar: {end - start:.0f} s de uma vez é demais (até {PESSOA_MAX_S} s): recorte só o pedaço do bloco "
+              "(--de e --ate do trecho sob ele, com 2 s de folga)", file=sys.stderr)
+        return 2
+    (width, height), fps = out_size(info), info["fps"]
+    (mx, my), (fw, fh) = halves(width, height)
+    cutter = Matte(width, height)
+    step = 2 if fps > EVERY_FRAME_UP_TO else 1
+    size = width * height * 3
+    total = max(1, round((end - start) * fps))
+    matriz = matrix_of(info)
+    faixa = "pc" if info.get("range") == "pc" else "tv"
+    temp = saida + ".parte.mp4"
+    source = frames_of(entrada, info, width, height, start=max(0.0, start - 0.5 / fps), count=total, first=start > 0)
+    encoder = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{fw}x{fh}", "-r", info["rate"],
+         "-i", "-", "-an",
+         "-vf", f"scale=out_color_matrix={'bt601' if matriz == 'smpte170m' else 'bt709'}:out_range={faixa},format=yuv420p,"
+                f"setparams=color_primaries=bt709:color_trc=bt709:colorspace={matriz}:range={faixa}",
+         # every frame a key frame would be 3x the size; a short GOP keeps the editor's seek near-exact
+         "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-g", str(max(1, round(fps))),
+         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", matriz, "-color_range", faixa,
+         "-movflags", "+faststart", temp],
+        stdin=subprocess.PIPE,
+    )
+    canvas = np.zeros((fh, fw, 3), np.uint8)
+    held, last, written, read_n = [], None, 0, 0
+    said = time.time()
+
+    def write(frame, small, raw):
+        nonlocal written
+        alpha, lack = cutter(small, raw)
+        person, a = premultiplied(frame, alpha, lack)
+        canvas[:height, :width] = person
+        canvas[my:my + height, mx:mx + width] = a[..., None]
+        encoder.stdin.write(canvas.tobytes())
+        written += 1
+
+    try:
+        while True:
+            buf = read(source, size)
+            if buf is None:
+                for frame, small in held:
+                    write(frame, small, last)
+                break
+            frame = np.frombuffer(buf, np.uint8).reshape(height, width, 3)
+            small = small_of(frame, cutter)
+            read_n += 1
+            if (read_n - 1) % step:
+                held.append((frame, small))
+                continue
+            raw = cutter.raw(small)
+            for other, other_small in held:
+                write(other, other_small, (last + raw) / 2)
+            held = []
+            write(frame, small, raw)
+            last = raw
+            if time.time() - said >= PROGRESS_S:
+                said = time.time()
+                left = (said - started) / written * (total - written) if total > written else 0
+                print(f"recortar --pessoa: {written} de {total} quadros · faltam ~{max(1, round(left / 60))} min",
+                      file=sys.stderr, flush=True)
+    finally:
+        encoder.stdin.close()
+        encoder.wait()
+        source.stdout.close()
+        source.wait()
+    if written and cutter.nobody == cutter.frames:
+        os.path.exists(temp) and os.remove(temp)
+        print("recortar: não achei ninguém nesse trecho", file=sys.stderr)
+        return 1
+    if not written or encoder.returncode != 0 or not os.path.exists(temp):
+        os.path.exists(temp) and os.remove(temp)
+        print("recortar: o recorte não foi escrito", file=sys.stderr)
+        return 1
+    os.replace(temp, saida)
+    seen = 1 - cutter.nobody / max(1, cutter.frames)
+    took = time.time() - started
+    # stdout: what the page needs to play it on the recording's clock (`Midia.pessoaRecortada`)
+    print(json.dumps({"arquivo": os.path.abspath(saida), "de": round(start, 6), "ate": round(start + written / fps, 6),
+                      "quadros": written, "fps": info["rate"], "largura": width, "altura": height}))
+    print(f"recortar --pessoa: {written} quadros de {start:.3f} a {start + written / fps:.3f} s · {width}×{height} · "
+          f"{took:.0f} s ({took / max(1e-6, written / fps):.1f} s por segundo de vídeo) · a pessoa em {seen:.0%} dos quadros",
+          file=sys.stderr)
     return 0
 
 

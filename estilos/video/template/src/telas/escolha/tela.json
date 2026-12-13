@@ -241,9 +241,8 @@
       "sobre": "a escolha muda"
     },
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:apertoEm",
-      "ganho": 0.4,
       "sobre": "o botão é apertado",
       "pedaco": "botao"
     },

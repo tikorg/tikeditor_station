@@ -8,14 +8,17 @@ import kit from './estudio.js';
 import { criarPalco } from './palco.js';
 import { lugar } from './lugar.js';
 import { fumaca } from './fumaca.js';
+import { montagem } from './montagem.js';
 import { ModeloPendente, fazerModelo, fazerTextura } from './modelo.js';
 import { desenho } from './desenho/index.js';
 
 /* tamanhos em --u (1% da largura): o menor texto fica em 2,6 % (28 px num Reels de 1080), o mínimo legível da estação */
 const CSS = `.stage{--u:4px;position:relative;overflow:hidden;background:#000}
 .stage > *{position:absolute;inset:0}
-.stage .gl,.stage .vel{width:100%;height:100%;display:block}
-.stage .fios,.stage .rots,.stage .painel{pointer-events:none}
+.stage .gl,.stage .vel,.stage .fus{width:100%;height:100%;display:block}
+.stage .fios,.stage .rots,.stage .painel,.stage .fus{pointer-events:none}
+.stage .fios,.stage .rots,.stage .painel,.stage .leg{z-index:2}
+.stage.so3d .fios,.stage.so3d .rots,.stage.so3d .painel,.stage.so3d .leg{visibility:hidden}
 .rot{position:absolute;left:0;top:0;white-space:nowrap;font-family:Montserrat,"Arial Black",system-ui,sans-serif;padding-bottom:calc(var(--u)*0.7);opacity:0}
 .rot.abaixo{padding-bottom:0;padding-top:calc(var(--u)*0.7)}
 .rot.esq{text-align:right}
@@ -40,24 +43,28 @@ const CSS = `.stage{--u:4px;position:relative;overflow:hidden;background:#000}
 .pmeio .ppl.v{background:#e3262e;color:#fff}
 .stage .leg{position:absolute;inset:auto 0 auto 0;top:63%;text-align:center;font-family:Montserrat,"Arial Black",system-ui,sans-serif;font-weight:800;font-size:calc(var(--u)*6.4);color:#fff;-webkit-text-stroke:calc(var(--u)*0.55) rgba(0,0,0,.85);paint-order:stroke fill;pointer-events:none;opacity:0}
 .stage .leg.key{color:#ffd43b}
-.stage .erro{inset:auto 0 0 0;padding:14px;font-size:13px;background:rgba(80,10,20,.9);color:#fff;font-family:system-ui}
+.stage .erro{z-index:3;inset:auto 0 0 0;padding:14px;font-size:13px;background:rgba(80,10,20,.9);color:#fff;font-family:system-ui}
 `;
 function estilo() { if (typeof document === 'undefined' || document.getElementById('cena3d-estilo')) return; const s = document.createElement('style'); s.id = 'cena3d-estilo'; s.textContent = CSS; document.head.appendChild(s); }
 
 export function criarPlayer(stage, opts = {}) {
   const NS = 'http://www.w3.org/2000/svg';
   estilo(); stage.classList.add('stage');
-  stage.innerHTML = '<canvas class="gl"></canvas><canvas class="vel"></canvas><svg class="fios"></svg><div class="rots"></div><div class="painel"><div class="pcol"></div><div class="prel"></div><div class="ppil"></div><div class="ptopo"></div><div class="pmeio"></div></div><div class="leg"></div><div class="erro" hidden></div>';
-  const glc = stage.querySelector('.gl'), vel = stage.querySelector('.vel'), svg = stage.querySelector('.fios'), rots = stage.querySelector('.rots');
+  stage.innerHTML = '<canvas class="gl"></canvas><canvas class="fus"></canvas><canvas class="vel"></canvas><svg class="fios"></svg><div class="rots"></div><div class="painel"><div class="pcol"></div><div class="prel"></div><div class="ppil"></div><div class="ptopo"></div><div class="pmeio"></div></div><div class="leg"></div><div class="erro" hidden></div>';
+  const glc = stage.querySelector('.gl'), fus = stage.querySelector('.fus'), vel = stage.querySelector('.vel'), svg = stage.querySelector('.fios'), rots = stage.querySelector('.rots');
   const pcol = stage.querySelector('.pcol'), prel = stage.querySelector('.prel'), ppil = stage.querySelector('.ppil'), ptopo = stage.querySelector('.ptopo'), pmeio = stage.querySelector('.pmeio'), leg = stage.querySelector('.leg'), erroEl = stage.querySelector('.erro');
   let palco = null, W = 1, H = 1, U = 4, obra = null, dur = 1;
   try { palco = criarPalco(glc, { pixelRatio: opts.pixelRatio || Math.min(window.devicePixelRatio || 1, 2), preservar: !!opts.preservar }); }
   catch (e) { mostrarErro('Este navegador não abriu o 3D (WebGL).'); }
   const tmp = new THREE.Vector3();
   function mostrarErro(m) { erroEl.hidden = false; erroEl.textContent = m; }
+  // a faixa de um quadro que quebrou é só daquele quadro: o render de cada aba desenha muitos quadros seguidos, e a
+  // faixa que ficava ligada saiu em todo quadro depois do que quebrou (a prova paga de 12-10: um quadro aos 35,9 s, a
+  // faixa piscando até 40,7 s). A de montar (`falha`) fica.
+  let erroDoQuadro = false;
   // o kit desta cena: o do estúdio mais `kit.modelo` e `kit.textura` (modelo.js), que abrem um .glb e uma imagem de public/ do projeto
   // e `kit.desenho` (desenho/index.js): o lugar, os personagens e a câmera do estilo Desenho animado
-  const kitDaCena = { ...kit, lugar, fumaca, desenho, modelo: fazerModelo(opts.endereco, kit), textura: fazerTextura(opts.endereco) };
+  const kitDaCena = { ...kit, lugar, fumaca, montagem, desenho, modelo: fazerModelo(opts.endereco, kit), textura: fazerTextura(opts.endereco) };
   // a vistoria de um objeto gerado: 5 planos de 1 s (frente, traseira, um lado, o outro, de cima), claros e sem parede,
   // para olhar ao lado das fotos de onde ele saiu. `frame --segundos 0.5,1.5,2.5,3.5,4.5` dá os cinco numa folha
   kitDaCena.modelo.vistoria = (arquivo, op = {}) => {
@@ -117,6 +124,32 @@ export function criarPlayer(stage, opts = {}) {
     return obra;
   }
   const planoEm = t => { if (!obra) return null; for (const p of obra.planos) if (t >= p.de && t < p.ate) return p; return obra.planos[obra.planos.length - 1]; };
+  /* A passagem entre dois planos (`passagem` no plano que ENTRA; sem ela, o corte seco de sempre):
+     - 'fusao': os dois planos se misturam por 0,2 s (6 quadros) a partir do começo do novo; o que sai continua andando;
+     - 'clarao': um clarão branco no corte (sobe em 2 quadros, apaga em 0,25 s);
+     - { tipo: 'fusao', dura: s }: a fusão mais longa (uma passagem de tempo, até 1 s). */
+  const PASSAGEM = { fusao: 0.2, clarao: 0.25 };
+  function passagemEm(t) {
+    if (!obra) return null;
+    const ps = obra.planos;
+    for (let i = 1; i < ps.length; i++) {
+      const q = ps[i], pg = q.passagem; if (!pg) continue;
+      const tipo = typeof pg === 'string' ? pg : pg.tipo, dura = Math.min(1, (typeof pg === 'object' && pg.dura) || PASSAGEM[tipo] || 0.2);
+      if (tipo === 'fusao' && t >= q.de && t < q.de + dura) return { tipo, k: (t - q.de) / dura, antes: ps[i - 1] };
+      if (tipo === 'clarao' && t >= q.de - 2 / 30 && t < q.de + dura) return { tipo, k: t < q.de ? (t - (q.de - 2 / 30)) / (2 / 30) : (1 - (t - q.de) / dura) ** 2 };
+    }
+    return null;
+  }
+  /** O plano que sai, desenhado no segundo `t` e guardado como imagem por cima do novo (a fusão). */
+  function fundir(pg, t) {
+    const x = fus.getContext('2d'); x.clearRect(0, 0, fus.width, fus.height);
+    if (!pg) { fus.style.display = 'none'; return false; }
+    fus.style.display = '';
+    if (pg.tipo === 'clarao') { x.globalAlpha = Math.max(0, Math.min(1, pg.k)); x.fillStyle = '#fffaf0'; x.fillRect(0, 0, fus.width, fus.height); x.globalAlpha = 1; return true; }
+    const a = pg.antes; a.camera.aspect = W / H; a.camera.updateProjectionMatrix(); a.atualizar(t, t - a.de); palco.desenhar(a.cena, a.camera, t);
+    x.globalAlpha = 1 - (pg.k * pg.k * (3 - 2 * pg.k)); x.drawImage(glc, 0, 0, fus.width, fus.height); x.globalAlpha = 1;
+    return true;
+  }
   function projetar(a, cam) { if (a && a.isObject3D) a.getWorldPosition(tmp); else if (a && a.isVector3) tmp.copy(a); else return null; tmp.project(cam); if (tmp.z > 1 || !isFinite(tmp.x)) return null; return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; }
   function velocidade(t, on) {
     const x = vel.getContext('2d'); x.clearRect(0, 0, vel.width, vel.height); if (!on) return;
@@ -160,8 +193,14 @@ export function criarPlayer(stage, opts = {}) {
     // o lado de cada rótulo do plano, ANTES de tocar o quadro (a escolha mexe a cena no tempo; o `atualizar` abaixo a
     // põe de volta no segundo certo)
     try { p.camera.aspect = W / H; p.camera.updateProjectionMatrix(); for (const R of p._rots) ladoDoRotulo(p, R, R.el.offsetWidth, R.el.offsetHeight); } catch (e) {}
-    try { p.camera.aspect = W / H; p.camera.updateProjectionMatrix(); p.atualizar(t, t - p.de); palco.desenhar(p.cena, p.camera, t); }
-    catch (e) { mostrarErro('Quebrou no segundo ' + t.toFixed(1) + ': ' + e.message); return; }
+    try {
+      const pg = passagemEm(t);
+      if (pg && pg.tipo === 'fusao') fundir(pg, t);
+      p.camera.aspect = W / H; p.camera.updateProjectionMatrix(); p.atualizar(t, t - p.de); palco.desenhar(p.cena, p.camera, t);
+      if (!pg || pg.tipo !== 'fusao') fundir(pg, t);
+    }
+    catch (e) { mostrarErro('Quebrou no segundo ' + t.toFixed(1) + ': ' + e.message); erroDoQuadro = true; return; }
+    if (erroDoQuadro) { erroDoQuadro = false; if (!falha) erroEl.hidden = true; }
     let veloz = false;
     for (const q of obra.planos) {
       const ativo = q === p;
@@ -222,9 +261,20 @@ export function criarPlayer(stage, opts = {}) {
     if (chave === medida) return;
     medida = chave; W = lw; H = lh; U = W / 100;
     stage.style.setProperty('--u', U + 'px'); if (palco) palco.tamanho(W, H, pr);
-    vel.width = Math.round(W * nit); vel.height = Math.round(H * nit); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    vel.width = fus.width = Math.round(W * nit); vel.height = fus.height = Math.round(H * nit); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     if (opts.sujo) opts.sujo();
   }
   if (!opts.semObservar) new ResizeObserver(() => tamanho()).observe(stage); tamanho();
-  return { carregar, desenhar, tamanho, pronto: () => espera, pendente: () => !!falta, erro: () => falha, duracao: () => dur, temObra: () => !!obra, planos: () => (obra ? obra.planos.map(p => [p.de, p.ate]) : []) };
+  /* A conta dos planos de uma cena do desenho (desenho/conferir.js), para o registro da tela: null numa cena sem o
+     mundo do desenho. Amostra cada plano pelo `atualizar` dele: chame antes de `desenhar`, que volta o quadro ao lugar.
+     Um plano que quebra num segundo que o quadro do registro não desenha também é dito. */
+  function conferir() {
+    if (!obra) return null;
+    try { return desenho.conferirPlanos(obra); }
+    catch (e) { return { linhas: [], avisos: ['a conta dos planos não rodou: ' + String((e && e.message) || e).slice(0, 300) + ' (o mesmo erro quebra o vídeo nesse segundo)'] }; }
+  }
+  /** (2026-12-11) O plano desenhado no segundo `t` (o índice) e a passagem em curso ali: um clipe que troca um trecho
+      da cena só vale dentro de um plano, fora das passagens (`imagem video --peca`). */
+  const noSegundo = t => { const p = planoEm(t); const pg = passagemEm(t); return { indice: p && obra ? obra.planos.indexOf(p) : -1, passagem: pg ? pg.tipo : null }; };
+  return { carregar, desenhar, tamanho, conferir, noSegundo, pronto: () => espera, pendente: () => !!falta, erro: () => falha, duracao: () => dur, temObra: () => !!obra, planos: () => (obra ? obra.planos.map(p => [p.de, p.ate]) : []) };
 }

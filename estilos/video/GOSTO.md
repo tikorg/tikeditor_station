@@ -21,9 +21,12 @@ O vídeo é a pessoa falando; o que entra por cima ajuda a entender o que ela di
   que ouve. Uma tela parada mais de 20 s vira enfeite.
 - **O texto da tela não repete a fala palavra por palavra.** Ele organiza: o título do assunto e os itens
   curtos (2 a 6 palavras). Quem quer a fala inteira escuta.
-- **O rosto fica livre.** Uma tela no lado em que a pessoa está a cobre: ponha no lado livre, abra
-  espaço (a pessoa vai para o lado), ou ponha a tela sozinha no quadro (`referencias/enquadramento.md`, e o
-  `projeto conferir` diz qual tela cobre o rosto). No celular as telas ficam na faixa de baixo.
+- **O rosto fica livre.** No deitado (YouTube), a tela que mostra o que é dito fica sozinha no meio,
+  grande, com a pessoa desfocada atrás dela (`--escurece --lado centro`; `referencias/enquadramento.md`):
+  a tela toma o quadro e a voz continua. De lado (o lado livre, ou a pessoa vai para o lado) só quando o
+  rosto precisa ser visto ali. O `projeto conferir` diz qual tela cobre o rosto. No celular as telas ficam
+  na faixa de baixo. A `chuva` passa pelo rosto por um instante: ela cai, não fica. O título com brilho
+  da abertura (`titulo_brilho`) entra na frente do rosto e passa para trás da pessoa logo depois.
 - **A imagem de apoio mostra o que a pessoa está dizendo**, literal: ela fala de exame, aparece um exame;
   fala de academia, aparece uma academia. A cada 15 a 30 s, 2 a 5 s cada, nunca no meio de uma frase de
   emoção ou de um "eu" da pessoa. Uma tela aberta continua por cima do apoio. Nunca genérica: uma frase
@@ -38,8 +41,8 @@ O vídeo é a pessoa falando; o que entra por cima ajuda a entender o que ela di
 - **Os cortes da gravação não saltam na cara**: alterne o enquadramento nos cortes quando são muitos
   (`projeto zoom alternar`).
 - **Num vídeo que explica (uma aula, saúde, um produto, um assunto), quase todo trecho de explicação tem
-  alguma coisa montando**, como no vídeo de referência: uma tela nova a cada 15 a 25 s de explicação (um
-  vídeo de 4 minutos tem umas 10 a 14), e um apoio entre elas. Só a abertura, uma história pessoal e o
+  alguma coisa montando**: a pessoa sozinha no quadro menos da metade do tempo de explicação, uma tela ou
+  um cartão no meio a cada 6 a 12 s (um vídeo de 4 minutos tem umas 20 a 35). Só a abertura, uma história pessoal e o
   convite do fim podem ficar só com a pessoa. Cada tela tem um motivo na fala: nada de enfeite para
   encher, e nunca duas telas no mesmo lado ao mesmo tempo. `projeto conferir` avisa um trecho de mais
   de 25 s sem tela. Os capítulos, o que monta e a cada quanto tempo: `referencias/ritmo.md`.

@@ -19,3 +19,8 @@ swoosh.wav: mixkit 1467 "Cinematic laser swoosh"
 crackle.wav: mixkit 2952 "Break tech impact"
 snap.wav: mixkit 1434 "Nikon camera shutter"
 air-hit.wav: mixkit 2161 "Air in a hit"
+
+(2026-12-11, the tutorial's sounds: "quero todos eles disponíveis no nosso editor e como principais") the mouse
+click of the tutorial videos, reshaped by scripts/sfx_tutorial.py into a press and a brighter release 124 ms later.
+The air swells, the bloop, the blips and the detents of the same kit are synthesised there: no Mixkit in them.
+click.wav: mixkit 1117 (mouse click)

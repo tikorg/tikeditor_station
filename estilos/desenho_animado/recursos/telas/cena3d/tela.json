@@ -7,7 +7,8 @@
   "campos": {
     "falas": "true: desenha como legenda as falas que o montar devolve (sem voz); com a voz da conta, a legenda é a tela `legenda` (opcional, padrão false)",
     "escala": "quanto do quadro final o 3D desenha antes de o navegador ampliar: 0,5 (padrão: ~3× mais rápido, quase igual no celular) até 1 (nítido, ~3× mais lento) (opcional)",
-    "cena": "o nome de uma cena de `export const cenas = { … }` do cena.js; sem ele, a `montar` (opcional)"
+    "cena": "o nome de uma cena de `export const cenas = { … }` do cena.js; sem ele, a `montar` (opcional)",
+    "clipes": "os trechos da cena trocados por um clipe feito dos quadros dela: quem escreve é `imagem video --peca`, nunca à mão (opcional)"
   },
   "origem": "Desenho animado",
   "previa": {
@@ -15,7 +16,7 @@
   },
   "exemplo": {
     "em": 0,
-    "ate": 10,
+    "ate": 20.5,
     "falas": false,
     "escala": 0.5
   },

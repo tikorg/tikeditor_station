@@ -1,0 +1,70 @@
+{
+  "id": "rabisco",
+  "nome": "Folha-resumo desenhada à mão",
+  "resumo": "Uma folha clara onde a caneta escreve o título à mão e o sublinha, e depois desenha cada item traço a traço: um ícone, uma seta curva até um segundo ícone quando o item é uma troca (\"foto → vídeo\"), e o rótulo à mão embaixo. Tudo em tinta escura; só UM item sai na cor da marca, para o olho ir nele.",
+  "quando": "A fala resume em poucas coisas o que foi dito, ou lista os ingredientes de uma ideia (\"a consulta tem três partes: o horário, a conversa, o retorno\", \"você só precisa de três coisas\"), num tom de quadro branco, de anotação. 2 a 6 itens, cada um com o ícone mais perto da palavra (veja os ids em `tipos`) e um rótulo de 1 a 2 palavras da fala, entrando na palavra dele; `para` quando o item é uma troca (\"texto vira vídeo\": `icone` documento, `para` video); `colorido` no item que a fala põe acima dos outros. Para uma lista escrita a limpo, a `lista`.",
+  "campos": {
+    "titulo": "o título, escrito à mão e sublinhado, curto (\"a consulta\")",
+    "itens": "[{ icone, rotulo, para?, em }]: de 2 a 6 itens, na ordem da fala. `icone`: o id de um ícone da biblioteca; `rotulo`: 1 a 2 palavras à mão embaixo; `para`: um segundo ícone, para onde a seta curva vai (opcional); `em`: quando a fala diz o item (fala:\"palavra\")",
+    "colorido": "o número do item (a partir de 1) que sai na cor da marca, com uma mancha clara atrás; os outros ficam só na tinta. Um só (opcional)"
+  },
+  "origem": "geral",
+  "previa": {
+    "quadro": 5.6
+  },
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "icone": { "tipo": "opcao", "opcoes": ["chat", "agenda", "ok", "x", "predio", "pessoa", "dinheiro", "alerta", "relogio", "documento", "estrela", "telefone", "grafico", "coracao", "pacote", "sacola", "xicara", "garrafa", "talheres", "tesoura", "balanca", "livro", "presente", "local", "fogo", "mic", "check", "sparkles", "clock", "arrow-up", "arrow-down", "trending", "pin", "calendar", "link", "file", "pill", "bell", "rotate", "video", "activity", "utensils", "repeat", "chevron-left", "zap", "plus", "shirt", "square", "image", "message", "tag", "star", "wallet", "arrow", "sliders", "spark", "wheat", "sun", "snow", "flame", "bag", "layers", "seta-mao", "circulo-mao"], "rotulo": "Ícone" },
+        "rotulo": { "tipo": "texto", "rotulo": "Rótulo" },
+        "para": { "tipo": "opcao", "opcoes": ["chat", "agenda", "ok", "x", "predio", "pessoa", "dinheiro", "alerta", "relogio", "documento", "estrela", "telefone", "grafico", "coracao", "pacote", "sacola", "xicara", "garrafa", "talheres", "tesoura", "balanca", "livro", "presente", "local", "fogo", "mic", "check", "sparkles", "clock", "arrow-up", "arrow-down", "trending", "pin", "calendar", "link", "file", "pill", "bell", "rotate", "video", "activity", "utensils", "repeat", "chevron-left", "zap", "plus", "shirt", "square", "image", "message", "tag", "star", "wallet", "arrow", "sliders", "spark", "wheat", "sun", "snow", "flame", "bag", "layers", "seta-mao", "circulo-mao"], "rotulo": "Vira" },
+        "em": { "tipo": "tempo" }
+      }
+    },
+    "colorido": { "tipo": "numero", "rotulo": "Item colorido" }
+  },
+  "exemplo": {
+    "em": 0.3,
+    "ate": 6.5,
+    "lado": "centro",
+    "titulo": "a consulta",
+    "itens": [
+      { "icone": "calendar", "rotulo": "o horário", "em": 1.4 },
+      { "icone": "chat", "rotulo": "a conversa", "em": 2.0 },
+      { "icone": "bell", "rotulo": "o lembrete vira retorno", "para": "repeat", "em": 2.6 },
+      { "icone": "wallet", "rotulo": "o pagamento", "em": 3.4 }
+    ],
+    "colorido": 3
+  },
+  "sons": [
+    {
+      "som": "paper",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.22,
+      "sobre": "a folha pousa"
+    },
+    {
+      "som": "write",
+      "em": "entrada",
+      "atraso": 0.17,
+      "sobre": "a caneta escreve o título"
+    },
+    {
+      "som": "write",
+      "em": "cada:itens",
+      "minimo": 1,
+      "sobre": "a caneta desenha o item (um item dito com o título ainda sendo escrito sai sem som: o do título cobre)"
+    }
+  ],
+  "tempos": [
+    "itens[].em"
+  ],
+  "pedacos": {
+    "titulo": { "nome": "Título", "tipo": "texto", "campo": "titulo", "cores": ["cor"], "fonte": true, "sombra": true },
+    "itens[]": { "nome": "Item", "tipo": "texto", "campo": "itens[].rotulo", "apagar": "item" }
+  }
+}

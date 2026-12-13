@@ -6,6 +6,9 @@
  * to it by `tests/imagem_publica.test.ts`: a change there fails that test.
  */
 
+/** (2026-12-11, CONTRATO_PEDIDOS 175) A still of the light question, characters. */
+export const WORKER_LUZ_IMAGE_CHARS = 48 * 1024
+
 /** CONTRATO_PEDIDOS 75: the longest role name ("quem pergunta"). */
 export const ROLE_MAX_CHARACTERS = 40
 

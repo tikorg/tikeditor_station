@@ -145,6 +145,13 @@ if (import.meta.main) {
 
     if (result.acao === 'pegar') {
       console.log(absoluteWorkPath(result.arquivo, env))
+      // (168) the video's scenes on stderr: stdout stays the path alone
+      if (result.cenas?.length) {
+        console.error(
+          'Cenas deste vídeo (segundos do arquivo; corte dentro de uma cena):'
+        )
+        for (const linha of result.cenas) console.error(`- ${linha}`)
+      }
       return
     }
 

@@ -1,0 +1,76 @@
+{
+  "id": "canal",
+  "nome": "Canal que abre",
+  "resumo": "Um chip pequeno no canto de cima com o disco do canal, o nome e a conta subindo; no segundo pedido ele VIRA o painel do canal: o disco voa pro alto e vira o cabeçalho, o chão escuro sobe por cima da gravação, entram o player com um vídeo do cliente tocando, a tira com os outros vídeos e o cartão com a conta, que corre rápido e freia no fim. Até abrir, a pessoa continua no quadro.",
+  "quando": "Quando a fala apresenta o canal ou o perfil de alguém com um número (\"um canal de 12 mil seguidores\", \"meu perfil tem 35 vídeos\"): o cartão entra no nome, `abreEm` na palavra do número. Os vídeos do canal são vídeos que o cliente mandou; sem eles o player mostra o degradê da marca. Os números são os que o cliente disse ou escreveu, nunca inventados.",
+  "campos": {
+    "nome": "o nome do canal ou do perfil; sem ele, o nome da marca",
+    "numero": "a conta (12 em \"12 mil seguidores\"): sobe no chip e corre de novo no cartão",
+    "unidade": "a casa da conta: \"mil\", \"mi\" (opcional)",
+    "rotulo": "o que se conta: \"seguidores\", \"inscritos\" (opcional)",
+    "videos": "quantos vídeos o canal tem, na segunda linha do cartão (opcional)",
+    "itens": "os vídeos do canal [{ midia }]: o primeiro toca no player, os outros (até 5) ficam na tira embaixo dele",
+    "foto": "a foto do perfil no disco (opcional; sem ela, a primeira letra do nome na cor da marca)",
+    "abreEm": "o segundo em que o chip vira o painel; sem ele, 0,85 s depois de entrar"
+  },
+  "origem": "geral",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 2.4
+  },
+  "tipos": {
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "numero": {
+      "tipo": "numero",
+      "rotulo": "Número"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "videos": {
+      "tipo": "numero",
+      "rotulo": "Vídeos"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Clipes",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Vídeo"
+        }
+      }
+    },
+    "foto": {
+      "tipo": "midia",
+      "rotulo": "Foto"
+    },
+    "abreEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.2,
+    "nome": "Clínica Prado",
+    "numero": 12,
+    "unidade": "mil",
+    "rotulo": "seguidores",
+    "videos": 35,
+    "abreEm": 1.05
+  },
+  "sons": [],
+  "tempos": [
+    "abreEm"
+  ],
+  "pedacos": {}
+}

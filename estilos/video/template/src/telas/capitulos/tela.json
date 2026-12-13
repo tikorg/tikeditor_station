@@ -66,10 +66,9 @@
   },
   "sons": [
     {
-      "som": "whoosh-soft",
+      "som": "air",
       "em": "cada:itens",
       "minimo": 0.15,
-      "ganho": 0.22,
       "sobre": "um capítulo começa"
     },
     {

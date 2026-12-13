@@ -61,7 +61,7 @@
   },
   "sons": [
     { "som": "notify", "em": "entrada", "atraso": 0.05, "ganho": 0.36, "sobre": "a mensagem chega" },
-    { "som": "tick", "em": "cada:espera", "ganho": 0.14, "sobre": "o contador sobe" },
+    { "som": "detent-1", "alterna": ["detent-1", "detent-2", "detent-3"], "em": "cada:espera", "sobre": "o contador sobe" },
     { "som": "stamp", "em": "campo:carimboEm", "ganho": 0.45, "se": "carimbo", "sobre": "o carimbo bate", "pedaco": "carimbo" },
     { "som": "pop", "em": "campo:agoraEm", "ganho": 0.3, "sobre": "a notificação pulsa" }
   ],

@@ -1,0 +1,3 @@
+#!/bin/sh
+# luz medir|previas|aplicar <gravação>: the light of a recording made better, nothing else (the AI light: a paid preview of one frame)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/luz.ts" "$@"

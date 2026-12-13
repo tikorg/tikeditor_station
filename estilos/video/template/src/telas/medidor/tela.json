@@ -245,9 +245,8 @@
       "pedaco": "@numero"
     },
     {
-      "som": "tick",
+      "som": "blip-2",
       "em": "campo:destaqueEm",
-      "ganho": 0.3,
       "sobre": "o cursor aponta a barra"
     }
   ],

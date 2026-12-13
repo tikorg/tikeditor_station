@@ -188,17 +188,15 @@
   },
   "sons": [
     {
-      "som": "tap",
+      "som": "click",
       "em": "campo:apertoEm",
       "padrao": 1.1,
-      "ganho": 0.5,
       "sobre": "o aperto"
     },
     {
-      "som": "whoosh-soft",
+      "som": "air",
       "em": "campo:recuoEm",
       "padrao": 1.55,
-      "ganho": 0.5,
       "sobre": "a câmera recua"
     }
   ],

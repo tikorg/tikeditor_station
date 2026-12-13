@@ -1,0 +1,161 @@
+{
+  "id": "editor_video",
+  "nome": "Pedido virando vídeo",
+  "resumo": "O pedido virando vídeo, com duas janelas: o chat do programa (o pedido no balão e a resposta \"Criando…\" com o spinner) e um editor de vídeo (a prévia 9:16, a trilha dos clipes, a da onda do som e a agulha). Os clipes saem do chat um a um, voam em arco e encaixam na trilha com um tranco; a onda cresce com eles; o spinner vira check; depois a agulha anda e a prévia mostra o clipe que está debaixo dela. Deitado as janelas ficam lado a lado; em pé, o chat em cima e o editor embaixo.",
+  "quando": "A fala conta que o programa montou o vídeo a partir do pedido (\"ele pegou os cortes e montou o vídeo sozinho\", \"em minutos saiu a edição\"). O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória); `pedido` é o que foi pedido, em uma ou duas linhas; os clipes são imagens do projeto (quadros do vídeo, as fotos do pedido), na ordem da edição. `montaEm` quando a fala diz que montou, `tocaEm` quando ela diz o vídeo pronto. De 3 a 6 s.",
+  "cheia": true,
+  "tomDoChao": {
+    "campo": "chao",
+    "padrao": "escuro"
+  },
+  "origem": "geral",
+  "campos": {
+    "chao": "\"escuro\" (padrão: a cor da marca quase preta) ou \"claro\" (papel)",
+    "programa": "{ nome, logo, cor }: o programa do chat, o nome e o ícone no alto e na resposta. `logo` é o id de uma imagem do projeto; sem ele, o logo da conta; sem os dois, as iniciais do nome. `cor`: o fundo do ícone (#rrggbb)",
+    "pedido": "o pedido no balão do chat, em uma ou duas linhas (opcional)",
+    "resposta": "a linha do programa ao lado do spinner (padrão \"Criando…\")",
+    "projeto": "o nome do projeto no alto do editor (\"consulta.mp4\") (opcional)",
+    "clipes": "[{ imagem }]: os clipes, na ordem da trilha, de 3 a 6. `imagem`: o id de uma imagem do projeto (um quadro do vídeo, uma foto do pedido); sem ela, o clipe sai na cor da marca. Com menos de 3, os que faltam saem na cor da marca",
+    "montaEm": "o segundo em que o 1º clipe sai do chat (fala:\"...\"); um a cada 0,25 s, cada um encaixa 0,45 s depois de sair. Sem ele, 0,9 s depois de a tela entrar",
+    "tocaEm": "o segundo em que a agulha começa a andar e a prévia toca (fala:\"...\"); nunca antes de 0,3 s depois de o último clipe encaixar. Sem ele, esse momento"
+  },
+  "pedacos": {
+    "pedido": {
+      "nome": "Pedido",
+      "tipo": "texto",
+      "campo": "pedido",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "projeto": {
+      "nome": "Nome do projeto",
+      "tipo": "texto",
+      "campo": "projeto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  },
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "chao": {
+      "tipo": "opcao",
+      "rotulo": "Chão",
+      "opcoes": [
+        "escuro",
+        "claro"
+      ]
+    },
+    "programa": {
+      "tipo": "grupo",
+      "rotulo": "Programa",
+      "campos": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "logo": {
+          "tipo": "midia",
+          "rotulo": "Logo"
+        },
+        "cor": {
+          "tipo": "cor",
+          "rotulo": "Cor"
+        }
+      }
+    },
+    "pedido": {
+      "tipo": "texto",
+      "rotulo": "Pedido"
+    },
+    "resposta": {
+      "tipo": "texto",
+      "rotulo": "Resposta"
+    },
+    "projeto": {
+      "tipo": "texto",
+      "rotulo": "Projeto"
+    },
+    "clipes": {
+      "tipo": "lista",
+      "rotulo": "Clipes",
+      "itens": {
+        "imagem": {
+          "tipo": "midia",
+          "rotulo": "Imagem"
+        }
+      }
+    },
+    "montaEm": {
+      "tipo": "tempo"
+    },
+    "tocaEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.2,
+    "chao": "escuro",
+    "programa": {
+      "nome": "Atende"
+    },
+    "pedido": "Monta um vídeo curto com os melhores momentos da consulta",
+    "resposta": "Criando…",
+    "projeto": "consulta.mp4",
+    "clipes": [
+      {},
+      {},
+      {},
+      {},
+      {}
+    ],
+    "montaEm": 1.0
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "campo:montaEm",
+      "padrao": 0.9,
+      "sobre": "o 1º clipe sai do chat"
+    },
+    {
+      "som": "bloop",
+      "em": "campo:montaEm",
+      "padrao": 0.9,
+      "atraso": 0.45,
+      "sobre": "o 1º clipe encaixa"
+    },
+    {
+      "som": "bloop",
+      "em": "campo:montaEm",
+      "padrao": 0.9,
+      "atraso": 0.7,
+      "sobre": "o 2º clipe encaixa"
+    },
+    {
+      "som": "bloop",
+      "em": "campo:montaEm",
+      "padrao": 0.9,
+      "atraso": 0.95,
+      "sobre": "o 3º clipe encaixa"
+    },
+    {
+      "som": "switch",
+      "em": "campo:tocaEm",
+      "ganho": 0.26,
+      "sobre": "a agulha começa a andar"
+    }
+  ],
+  "tempos": [
+    "montaEm",
+    "tocaEm"
+  ]
+}
