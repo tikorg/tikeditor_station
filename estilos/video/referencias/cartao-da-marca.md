@@ -128,8 +128,8 @@ fundo delas, não os da marca: numa marca com cartões, a estação recusa essas
   cliente na resposta qual é, para ele pôr na marca.
 - A logo vem só de `LogoDaMarca` (num disco) ou de `LogoInteiro` (o logo inteiro, para um logo que é uma palavra e
   no fechamento). Sem logo na conta, o fechamento mostra só o nome (`NomeDaMarca`, no `semLogo`): nunca invente uma
-  logo. E peça o logo na resposta: a marca ainda não tem logo, e ele pode pôr o arquivo em Configurações › Marca
-  para os próximos vídeos.
+  logo. E peça o logo na resposta: a marca ainda não tem logo, e ele pode pôr o arquivo na Memória, em Marca, para
+  os próximos vídeos.
 
 ## O cursor
 
