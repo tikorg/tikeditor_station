@@ -5,7 +5,7 @@
 # `--saida` only, and is read by ffprobe / ffmpeg, never opened by anything else.
 #
 #   python -I link.py --link <url> --rede instagram|facebook|x|tiktok|youtube --saida <folder>
-#                     [--max-itens 20] [--max-bytes 314572800] [--prazo 540]
+#                     [--max-itens 20] [--max-bytes 314572800] [--prazo 540] [--local]
 #
 # What it does, by network (plan "Decidido (fase 1)" and the owner's decisions of 2026-11-26; sonda rounds 6, 7):
 # - Instagram, Facebook, X, TikTok: `yt-dlp -J` ONCE (only the five networks' extractors: never the generic one,
@@ -31,6 +31,13 @@
 # - ALL OR NOTHING per post: every item it lists (the first `--max-itens`) arrives, or the next tool is tried,
 #   or the post fails. The post's files together stay under `--max-bytes`, inside `--prazo` seconds (the
 #   transcode included).
+#
+# - (2026-12-15, CONTRATO_PEDIDOS 182) `--local`: the account's agent's own machine (the npm package), on its own
+#   internet (docker's default network, no proxy of ours): yt-dlp on EVERY network, YouTube too (a home address is
+#   not refused as ours is; its JS challenges by the image's node), a 2nd try of yt-dlp when time is left (at 720
+#   only when the 1st listed the video and did not bring it: past the file's bytes at 1080), gallery-dl
+#   for a TikTok post of photos, and NOTHING else (no SMVD: no key there; no btch): a failure goes back to our
+#   station, which tries its other ways. A YouTube link is its one video, never the playlist it names.
 #
 # NDJSON on stdout, one object per line:
 #   {"tipo":"meta","meta":{"autor","titulo","duracaoS","itens","capa"}}   as soon as the post is known
@@ -133,9 +140,13 @@ def rodar(args, prazo, cwd):
         raise Falha("prazo", f"{os.path.basename(args[0])} passou do tempo")
 
 
-def base_ytdlp():
-    return [ytdlp_cmd(), "--ignore-config", "--no-cache-dir", "--use-extractors", EXTRATORES,
+def base_ytdlp(rede=None):
+    args = [ytdlp_cmd(), "--ignore-config", "--no-cache-dir", "--use-extractors", EXTRATORES,
             "--socket-timeout", "20", "--retries", "2", "--no-progress", "--no-warnings"]
+    # (182, `--local` only: our station never asks YouTube) its JS challenges solved by the image's node
+    if rede == "youtube" and shutil.which("node"):
+        args += ["--js-runtimes", "node"]
+    return args
 
 
 def baixar_url(url, destino, limite, prazo, headers=None, max_json=None):
@@ -252,8 +263,12 @@ def autor_de(rede, info):
     return info.get("uploader") or info.get("channel") or None
 
 
-def titulo_de(info):
-    texto = info.get("description") or info.get("title") or ""
+def titulo_de(info, rede=None):
+    # (182) a YouTube video's description is its channel's links: its title says what it is
+    if rede == "youtube":
+        texto = info.get("title") or info.get("description") or ""
+    else:
+        texto = info.get("description") or info.get("title") or ""
     texto = re.sub(r"\s+", " ", str(texto)).strip()
     return texto[:300] or None
 
@@ -288,8 +303,10 @@ def fazer_capa(url, pasta, prazo, headers=None, de_arquivo=None):
             os.remove(bruta)
 
 
-def json_ytdlp(link, prazo, pasta):
-    p = rodar(base_ytdlp() + ["-J", "--ignore-no-formats-error", "--yes-playlist", link], prazo, pasta)
+def json_ytdlp(link, prazo, pasta, rede=None):
+    # (182) a YouTube link is its one video, never the playlist it names (`&list=`)
+    lista = "--no-playlist" if rede == "youtube" else "--yes-playlist"
+    p = rodar(base_ytdlp(rede) + ["-J", "--ignore-no-formats-error", lista, link], prazo, pasta)
     try:
         info = json.loads(p.stdout or "null")
     except ValueError:
@@ -307,14 +324,14 @@ def tipo_do_item(entrada):
     return "foto" if not formatos else "so_audio"
 
 
-def por_ytdlp(rede, link, pasta, prazo, maximo, sabido):
+def por_ytdlp(rede, link, pasta, prazo, maximo, sabido, altura=1080):
     """The post by yt-dlp: (meta, files downloaded as (n, path), total items) or a Falha. What it learned of the
     post before failing stays in `sabido` (the meta, the items): the fallback must bring all of them."""
     alvo = link
     if rede == "tiktok":
         # yt-dlp knows a TikTok post only as /video/ (a /photo/ link is the same id)
         alvo = re.sub(r"/photo/(\d+)", r"/video/\1", link)
-    info = json_ytdlp(alvo, prazo, pasta)
+    info = json_ytdlp(alvo, prazo, pasta, rede)
     entradas = info.get("entries")
     lista = [e for e in entradas] if isinstance(entradas, list) else [info]
     total = len(lista)
@@ -324,10 +341,15 @@ def por_ytdlp(rede, link, pasta, prazo, maximo, sabido):
     if any(not isinstance(e, dict) for e in lista):
         raise Falha("nao_baixou", "um item do post não está disponível")
     tipos = [tipo_do_item(e) for e in lista]
+    # (182) a YouTube link is a video, always: no video format (seen once on a home address, 2026-12-15: the
+    # page with only its thumbnail; the same link brought its video right after) is a failure, never a photo of
+    # its thumbnail
+    if rede == "youtube" and any(t != "video" for t in tipos):
+        raise Falha("nao_baixou", "yt-dlp não viu o vídeo do YouTube (nenhum formato de vídeo)")
     primeiro = lista[0]
     meta = {
         "autor": autor_de(rede, info) or autor_de(rede, primeiro),
-        "titulo": titulo_de(info) or titulo_de(primeiro),
+        "titulo": titulo_de(info, rede) or titulo_de(primeiro, rede),
         "duracaoS": primeiro.get("duration") if tipos[0] == "video" else None,
         "itens": total,
     }
@@ -367,7 +389,7 @@ def por_ytdlp(rede, link, pasta, prazo, maximo, sabido):
             falhas.append(i)
     if falhas:
         # the photos that did not come by hand: yt-dlp's own thumbnail writer, one call
-        p = rodar(base_ytdlp() + ["--ignore-no-formats-error", "--skip-download", "--write-thumbnail",
+        p = rodar(base_ytdlp(rede) + ["--ignore-no-formats-error", "--skip-download", "--write-thumbnail",
                                   "--yes-playlist", "--playlist-items", ",".join(map(str, falhas)),
                                   "-o", "thumbnail:capa-%(playlist_index)s.%(ext)s",
                                   "-o", "capa-%(playlist_index)s.%(ext)s", alvo], prazo, tmp)
@@ -382,7 +404,9 @@ def por_ytdlp(rede, link, pasta, prazo, maximo, sabido):
     videos = [i for i, tipo in enumerate(tipos, start=1) if tipo == "video"]
     if videos:
         formato, ordem = REGRA["tiktok" if rede == "tiktok" else "padrao"]
-        args = base_ytdlp() + ["-f", formato, "-S", ordem, "--max-filesize", "300M",
+        # (182) the agent's 2nd try, after a video that did not come, asks a smaller picture
+        ordem = ordem.replace("res:1080", f"res:{altura}")
+        args = base_ytdlp(rede) + ["-f", formato, "-S", ordem, "--max-filesize", "300M",
                                "-o", "video-%(playlist_index)s.%(ext)s",
                                "--print", "after_move:ARQUIVO %(playlist_index)s %(filepath)s"]
         if playlist:
@@ -401,11 +425,15 @@ def por_ytdlp(rede, link, pasta, prazo, maximo, sabido):
                 baixados[i] = caminho
         faltam = [i for i in videos if i not in baixados]
         if faltam:
-            raise Falha("nao_baixou", f"yt-dlp não baixou o vídeo {faltam[0]}: {curto(p.stderr)}")
+            raise Falha("nao_baixou", f"{SEM_O_VIDEO} {faltam[0]}: {curto(p.stderr)}")
 
     if len(baixados) != len(lista):
         raise Falha("nao_baixou", "o post veio pela metade")
     return meta, [(i, baixados[i]) for i in sorted(baixados)], "yt-dlp", total
+
+
+# the words of a video yt-dlp listed and did not bring (past `--max-filesize` it skips the file with no word)
+SEM_O_VIDEO = "yt-dlp não baixou o vídeo"
 
 
 def por_gallerydl(link, pasta, prazo, maximo):
@@ -799,6 +827,8 @@ def main():
     ap.add_argument("--max-itens", type=int, default=20)
     ap.add_argument("--max-bytes", type=int, default=300 * 1024 * 1024)
     ap.add_argument("--prazo", type=float, default=540)
+    # (182) the account's agent's machine: yt-dlp (and gallery-dl) only, YouTube too, a 2nd try
+    ap.add_argument("--local", action="store_true")
     a = ap.parse_args()
 
     prazo = Prazo(a.prazo)
@@ -822,16 +852,33 @@ def main():
         total = None
         esperados = None
         sabido = {}
-        if a.rede != "youtube":
-            try:
-                meta, arquivos, via, total = por_ytdlp(a.rede, link, pasta, prazo, a.max_itens, sabido)
-            except Falha as erro:
-                if erro.codigo in ("prazo", "grande"):
-                    raise
-                tentativas.append(erro.mensagem)
-                # what yt-dlp read of the post holds: the fallback must bring every item it listed
-                meta = sabido.get("meta")
-                total = sabido.get("total")
+        if a.rede != "youtube" or a.local:
+            # (182) on the agent's machine a 2nd try when time is left: at 1080 again after a page that came
+            # with no video (a moment's refusal), at 720 only when the video itself did not come (a long one past
+            # the file's bytes at 1080: yt-dlp skips it with no word)
+            vezes = 2 if a.local else 1
+            altura = 1080
+            for vez in range(vezes):
+                try:
+                    meta, arquivos, via, total = por_ytdlp(a.rede, link, pasta, prazo, a.max_itens, sabido, altura)
+                    break
+                except Falha as erro:
+                    if erro.codigo in ("prazo", "grande"):
+                        raise
+                    tentativas.append(erro.mensagem)
+                    if erro.mensagem.startswith(SEM_O_VIDEO):
+                        altura = 720
+                    # what yt-dlp read of the post holds: the fallback must bring every item it listed
+                    meta = sabido.get("meta")
+                    total = sabido.get("total")
+                    if vez + 1 >= vezes or prazo.fim - time.monotonic() < 30:
+                        break
+                    shutil.rmtree(os.path.join(pasta, "yt"), ignore_errors=True)
+                    shutil.rmtree(os.path.join(pasta, "gdl"), ignore_errors=True)
+                    time.sleep(3)
+        # (182) the agent's machine stops here: our station tries its other ways
+        if arquivos is None and a.local:
+            raise Falha("nao_baixou", "yt-dlp não baixou o post nesta máquina")
         if arquivos is None and meta is not None:
             esperados = meta.get("itens")
         # SMVD: YouTube's first way, the others' second
