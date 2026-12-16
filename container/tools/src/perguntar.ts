@@ -108,6 +108,8 @@ export const USAGE = [
   'a voz de cada outra pessoa que fala (um papel): { "voz": true, "para": "<papel, até 40>" }, um item por papel',
   'um link de post que não baixou (entrada/ANEXOS.md): { "link": "arq_…" }, um item por link',
   'a luz de uma gravação, depois de `luz previas <gravação>`: { "luz": "<gravação>" } (as fotos e as opções são deste comando)',
+  'pedido que ainda não diz o que fazer: { "ideias": [{ "texto": "<até 40>", "peca": "video" }, …] } (2 a 4 ideias; peca: imagem, motion, video ou 3d)',
+  'o roteiro escrito na resposta, para ele aprovar: { "roteiro": { "titulo": "<até 60>", "peca": "video", "segundos": 30 } } (o cartão diz "Pode montar" e "Outra ideia")',
   'num vídeo novo, quando o pedido ou a memória já dizem tudo o que o cartão perguntaria: perguntar --nada "<onde está cada resposta>"'
 ].join('\n     ')
 
@@ -234,6 +236,40 @@ export function comFotosDaLuz(item: unknown, env: Env, cwd = process.cwd()) {
 /** The look question's title: fixed, never the agent's words. */
 export const PERGUNTA_DE_VISUAL = 'Quer ver o visual antes?'
 
+/**
+ * (owner, 2026-12-16, CONTRATO_PEDIDOS 185) Before the order knows what it
+ * makes: the ideas' title and the script's (an image's is "…com esse
+ * texto?"), fixed; the API writes them in the panel's language and the
+ * script's two options ("Pode montar", "Outra ideia").
+ */
+export const PERGUNTA_DE_IDEIAS = 'Qual ideia você quer fazer?'
+export const PERGUNTA_DE_ROTEIRO = 'Posso montar com esse roteiro?'
+export const PERGUNTA_DE_TEXTO = 'Posso montar com esse texto?'
+
+/** (185) What an idea or a script is made as. */
+export const TIPOS_DA_IDEIA = ['imagem', 'motion', 'video', '3d'] as const
+
+/** (185) The ideas item, as the agent writes it (`{ideias: […]}`) or as the card keeps it. */
+const pedeIdeias = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  ((item as { ideias?: unknown }).ideias !== undefined ||
+    (item as { tipo?: unknown }).tipo === 'ideias')
+
+/** (185) The script item, as the agent writes it (`{roteiro: {…}}`) or as the card keeps it. */
+const pedeRoteiro = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  ((item as { roteiro?: unknown }).roteiro !== undefined ||
+    (item as { tipo?: unknown }).tipo === 'roteiro')
+
+/** (185) A card that asks before the order knows what it makes. */
+export const antesDoTipo = (perguntas: WorkerQuestion[]) =>
+  perguntas.some(p => p.tipo === 'ideias' || p.tipo === 'roteiro')
+
+const TIPO_DA_IDEIA_ERRADO =
+  '"peca" é o que a ideia vira: "imagem" (post, carrossel), "motion" (animação), "video" (gravação, narração, alguém falando) ou "3d"'
+
 /** (CONTRATO_PEDIDOS 80) The duration question's title: fixed, never the agent's words. */
 export const PERGUNTA_DE_DURACAO = 'Quanto tempo, mais ou menos?'
 
@@ -263,6 +299,8 @@ export type MarcaDoCartao = {
   duracao?: true
   elementos?: true
   visuais?: true
+  /** (185) The order does not know what it makes: no building call this job, card or not. */
+  semTipo?: true
   dispensado?: { texto: string; em: string }
 }
 
@@ -403,9 +441,122 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
   let visual = false
   let duracao = false
   let luz = false
+  let antes = false
 
-  return lista.map((item, i): WorkerQuestion => {
+  const lidas = lista.map((item, i): WorkerQuestion => {
     const onde = `pergunta ${i + 1}`
+
+    // (owner, 2026-12-16, CONTRATO_PEDIDOS 185) before the order knows what
+    // it makes: the ideas, each with what it is made as, or the script
+    // (written in the answer) with its title and kind
+    if (pedeIdeias(item) || pedeRoteiro(item)) {
+      if (antes)
+        throw new UsageError(
+          `${onde}: o cartão leva as ideias OU o roteiro, uma vez só`
+        )
+
+      antes = true
+
+      if (pedeRoteiro(item)) {
+        const dado = item as { roteiro?: unknown }
+        const campos = (
+          dado.roteiro !== undefined ? dado.roteiro : item
+        ) as Record<string, unknown> | null
+        const titulo = umaLinha(campos?.titulo)
+        const peca = campos?.peca as (typeof TIPOS_DA_IDEIA)[number]
+        const segundos =
+          campos?.segundos === undefined ? null : Number(campos.segundos)
+
+        if (!titulo)
+          throw new UsageError(
+            `${onde}: o roteiro leva o título da ideia ({ "roteiro": { "titulo": "…", "peca": "video" } })`
+          )
+
+        if (titulo.length > L.texto)
+          throw new UsageError(
+            `${onde}: o título tem ${titulo.length} caracteres, o máximo é ${L.texto}. Encurte: "${titulo}"`
+          )
+
+        if (!TIPOS_DA_IDEIA.includes(peca))
+          throw new UsageError(`${onde}: ${TIPO_DA_IDEIA_ERRADO}`)
+
+        if (segundos === null && peca !== 'imagem')
+          throw new UsageError(
+            `${onde}: o roteiro de um vídeo leva a duração dele em segundos ("segundos": 30)`
+          )
+
+        if (
+          segundos !== null &&
+          (peca === 'imagem' ||
+            !Number.isInteger(segundos) ||
+            segundos < DURACAO_LIMITES.min ||
+            segundos > DURACAO_LIMITES.max)
+        )
+          throw new UsageError(
+            peca === 'imagem'
+              ? `${onde}: uma imagem não tem "segundos"`
+              : `${onde}: "segundos" é a duração do roteiro, um inteiro de ${DURACAO_LIMITES.min} a ${DURACAO_LIMITES.max}`
+          )
+
+        return {
+          id: `q${i + 1}`,
+          texto: peca === 'imagem' ? PERGUNTA_DE_TEXTO : PERGUNTA_DE_ROTEIRO,
+          opcoes: [],
+          tipo: 'roteiro',
+          peca,
+          titulo,
+          ...(segundos !== null ? { segundos } : {})
+        }
+      }
+
+      const dado = item as { ideias?: unknown; opcoes?: unknown }
+      const ideias = Array.isArray(dado.ideias)
+        ? dado.ideias
+        : Array.isArray(dado.opcoes)
+          ? dado.opcoes
+          : []
+
+      if (ideias.length < L.opcoesMin || ideias.length > L.opcoesMax)
+        throw new UsageError(
+          `${onde}: são de ${L.opcoesMin} a ${L.opcoesMax} ideias; vieram ${ideias.length}`
+        )
+
+      const ditas = new Set<string>()
+
+      return {
+        id: `q${i + 1}`,
+        texto: PERGUNTA_DE_IDEIAS,
+        opcoes: ideias.map((ideia, k) => {
+          const lugar = `${onde}, ideia ${k + 1}`
+          const campos = (ideia ?? {}) as { texto?: unknown; peca?: unknown }
+          const dito = umaLinha(campos.texto)
+          const peca = campos.peca as (typeof TIPOS_DA_IDEIA)[number]
+
+          if (!dito) throw new UsageError(`${lugar}: sem texto`)
+
+          if (dito.length > L.opcao)
+            throw new UsageError(
+              `${lugar}: ${dito.length} caracteres, o máximo é ${L.opcao}. Encurte: "${dito}"`
+            )
+
+          if (SO_ABRE_O_CAMPO.test(fold(dito)))
+            throw new UsageError(
+              `${lugar}: tire "${dito}". O cartão já tem "Observação" e "Pular"; cada ideia é uma peça de verdade`
+            )
+
+          if (ditas.has(fold(dito)))
+            throw new UsageError(`${onde}: ideias iguais ("${dito}")`)
+
+          if (!TIPOS_DA_IDEIA.includes(peca))
+            throw new UsageError(`${lugar}: ${TIPO_DA_IDEIA_ERRADO}`)
+
+          ditas.add(fold(dito))
+
+          return { id: `a${k + 1}`, texto: dito, peca }
+        }),
+        tipo: 'ideias'
+      }
+    }
 
     // who narrates: no words and no options of the agent's (the account's
     // voices are listed for the customer by the API)
@@ -674,6 +825,15 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
         : {})
     }
   })
+
+  // (185) the question before the kind leads the card (the API's rule too)
+  const primeira = lidas.findIndex(
+    p => p.tipo === 'ideias' || p.tipo === 'roteiro'
+  )
+
+  return primeira > 0
+    ? [lidas[primeira]!, ...lidas.filter((_, k) => k !== primeira)]
+    : lidas
 }
 
 /**
@@ -684,6 +844,11 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
  */
 export function dispensar(dir: string, texto: string): string {
   const marca = lerMarcaDoCartao(dir)
+
+  if (marca?.semTipo)
+    throw new UsageError(
+      'O pedido ainda não diz o que fazer: nada se monta neste turno. Ofereça as ideias ({ "ideias": … }) ou o roteiro para ele aprovar ({ "roteiro": … }).'
+    )
 
   if (!marca?.elementos && !marca?.duracao)
     return 'Nenhum cartão é devido neste turno: monte.'
@@ -814,7 +979,13 @@ if (import.meta.main) {
       )
 
     // (CONTRATO_PEDIDOS 80) the station's mark: this card owes the length
-    if (devePerguntarDuracao(dir) && !perguntas.some(p => p.tipo === 'duracao'))
+    // (185: not the ideas' nor the script's card: the order does not know
+    // what it makes yet, and a script says its own length)
+    if (
+      devePerguntarDuracao(dir) &&
+      !perguntas.some(p => p.tipo === 'duracao') &&
+      !antesDoTipo(perguntas)
+    )
       throw new UsageError(
         perguntas.length >= PERGUNTA_LIMITES.perguntas
           ? 'Falta a pergunta da duração (o pedido não diz quanto tempo o vídeo tem) e o cartão já tem 4 perguntas: tire a que menos muda a peça e inclua { "duracao": [30, 60, 90] }, com 2 a 4 durações em segundos que façam sentido para este pedido.'
@@ -863,7 +1034,10 @@ if (import.meta.main) {
             ]
           : []),
         'Termine o turno AGORA: não rode mais nenhuma ferramenta e não monte nada.',
-        'Responda com UMA frase curta, sem repetir as perguntas (ex.: "Antes de seguir, preciso saber duas coisas.").',
+        // (185) the script goes in the answer: it is what the card approves
+        perguntas.some(p => p.tipo === 'roteiro')
+          ? 'Responda com o roteiro, curto e numerado: é o que ele aprova no cartão. O que falta para montar (fotos, nomes) vai no roteiro, sem FALTOU.md; não repita as perguntas.'
+          : 'Responda com UMA frase curta, sem repetir as perguntas (ex.: "Antes de seguir, preciso saber duas coisas.").',
         'A resposta dele chega como a próxima mensagem deste pedido, nesta mesma conversa.'
       ].join('\n')
     )
