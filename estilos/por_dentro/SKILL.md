@@ -38,6 +38,9 @@ lados, a entrega é a peça 3D: o objeto girando, que o cliente gira no editor e
   fala e vista na cena no mesmo segundo.
 - **Cada coisa entra na palavra que a diz.** O rótulo com fio aparece preso à parte certa quando a fala chega nela;
   o painel (uma barra, um relógio, uma pílula) muda quando a fala diz que mudou.
+- **Cada movimento tem o seu som.** O que pousa, encaixa, pinga, acende ou some toca no mesmo segundo em que a tela
+  mostra: sem isso o 3D passa mudo. A cena diz os dela (`export const sons`, logo abaixo). Um som por coisa que
+  acontece, curto (um toque, uma bolha, um blip); um som comprido por baixo da fala atrapalha quem ouve.
 - **O mecanismo, os números e os nomes vêm do pedido**, de um documento do cliente ou do que é sabido e aceito. Um
   número de exemplo é dito como exemplo. Um remédio fecha no cuidado (só com prescrição); outros assuntos fecham
   no resultado e na marca.
@@ -51,7 +54,21 @@ Uma função só, `montar(THREE, kit)`, que devolve `{ duracao, planos: [...] }`
 camera, atualizar(t, local), rotulos, painel }`. `kit` é o estúdio (`referencias/estudio.md`); `kit.estudio(cena,
 {...})` prepara cada cena. Tudo que se mexe depende só de `t` (o segundo do vídeo): o mesmo `t` dá o mesmo quadro.
 Nunca `Math.random` (use `kit.tempo.rng`), nunca texto dentro do 3D (o texto é dos rótulos e do painel). O desenho
-(luz, brilho, vinheta, grão) é da tela `cena3d`: você descreve, ela desenha.
+(luz, sombra, brilho, vinheta, grão) é da tela `cena3d`: você descreve, ela desenha.
+
+Os sons vão no mesmo arquivo, ao lado dos movimentos:
+
+```js
+export const sons = [
+  { em: 1.2, som: 'tap' },                   // a peça pousa
+  { em: 2.0, som: 'bubble', volume: 120 },   // a gota cai
+];
+```
+
+`em` é o segundo da cena; `som`, um nome do kit de efeitos; `volume`, quanto do nível normal dele (100 se não disser;
+120 a 200 por cima de uma gravação que já tem música). Com várias cenas, um grupo por nome: `export const sons = {
+motor: [ … ] }`. O registro da tela lê, e o cartão nasce com eles na faixa Som, onde o cliente muda ou tira cada um. O
+pedido não quer efeitos: `export const sons = []`.
 
 ## Na estação, passo a passo
 
@@ -77,7 +94,7 @@ passos 1 e 2: a voz e os segundos já são os da peça.
 7. A legenda só quando o pedido pede (a tela `legenda`, como em todo vídeo); a música como em todo vídeo.
 8. `frame --peca <id> --folha`: olhe cada plano pelo GOSTO, corrija o `cena.js` e registre de novo (passo 5).
 
-O 3D desenha sem placa de vídeo: um plano com muito vidro ou muitas partículas deixa o vídeo lento para baixar. Prefira o vidro em
+O 3D quase sempre desenha sem placa de vídeo: um plano com muito vidro ou muitas partículas deixa o vídeo lento para baixar. Prefira o vidro em
 uma ou duas peças por plano.
 
 ## Antes de responder, olhe

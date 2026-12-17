@@ -26,3 +26,9 @@ function montar(THREE, kit) {
     }]
   };
 }
+
+/* Os sons da cena: um por coisa que acontece, no segundo em que ela acontece. */
+export const sons = [
+  { em: 0.1, som: 'air' }, // a câmera entra voando
+  { em: 1.8, som: 'blip-2' }, // o rótulo
+];

@@ -31,3 +31,10 @@ function montar(THREE, kit) {
       rotulos: [{ titulo: 'PISTÃO', sub: 'desce com a explosão', cor: '#ffb347', de: 1.2, ate: 5, ancora: pistao }], painel: [] }]
   };
 }
+
+/* Os sons da cena: um por coisa que acontece, no segundo em que ela acontece. */
+export const sons = [
+  { em: 1.2, som: 'blip-2' }, // o rótulo
+  { em: 2.42, som: 'knock', volume: 140 }, // a explosão empurra o pistão (a conta do `atualizar`: uma volta a cada 2,42 s)
+  { em: 4.83, som: 'knock', volume: 140 },
+];

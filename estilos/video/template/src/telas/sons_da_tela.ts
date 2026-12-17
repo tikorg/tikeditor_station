@@ -63,6 +63,9 @@
  *           its own sound ("mensagens": [{ …, "som": "notify" }]): a sound
  *           of the kit plays in the place of `som`, at the kit's own
  *           volume; "nenhum" = that item is silent; anything else = `som`
+ *   doVolume (2026-12-17) only with "cada:": the name of a field of the ITEM that
+ *           holds its volume, in % of the level it would play at (0 to 200:
+ *           the sounds of a 3D scene over a recording that has music)
  *   alterna (2026-12-11) only with "cada:": the sounds the items take in
  *           turn, the first item that sounds the first ("blip-2", "blip-1",
  *           "blip-3": a list that lights item by item never rings the same
@@ -105,6 +108,7 @@ export type SomDaTela = {
   seNao?: string | string[]
   seIgual?: { campo: string; valores: unknown[]; ausente?: boolean }
   doItem?: string
+  doVolume?: string
   alterna?: string[]
   pedaco?: string
   sobre?: string
@@ -121,6 +125,8 @@ export type SomTocado = {
   t: number
   som: string
   ganho?: number
+  /** how many times that level (absent = 1) */
+  vezes?: number
   sobre?: string
 }
 
@@ -901,12 +907,20 @@ export function sonsDaRegra(
         // from where the line was)
         const proprio = typeof dele === 'string' && noKit(dele)
 
-        tocados.push(
-          um(
+        const volume =
+          s.doVolume === undefined
+            ? undefined
+            : (item as Record<string, unknown>)[s.doVolume]
+
+        tocados.push({
+          ...um(
             quando,
             proprio ? dele : vez.length ? vez[soaram++ % vez.length]! : s.som
-          )
-        )
+          ),
+          ...(numero(volume)
+            ? { vezes: Math.min(200, Math.max(0, volume)) / 100 }
+            : {})
+        })
       }
     } else if (s.em.startsWith('campo:')) {
       const quando = campos[s.em.slice(6)]

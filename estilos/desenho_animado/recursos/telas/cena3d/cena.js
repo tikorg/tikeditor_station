@@ -177,3 +177,13 @@ export function montar(THREE, kit) {
     ],
   };
 }
+
+/* Os sons da cena: um por coisa que acontece, no segundo em que ela acontece. */
+export const sons = [
+  { em: 3, som: 'pop' }, // os germes nascem
+  { em: 12.65, som: 'tap' }, // o remédio chega na mão dela
+  { em: 14.45, som: 'sparkle-click' }, // a reação, com o estouro
+  { em: 16.05, som: 'pop' }, // a pílula chega
+  { em: 16.6, som: 'bubble' }, // os germes somem
+  { em: 17, som: 'bubble' },
+];

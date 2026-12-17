@@ -56,6 +56,7 @@ import { facesEmDados } from './faces_do_catalogo.mjs'
 import { ligarRecortes } from './pessoa_recortada.mjs'
 import { ligarLuzes } from './luz_feita.mjs'
 import { pacoteEm, pastaDaChamada } from './pacote.mjs'
+import { desenhoDo3d, semPlacaDeNovo } from './placa.mjs'
 
 const run = promisify(execFile)
 // How long one frame may wait for what it draws (Remotion's `delayRender`, 28 s by default here): the first
@@ -64,7 +65,10 @@ const run = promisify(execFile)
 // (remotion.mjs); the light copy of a heavy video, when it has come, is what the stills read.
 const ESPERA_MS = 120_000
 const emit = line => process.stdout.write(JSON.stringify(line) + '\n')
+// (2026-12-17) set while the 3D is drawn on the computer's card (`placa.mjs`): a failure goes again without it
+let naPlaca = null
 const fail = mensagem => {
+  if (naPlaca) semPlacaDeNovo()
   emit({ tipo: 'erro', erro: { mensagem } })
   process.exit(1)
 }
@@ -268,13 +272,16 @@ try {
     estrito: true
   }
 
-  // (2026-11-21, estilo Por dentro) a tela 3D desenha com WebGL por software (sem placa de vídeo na máquina)
+  // (2026-11-21, estilo Por dentro) a tela 3D desenha com WebGL: na placa de vídeo quando há uma (`placa.mjs`)
   const com3d = existsSync(
     path.join(project, 'src', 'telas', 'cena3d', 'index.tsx')
   )
+  const desenho3d = com3d ? await desenhoDo3d(project) : null
+
+  naPlaca = desenho3d?.placa ?? null
   browser = await openBrowser('chrome', {
     browserExecutable: process.env.TIK_CHROME || null,
-    ...(com3d ? { chromiumOptions: { gl: 'swangle' } } : {})
+    ...(desenho3d?.opcoes ?? {})
   })
 
   const composition = await selectComposition({
@@ -432,7 +439,11 @@ try {
             )
               conta = {
                 linhas: lido.linhas.map(String).slice(0, 4),
-                avisos: lido.avisos.map(String).slice(0, 12)
+                avisos: lido.avisos.map(String).slice(0, 12),
+                // (2026-12-17) the sounds the scene's code declares, by scene (the station checks them: `sons_da_cena.ts`)
+                ...(lido.sons && typeof lido.sons === 'object'
+                  ? { sons: lido.sons }
+                  : {})
               }
           } else if (log.text.startsWith('TIK_CENA_PLANO ')) {
             const lido = JSON.parse(log.text.slice(15))

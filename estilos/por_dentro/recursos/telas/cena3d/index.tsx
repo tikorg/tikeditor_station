@@ -20,7 +20,20 @@ import * as cena from "./cena.js";
     `ate` e `…Em` dos campos, `camposNoTempo`: o cartão arrastado leva o clipe junto). */
 export type ClipeDaCena = { midia: string; em: number; ate: number; cena?: string; quadro?: string };
 
-export type Cena3dProps = TelaBase & { falas?: boolean; escala?: number; cena?: string; clipes?: ClipeDaCena[] };
+/** (2026-12-17) Um som de um movimento da cena: o segundo DA CENA, o nome no kit e o volume (% do nível do kit). A cena
+    diz os dela em `export const sons` do `cena.js`, o registro da tela os põe no cartão (`campos.sons`) e quem toca é a
+    faixa Som, como os de toda tela: nada aqui os toca. */
+export type SomDaCena = { em: number; som: string; volume?: number };
+
+/** Os sons declarados, por nome de cena ('' = a `montar`); `null`: o `cena.js` não fala de som. */
+export function sonsDeclarados(modulo: Record<string, unknown>): Record<string, unknown[]> | null {
+  const s = modulo.sons;
+  if (Array.isArray(s)) return { "": s };
+  if (!s || typeof s !== "object") return null;
+  return Object.fromEntries(Object.entries(s).filter((par): par is [string, unknown[]] => Array.isArray(par[1])));
+}
+
+export type Cena3dProps = TelaBase & { falas?: boolean; escala?: number; cena?: string; clipes?: ClipeDaCena[]; sons?: SomDaCena[] };
 
 /** Quantos quadros o clipe leva para entrar sobre a cena: o primeiro quadro dele é o da cena, quase igual (o modelo
     refaz o desenho), e a fusão curta esconde a diferença. Na saída, nenhuma: o último quadro dele é o da cena e ali o
@@ -119,7 +132,8 @@ export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala =
         if (!conferido.current && getRemotionEnvironment().isRendering && typeof process !== "undefined" && process.env.TIK_CONFERIR_TELA === "1" && !motor.current.m.pendente()) {
           conferido.current = true;
           const conta = motor.current.m.conferir();
-          if (conta) console.log("TIK_TELA_AVISO " + JSON.stringify(conta));
+          const sons = sonsDeclarados(cena as Record<string, unknown>);
+          if (conta || sons) console.log("TIK_TELA_AVISO " + JSON.stringify({ linhas: [], avisos: [], ...conta, ...(sons ? { sons } : {}) }));
         }
         // (2026-12-11) a cena desenhada para um clipe (`imagem video --peca`): só a imagem dela, sem rótulo, painel
         // ou legenda (o modelo do clipe redesenharia as letras; na peça elas ficam por cima do clipe), e o plano
@@ -127,6 +141,8 @@ export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala =
         const doClipe = getRemotionEnvironment().isRendering && typeof process !== "undefined" && process.env.TIK_CENA_DO_CLIPE === "1";
         palco.current?.classList.toggle("so3d", doClipe);
         motor.current.m.desenhar(t - em);
+        // a placa de vídeo caiu no meio: o render para aqui (e refaz sem ela) em vez de sair com quadros vazios
+        if (motor.current.m.perdeu() && !getRemotionEnvironment().isPlayer) cancelRender(new Error("cena3d: o navegador perdeu o desenho 3D no meio do vídeo"));
         if (doClipe) console.log("TIK_CENA_PLANO " + JSON.stringify(motor.current.m.noSegundo(t - em)));
       }
     } finally {

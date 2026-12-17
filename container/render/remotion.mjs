@@ -133,6 +133,7 @@ import {
   segundosDe
 } from './pessoa_recortada.mjs'
 import { pacoteEm, pastaDaChamada } from './pacote.mjs'
+import { desenhoDo3d, semPlacaDeNovo } from './placa.mjs'
 import {
   iluminarPedacos,
   ligarLuzes,
@@ -334,7 +335,10 @@ const dizTempos = () => {
     `TIK_TEMPOS ${JSON.stringify({ total: Date.now() - T0, etapas })}\n`
   )
 }
+// (2026-12-17) set while this call draws its 3D on the computer's card (`placa.mjs`): a failure goes again without it
+let naPlaca = null
 const fail = mensagem => {
+  if (naPlaca) semPlacaDeNovo()
   emit({ tipo: 'erro', erro: { codigo: 'E_RENDER_FALHOU', mensagem } })
   process.exit(1)
 }
@@ -381,12 +385,14 @@ if (!values.projeto || !values.dados || !values.saida) {
 const previa = Boolean(values.previa)
 if (previa) values.rascunho = true
 const project = path.resolve(values.projeto)
-// (2026-11-21, estilo Por dentro) um projeto com a tela 3D (`src/telas/cena3d`) desenha com WebGL por software: a
-// máquina da estação não tem placa de vídeo. Os outros abrem o Chrome exatamente como antes.
+// (2026-11-21, estilo Por dentro) um projeto com a tela 3D (`src/telas/cena3d`) desenha com WebGL: na placa de vídeo do
+// computador quando há uma, senão por software (`placa.mjs`). Os outros abrem o Chrome exatamente como antes.
 const com3d = existsSync(
   path.join(project, 'src', 'telas', 'cena3d', 'index.tsx')
 )
-const gl3d = com3d ? { chromiumOptions: { gl: 'swangle' } } : {}
+const desenho3d = com3d ? await desenhoDo3d(project) : null
+const gl3d = desenho3d?.opcoes ?? {}
+naPlaca = desenho3d?.placa ?? null
 const output = path.resolve(values.saida)
 // the editor's piece: the document is the composition's input props
 let document = null

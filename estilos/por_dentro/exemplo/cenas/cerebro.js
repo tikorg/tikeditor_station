@@ -45,3 +45,12 @@ function montar(THREE, kit) {
     ]
   };
 }
+
+/* Os sons da cena: um por coisa que acontece, no segundo em que ela acontece. */
+export const sons = [
+  { em: 0.4, som: 'blip-2' }, // o rótulo
+  { em: 2, som: 'air-short' }, // muda de plano
+  { em: 4, som: 'air-short' },
+  { em: 6, som: 'air-short' },
+  { em: 8, som: 'air-short' },
+];

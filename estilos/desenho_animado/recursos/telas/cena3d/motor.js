@@ -102,6 +102,7 @@ export function criarPlayer(stage, opts = {}) {
       falha = 'O código quebrou ao montar: ' + e.message; mostrarErro(falha); return null;
     }
     dur = obra.duracao || obra.planos[obra.planos.length - 1].ate;
+    palco.medir(obra);
     obra.planos.forEach(p => {
       p._rots = (p.rotulos || []).map(r => {
         const el = document.createElement('div'); el.className = 'rot'; el.innerHTML = '<b></b><span></span>';
@@ -275,6 +276,8 @@ export function criarPlayer(stage, opts = {}) {
   }
   /** (2026-12-11) O plano desenhado no segundo `t` (o índice) e a passagem em curso ali: um clipe que troca um trecho
       da cena só vale dentro de um plano, fora das passagens (`imagem video --peca`). */
+  /** O navegador perdeu o desenho (a placa de vídeo caiu no meio): os quadros dali em diante sairiam vazios. */
+  const perdeu = () => !!palco && palco.renderer.getContext().isContextLost();
   const noSegundo = t => { const p = planoEm(t); const pg = passagemEm(t); return { indice: p && obra ? obra.planos.indexOf(p) : -1, passagem: pg ? pg.tipo : null }; };
-  return { carregar, desenhar, tamanho, conferir, noSegundo, pronto: () => espera, pendente: () => !!falta, erro: () => falha, duracao: () => dur, temObra: () => !!obra, planos: () => (obra ? obra.planos.map(p => [p.de, p.ate]) : []) };
+  return { carregar, desenhar, tamanho, conferir, noSegundo, perdeu, pronto: () => espera, pendente: () => !!falta, erro: () => falha, duracao: () => dur, temObra: () => !!obra, planos: () => (obra ? obra.planos.map(p => [p.de, p.ate]) : []) };
 }

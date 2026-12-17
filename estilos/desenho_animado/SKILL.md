@@ -76,7 +76,9 @@ quadro. O manual de cada peça: `referencias/kit.md`; o jeito inteiro: `exemplo/
    conserto (`D.anima.passa`, `D.anima.caminho`, `cresce`, `some`). Corrija no `cena.js` e registre de novo até não sobrar aviso (um que fica precisa de um motivo
    do pedido). Um erro volta com a linha. Toda mudança no `cena.js` pede este passo de novo.
 6. O cartão: `projeto cartao por --tela cena3d --em 0 --ate <o fim> --campos '{"escala":0.5}'`.
-7. Os sons nas batidas (o passo, o carro, o estouro, a risada) e a música como em todo vídeo. A legenda se pergunta
+7. Os sons nas batidas (o passo, o carro, o estouro, a risada) vão no `cena.js`, um por coisa que acontece:
+   `export const sons = [{ em: 14.45, som: 'pop' }, …]` (`em` = o segundo da cena; `volume: 120` a 200 por cima de uma
+   música alta), e entram sozinhos no cartão. A música como em todo vídeo. A legenda se pergunta
    no cartão, como em todo vídeo; marcada, é a do gênero, uma palavra por vez com o traço grosso:
    `projeto cartao legenda --campos '{"porVez":1,"contorno":5.4,"altura":0.7}'`.
 8. A conferência, antes de responder: `frame --peca <id> --folha` e responda, com números, cada pergunta de

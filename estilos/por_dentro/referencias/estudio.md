@@ -12,6 +12,7 @@ O estúdio não é uma biblioteca de objetos: são ferramentas para desenhar qua
 
 - `molhado`: orgânico molhado e brilhante: órgãos, tecido, comida molhada
 - `organico`: orgânico macio e fosco: pele, fruta, tecido seco
+- `carne`: tecido vivo de perto, com relevo miúdo, cor que varia e luz que entra: pele por dentro, gordura, músculo, mucosa (cor, `{ escala, relevo, variar, luz, vasos, esticar }`; `escala` 6 = o tamanho do relevo, maior é mais miúdo; `vasos` 0 a 1). Só em carne: num frasco ou num aparelho vira couro
 - `metal`: metal polido (cor, `{ roughness }`)
 - `vidro`: vidro que mostra o que está atrás; pesa no desenho: uma ou duas peças por plano
 - `plastico`: plástico liso e brilhante: aparelhos, brinquedos, embalagens

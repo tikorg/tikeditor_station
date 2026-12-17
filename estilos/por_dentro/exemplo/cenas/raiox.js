@@ -20,3 +20,8 @@ function montar(THREE, kit) {
       rotulos: [{ titulo: 'CÉREBRO', sub: 'onde ela age', cor: '#ffd43b', de: 1.3, ate: 5, ancora: cerebro }], painel: [] }]
   };
 }
+
+/* Os sons da cena: um por coisa que acontece, no segundo em que ela acontece. */
+export const sons = [
+  { em: 1.3, som: 'blip-2' }, // o rótulo
+];

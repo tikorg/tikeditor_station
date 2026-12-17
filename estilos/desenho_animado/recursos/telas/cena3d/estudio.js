@@ -87,6 +87,8 @@ const material = {
   molhado: (cor, op) => fisico(cor, { roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.18, sheen: 0.5, sheenColor: new THREE.Color(0xffd0d8) }, op),
   /** Orgânico macio e fosco (pele, fruta, algodão). */
   organico: (cor, op) => fisico(cor, { roughness: 0.6, clearcoat: 0.2, sheen: 0.6, sheenColor: new THREE.Color(0xffffff) }, op),
+  /** Carne de verdade: relevo miúdo, cor que varia, luz que entra. `tec`: { escala, relevo, variar, luz, vasos, esticar } */
+  carne: (cor, tec = {}, op) => { const m = fisico(cor, { roughness: 0.48, clearcoat: 0.55, clearcoatRoughness: 0.32, sheen: 0.15, sheenColor: new THREE.Color(0xff9a80) }, op); m.userData.carne = tec; return m; },
   metal: (cor = 0xc9ced6, op) => fisico(cor, { metalness: 1, roughness: 0.25, clearcoat: 0.4 }, op),
   /** Vidro de verdade (transmite o que está atrás). Pesa no render: use em uma ou duas peças por plano. */
   vidro: (cor = 0xd8ecff, op) => fisico(cor, { roughness: 0.06, transmission: 1, thickness: 0.2, ior: 1.45, side: THREE.DoubleSide }, op),
@@ -292,6 +294,7 @@ export const MANUAL = {
   material: {
     molhado: 'orgânico molhado e brilhante: órgãos, tecido, comida molhada',
     organico: 'orgânico macio e fosco: pele, fruta, tecido seco',
+    carne: 'tecido vivo de perto, com relevo miúdo, cor que varia e luz que entra: pele por dentro, gordura, músculo, mucosa (cor, `{ escala, relevo, variar, luz, vasos, esticar }`; `escala` 6 = o tamanho do relevo, maior é mais miúdo; `vasos` 0 a 1). Só em carne: num frasco ou num aparelho vira couro',
     metal: 'metal polido (cor, `{ roughness }`)',
     vidro: 'vidro que mostra o que está atrás; pesa no desenho: uma ou duas peças por plano',
     plastico: 'plástico liso e brilhante: aparelhos, brinquedos, embalagens',

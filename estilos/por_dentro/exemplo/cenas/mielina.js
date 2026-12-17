@@ -17,3 +17,8 @@ function montar(THREE, kit) {
       rotulos: [{ titulo: 'MIELINA', sub: 'a capa de gordura do neurônio', cor: '#ffffff', de: 0.6, ate: 5, ancora }], painel: [] }]
   };
 }
+
+/* Os sons da cena: um por coisa que acontece, no segundo em que ela acontece. */
+export const sons = [
+  { em: 0.6, som: 'blip-2' }, // o rótulo
+];

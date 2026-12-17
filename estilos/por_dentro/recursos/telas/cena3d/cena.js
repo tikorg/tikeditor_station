@@ -31,3 +31,10 @@ export function montar(THREE, kit) {
     }]
   };
 }
+
+/* Os sons da cena: um por coisa que acontece, no segundo em que ela acontece. */
+export const sons = [
+  { em: 0.3, som: 'blip-1' }, // a barra aparece
+  { em: 0.6, som: 'heartbeat' }, // o rótulo chega com uma batida
+  { em: 2.5, som: 'heartbeat' },
+];
