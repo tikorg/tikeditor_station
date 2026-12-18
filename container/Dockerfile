@@ -45,6 +45,10 @@ RUN arch=$(dpkg --print-architecture) \
 RUN ffmpeg -v error -f lavfi -i color=white:s=64x64:d=0.2:r=10 -f lavfi -i color=red@0.5:s=64x64:d=0.2:r=10,format=rgba \
       -filter_complex "[0][1]overlay=format=gbrp,scale=32:32:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" \
       -f gif /tmp/g.gif && test -s /tmp/g.gif && rm /tmp/g.gif
+# (2026-12-18) `dublar` fits each take of the new language into its sentence's seconds with rubberband (the
+# pitch kept, as in the 12-17 dub of Cliente A): the build FAILS if this ffmpeg lacks it.
+RUN ffmpeg -v error -f lavfi -i sine=f=220:d=1 -af "rubberband=tempo=1.1:pitchq=quality:transients=smooth:window=standard" \
+      -f wav /tmp/r.wav && test -s /tmp/r.wav && rm /tmp/r.wav
 
 # Python: faster-whisper + numpy + pillow + fonttools (container/render/vetor.py draws a text as outlines
 # for the `svg` of a slide: the variable font cut at its weight, the kerning; ~20 MB, pure Python; numpy

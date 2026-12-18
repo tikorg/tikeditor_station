@@ -1,0 +1,4 @@
+#!/bin/sh
+# dublar frases --peca <cópia> --para <idioma> | dublar --peca <cópia>: a copy of a video piece speaking another language,
+# the mouth following (through the station gateway: the voice, the check, the lipsync)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/dublar.ts" "$@"

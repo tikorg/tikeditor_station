@@ -150,7 +150,10 @@ export const TOOL_TIMEOUT_SECONDS = {
   // the agent made goes up to the API inside the call (a treated recording)
   projeto: 30 * 60,
   // (2026-11-18) an hour of speech: its sound cut, sent and heard in the cloud
-  transcrever: 20 * 60
+  transcrever: 20 * 60,
+  // (2026-12-18, CONTRATO_PEDIDOS 188) a piece dubbed: the original brought (up to 30 min for a phone's 4K),
+  // the takes, the check, and the lipsync window after window (37 s of video took ~8 min on 12-17)
+  dublar: 90 * 60
 } as const
 
 export const GATEWAY_ROUTES = {
@@ -167,7 +170,9 @@ export const GATEWAY_ROUTES = {
   // the order's editable project: the agent's one way to write it (2026-11-10)
   projeto: '/ferramentas/projeto',
   // (2026-11-18) the words of a recording, who says each one, heard in the cloud
-  transcrever: '/ferramentas/transcrever'
+  transcrever: '/ferramentas/transcrever',
+  // (2026-12-18, CONTRATO_PEDIDOS 188) a piece of video spoken in another language, the mouth following
+  dublar: '/ferramentas/dublar'
 } as const
 
 export type ToolName = Exclude<keyof typeof GATEWAY_ROUTES, 'health'>
@@ -298,6 +303,18 @@ export const GATEWAY_ERRORS = {
   researchLimit: 'E_PESQUISA_LIMITE',
   /** 422: `projeto` refused the change (nothing written); the message says the block and why. */
   projectRefused: 'E_PROJETO_RECUSADO',
+  /**
+   * (2026-12-18, CONTRATO_PEDIDOS 188) `dublar`: a step of the dub could not
+   * be done (the original not brought, the lipsync, an engine). What was
+   * paid stays in the cache: the same call again pays nothing twice.
+   */
+  dubbingFailed: 'E_DUBLAGEM_FALHOU',
+  /**
+   * (188) `dublar`: the dub was checked and some sentences must be done again
+   * (a take that does not fit its seconds, a wrong stressed syllable, words
+   * skipped), each named. Nothing of the lipsync was paid.
+   */
+  dubbingRedo: 'E_DUBLAGEM_REFAZER',
   /** In an `erro` line: anything else that broke on the station. */
   internal: 'E_ESTACAO'
 } as const
@@ -547,6 +564,40 @@ export type TranscreverRequest = {
   saida: WorkPath
   /** `--ate`: only its first seconds are cut, sent and paid. */
   ate?: number
+}
+
+/*
+|--------------------------------------------------------------------------
+| dublar
+|--------------------------------------------------------------------------
+|
+| (2026-12-18, CONTRATO_PEDIDOS 188) A COPY of a video piece spoken in
+| another language with the mouth following (`src/gateway/tools/dublar.ts`).
+| `dublar frases --peca <cópia> --para <idioma>` (free) writes the
+| sentences the piece plays to `dados/dublagem/<peça>.json`; the agent
+| writes each `traducao`; `dublar --peca <cópia>` makes the voice of each
+| sentence, hears it back (a wrong stressed syllable stops it before any
+| lipsync), lipsyncs the windows where someone speaks and swaps the
+| recording of the copy's trechos for the dubbed one (same clock: nothing
+| on the piece moves). Usage lines: `voz`, `transcricao`,
+| and the lipsync as `imagem` with seconds (its model's name).
+|
+*/
+
+export type DublarRequest =
+  | { acao: 'frases'; peca: string; para: string }
+  | { acao: 'fazer'; peca: string }
+
+export type DublarResult = {
+  /** What the agent reads: what was done, what to do next. */
+  linhas: string[]
+  /** `frases`: the file to fill. */
+  arquivo?: WorkPath
+  frases?: number
+  /** `fazer`: the dubbed recordings (old media id → new). */
+  midias?: Record<string, string>
+  /** `fazer`: seconds of video lipsynced in this call (the cache's not counted). */
+  segundosLipsync?: number
 }
 
 export type TranscreverResult = {
@@ -1345,6 +1396,7 @@ export type GatewayTools = {
   avisar: ToolCall<AvisarRequest, AvisarResult>
   projeto: ToolCall<ProjetoRequest, ProjetoResult>
   transcrever: ToolCall<TranscreverRequest, TranscreverResult>
+  dublar: ToolCall<DublarRequest, DublarResult>
 }
 
 /**

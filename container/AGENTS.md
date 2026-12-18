@@ -977,6 +977,15 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   um fundo escuro com um cartão pequeno por 3 s é buraco, e o `projeto conferir` dá ERRO com os segundos. Antes de conferir, passe pelos trechos de voz
   (`projeto ver`) e feche cada um, os segundos finais também. Se uma parte ficou de fora (um rosto que
   falhou e você tirou), ponha uma imagem no lugar dela; nunca escreva "sem trechos vazios" sem olhar.
+- **O vídeo em outra língua** ("traduz esse vídeo para o espanhol"): quem fala na gravação passa a falar a
+  outra língua, com a boca acompanhando. 1. `projeto peca copiar <id> --nome "<nome> · Espanhol"`: só a cópia
+  muda. 2. `dublar frases --peca <cópia> --para es` escreve `dados/dublagem/<cópia>.json`, uma frase por fala,
+  com a voz de cada pessoa. 3. Escreva a `traducao` de cada frase: natural, do tamanho da fala original
+  (`cabe`), com a ortografia certa da língua (o acento diz a sílaba forte). 4. `dublar --peca <cópia>`: faz a
+  voz, ouve de volta e só então faz a boca (alguns minutos). Se ele recusar uma frase (não cabe, a sílaba forte
+  saiu errada), mude só ela e rode de novo: o resto vem do cache, sem custo. 5. Traduza também os textos na
+  tela da cópia (legendas, cartões). Uma narração feita com `voz` não usa `dublar`: refaça as frases na outra
+  língua com `voz`.
 - **Sempre diga o que usou**: um `avisar` no começo ("Vou usar só a sua voz: o vídeo é da tela.") e de novo
   na resposta ("Usei a sua voz e o seu rosto."). Uma voz pronta nunca se apresenta como alguém da conta,
   e fala no gênero dela.
@@ -1101,7 +1110,9 @@ O projeto chega como o cliente deixou: com o que ele arrastou, cortou, reescreve
    numa mudança dele, faça o pedido e diga na resposta o que ficou como ele deixou.
 4. Nunca recomece o projeto nem apague uma peça para fazer de novo.
 5. **"Faz mais uma"** (mais uma logo, mais um corte, outra opção): é uma peça a MAIS. Crie com `projeto
-   peca nova`, ao lado das que existem. Nunca mude uma peça antiga no lugar dela. Um pedido que só muda o
+   peca nova`, ao lado das que existem. **A mesma peça em outra versão** (outra língua, outro tamanho) também
+   é a MAIS: `projeto peca copiar <id> --nome "<nome> · Espanhol"`, e mude a cópia. Nunca mude uma peça
+   antiga no lugar dela. Um pedido que só muda o
    que existe não cria peça. No `PEDIDO.md` esse item vem marcado "a MAIS".
 6. **Só a peça nova** (o `PEDIDO.md` diz "As peças que já existem não mudam neste pedido"): crie a peça nova
    primeiro, antes de buscar material, para o cliente ver no editor onde você está. Nas outras, nada: nem um
