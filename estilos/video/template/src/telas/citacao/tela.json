@@ -1,6 +1,8 @@
 {
   "id": "citacao",
   "nome": "Citação entre aspas",
+  "curto": "Citação",
+  "grupo": "prova",
   "resumo": "Um cartão branco com as aspas na cor da marca, o que a pessoa disse em letra serifada (um trecho pode ser pintado pelo marca-texto), e embaixo quem disse, o que é e onde disse.",
   "quando": "A fala cita o que outra pessoa disse (um especialista, um cliente, uma autoridade). As palavras dela como estão no documento ou na fala do cliente, com o nome; nunca a foto, nunca uma frase inventada.",
   "campos": {
@@ -17,6 +19,7 @@
     "corpo": "com `grande`: o tamanho da letra, em % do lado menor do quadro (opcional, padrão 5,2)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

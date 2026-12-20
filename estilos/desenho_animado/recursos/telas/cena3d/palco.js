@@ -12,6 +12,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { criarAcabamento } from './desenho/acabamento.js';
+import { criarAcabamentoFofinho } from './desenho/fofinho.js';
+import { criarAcabamentoQuadro } from './desenho/quadro.js';
 import { aplicarTecido } from './tecido.js';
 
 const VinhetaGrao = {
@@ -37,6 +39,7 @@ function degrade([meio, borda]) {
   return tex;
 }
 
+const DOS_JEITOS = { fofinho: criarAcabamentoFofinho, quadro: criarAcabamentoQuadro };
 const doDesenho = cena => !!(cena.userData.estudio && cena.userData.estudio.acabamento === 'desenho');
 /** Só o sólido faz e recebe sombra e canto escuro (o raio-X, o vidro e os halos, não). */
 function solido(o) { const m = Array.isArray(o.material) ? o.material[0] : o.material; return !!(o.isMesh && m && m.isMeshStandardMaterial && !m.transparent && !(m.transmission > 0)); }
@@ -127,6 +130,7 @@ export function criarPalco(canvas, op = {}) {
   // (`cena.userData.estudio.acabamento === 'desenho'`, escrito por `kit.desenho.mundo`), criado na primeira vez.
   // As cenas do estúdio seguem pelo caminho de sempre, intocado.
   let desenho = null;
+  const jeitos = {};
   function preparar(cena) {
     if (preparadas.has(cena)) return;
     const e = cena.userData.estudio || { fundo: ['#1d2340', '#06070f'], ambiente: 0.6 };
@@ -144,6 +148,13 @@ export function criarPalco(canvas, op = {}) {
   return {
     renderer, tamanho, medir,
     desenhar(cena, camera, t = 0) {
+      // os outros jeitos do desenho (`kit.desenho.mundo(cena, { jeito })`), cada um com o seu acabamento
+      const jeito = doDesenho(cena) && cena.userData.estudio.jeito;
+      if (jeito) {
+        if (!jeitos[jeito]) jeitos[jeito] = DOS_JEITOS[jeito](renderer);
+        jeitos[jeito].desenhar(cena, camera, cena.userData.desenho || {});
+        return;
+      }
       if (doDesenho(cena)) {
         if (!desenho) desenho = criarAcabamento(renderer);
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;

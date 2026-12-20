@@ -274,10 +274,13 @@ export function criarPlayer(stage, opts = {}) {
     try { return desenho.conferirPlanos(obra); }
     catch (e) { return { linhas: [], avisos: ['a conta dos planos não rodou: ' + String((e && e.message) || e).slice(0, 300) + ' (o mesmo erro quebra o vídeo nesse segundo)'] }; }
   }
+  /** (2026-12-20) Os jeitos do desenho que os planos da cena montada usam, sem repetir: 'fofinho', 'quadro' ou
+      'traco_preto' (o mundo do desenho sem `jeito`). Um plano sem o mundo do desenho não entra; vazio: nenhum usa. */
+  const jeitos = () => [...new Set((obra ? obra.planos : []).map(p => (p.cena && p.cena.userData && p.cena.userData.estudio) || {}).filter(e => e.acabamento === 'desenho').map(e => e.jeito || 'traco_preto'))];
   /** (2026-12-11) O plano desenhado no segundo `t` (o índice) e a passagem em curso ali: um clipe que troca um trecho
       da cena só vale dentro de um plano, fora das passagens (`imagem video --peca`). */
   /** O navegador perdeu o desenho (a placa de vídeo caiu no meio): os quadros dali em diante sairiam vazios. */
   const perdeu = () => !!palco && palco.renderer.getContext().isContextLost();
   const noSegundo = t => { const p = planoEm(t); const pg = passagemEm(t); return { indice: p && obra ? obra.planos.indexOf(p) : -1, passagem: pg ? pg.tipo : null }; };
-  return { carregar, desenhar, tamanho, conferir, noSegundo, perdeu, pronto: () => espera, pendente: () => !!falta, erro: () => falha, duracao: () => dur, temObra: () => !!obra, planos: () => (obra ? obra.planos.map(p => [p.de, p.ate]) : []) };
+  return { carregar, desenhar, tamanho, conferir, jeitos, noSegundo, perdeu, pronto: () => espera, pendente: () => !!falta, erro: () => falha, duracao: () => dur, temObra: () => !!obra, planos: () => (obra ? obra.planos.map(p => [p.de, p.ate]) : []) };
 }

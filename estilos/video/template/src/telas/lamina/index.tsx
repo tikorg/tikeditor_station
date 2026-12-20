@@ -1,6 +1,6 @@
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { count, ease, F, fadeIn, LetterDropWords, ramp, SPRINGS, spr, squash } from "../../take";
-import { alpha, c, fonts, useLayout } from "../../theme";
+import { alpha, c, fonts, luminance, tintaDoCartao, useLayout } from "../../theme";
 import { Pedaco, type TelaBase } from "../base";
 import { Icone } from "../icones";
 import { Cheia } from "./cheia";
@@ -31,7 +31,7 @@ const useU = () => {
   return { u: Math.min(width, height) / 1080, largo: width > height, width, margem };
 };
 
-const folha = (u: number): React.CSSProperties => ({ background: c.light, border: "2px solid #e3e3ea", boxShadow: `0 ${14 * u}px ${36 * u}px ${alpha(c.ink, 0.08)}` });
+const folha = (u: number): React.CSSProperties => (tintaDoCartao() && luminance(c.ink) > 0.5 ? { background: alpha("#ffffff", 0.08), border: "2px solid rgba(255,255,255,.1)" } : tintaDoCartao() ? { background: luminance(c.light) > 0.8 ? c.light : alpha("#ffffff", 0.2), border: `2px solid ${alpha(c.ink, 0.08)}`, boxShadow: `0 ${14 * u}px ${36 * u}px ${alpha(c.ink, 0.08)}` } : { background: c.light, border: "2px solid #e3e3ea", boxShadow: `0 ${14 * u}px ${36 * u}px ${alpha(c.ink, 0.08)}` });
 
 const Titulo: React.FC<{ at: number; texto: string; corpo: number }> = ({ at, texto, corpo }) => {
   const frame = useCurrentFrame();
@@ -125,7 +125,7 @@ const Metodo: React.FC<LaminaProps> = ({ em, titulo, itens = [] }) => {
           return (
             <div key={i} style={{ display: "flex", flexDirection: largo ? "row" : "column", alignItems: "center", minWidth: 0 }}>
               {i > 0 && (
-                <span style={{ width: largo ? 70 * u : 8 * u, height: largo ? 8 * u : 54 * u * k, borderRadius: 8, background: "#e3e3ea", position: "relative", overflow: "hidden", flex: "none" }}>
+                <span style={{ width: largo ? 70 * u : 8 * u, height: largo ? 8 * u : 54 * u * k, borderRadius: 8, background: tintaDoCartao() ? alpha(c.ink, 0.14) : "#e3e3ea", position: "relative", overflow: "hidden", flex: "none" }}>
                   <span style={{ position: "absolute", inset: 0, background: c.accent, transformOrigin: largo ? "left center" : "center top", transform: largo ? `scaleX(${linha})` : `scaleY(${linha})` }} />
                 </span>
               )}

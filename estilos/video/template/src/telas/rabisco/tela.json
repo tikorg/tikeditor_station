@@ -1,6 +1,8 @@
 {
   "id": "rabisco",
   "nome": "Folha-resumo desenhada à mão",
+  "curto": "Rabisco",
+  "grupo": "listas",
   "resumo": "Uma folha clara onde a caneta escreve o título à mão e o sublinha, e depois desenha cada item traço a traço: um ícone, uma seta curva até um segundo ícone quando o item é uma troca (\"foto → vídeo\"), e o rótulo à mão embaixo. Tudo em tinta escura; só UM item sai na cor da marca, para o olho ir nele.",
   "quando": "A fala resume em poucas coisas o que foi dito, ou lista os ingredientes de uma ideia (\"a consulta tem três partes: o horário, a conversa, o retorno\", \"você só precisa de três coisas\"), num tom de quadro branco, de anotação. 2 a 6 itens, cada um com o ícone mais perto da palavra (veja os ids em `tipos`) e um rótulo de 1 a 2 palavras da fala, entrando na palavra dele; `para` quando o item é uma troca (\"texto vira vídeo\": `icone` documento, `para` video); `colorido` no item que a fala põe acima dos outros. Para uma lista escrita a limpo, a `lista`.",
   "campos": {
@@ -9,6 +11,7 @@
     "colorido": "o número do item (a partir de 1) que sai na cor da marca, com uma mancha clara atrás; os outros ficam só na tinta. Um só (opcional)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 5.6
   },

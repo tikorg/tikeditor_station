@@ -18,7 +18,7 @@ export const ctex = (key, w, h, draw) => {
     t = new THREE.CanvasTexture(cv);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.name = key;
     cache.set(key, t);
   }
   return t;

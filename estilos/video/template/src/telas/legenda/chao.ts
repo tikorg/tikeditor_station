@@ -7,7 +7,7 @@
 export type TomDoChao = "claro" | "escuro";
 
 type Fatos = { cheia?: boolean; cheiaSe?: unknown; sobreAImagem?: boolean; tomDoChao?: unknown };
-type CartaoDoChao = { tela: string; em: number; ate: number; campos?: Record<string, unknown> };
+type CartaoDoChao = { tela: string; em: number; ate: number; campos?: Record<string, unknown>; vale?: { visual?: string; jaCheia?: boolean } };
 
 const tom = (v: unknown): TomDoChao | null => (v === "claro" || v === "escuro" ? v : null);
 
@@ -38,9 +38,11 @@ export const tomDoChaoEm = (cartoes: readonly CartaoDoChao[], telas: Record<stri
   let achado: { em: number; tom: TomDoChao | null } | null = null;
   for (const c of cartoes) {
     const fatos = telas[c.tela];
-    const cheia = (fatos?.cheia === true || naForma(fatos?.cheiaSe, c.campos)) && fatos?.sobreAImagem !== true;
+    // (CONTRATO_PEDIDOS 192) um cartão solto que a pessoa pôs em "tela cheia": o chão é a noite da marca
+    const escolhida = c.vale?.visual === "tela" && !c.vale.jaCheia;
+    const cheia = (fatos?.cheia === true || escolhida || naForma(fatos?.cheiaSe, c.campos)) && fatos?.sobreAImagem !== true;
     if (!cheia || t < c.em || t >= c.ate) continue;
-    if (!achado || c.em >= achado.em) achado = { em: c.em, tom: tomDoChaoDe(fatos, c.campos, daMarca) };
+    if (!achado || c.em >= achado.em) achado = { em: c.em, tom: escolhida ? "escuro" : tomDoChaoDe(fatos, c.campos, daMarca) };
   }
   return achado?.tom ?? null;
 };

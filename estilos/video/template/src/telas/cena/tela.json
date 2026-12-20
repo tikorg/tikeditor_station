@@ -1,6 +1,8 @@
 {
   "id": "cena",
   "nome": "Cena desenhada",
+  "curto": "Cena",
+  "grupo": "figuras",
   "resumo": "Um palco de tela cheia e, nele, peças desenhadas em código, num de cinco jeitos de desenhar (objetos com volume e luz, papel recortado, traço de caneta, letreiros de neon, cartaz de blocos de cor): uma fachada, um celular com conversa, um painel, um número, um funil, moedas… Cada peça entra na palavra que a diz e continua viva (flutua, pisca, gira). Um vídeo inteiro de cenas desenhadas é uma fila destes cartões, um por ideia.",
   "quando": "A fala explica uma ideia que não tem imagem real (um processo, um antes e depois, uma conta, uma conversa) ou o pedido pede desenho. Uma ideia por cena, de 3 a 7 s; o tom segue a fala (um alerta, um peso, a noite: \"escuro\"; o dia, a solução: \"claro\"). Duas cenas coladas (uma acaba onde a outra começa) passam sozinhas: o mesmo tom funde, tom diferente corta, `mergulho` voa para dentro de um ponto. Todo número, preço ou nome nas peças vem da fala ou do pedido; um valor que não é do cliente pede o aviso de valores ilustrativos (tela `perfil`, campo `nota`). O `jeito` é do VÍDEO, não da cena: escolha um antes da primeira cena, pelo assunto e pela marca, e escreva o mesmo em todas (cenas com jeitos diferentes são ERRO do `projeto conferir`; o vídeo sai inteiro no da primeira). Antes de desenhar, `node src/telas/cena/cenas.mjs <projeto.json>` lista cada peça com a caixa dela e avisa do que não cabe.",
   "campos": {
@@ -15,6 +17,7 @@
   "origem": "ilustrado",
   "cheia": true,
   "tomDoChao": { "campo": "tom", "padrao": "escuro", "escuroSe": { "campo": "jeito", "valores": ["neon"] } },
+  "visuais": [],
   "previa": {
     "quadro": 3.4
   },

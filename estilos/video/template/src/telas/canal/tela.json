@@ -1,6 +1,8 @@
 {
   "id": "canal",
   "nome": "Canal que abre",
+  "curto": "Canal",
+  "grupo": "prova",
   "resumo": "Um chip pequeno no canto de cima com o disco do canal, o nome e a conta subindo; no segundo pedido ele VIRA o painel do canal: o disco voa pro alto e vira o cabeçalho, o chão escuro sobe por cima da gravação, entram o player com um vídeo do cliente tocando, a tira com os outros vídeos e o cartão com a conta, que corre rápido e freia no fim. Até abrir, a pessoa continua no quadro.",
   "quando": "Quando a fala apresenta o canal ou o perfil de alguém com um número (\"um canal de 12 mil seguidores\", \"meu perfil tem 35 vídeos\"): o cartão entra no nome, `abreEm` na palavra do número. Os vídeos do canal são vídeos que o cliente mandou; sem eles o player mostra o degradê da marca. Os números são os que o cliente disse ou escreveu, nunca inventados.",
   "campos": {
@@ -16,6 +18,7 @@
   "origem": "geral",
   "cheia": true,
   "tomDoChao": "escuro",
+  "visuais": [],
   "previa": {
     "quadro": 2.4
   },

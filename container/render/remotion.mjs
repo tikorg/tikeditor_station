@@ -798,8 +798,8 @@ const noCantoRedondo = (l, a, r) => (x, y) => {
 /**
  * A CSS `filter` of the template (`FILTRO` in `peca/linha.ts`, the text the page draws with) as ffmpeg filters on
  * planar RGB, function by function in its order, each clamped as the page does (proven against the usual way on
- * "noite" and "pb", 2026-11-27): `brightness` multiplies, `contrast` moves away from the middle grey, `saturate` and
- * `grayscale` are the CSS matrices (Filter Effects 1). '' with no filter; null for a function it does not know.
+ * "noite" and "pb", 2026-11-27): `brightness` multiplies, `contrast` moves away from the middle grey, `saturate`,
+ * `grayscale` and `sepia` are the CSS matrices (Filter Effects 1). '' with no filter; null for a function it does not know.
  */
 const filtroRgb = css => {
   if (!css) return ''
@@ -816,8 +816,8 @@ const filtroRgb = css => {
     `colorchannelmixer=rr=${m[0][0]}:rg=${m[0][1]}:rb=${m[0][2]}:gr=${m[1][0]}:gg=${m[1][1]}:gb=${m[1][2]}:br=${m[2][0]}:bg=${m[2][1]}:bb=${m[2][2]}`
   const cadeia = funcoes.map(([, nome, valor]) => {
     const v = Number(valor)
-    // (grayscale's amount is how far from the colour; saturate's how much colour)
-    const s = nome === 'grayscale' ? 1 - Math.min(1, v) : v
+    // (grayscale's and sepia's amount is how far from the colour; saturate's how much colour)
+    const s = nome === 'grayscale' || nome === 'sepia' ? 1 - Math.min(1, v) : v
 
     if (nome === 'brightness') return lut(`clip(val*${v}\\,0\\,255)`)
     if (nome === 'contrast')
@@ -833,6 +833,12 @@ const filtroRgb = css => {
         [0.2126 + 0.7874 * s, 0.7152 - 0.7152 * s, 0.0722 - 0.0722 * s],
         [0.2126 - 0.2126 * s, 0.7152 + 0.2848 * s, 0.0722 - 0.0722 * s],
         [0.2126 - 0.2126 * s, 0.7152 - 0.7152 * s, 0.0722 + 0.9278 * s]
+      ])
+    if (nome === 'sepia')
+      return matriz([
+        [0.393 + 0.607 * s, 0.769 - 0.769 * s, 0.189 - 0.189 * s],
+        [0.349 - 0.349 * s, 0.686 + 0.314 * s, 0.168 - 0.168 * s],
+        [0.272 - 0.272 * s, 0.534 - 0.534 * s, 0.131 + 0.869 * s]
       ])
 
     return null

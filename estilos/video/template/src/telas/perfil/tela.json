@@ -1,6 +1,8 @@
 {
   "id": "perfil",
   "nome": "@ numa pílula",
+  "curto": "Perfil",
+  "grupo": "chamada",
   "resumo": "O @ ou o site do cliente numa pílula pequena com o ícone da rede, no canto de baixo.",
   "quando": "Só quando o pedido manda mostrar o @, o canal ou o site, no momento em que ele pediu (no começo, quando a pessoa cita). Nunca o vídeo inteiro.",
   "campos": {
@@ -10,6 +12,7 @@
     "monograma": "true: sem logo na marca da conta, um disco na cor da marca com as iniciais do nome dela vem na frente (opcional)"
   },
   "origem": "geral",
+  "visuais": ["claro", "cor", "escuro", "vidro", "papel"],
   "previa": {
     "quadro": 2
   },

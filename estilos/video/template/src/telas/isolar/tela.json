@@ -1,6 +1,8 @@
 {
   "id": "isolar",
   "nome": "Isolar o que está na foto",
+  "curto": "Isolar",
+  "grupo": "figuras",
   "resumo": "Uma foto do cliente toma o quadro numa moldura, e na palavra da coisa ela se separa da foto: um contorno macio na cor da marca nasce colado na silhueta, o resto da foto perde a cor e clareia até sumir no chão, a moldura some e a coisa fica sozinha no branco, ainda andando.",
   "quando": "A fala aponta UMA coisa dentro de uma foto do cliente (o produto na prateleira, o prato na mesa, o aparelho na sala, a pessoa no grupo): \"é ESTE aqui\". A foto entra quando a coisa começa a ser dita e se separa na palavra dela (`isolaEm`). Precisa do recorte da mesma foto no mesmo tamanho: `recortar <foto> --saida midias/<nome>.png --inteiro` (`--objeto` quando a coisa não é uma pessoa), e as duas no projeto com `projeto midia por`. Um por ideia; nunca numa foto em que a coisa já ocupa quase o quadro todo (não sobra nada para desbotar).",
   "campos": {
@@ -16,6 +18,7 @@
     "entra": "corte",
     "sai": "corte"
   },
+  "visuais": [],
   "previa": {
     "quadro": 1.0
   },

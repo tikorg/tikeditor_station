@@ -1,6 +1,6 @@
 import { useCurrentFrame } from "remotion";
 import { bump, F, fadeIn, ramp, SPRINGS, spr } from "../../take";
-import { alpha, c, fonts } from "../../theme";
+import { alpha, c, cDaCoisa, fonts, luminance, tintaDoCartao } from "../../theme";
 import { Pedaco, type TelaBase } from "../base";
 import { Icone, ICONES, type IconeDaBiblioteca } from "../icones";
 import { Coluna, Folha, tons, useFolha } from "../numero/folha";
@@ -83,7 +83,7 @@ export const Mensagem: React.FC<MensagemProps> = props => {
   const tique = Math.max(0, ...passos.map(s => bump(frame, F(s.em), 9)));
   // a espera esquenta: âmbar na primeira metade, vermelho na segunda
   const calor = passos.length > 1 ? ramp(frame, F(passos[0]!.em), F(passos[passos.length - 1]!.em)) : 1;
-  const corDaEspera = calor < 0.5 ? "#d97706" : c.bad;
+  const corDaEspera = calor < 0.5 ? (luminance(c.ink) > 0.5 && tintaDoCartao() ? "#fbbf24" : "#d97706") : c.bad;
   const whatsapp = ehWhatsApp(app);
   const sobe = passos.length ? spr(frame, F(passos[0]!.em), SPRINGS.pop) : 0;
   const bate = carimboEm === undefined ? 1 : spr(frame, F(carimboEm), SPRINGS.pop);
@@ -108,7 +108,7 @@ export const Mensagem: React.FC<MensagemProps> = props => {
             {hora && <span style={{ marginLeft: "auto", fontVariantNumeric: "tabular-nums" }}>{hora}</span>}
           </div>
           <Pedaco id="texto">
-          <div style={{ marginTop: p(18), background: whatsapp ? "#d9fdd3" : tons().bolhaEu, borderRadius: `${p(26)}px ${p(26)}px ${p(26)}px ${p(8)}px`, padding: `${p(20)}px ${p(26)}px`, fontSize: p(44), lineHeight: 1.22, fontWeight: 500, color: c.ink }}>{texto}</div>
+          <div style={{ marginTop: p(18), background: whatsapp ? "#d9fdd3" : tons().bolhaEu, borderRadius: `${p(26)}px ${p(26)}px ${p(26)}px ${p(8)}px`, padding: `${p(20)}px ${p(26)}px`, fontSize: p(44), lineHeight: 1.22, fontWeight: 500, color: whatsapp && tintaDoCartao() ? "#111b21" : c.ink, textShadow: "none" }}>{texto}</div>
           </Pedaco>
           {passos.length > 0 && (
             // o contador guarda o lugar dele desde o começo: o cartão não cresce quando ele entra
@@ -121,7 +121,7 @@ export const Mensagem: React.FC<MensagemProps> = props => {
         </Folha>
         {carimbo && carimboEm !== undefined && frame >= F(carimboEm) && (
           <Pedaco id="carimbo" em={carimboEm} style={{ position: "absolute", right: 0, top: 0 }}>
-          <div style={{ background: c.bad, color: "#fff", fontFamily: fonts.display, fontWeight: 800, fontSize: p(46), lineHeight: 1.1, padding: `${p(16)}px ${p(30)}px`, borderRadius: p(22), boxShadow: "0 16px 40px rgba(239,68,68,.45)", display: "flex", alignItems: "center", gap: p(14), whiteSpace: "nowrap", opacity: fadeIn(bate), transform: `rotate(-5deg) scale(${0.4 + 0.6 * bate})`, transformOrigin: "right center" }}>
+          <div style={{ background: tintaDoCartao() ? cDaCoisa.bad : c.bad, color: "#fff", fontFamily: fonts.display, fontWeight: 800, fontSize: p(46), lineHeight: 1.1, padding: `${p(16)}px ${p(30)}px`, borderRadius: p(22), boxShadow: "0 16px 40px rgba(239,68,68,.45)", display: "flex", alignItems: "center", gap: p(14), whiteSpace: "nowrap", opacity: fadeIn(bate), transform: `rotate(-5deg) scale(${0.4 + 0.6 * bate})`, transformOrigin: "right center" }}>
             <Icone nome="x" tamanho={p(44)} cor="#fff" traco={3.2} />
             {carimbo}
           </div>

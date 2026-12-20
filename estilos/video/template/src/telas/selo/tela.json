@@ -1,6 +1,8 @@
 {
   "id": "selo",
   "nome": "Selo de garantia",
+  "curto": "Selo",
+  "grupo": "prova",
   "resumo": "Uma pílula branca com um ícone num disco na cor da marca e uma frase curta: uma condição ou uma garantia, que bate quando pousa.",
   "quando": "A fala dá uma condição ou uma garantia do negócio (\"envio em até 3 dias úteis\", \"7 dias para devolver\", \"sem fidelidade\"). Só o que a fala ou um documento do cliente dá: nunca invente a garantia. Uma por vez, até 34 letras.",
   "campos": {
@@ -8,6 +10,7 @@
     "icone": "um ícone da biblioteca que diz o que ela é: check (padrão), clock, calendar, pacote, dinheiro, estrela, coracao, presente… (opcional)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 3
   },

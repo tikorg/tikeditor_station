@@ -32,6 +32,7 @@ tons, foco de lente, a cor final do desenho).
 | `luz` | `'dia'`, `'dourado'` (fim de tarde, sombras longas), `'sala'` (o interior de dia: o sol quente, baixo e de lado, do lado da janela, com sombras compridas no chão), `'noite'` (com luzes de perto na cena, o resto escurece e as luzes brilham: `referencias/luz.md`) |
 | `sol` | `[x, y, z]`: de onde vem o sol (`[0.6, 1.1, 0.8]`: do alto, da frente, da direita). Num interior de dia (`'sala'`), deixe sem: o sol já vem baixo pela janela; um sol do alto e da frente achata o lugar |
 | `sombra` | `{ centro: [x, y, z], raio }`: a área onde a sombra é desenhada; do tamanho do lugar |
+| `jeito`, `acentos` | `'fofinho'` ou `'quadro'`: o mesmo lugar em outro desenho ("Os outros jeitos", no fim) |
 | `ceu` | `true` ao ar livre (céu em degradê e nuvens); `false` num interior |
 | `neblina` | `true`, `false` ou `[perto, longe]` |
 
@@ -260,3 +261,28 @@ Um vídeo bom passa por vários lugares: cada lugar é uma `new THREE.Scene()` c
 `D.elenco(...)`, montada uma vez no começo do `montar`; cada plano diz qual (`cena`). A mesma câmera serve a todos.
 Gente e carros que andam em vários planos do mesmo lugar: uma função do `t` chamada em cada plano (o exemplo:
 `cidadeViva`).
+
+## Os outros jeitos
+
+`jeito: 'fofinho'` (filme 3D de criança) ou `jeito: 'quadro'` (caneta no quadro branco), em cada `D.lugarPronto(…)` ou
+`D.mundo(…)`; sem o campo, o traço preto. Um nome errado dá erro com a lista certa. O mundo vem ANTES do elenco: o jeito
+escolhe o corpo das pessoas. Tudo deste arquivo vale nos três. O que muda:
+
+| | 3D fofinho | quadro branco |
+| --- | --- | --- |
+| as peças | `D.tinta` vira material com volume sozinho, e a caixa ganha canto redondo; `tinta` (o contorno) não faz nada | só o contorno; o que tem pintura sai em preto, e a cor viva dela vira cor de caneta |
+| a cor | a da peça, um pouco mais quente | `acentos: ['#f0641a', '#1f74dc']`: uma ou duas cores de caneta; a blusa de cada pessoa usa uma delas |
+| a luz e o foco | `luz`, `hora`, `foco` e `desfoque` valem | não mudam nada: tudo nítido e sem noite. Quem age se destaca pelo tamanho e pela cor |
+| a entrada | | `mundo.quadro(cam, t, { desenha })`, de 0 a 1: as linhas se desenham. `desenha: Math.min(1, (t - 12) / 1.5)` num lugar que entra aos 12 s |
+| a cara | `expressao: D.anima.passa(t, 6.3, 'smile', 'shock', 0.2)`: uma vira a outra. `olharY`: −1 para baixo, 1 para cima | igual |
+
+- **A câmera no lugar primeiro**: em cada `atualizar`, a câmera vem antes do `elenco.quadro`, como sempre. Nos dois
+  jeitos novos a pose olha para ela.
+- **Uma fumaça, um monte macio** montado por você: ponha `userData.nuvem = true` em cada bola. No quadro branco, sai só o
+  contorno do monte.
+- **As coisas com rosto** (o germe, a pílula) e **os efeitos** (o estouro, as estrelas) ainda não têm desenho próprio nos
+  jeitos novos: guardam a forma e a cara do traço preto. Se a história precisa de um, olhe um quadro grande dele antes
+  de seguir. Hoje saem assim:
+  - no 3D fofinho: a coisa ganha volume e luz macia, com a cara desenhada chapada; o efeito fica com o contorno preto.
+  - no quadro branco: a coisa é só contorno, sem cor; `estrelas`, `estouro`, `nota` e `rangido` saem em caneta;
+    `fumaca` e `anel` são brancos e só apagam o que está atrás (use o monte macio do item acima).

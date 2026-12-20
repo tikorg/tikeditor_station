@@ -1,6 +1,8 @@
 {
   "id": "editor_video",
   "nome": "Pedido virando vídeo",
+  "curto": "Pedido e vídeo",
+  "grupo": "conversa",
   "resumo": "O pedido virando vídeo, com duas janelas: o chat do programa (o pedido no balão e a resposta \"Criando…\" com o spinner) e um editor de vídeo (a prévia 9:16, a trilha dos clipes, a da onda do som e a agulha). Os clipes saem do chat um a um, voam em arco e encaixam na trilha com um tranco; a onda cresce com eles; o spinner vira check; depois a agulha anda e a prévia mostra o clipe que está debaixo dela. Deitado as janelas ficam lado a lado; em pé, o chat em cima e o editor embaixo. Isso é o visual \"janelas\". \"trilhas\": um cartão sobre a gravação, com os programas em pílulas no alto, a linha que desce deles e um editor que se monta, o título se escrevendo e três trilhas se enchendo atrás da agulha.",
   "quando": "A fala conta que o programa montou o vídeo a partir do pedido (\"ele pegou os cortes e montou o vídeo sozinho\", \"em minutos saiu a edição\"). O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória); `pedido` é o que foi pedido, em uma ou duas linhas; os clipes são imagens do projeto (quadros do vídeo, as fotos do pedido), na ordem da edição. `montaEm` quando a fala diz que montou, `tocaEm` quando ela diz o vídeo pronto. De 3 a 6 s. O visual \"trilhas\" quando a fala diz que um programa faz a edição e a pessoa continua aparecendo (\"transforma o ChatGPT numa máquina de edição\"): `programas` são os que a fala diz, cada um na palavra dele, e `montaEm` quando ela diz que edita.",
   "cheiaSe": {
@@ -80,6 +82,10 @@
       "sombra": true
     }
   },
+  "visuais": [
+    "claro",
+    "escuro"
+  ],
   "previa": {
     "quadro": 3.4
   },

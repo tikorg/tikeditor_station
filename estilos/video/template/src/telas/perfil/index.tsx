@@ -2,7 +2,8 @@ import { useContext } from "react";
 import { useCurrentFrame } from "remotion";
 import { initials, MARCA } from "../../marca";
 import { BlocoCtx, MarcaCtx, useBloco, useLinha } from "../../peca/contexto";
-import { c, fonts, FPS, logoDaMarca, shadow, useLayout } from "../../theme";
+import { c, desfoqueDoVidro, fonts, FPS, logoDaMarca, shadow, useLayout } from "../../theme";
+import { useAparencia } from "../aparencia";
 import { LogoDaMarca, Lugar, Pedaco, useEscala, type TelaBase } from "../base";
 
 export type Rede = "instagram" | "youtube" | "tiktok" | "whatsapp" | "site";
@@ -55,6 +56,9 @@ export const Perfil: React.FC<PerfilProps> = ({ em, ate, lado = "embaixo", texto
   // o selo segue o tom do que está por baixo (2026-11-11: sempre escuro, pesava no papel claro de uma cena,
   // e a nota branca não se lia): sobre um chão claro, pílula clara com letra escura e a nota em tinta escura
   const claro = linha?.tomEm(frame / FPS) === "claro";
+  // (CONTRATO_PEDIDOS 192) na aparência que a pessoa escolheu, a pílula é a caixa dela
+  const ficha = useAparencia()?.pele?.ficha;
+  const caixa = ficha?.cartao;
   const marca = useContext(MarcaCtx);
   const temLogo = logoDaMarca() !== null;
   const disco = monograma && !temLogo;
@@ -74,7 +78,7 @@ export const Perfil: React.FC<PerfilProps> = ({ em, ate, lado = "embaixo", texto
   const corpo = (
     <Lugar em={em} ate={ate} lado={lado}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: centra ? "center" : "flex-start", gap: s(6) }}>
-        <div style={{ display: "flex", alignItems: "center", gap: s(10), background: claro ? c.light : c.card, color: claro ? c.ink : c.cardText, borderRadius: 999, padding: `${s(9)}px ${s(20)}px ${s(9)}px ${s(temLogo || disco ? 9 : 14)}px`, boxShadow: claro ? "0 8px 22px rgba(8,10,20,.12)" : shadow, border: `1px solid ${claro ? "#e3e3ea" : c.cardLine}`, fontFamily: fonts.text, fontWeight: 650, fontSize: s(22), whiteSpace: "nowrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: s(10), background: claro ? c.light : c.card, color: claro ? c.ink : c.cardText, borderRadius: 999, padding: `${s(9)}px ${s(20)}px ${s(9)}px ${s(temLogo || disco ? 9 : 14)}px`, boxShadow: claro ? "0 8px 22px rgba(8,10,20,.12)" : shadow, border: `1px solid ${claro ? "#e3e3ea" : c.cardLine}`, fontFamily: fonts.text, fontWeight: 650, fontSize: s(22), whiteSpace: "nowrap", ...(caixa ? { background: caixa.fundo, color: caixa.texto, border: `1px solid ${caixa.linha}`, boxShadow: caixa.sombra, ...desfoqueDoVidro(ficha) } : {}) }}>
           {temLogo && (
             <Pedaco id="@logo" como="span" style={{ display: "flex", flex: "none" }}>
               <LogoDaMarca tamanho={s(38)} />
@@ -86,7 +90,7 @@ export const Perfil: React.FC<PerfilProps> = ({ em, ate, lado = "embaixo", texto
             </Pedaco>
           )}
           <Pedaco id="@rede" como="span" style={{ display: "flex", flex: "none" }}>
-            <Icone rede={rede} t={s(26)} cor={claro ? c.ink : "#ffffff"} />
+            <Icone rede={rede} t={s(26)} cor={caixa ? caixa.texto : claro ? c.ink : "#ffffff"} />
           </Pedaco>
           <Pedaco id="texto" como="span" style={{ display: "flex" }}>
             <span>{texto}</span>

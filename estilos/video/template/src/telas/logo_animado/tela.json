@@ -1,6 +1,8 @@
 {
   "id": "logo_animado",
   "nome": "Logo que se mexe",
+  "curto": "Logo",
+  "grupo": "chamada",
   "resumo": "A logo, no meio, fazendo um movimento curto: `pulo` (agacha, pula, pousa, assenta e um brilho passa por ela) ou `entrada` (some num ponto, o símbolo volta passando do tamanho e o nome aparece do lado dele). A marca nunca é redesenhada: é a peça de logo do projeto (símbolo e nome se movem separados), uma imagem da logo, ou a logo da conta. O cartão inteiro é UMA volta: começa e termina na logo inteira parada.",
   "quando": "O pedido é a logo animada: um GIF ou uma figurinha da logo (uma peça `quadrado`, `--saida gif`, com este cartão do segundo 0 ao fim: `projeto logo animar`), ou a assinatura no fim de um vídeo (`modo: \"assinatura\"` nos últimos 3 s: toca uma vez e segura a logo inteira). Um movimento só, curto (2 a 3 s); nunca no meio de uma fala, nunca para enfeitar um cartão.",
   "campos": {
@@ -13,6 +15,7 @@
     "volta": "só na assinatura: quantos segundos a entrada leva (opcional; padrão 2,4 no pulo e 2,8 na entrada; o cartão dura isso mais 1 s parado)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 1
   },

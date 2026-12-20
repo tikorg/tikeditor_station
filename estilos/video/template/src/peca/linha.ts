@@ -1,3 +1,4 @@
+import { comAparencia, erroDaAparencia } from "../telas/aparencia";
 import { KIT, type SfxEvent, type SfxKind } from "../sfx/kit";
 import { estiloDaConta, FORMATOS_DE_VIDEO, FPS, layoutOf, luminance, type Caixa as Area, type FormatId, type Layout, type Orientacao } from "../theme";
 import { tomDoChaoDaFicha } from "../telas/peso_da_ficha";
@@ -8,7 +9,7 @@ import { erroDoEscuro } from "./escuro";
 import { entradaDaMusica, rampaDaMusica, saidaDaMusica } from "./descida_da_musica";
 import { BORRAO_DO_SOCO, FORCA_DO_SOCO, forcaValida, SOCO, socoDaForca } from "./soco";
 import { lerSob, sobAgoraDe, sobNovo, type EstadoDoSob } from "./sob";
-import type { Bipe, Cartao, CurvaDoZoom, Documento, Efeito, EntraDe, Filtro, Midia, Musica, Passagem, PecaProps, PecaSlides, Slide, Sobreposta, Trecho, Zoom } from "./tipos";
+import type { Aparencia, Bipe, Cartao, CurvaDoZoom, Documento, Efeito, EntraDe, Filtro, Midia, Musica, Passagem, PecaProps, PecaSlides, Slide, Sobreposta, Trecho, Zoom } from "./tipos";
 import { forcaDaPessoa, pessoasDaPeca, type PessoaNaLinha } from "./recorte";
 import { apagouEm, ehBrilho, erroDaLuzApaga, VEU_DO_BRILHO, type Brilho } from "./luz";
 
@@ -202,7 +203,8 @@ export type BipeNaLinha = Bipe & { f0: number; f1: number };
 /** A rampa do som em cada borda de um trecho, em quadros (um corte seco no som estala). */
 export const RAMPA_DO_SOM = 2;
 /** O jeito de cada filtro, como um `filter` de CSS. */
-export const FILTRO: Record<Filtro, string> = { pb: "grayscale(1) contrast(1.16) brightness(0.8)", noite: "contrast(1.05) saturate(0.6) brightness(0.55)" };
+export const FILTRO: Record<Filtro, string> = { pb: "grayscale(1) contrast(1.16) brightness(0.8)", noite: "contrast(1.05) saturate(0.6) brightness(0.55)", sepia: "sepia(0.35) saturate(0.7) contrast(1.04)" };
+const FILTROS_DITOS = Object.keys(FILTRO).map(f => `"${f}"`).join(", ").replace(/, (?=[^,]*$)/, " ou ");
 /** A maior escala que um zoom desenha (o contrato vai até 4; acima disso é dado errado). */
 export const ESCALA_MAX = 8;
 
@@ -511,10 +513,11 @@ export const passaOLugar = (c: { id: string; ate: number; x?: number; y?: number
     desenhada POR BAIXO de todo cartão que não é cheio (a legenda e o selo do vídeo inteiro continuam por
     cima de cada cena que começa depois deles), nunca conta como "cartão no meio" nem como conteúdo que
     empurra a legenda, e não disputa o lugar com ninguém. */
-export const cheiaDe = (c: { tela: string; campos?: Record<string, unknown> }, telas?: Telas) => {
+export const cheiaDe = (c: { tela: string; campos?: Record<string, unknown>; vale?: { visual?: string } }, telas?: Telas) => {
   // (o ponteiro de um tutorial também toma o quadro, mas fica PRESO À IMAGEM, por cima do que marca: nunca é chão)
   const t = telas?.[c.tela] as { cheia?: unknown; sobreAImagem?: unknown; cheiaSe?: unknown } | undefined;
-  return (t?.cheia === true || cheiaSe(t?.cheiaSe, c.campos)) && t?.sobreAImagem !== true;
+  // (192) com o visual "tela cheia" escolhido, qualquer cartão toma o quadro
+  return (t?.cheia === true || c.vale?.visual === "tela" || cheiaSe(t?.cheiaSe, c.campos)) && t?.sobreAImagem !== true;
 };
 
 /** Uma tela que enche o quadro só numa das formas dela declara `"cheiaSe": { campo, valores, ausente? }` no
@@ -932,7 +935,7 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
       continue;
     }
     if (t.encaixe !== undefined && t.encaixe !== "cobrir" && t.encaixe !== "inteiro") erros.push(`trecho ${t.id}: encaixe "${String(t.encaixe)}"; "cobrir" ou "inteiro"`);
-    if (t.filtro !== undefined && !(t.filtro in FILTRO)) erros.push(`trecho ${t.id}: filtro "${String(t.filtro)}"; "pb" ou "noite"`);
+    if (t.filtro !== undefined && !(t.filtro in FILTRO)) erros.push(`trecho ${t.id}: filtro "${String(t.filtro)}"; ${FILTROS_DITOS}`);
     if (t.escuro !== undefined && erroDoEscuro(t.escuro)) erros.push(`trecho ${t.id}: ${erroDoEscuro(t.escuro)}`);
     for (const campo of ["entra", "sai"] as const)
       if (t[campo] !== undefined && !PASSAGEM_DO_TRECHO.includes(t[campo]!)) erros.push(`trecho ${t.id}: ${campo} "${String(t[campo])}"; no corte da gravação, ${DITAS_DO_TRECHO} (fica o corte seco)`);
@@ -998,12 +1001,14 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
   const layout = layoutOf(formato, orientacao);
   // (CONTRATO_PEDIDOS 164) no visual com brilho, a pessoa numa caixa solta vai numa moldura acesa
   const brilho = peca.visual === "brilho";
+  // (2026-12-20, CONTRATO_PEDIDOS 192) o tom de toda imagem da peça (`aparencia.imagens`): a que diz um filtro fica com o dela
+  const tom: Filtro | undefined = objeto(peca.aparencia) && peca.aparencia.imagens === "sepia" ? "sepia" : undefined;
   const trechos: TrechoNaLinha[] = lidos.map(t => {
     const lugar = caixaDoTrecho(layout, t.encaixe, dimsDe(t), t.quadro, !!t.janela);
     const moldura = brilho && !!t.quadro && !t.janela && lugar.fundoDesfocado && soltaNoQuadro(lugar.caixa, layout);
     const b = lugar.caixa;
     const raio = t.quadro?.canto && lugar.fundoDesfocado && !t.janela && b.width < layout.width - 2 ? Math.round((t.quadro.canto / 100) * Math.min(b.width, b.height) * 10) / 10 : 0;
-    return { ...t, ...lugar, raio, ...(moldura ? { moldura } : {}) };
+    return { ...t, ...lugar, raio, ...(tom && !t.filtro && (t.midia !== undefined || t.figura) ? { filtro: tom } : {}), ...(moldura ? { moldura } : {}) };
   });
   const trechoEm = (t: number): TrechoNaLinha | null => {
     const f = t * FPS;
@@ -1083,7 +1088,13 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
     return r as B;
   };
 
-  const cartoesLidos = blocos<Cartao>("cartão", peca.cartoes)
+  // (CONTRATO_PEDIDOS 192) a aparência escolhida pela pessoa, a da peça e a de cada cartão; a torta é dita e não vale
+  const aparenciaDaPeca = (() => {
+    const e = erroDaAparencia(peca.aparencia, true);
+    if (e) erros.push(e);
+    return e ? undefined : (peca.aparencia as Aparencia | undefined);
+  })();
+  const cartoesSemAparencia = blocos<Cartao>("cartão", peca.cartoes)
     .filter(c => {
       if (!noTempo("cartão", c)) return false;
       if (!texto(c.tela)) return erros.push(`cartão ${c.id}: falta a tela`), false;
@@ -1103,7 +1114,16 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
     })
     .filter(ligado)
     // (CONTRATO_PEDIDOS 153) o `sob` e o `aoLado` conferidos: o torto é dito e sai (sob.ts); (152) a ponta errada e o `entraDe` torto: o erro dito e a de sempre (`pontasCertas`)
-    .map(c => pontasCertas("cartão", { ...lerSob("cartão", c, erros, avisos), campos: c.campos ?? {} }, {}));
+    .map(c => pontasCertas("cartão", { ...lerSob("cartão", c, erros, avisos), campos: c.campos ?? {} }, {}))
+    .map(c => {
+      const { vale: _, ...doc } = c;
+      const e = erroDaAparencia(c.aparencia, false);
+      if (!e) return "vale" in c ? (doc as Cartao) : c;
+      erros.push(`cartão ${c.id}: ${e}`);
+      const { aparencia: __, ...sem } = doc;
+      return sem as Cartao;
+    });
+  const cartoesLidos = comAparencia(cartoesSemAparencia, aparenciaDaPeca, telas, x => cheiaDe(x, telas));
   for (const c of cartoesLidos) if (c.aoLado && (c.x === undefined || c.y === undefined)) avisos.push(`cartão ${c.id}: aoLado sem x e y; o lado é contado do meio do quadro (dê x e y ao cartão para ele cair no lado certo)`);
 
   const sobreLidas = blocos<Sobreposta>("por cima", peca.sobre)
@@ -1114,7 +1134,7 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
       // (152) a ponta errada e o `entraDe` torto: o erro dito e a de sempre (`pontasCertas`)
       const base = pontasCertas("por cima", { ...s, inicio: num(s.inicio) && s.inicio > 0 ? s.inicio : 0, x: num(s.x) ? s.x : 50, y: num(s.y) ? s.y : 50, tamanho: num(s.tamanho) && s.tamanho > 0 ? s.tamanho : 100, entra: s.entra in PASSAGEM ? s.entra : "corte", sai: s.sai in PASSAGEM ? s.sai : "corte" } as Sobreposta, { entra: "corte", sai: "corte" });
       for (const campo of ["entra", "sai"] as const) if (s[campo] !== undefined && (!(s[campo] in PASSAGEM) || SO_DO_CORTE.includes(s[campo]))) erros.push(`por cima ${s.id}: ${campo} "${String(s[campo])}"; ${PASSAGENS_DITAS}`);
-      if (s.filtro !== undefined && !(s.filtro in FILTRO)) erros.push(`por cima ${s.id}: filtro "${String(s.filtro)}"; "pb" ou "noite"`);
+      if (s.filtro !== undefined && !(s.filtro in FILTRO)) erros.push(`por cima ${s.id}: filtro "${String(s.filtro)}"; ${FILTROS_DITOS}`);
       if (s.escuro !== undefined && erroDoEscuro(s.escuro)) erros.push(`por cima ${s.id}: ${erroDoEscuro(s.escuro)}`);
       if (s.entraForca !== undefined && forcaValida(s.entraForca) === undefined) erros.push(`por cima ${s.id}: entraForca ${String(s.entraForca)}; a força do soco é um número inteiro de ${FORCA_DO_SOCO.min} a ${FORCA_DO_SOCO.max} (fica a de sempre)`);
       if (s.forma !== undefined && s.forma !== "retangulo" && s.forma !== "circulo") erros.push(`por cima ${s.id}: forma "${String(s.forma)}"; "retangulo" ou "circulo"`);
@@ -1147,7 +1167,7 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
       // parada: crescendo, o botão sairia de baixo do ponteiro)
       const presa = cartoesLidos.some(c => (telas?.[c.tela] as { sobreAImagem?: unknown } | undefined)?.sobreAImagem === true && c.em < s.ate && c.ate > s.em);
       const vai = movimentoDa(s, base, layout, proporcao, erros);
-      return [{ ...resto, arquivo: m, ...lugar, aproxima: cresce(lugar.cobre && m.tipo === "imagem" && !presa ? LENTO : 0), ...(vai ? { vai } : null) }];
+      return [{ ...resto, ...(tom && !resto.filtro ? { filtro: tom } : {}), arquivo: m, ...lugar, aproxima: cresce(lugar.cobre && m.tipo === "imagem" && !presa ? LENTO : 0), ...(vai ? { vai } : null) }];
     })
     .filter(ligado)
     .sort((a, b) => a.em - b.em);

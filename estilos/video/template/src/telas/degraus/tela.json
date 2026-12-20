@@ -1,0 +1,181 @@
+{
+  "id": "degraus",
+  "nome": "Degraus",
+  "curto": "Degraus",
+  "grupo": "explicar",
+  "resumo": "Uma escada: cada passo é um degrau mais alto, o primeiro na cor da marca com a etiqueta \"Você está aqui\", e um caminho pontilhado sobe até o último. Nasce em tela cheia, com a marca da conta em volta.",
+  "quando": "A fala conta uma sequência que sobe: passos até um resultado, fases de um tratamento, níveis (\"responder, explicar, marcar\"). De 3 a 5 passos, cada um com 1 a 3 palavras. Sem subida, é a `lista`; uma escolha entre caminhos, a `arvore`.",
+  "campos": {
+    "rotulo": "a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece (\"No WhatsApp\", \"23:04\") (opcional)",
+    "linhas": "[{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: \"grande\" (a letra da marca, pesada; o padrão), \"apoio\" (menor e apagada: as palavras que só ligam), \"forte\" (a palavra que fica, na letra que se destaca: uma por cartão). `em`: quando a linha é dita (fala:\"…\"); as palavras dela entram uma a uma. Aqui, 1 ou 2 linhas em cima da escada",
+    "itens": "[{ texto, em }]: os degraus, do primeiro ao mais alto, de 2 a 5. `em`: quando cada um é dito (opcional: sem ele sobem um depois do outro com o cartão)",
+    "aqui": "a etiqueta em cima do primeiro degrau (\"Você está aqui\") (opcional)",
+    "aquiEm": "o segundo em que a etiqueta chega e o caminho começa a subir (fala:\"…\") (opcional: sem ele, com a última palavra, sem som)"
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "visualPadrao": "tela",
+  "previa": {
+    "quadro": 4
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Linha"
+        },
+        "jeito": {
+          "tipo": "opcao",
+          "rotulo": "Letra",
+          "opcoes": [
+            "grande",
+            "apoio",
+            "forte"
+          ]
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Degraus",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Degrau"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "aqui": {
+      "tipo": "texto",
+      "rotulo": "Etiqueta"
+    },
+    "aquiEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5,
+    "lado": "centro",
+    "rotulo": "A subida",
+    "linhas": [
+      {
+        "texto": "Um degrau",
+        "jeito": "grande",
+        "em": 0.4
+      },
+      {
+        "texto": "por vez.",
+        "jeito": "forte",
+        "em": 1
+      }
+    ],
+    "itens": [
+      {
+        "texto": "Responder"
+      },
+      {
+        "texto": "Explicar"
+      },
+      {
+        "texto": "Marcar"
+      }
+    ],
+    "aqui": "Você está aqui",
+    "aquiEm": 1.6
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "ganho": 0.16,
+      "sobre": "o cartão"
+    },
+    {
+      "som": "blip-2",
+      "em": "cada:itens",
+      "ganho": 0.16,
+      "minimo": 0.15,
+      "alterna": [
+        "blip-2",
+        "blip-1",
+        "blip-3"
+      ],
+      "sobre": "um degrau sobe"
+    },
+    {
+      "som": "pop",
+      "em": "campo:aquiEm",
+      "ganho": 0.26,
+      "se": "aqui",
+      "sobre": "a etiqueta chega",
+      "pedaco": "aqui"
+    }
+  ],
+  "tempos": [
+    "linhas[].em",
+    "itens[].em",
+    "aquiEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "linhas[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "linhas[].texto",
+      "apagar": "item"
+    },
+    "itens[]": {
+      "nome": "Degrau",
+      "tipo": "texto",
+      "campo": "itens[].texto",
+      "apagar": "item"
+    },
+    "aqui": {
+      "nome": "Etiqueta",
+      "tipo": "texto",
+      "campo": "aqui",
+      "apagar": {
+        "aqui": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

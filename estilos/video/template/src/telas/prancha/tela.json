@@ -1,6 +1,8 @@
 {
   "id": "prancha",
   "nome": "Prancha de quadros (muitos → 1)",
+  "curto": "Prancha",
+  "grupo": "explicar",
   "resumo": "A folha de contato numa janela, numa cena escura: a janela entra vazia, os quadros fazem pop um a um com o chip contando, a grade apaga um pouco e um destaque passa de quadro em quadro (claro, com a borda na cor da marca e um selo no canto) até parar no escolhido, com os outros mais apagados.",
   "quando": "A fala diz que de muitas imagens sai UMA: \"de 30 quadros, escolhemos 1\", \"a melhor foto do vídeo\", \"a capa sai daqui\", \"tiramos a foto do próprio vídeo\". Os quadros são do vídeo do cliente (o agente corta uns 9: `ffmpeg -i <vídeo> -vf fps=1,scale=480:-2 -frames:v 9 projetos/<peça>/public/p%02d.jpg`), e o escolhido é o melhor deles (ou o que vira a capa). `passaEm` na palavra que procura, `escolheEm` na que escolhe. Uma tela cheia de 3 a 5 s, sem a pessoa.",
   "cheia": true,
@@ -15,6 +17,7 @@
     "selos": "o selo redondo no canto do quadro em destaque (padrão sim)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 3.9
   },

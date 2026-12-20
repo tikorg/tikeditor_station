@@ -1,6 +1,6 @@
 import { useCurrentFrame } from "remotion";
 import { count, F, fadeIn, SPRINGS, spr } from "../../take";
-import { alpha, c, fonts } from "../../theme";
+import { alpha, c, fonts, tintaDoCartao } from "../../theme";
 import { Pedaco, type TelaBase } from "../base";
 import { Coluna, Folha, tons, useFolha } from "../numero/folha";
 
@@ -107,7 +107,7 @@ const Soma: React.FC<ContaProps> = ({ em, ate, lado, linhas, resultado, resultad
   return (
     <Coluna em={em} ate={ate} lado={lado}>
       <Folha style={{ padding: `${p(30)}px ${p(48)}px ${p(38)}px`, textAlign: "center" }}>
-        {etiqueta && <Pedaco id="etiqueta" como="span" style={{ display: "inline-block", marginBottom: p(22) }}><span style={{ display: "inline-block", padding: `${p(6)}px ${p(20)}px`, borderRadius: 99, background: t.secondTint, color: c.second, fontSize: p(28), fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase" }}>{etiqueta}</span></Pedaco>}
+        {etiqueta && <Pedaco id="etiqueta" como="span" style={{ display: "inline-block", marginBottom: p(22) }}><span style={{ display: "inline-block", padding: `${p(6)}px ${p(20)}px`, borderRadius: 99, background: t.secondTint, color: tintaDoCartao() ? c.ink : c.second, fontSize: p(28), fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase" }}>{etiqueta}</span></Pedaco>}
         {linhas.map((linha, i) => {
           const e = spr(frame, F(linha.em), SPRINGS.pop);
           return (

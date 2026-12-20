@@ -49,7 +49,7 @@ const MONTAR = {
      semente. A rua corre em z: o meio em x = 0, as calçadas em x = ±3,7. */
   rua(kit, cena, hora, op) {
     const noite = hora === 'noite', D = kit.desenho;
-    const mundo = criarMundo(cena, { luz: hora, sombra: { centro: [0, 0, -8], raio: 20 }, neblina: noite ? [18, 90] : [40, 180] });
+    const mundo = criarMundo(cena, { ...doJeito(op), luz: hora, sombra: { centro: [0, 0, -8], raio: 20 }, neblina: noite ? [18, 90] : [40, 180] });
     const cidade = D.pecas(kit, 'cidade'), carros = D.pecas(kit, 'carros'), casa = D.pecas(kit, 'casa');
     if (op.antiga) return ruaAntiga(kit, cena, hora, op, mundo);
     const chao = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), tinta(noite ? '#7c8296' : '#646a78', { molhado: noite ? 0.6 : 0 }));
@@ -90,7 +90,7 @@ const MONTAR = {
      Ela fica em x ∈ [−3,2; 3,2], z ∈ [−2,7; 2,7]; o sofá olha para a TV (−z). */
   sala(kit, cena, hora, op) {
     const noite = hora === 'noite', D = kit.desenho, casa = D.pecas(kit, 'casa');
-    const mundo = criarMundo(cena, { luz: noite ? 'noite' : 'sala', ...(noite ? { sol: [-0.6, 0.9, -0.5] } : {}), sombra: { centro: [0, 0, -1], raio: 6 }, ceu: false, neblina: false, fundo: noite ? '#141826' : '#e8e4dc' });
+    const mundo = criarMundo(cena, { ...doJeito(op), luz: noite ? 'noite' : 'sala', ...(noite ? { sol: [-0.6, 0.9, -0.5] } : {}), sombra: { centro: [0, 0, -1], raio: 6 }, ceu: false, neblina: false, fundo: noite ? '#141826' : '#e8e4dc' });
     cena.add(cenario.sala({ largura: 6.5, fundo: 5.5, altura: 2.9, parede: op.parede || '#c9b79a', piso: 'madeira', janela: { x: 0.75, largura: 1.3, altura: 1.15, peitoril: 1.15, luz: noite ? 'noite' : undefined }, porta: false }));
     const pecas = {
       tapete: casa('rugRectangle', { x: 0, z: -1.1 }), sofa: casa('loungeSofa', { x: 0, z: -2.3 }),
@@ -118,7 +118,7 @@ const MONTAR = {
      diploma e o relógio. De noite: a luminária do teto e a janela escura. */
   consultorio(kit, cena, hora, op) {
     const noite = hora === 'noite';
-    const mundo = criarMundo(cena, { luz: noite ? 'noite' : 'sala', ...(noite ? { sol: [0.75, 1.35, 1.0] } : {}), sombra: { centro: [-0.3, 0, -0.4], raio: 4.8 }, ceu: false, neblina: false, fundo: noite ? '#141826' : '#e8e4dc' });
+    const mundo = criarMundo(cena, { ...doJeito(op), luz: noite ? 'noite' : 'sala', ...(noite ? { sol: [0.75, 1.35, 1.0] } : {}), sombra: { centro: [-0.3, 0, -0.4], raio: 4.8 }, ceu: false, neblina: false, fundo: noite ? '#141826' : '#e8e4dc' });
     const C = cenario, por = (o, x, z, ry = 0, y = 0) => { o.position.set(x, y, z); o.rotation.y = ry; cena.add(o); return o; };
     por(C.sala({ largura: 6.4, fundo: 5, altura: 2.8, parede: op.parede || '#e3edef', piso: 'madeira', janela: { x: -1.25, largura: 1.7, altura: 1.25, peitoril: 0.95, luz: noite ? 'noite' : undefined }, porta: { lado: 'esquerda', z: 1.0 } }), 0, 0);
     const pecas = {
@@ -143,7 +143,7 @@ const MONTAR = {
      luminárias do teto. op.letreiro: o nome na parede ('FARMÁCIA'). */
   farmacia(kit, cena, hora, op) {
     const noite = hora === 'noite', D = kit.desenho, casa = D.pecas(kit, 'casa');
-    const mundo = criarMundo(cena, { luz: noite ? 'noite' : 'sala', sombra: { centro: [0, 0, -1], raio: 6 }, ceu: false, neblina: false, fundo: '#2a2620' });
+    const mundo = criarMundo(cena, { ...doJeito(op), luz: noite ? 'noite' : 'sala', sombra: { centro: [0, 0, -1], raio: 6 }, ceu: false, neblina: false, fundo: '#2a2620' });
     cena.add(cenario.sala({ largura: 7.2, fundo: 6, altura: 3.1, parede: op.parede || '#e6dcc6', piso: 'placas', corPiso: '#cfd3cf', janela: false, porta: { lado: 'direita', z: 1.4, cor: '#4f6f8a' } }));
     const rnd = sorteio(op.semente || 7);
     for (let i = 0; i < 7; i++) {
@@ -182,7 +182,7 @@ const MONTAR = {
      L.pecas.calendario), semente. */
   laboratorio(kit, cena, hora, op) {
     const noite = hora === 'noite', D = kit.desenho, casa = D.pecas(kit, 'casa'), C = cenario;
-    const mundo = criarMundo(cena, { luz: noite ? 'noite' : 'sala', sombra: { centro: [0, 0, -1], raio: 5.5 }, ceu: false, neblina: false, fundo: noite ? '#141826' : '#e8e4dc' });
+    const mundo = criarMundo(cena, { ...doJeito(op), luz: noite ? 'noite' : 'sala', sombra: { centro: [0, 0, -1], raio: 5.5 }, ceu: false, neblina: false, fundo: noite ? '#141826' : '#e8e4dc' });
     const por = (o, x, z, ry = 0, y = 0) => { o.position.set(x, y, z); o.rotation.y = ry; cena.add(o); return o; };
     por(C.sala({ largura: 6.6, fundo: 5.4, altura: 3.0, parede: op.parede || '#eadcbc', reboco: 2.5, piso: 'madeira', azulejo: { altura: 1.3 },
       janela: { x: -1.4, largura: 1.6, altura: 1.25, peitoril: 1.4, luz: noite ? 'noite' : undefined, vista: op.vista || 'cidade' }, porta: { lado: 'direita', z: 1.2, cor: '#5d4a3a' } }), 0, 0);
@@ -296,6 +296,9 @@ function ruaAntiga(kit, cena, hora, op, mundo) {
 
 /* de noite no laboratório: o brilho verde dos frascos na bancada */
 function luzDeFrasco(cena, pos) { const l = new THREE.PointLight(new THREE.Color('#7dffb0'), 0.6, 1.5, 1.5); l.position.set(...pos); cena.add(l); cena.userData.lampadas = (cena.userData.lampadas || 0) + 1; }
+
+/* o jeito do desenho passa do lugar para o mundo dele (`lugarPronto(kit, cena, nome, { hora, jeito, acentos })`) */
+function doJeito(op) { return op.jeito ? { jeito: op.jeito, acentos: op.acentos } : {}; }
 
 /** `lugarPronto(kit, cena, nome, { hora, … })`: monta um lugar pronto na cena (veja o começo deste arquivo). */
 export function lugarPronto(kit, cena, nome, op = {}) {

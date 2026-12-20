@@ -1,6 +1,8 @@
 {
   "id": "colunas",
   "nome": "Colunas que enchem com a fala",
+  "curto": "Colunas",
+  "grupo": "numeros",
   "resumo": "Duas ou três colunas com o título numa pílula colorida no alto, que ficam do começo ao fim; cada item é uma imagem (o produto sem fundo) que aparece grande perto da pessoa quando é dito e, na resposta, voa para a coluna dele e fica pequeno lá. No fim as colunas mostram todos.",
   "quando": "Quase nunca: a série julgada uma por uma (\"compro / não compro\", \"pode / não pode\", \"mito / verdade\") vai em blocos separados, uma tela `pilula` por coluna e um por cima por item com o movimento dele (`sobre por --vai … --grupo …`), para o cliente trocar, mover e apagar cada um. Este cartão desenha tudo junto e o cliente não mexe item por item: só quando o pedido quer o quadro pronto de uma vez. Os itens são IMAGENS do projeto (o produto de verdade, recortado sem fundo), nunca um quadro cortado de outro vídeo. De 2 a 12 itens; um cartão só do primeiro item até o fim.",
   "campos": {
@@ -12,6 +14,7 @@
   },
   "origem": "geral",
   "longa": true,
+  "visuais": [],
   "previa": {
     "quadro": 6.6
   },

@@ -1,6 +1,8 @@
 {
   "id": "arvore",
   "nome": "Árvore de passos",
+  "curto": "Árvore",
+  "grupo": "explicar",
   "resumo": "Um trabalho dividido em etapas e passos, com o check um por um: começa de perto no cartão da raiz (o ícone do programa e o nome do trabalho), a câmera recua e da raiz descem as linhas que abrem nos ramos; as colunas descem do desfoque em cascata, cada uma com o título, o ícone e os passos numerados; as linhas acendem na cor da marca e cada passo ganha o check na cor da sua coluna, no segundo em que a fala o diz. Deitado as colunas ficam lado a lado; em pé, uma embaixo da outra, com a câmera descendo atrás do check.",
   "quando": "A fala conta como um trabalho se divide em partes e passos (\"primeiro ele analisa o vídeo, depois corta, depois…\", \"a skill tem três etapas\"): uma coluna por etapa (2 a 4), os passos na ordem da fala, cada um com a coluna dele e o segundo em que é dito (`em`). A raiz é o nome do trabalho e o programa que o faz (o logo é uma imagem do projeto, nunca desenhado de memória). De 4 a 8 s; com mais de 9 passos, divida em duas.",
   "cheia": true,
@@ -43,6 +45,7 @@
       "apagar": "item"
     }
   },
+  "visuais": ["claro", "escuro"],
   "previa": {
     "quadro": 3.2
   },

@@ -1,6 +1,8 @@
 {
   "id": "cartas",
   "nome": "Cartas que viram",
+  "curto": "Cartas",
+  "grupo": "explicar",
   "resumo": "De 2 a 6 cartas de verso para cima numa cena escura, que viram uma a uma com a fala (0,3 s, a carta sobe e assenta). A frente é creme, com o número num selo escuro no alto, um ícone grande no meio e a etiqueta escura embaixo; ou uma imagem (foto ou vídeo) de ponta a ponta com o rótulo branco embaixo. A que acabou de virar fica em foco e as outras escurecem. No visual com brilho, toda carta tem um fio grosso e um halo na cor do brilho. Com a pessoa recortada na frente no mesmo tempo, as cartas sobem, nenhuma escurece e todas ficam um pouco desfocadas, atrás dela.",
   "quando": "A fala ENUMERA de 2 a 6 coisas, uma por vez, e cada uma é uma ideia curta com um ícone ou uma imagem: \"três coisas: luz, som e enquadramento\", \"primeiro…, segundo…, terceiro…\", os passos de um método, as formas de um produto. Cada `viraEm` na palavra da coisa. Uma tela cheia que fica até a última virar + 1 s. Sozinha, sem a pessoa. Com ela na frente (`projeto pessoa por --frente` no mesmo tempo, enquadramento.md 6b): a pessoa continua falando e as cartas acendem atrás dela; dê a cada carta uma imagem (`midia`: uma foto da coisa dita, do banco ou do cliente) e a câmera perto do rosto. Para itens com texto longo ou números, a `lista` ou os `chips`.",
   "cheia": true,
@@ -10,6 +12,7 @@
     "numero": "o número no selo de cada carta (padrão sim; não = só o ícone e o rótulo)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 2.3
   },

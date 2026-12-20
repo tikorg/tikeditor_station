@@ -21,7 +21,7 @@
     "tom": "\"escuro\": letras escuras sem contorno; \"claro\": letras claras. Sem ele a legenda escolhe sozinha: letra escura sobre uma tela cheia de chão claro (o papel de uma `cena`, o `fechamento`), clara sobre a gravação e sobre a noite (opcional)",
     "contorno": "a grossura do traço preto em volta de cada letra, em px (opcional, padrão 1.25: um fio); 5.4 é o traço grosso da legenda dos cortes, que se lê sobre qualquer fundo",
     "grupo": "como o grupo de palavras aparece: \"inteiro\" = o grupo todo de uma vez, parado, só a cor muda (a legenda dos cortes); \"fixo\" = cada palavra aparece quando é dita, já no lugar final (a linha não anda); sem ele o grupo cresce palavra a palavra e se recentra (opcional)",
-    "estilo": "\"acompanha\": a letra de texto, as palavras já ditas em cinza e a que está sendo dita forte; para uma legenda no alto que se lê como uma frase (opcional)",
+    "estilo": "\"acompanha\": a letra de texto, as palavras já ditas em cinza e a que está sendo dita forte; para uma legenda no alto que se lê como uma frase; \"frase\": a frase inteira na tela, cada palavra acendendo quando é dita; \"degrau\": duas palavras por vez, a segunda um degrau abaixo e a forte grande em itálica (opcional)",
     "pintar": "\"maior\": a palavra mais comprida de cada grupo sai na cor de destaque (opcional)",
     "fonte": "a família da letra, uma da biblioteca (\"Montserrat\", \"Anton\", \"Bebas Neue\"…); padrão a dos títulos (opcional)",
     "sombra": "uma sombra escura e macia em volta de cada letra clara (nunca uma faixa de lado a lado), para ela se ler sobre uma imagem clara ou agitada. Sem dizer, a legenda a põe sozinha sobre uma foto ou um vídeo de apoio (a imagem que enche o quadro, o print sob a narração) e não põe sobre a gravação de quem fala; true: sempre; false: nunca (opcional)",
@@ -29,6 +29,7 @@
     "vozes": "quem é cada voz e a cor dela, {\"C\":{\"quem\":\"motorista\",\"cor\":\"#FFD84D\"}}; cada palavra diz a voz dela em `f` (opcional: `projeto cartao legenda --vozes` põe as duas coisas)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 1.5
   },
@@ -57,7 +58,7 @@
     "tom": { "tipo": "opcao", "opcoes": ["claro", "escuro"], "rotulo": "Tom" },
     "contorno": { "tipo": "numero", "rotulo": "Contorno" },
     "grupo": { "tipo": "opcao", "opcoes": ["inteiro", "fixo"], "rotulo": "Grupo" },
-    "estilo": { "tipo": "opcao", "opcoes": ["acompanha"], "rotulo": "Estilo" },
+    "estilo": { "tipo": "opcao", "opcoes": ["acompanha", "frase", "degrau"], "rotulo": "Estilo" },
     "pintar": { "tipo": "opcao", "opcoes": ["maior"], "rotulo": "Pintar" },
     "fonte": { "tipo": "opcao", "opcoes": ["Sora", "Inter", "Manrope", "Playfair Display", "Bebas Neue", "Caveat", "Montserrat", "Space Mono", "Anton", "Archivo Black"], "rotulo": "Fonte" },
     "sombra": { "tipo": "simnao", "rotulo": "Sombra" },

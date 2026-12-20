@@ -156,6 +156,18 @@ import celularJson from "./celular/tela.json";
 import { Isolar } from "./isolar";
 import isolarJson from "./isolar/tela.json";
 import { sonsDe, type TelaJson } from "./registro";
+import { DuasLetras } from "./duas_letras";
+import duasLetrasJson from "./duas_letras/tela.json";
+import { DoisLados } from "./dois_lados";
+import doisLadosJson from "./dois_lados/tela.json";
+import { Riscada } from "./riscada";
+import riscadaJson from "./riscada/tela.json";
+import { NumeroVideo } from "./numero_video";
+import numeroVideoJson from "./numero_video/tela.json";
+import { ListaTrancada } from "./lista_trancada";
+import listaTrancadaJson from "./lista_trancada/tela.json";
+import { Degraus } from "./degraus";
+import degrausJson from "./degraus/tela.json";
 import { listasDeclaradas } from "./listas";
 import { Predio } from "./predio";
 import predioJson from "./predio/tela.json";
@@ -197,7 +209,7 @@ import eloJson from "./elo/tela.json";
    As 20 telas com `"vazia": true` no tela.json têm a linha aqui e a pasta, e ainda não têm desenho
    (cada tela.json diz o pacote que a escreve). Elas não entram no catálogo. */
 
-const tela = <P,>(Tela: React.FC<P>, json: TelaJson) => ({ Tela, listas: listasDeclaradas(json.tipos, Array.isArray(json.duasFormas) ? (json.duasFormas as string[]) : []), sons: sonsDe(json.sons), tempos: json.tempos ?? [], vazia: json.vazia === true, cheia: json.cheia === true, longa: json.longa === true, sobreAImagem: json.sobreAImagem === true, atravessa: json.atravessa === true, cheiaSe: json.cheiaSe, tomDoChao: json.tomDoChao });
+const tela = <P,>(Tela: React.FC<P>, json: TelaJson) => ({ Tela, listas: listasDeclaradas(json.tipos, Array.isArray(json.duasFormas) ? (json.duasFormas as string[]) : []), sons: sonsDe(json.sons), tempos: json.tempos ?? [], vazia: json.vazia === true, cheia: json.cheia === true, longa: json.longa === true, sobreAImagem: json.sobreAImagem === true, atravessa: json.atravessa === true, cheiaSe: json.cheiaSe, tomDoChao: json.tomDoChao, veste: json.veste, visuais: json.visuais, visualPadrao: json.visualPadrao, chaoNaCor: json.chaoNaCor, moldura: json.moldura, campos: json.campos });
 
 export const TELAS = {
   busca: tela(Busca, buscaJson),
@@ -278,6 +290,12 @@ export const TELAS = {
   canal: tela(Canal, canalJson),
   celular: tela(Celular, celularJson),
   isolar: tela(Isolar, isolarJson),
+  duas_letras: tela(DuasLetras, duasLetrasJson),
+  dois_lados: tela(DoisLados, doisLadosJson),
+  riscada: tela(Riscada, riscadaJson),
+  numero_video: tela(NumeroVideo, numeroVideoJson),
+  lista_trancada: tela(ListaTrancada, listaTrancadaJson),
+  degraus: tela(Degraus, degrausJson),
   predio: tela(Predio, predioJson),
   planta: tela(Planta, plantaJson),
   mapa: tela(Mapa, mapaJson),

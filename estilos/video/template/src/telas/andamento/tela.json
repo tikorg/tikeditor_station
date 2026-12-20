@@ -1,6 +1,8 @@
 {
   "id": "andamento",
   "nome": "Andamento com barra e botão",
+  "curto": "Andamento",
+  "grupo": "numeros",
   "resumo": "Um cartão de algo que está em andamento: uma pílula, o título, uma linha de apoio, dois dados com ícone, a barra que enche com a porcentagem contando e, no rodapé, a etapa e um botão. O cursor aperta o botão e a cor da marca toma o cartão com um check e a frase do resultado.",
   "quando": "A fala mostra uma coisa do cliente no meio do caminho e o passo que a conclui: um pedido sendo preparado, um cadastro quase completo, um plano na semana 4 de 8, um documento que a IA preencheu em parte. Os textos e a porcentagem vêm da fala, do documento ou da tela do cliente: nunca invente o número. Uma quantidade solta é a `numero`; aqui há um todo e um passo seguinte. Com o `cursor` no segundo do `apertoEm`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -27,6 +29,7 @@
     "altura": 560
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

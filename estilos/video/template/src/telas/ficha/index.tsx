@@ -1,6 +1,7 @@
 import { useCurrentFrame } from "remotion";
 import { bump, ease, F, ramp, SPRINGS, spr } from "../../take";
-import { c, fonts } from "../../theme";
+import { c, fonts, luminance } from "../../theme";
+import { useAparencia } from "../aparencia";
 import { Pedaco, type TelaBase } from "../base";
 import { Icone } from "../icones";
 import { useFolha } from "../numero/folha";
@@ -50,6 +51,7 @@ export const Ficha: React.FC<FichaProps> = ({ em, ate, lado, casca, entrada, sai
   const palco = usePalco();
   const pele = useCasca(casca);
   const k = useCoresDaCasca(pele);
+  const escolhido = !!useAparencia()?.visual;
   const mov = useMovimento(em, ate, entrada, saida);
   const troca = trocaEm === undefined ? null : F(trocaEm);
   const desliza = troca === null ? 0 : spr(frame, troca, SPRINGS.snap);
@@ -101,7 +103,7 @@ export const Ficha: React.FC<FichaProps> = ({ em, ate, lado, casca, entrada, sai
             </div>
             {aba && abaDepois && (
               <div style={{ ...sAbas, position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", background: k.trilho, borderRadius: 999, padding: p(7), margin: `${p(30)}px 0`, fontWeight: 600, fontSize: p(23), textAlign: "center" }}>
-                <span style={{ position: "absolute", left: p(7), top: p(7), bottom: p(7), width: `calc(50% - ${p(7)}px)`, borderRadius: 999, background: k.vidro ? "rgba(255,255,255,.28)" : pele === "escuro" ? "rgba(255,255,255,.16)" : "#ffffff", boxShadow: "0 2px 10px rgba(0,0,0,.14)", transform: `translateX(${desliza * 100}%)` }} />
+                <span style={{ position: "absolute", left: p(7), top: p(7), bottom: p(7), width: `calc(50% - ${p(7)}px)`, borderRadius: 999, background: k.vidro ? "rgba(255,255,255,.28)" : pele === "escuro" || (escolhido && luminance(k.texto) > 0.5) ? "rgba(255,255,255,.2)" : "#ffffff", boxShadow: "0 2px 10px rgba(0,0,0,.14)", transform: `translateX(${desliza * 100}%)` }} />
                 <span style={{ position: "relative", padding: p(13) }}>{aba}</span>
                 <span style={{ position: "relative", padding: p(13) }}>{abaDepois}</span>
               </div>

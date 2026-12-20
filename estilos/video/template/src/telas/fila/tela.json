@@ -1,6 +1,8 @@
 {
   "id": "fila",
   "nome": "Fila de fotos com foco",
+  "curto": "Vitrine em fila",
+  "grupo": "venda",
   "resumo": "De 3 a 5 cartões de foto lado a lado, sem cartão em volta: o do meio inteiro, os vizinhos menores e apagados. A fila é trazida de fora do quadro, cada cartão preenche o painel dele (título e até dois números), o cursor arrasta e a fila anda um cartão, e o do meio cresce enquanto os outros somem.",
   "quando": "A fala passa por várias coisas do mesmo tipo e para em UMA: os serviços, os produtos da vitrine, as rotas, os horários do dia. As fotos são do cliente (sem foto, cada cartão sai num tom da cor da marca). Os números e as unidades vêm da fala, do documento ou da tela do cliente. Para uma coisa só, a `vitrine`; para uma lista que se lê, a `lista`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
   "campos": {
@@ -18,6 +20,7 @@
     "altura": 620
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.4
   },

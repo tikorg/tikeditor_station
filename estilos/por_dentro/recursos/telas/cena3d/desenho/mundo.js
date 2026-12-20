@@ -34,6 +34,8 @@ const LUZES = {
     nuvem: { lit: '#66749f', mid: '#4b5986', shade: '#313c64' }, cor: 'noite' },
 };
 export const NOMES_DE_LUZ = Object.keys(LUZES);
+/** Os outros jeitos do desenho (`criarMundo(cena, { jeito })`); sem o campo, o desenho de sempre (o contorno de tinta). */
+export const JEITOS = ['fofinho', 'quadro'];
 
 /* ---------------- os materiais ---------------- */
 const mats = new Map();
@@ -50,7 +52,7 @@ export function tinta(cor = '#ffffff', op = {}) {
     if (brilho > 0) Object.assign(base, { emissive: new THREE.Color(op.corBrilho || cor), emissiveIntensity: brilho, emissiveMap: op.mapaBrilho || null });
     // molhado: o chão da noite de chuva, o piso encerado: as luzes de perto riscam um reflexo nele
     const mat = molhado > 0 ? new THREE.MeshPhongMaterial({ ...base, specular: new THREE.Color(molhado, molhado, molhado), shininess: 70 }) : new THREE.MeshLambertMaterial(base);
-    m = twoTone(mat, 1, boneco, plano);
+    m = twoTone(mat, 1, boneco, plano); m.userData.tinta = true;
     mats.set(chave, m);
   }
   return m;
@@ -77,10 +79,18 @@ const V = a => (a && a.isVector3 ? a.clone() : new THREE.Vector3(...(a || [0, 0,
  *   luz: 'dia' | 'dourado' | 'sala' | 'noite' (de onde vem a cor das luzes, do céu e da cor final),
  *   sol: [x, y, z] (para onde fica o sol, no mundo; [0.6, 1.1, 0.8] por padrão: do alto, da frente, da direita),
  *   sombra: { centro: [x, y, z], raio } (a área em que a sombra é desenhada: do tamanho do lugar; 8 m por padrão),
- *   ceu: true (o céu em degradê e as nuvens; num interior fechado, false), neblina: true | false | [perto, longe].
+ *   ceu: true (o céu em degradê e as nuvens; num interior fechado, false), neblina: true | false | [perto, longe],
+ *   jeito: 'fofinho' (filme 3D de criança: fofinho.js) | 'quadro' (traço de caneta no quadro branco: quadro.js); sem o
+ *     campo, o desenho de sempre. No quadro: `acentos` (uma ou duas cores de caneta) e, no `quadro()`, `desenha` (0 a 1: o
+ *     quanto já foi desenhado). Chame o mundo antes de criar as pessoas: o jeito escolhe o corpo delas.
  */
 export function criarMundo(cena, op = {}) {
   cena.userData.estudio = { ...(cena.userData.estudio || {}), acabamento: 'desenho' };
+  if (op.jeito) {
+    if (!JEITOS.includes(op.jeito)) throw new Error('O jeito "' + op.jeito + '" não existe. Os que valem: ' + JEITOS.join(', ') + ' (sem o campo, o desenho de sempre).');
+    if (cena.userData.temGente) throw new Error('Chame o mundo (com o jeito) antes de criar as pessoas da cena: o jeito escolhe o corpo delas.');
+    Object.assign(cena.userData.estudio, { jeito: op.jeito, acentos: op.acentos || null });
+  }
   const raiz = new THREE.Group(); raiz.name = 'mundo do desenho'; cena.add(raiz);
   const sol = new THREE.DirectionalLight('#fff0d6', 2.6); sol.castShadow = true;
   const sombra = { centro: V(op.sombra && op.sombra.centro), raio: (op.sombra && op.sombra.raio) || 8 };
@@ -95,7 +105,7 @@ export function criarMundo(cena, op = {}) {
   let salaDaCena;
   const solDaSala = () => {
     if (salaDaCena === undefined) { salaDaCena = null; cena.traverse(o => { if (!salaDaCena && o.userData && o.userData.sala) salaDaCena = o; }); }
-    const lado = salaDaCena && salaDaCena.userData.sala.janelaX > 0.2 ? 1 : -1, d = V([lado * 0.8, 0.42, 0.3]);
+    const lado = salaDaCena && salaDaCena.userData.sala.janelaX > 0.2 ? 1 : -1, d = V(op.jeito === 'fofinho' ? [lado * 0.62, 0.58, 0.6] : [lado * 0.8, 0.42, 0.3]); // no fofinho, mais da frente: o rosto aceso
     if (salaDaCena) { salaDaCena.updateWorldMatrix(true, false); d.applyQuaternion(salaDaCena.getWorldQuaternion(new THREE.Quaternion())); }
     return d.normalize();
   };
@@ -185,6 +195,7 @@ export function criarMundo(cena, op = {}) {
         foco: q.foco, desfoque: q.desfoque || 0, clarao: q.clarao || 0, exposicao: q.exposicao || 1,
         tinta: q.tinta == null ? 1 : q.tinta, brilho: q.brilho == null ? (n === 'noite' && cena.userData.lampadas ? 0.5 : 0.2) : q.brilho,
         fundo: op.ceu === false ? (op.fundo || '#e8e4dc') : undefined,
+        ...(op.jeito ? { t, desenha: q.desenha == null ? 1 : q.desenha } : {}),
       };
       return n;
     },

@@ -20,7 +20,9 @@ export const useLinha = () => useContext(LinhaCtx);
 
 /** O cartão em que uma tela está sendo desenhada: o id (a caixa dele vai para o editor) e, quando o
     documento diz, onde fica, de que tamanho, como entra e como sai. */
-export type Bloco = { id: string; x?: number; y?: number; tamanho?: number; entra?: Passagem; sai?: Passagem; entraDur?: number; saiDur?: number; entraForca?: number; em?: number; pedacos?: Record<string, PedacoDoCartao>; finalQuadros?: { pasta: string; quadros: number } };
+export type Bloco = { id: string; x?: number; y?: number; tamanho?: number; entra?: Passagem; sai?: Passagem; entraDur?: number; saiDur?: number; entraForca?: number; em?: number; pedacos?: Record<string, PedacoDoCartao>; finalQuadros?: { pasta: string; quadros: number };
+  /** (CONTRATO_PEDIDOS 192) quem faz a chegada é a camada em volta do cartão (peca/Chega.tsx): a entrada da própria tela fica de fora */
+  chega?: true };
 export const BlocoCtx = createContext<Bloco | null>(null);
 export const useBloco = () => useContext(BlocoCtx);
 

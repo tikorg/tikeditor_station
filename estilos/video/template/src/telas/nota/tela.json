@@ -1,6 +1,8 @@
 {
   "id": "nota",
   "nome": "Nota de papel com checklist",
+  "curto": "Nota de papel",
+  "grupo": "listas",
   "resumo": "Uma folha arrancada de um bloco (a borda de cima rasgada), presa por um clipe e levemente torta: o título, um subtítulo e os itens separados por linhas tracejadas, cada um com uma caixinha e, se quiser, uma miniatura redonda. Cada item entra na palavra dele; depois uma caneta marca as caixinhas uma a uma com um ✓ à mão, e um carimbo bate no canto.",
   "quando": "A fala dá uma lista de coisas a conferir, preparar ou cumprir (\"o que você precisa ter antes de gravar\", \"os 4 documentos\", \"o checklist do pós-operatório\") e depois diz que está tudo certo (\"pronto\", \"com isso você está liberado\"). Cada item com as palavras da fala, curto (até ~6 palavras), entrando na palavra dele; `checkEm` na palavra em que a fala dá tudo por feito; o carimbo (\"PRONTO\", \"APROVADO\", \"OK\") no fim, com `carimboEm` na palavra dele. Sem checklist, uma lista simples é a `lista`.",
   "campos": {
@@ -13,6 +15,7 @@
     "cor": "a cor do carimbo: \"marca\" (padrão), \"vermelho\", \"verde\" ou \"cinza\""
   },
   "origem": "geral",
+  "visuais": ["tela", "papel", "palavras"],
   "previa": {
     "quadro": 3.6
   },

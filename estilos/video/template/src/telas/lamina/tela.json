@@ -1,6 +1,8 @@
 {
   "id": "lamina",
   "nome": "Lâmina de tela cheia",
+  "curto": "Lâmina",
+  "grupo": "frases",
   "resumo": "A tela inteira com o fundo claro da marca, em corte seco a partir da pessoa e de volta (a voz continua): a prova (um fato, com um número grande que conta e pousa, o detalhe e a fonte), a oferta (o que a pessoa recebe, um item com check por linha) ou o método (etapas numeradas ligadas por uma linha que se desenha).",
   "quando": "Num vídeo de vendas, quando a fala para de ser conversa e vira lista ou prova: \"funciona assim: primeiro… depois…\" (metodo), \"você recebe…\" (oferta), \"oito em cada dez…\" (prova). Toma o quadro inteiro: nada mais na tela enquanto ela está (o lugar e o tamanho do cartão não mudam nada). Poucas no vídeo: no máximo um terço do tempo. Só fatos, números e fontes que a fala ou um documento do cliente dá. Até 4 itens (5 no metodo), cada um com até 40 letras.",
   "cheia": true,
@@ -18,6 +20,7 @@
     "fonte": "prova: de onde vem, escrito inteiro (\"Fonte: pesquisa com 212 clientes\")"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "papel"],
   "previa": {
     "quadro": 4.5
   },

@@ -126,12 +126,39 @@ export const useLayout = (): Layout => {
 const DA_CASA = { display: SORA, text: INTER, brand: MANROPE };
 type Fontes = typeof DA_CASA;
 let fontesAtuais: Fontes = DA_CASA;
-export const fonts: Fontes = new Proxy({} as Fontes, { get: (_, chave) => fontesAtuais[chave as keyof Fontes] });
+export const fonts: Fontes = new Proxy({} as Fontes, { get: (_, chave) => (tintaDoCartao()?.fontes?.[chave as keyof Fontes] ?? fontesAtuais[chave as keyof Fontes]) });
+
+/* (2026-12-20, CONTRATO_PEDIDOS 192) A APARÊNCIA QUE A PESSOA ESCOLHEU vale por CARTÃO ("Todos" ou "Só este"), e as telas
+   leem a cor e a letra de `c` e `fonts`, que são do módulo. Por isso os dois olham primeiro o contexto do cartão em que
+   o componente está (`TintaDoCartaoCtx`, posto pelo `UmCartao`), e só depois a marca do documento. `useContext` fora de
+   um desenho lança: ali vale a da marca, como sempre. Num documento em que ninguém escolheu (`haTinta` falso) o
+   contexto nem é lido: o caminho de sempre, igual. */
+export type TintaDoCartao = { paleta: Paleta; fontes?: Partial<Fontes> };
+export const TintaDoCartaoCtx = createContext<TintaDoCartao | null>(null);
+let haTinta = false;
+/** A tinta da aparência escolhida no cartão em que o componente está, ou null (só durante um desenho). */
+export const tintaDoCartao = (): TintaDoCartao | null => {
+  if (!haTinta) return null;
+  try {
+    return useContext(TintaDoCartaoCtx);
+  } catch {
+    return null;
+  }
+};
 
 
 /* ---- as cores: as da marca, e os neutros em volta delas ---- */
 
-const hex = (value: string) => {
+/** (192) Uma cor que não é só #hex (o vidro e o degradê de uma aparência escolhida): conta a primeira cor escrita nela;
+    sem nenhuma ("transparent"), o preto: por baixo está o vídeo, e a letra é a clara. Só num documento com escolha:
+    nos outros a conta é a de sempre, até onde ela erra. */
+const hex = (value: string): number[] => {
+  if (haTinta && !/^#?[0-9a-f]{3,8}$/i.test(value)) {
+    const m = value.match(/#[0-9a-f]{3,6}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+/i)?.[0];
+    if (!m) return [0, 0, 0];
+    if (m[0] !== "#") return m.match(/\d+/g)!.slice(0, 3).map(Number);
+    value = m;
+  }
   const v = value.replace("#", "");
   const full = v.length === 3 ? v.split("").map(ch => ch + ch).join("") : v;
   return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16));
@@ -176,7 +203,9 @@ const paleta = (marca: Pick<Marca, "cores">) => {
     glow: mix(ACCENT, "#ffffff", luminance(ACCENT) < 0.08 ? 0.5 : luminance(ACCENT) < 0.2 ? 0.3 : 0.12),
   };
 };
-type Paleta = ReturnType<typeof paleta>;
+export type Paleta = ReturnType<typeof paleta>;
+/** A paleta da marca do documento, sem o visual da peça nem a aparência do cartão (é dela que cada aparência sai). */
+export const paletaDaMarca = () => semVisual;
 
 /* (2026-12-11, CONTRATO_PEDIDOS 164) O VISUAL ESCURO COM BRILHO da peça (`peca.visual: "brilho"`; o dono, do vídeo
    do Cliente A: "visual escuro com brilho … tudo isso é importante"). Uma chave da PEÇA, nunca de um cartão: o vídeo
@@ -219,7 +248,8 @@ let semVisual: Paleta = atual;
 const cor = (valor: unknown): valor is string => typeof valor === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(valor);
 
 /** A marca que vale a partir de agora: a do documento (as cores que não forem #rgb / #rrggbb saem), ou a do projeto. */
-export const usarMarca = (marca?: { cores?: unknown; fonte?: unknown; logo?: unknown; nome?: unknown; estilo?: unknown } | null, visual?: unknown) => {
+export const usarMarca = (marca?: { cores?: unknown; fonte?: unknown; logo?: unknown; nome?: unknown; estilo?: unknown } | null, visual?: unknown, escolhida = false) => {
+  haTinta = escolhida;
   estiloAtual = lerEstilo(marca ? marca.estilo : MARCA.estilo);
   const cores = Array.isArray(marca?.cores) ? marca.cores.filter(cor) : [];
   const base = paleta(cores.length ? { cores } : MARCA);
@@ -242,12 +272,17 @@ export const usarMarca = (marca?: { cores?: unknown; fonte?: unknown; logo?: unk
    Tudo o que vem dela é conferido aqui antes de virar CSS: uma cor é #hex ou rgb()/rgba(); um degradê e uma
    sombra só têm letras, números e pontuação de medida (nunca `url(`). O que não passa é como se não viesse. */
 export type EstiloDaConta = {
+  /** (192) esta ficha não é a da conta: é a aparência que a pessoa escolheu (telas/aparencia.ts) */
+  escolhida?: true;
   moldura?: "celular" | "computador";
   /** (2026-12-06, CONTRATO_PEDIDOS 145) `desenho`: o que se desenha por cima do chão da marca, em todo chão dela
       (as telas cheias, o fundo vivo claro, o fechamento, os cartões da marca): "grade" = a grade de pontos que anda
       devagar (`GradeDaFicha`). Sem ele, o chão de sempre. */
   chao?: { cor?: string; degrade?: string; desenho?: "grade" };
-  cartao?: { fundo?: string; texto?: string; suave?: string; linha?: string; sombra?: string; canto?: number | "pilula" };
+  cartao?: { fundo?: string; texto?: string; suave?: string; linha?: string; sombra?: string; canto?: number | "pilula";
+    /** (192) só de uma aparência escolhida (telas/aparencia.ts), nunca da ficha lida da conta: a caixa de vidro (desfoca
+        o vídeo atrás dela), e a caixa que não existe (a letra direto no vídeo ou no chão da tela cheia) */
+    vidro?: true; nu?: "imagem" | "chao" };
   botao?: { fundo?: string; texto?: string; canto?: number | "pilula" };
   titulo?: { peso?: number };
   texto?: { peso?: number };
@@ -287,7 +322,8 @@ let logoAtual: string | null = MARCA.logo;
 /** O endereço do logo da marca que está valendo, ou null. */
 export const logoDaMarca = () => (logoAtual ? (/^([a-z][a-z0-9+.-]*:|\/)/i.test(logoAtual) ? logoAtual : staticFile(logoAtual)) : null);
 
-export const c: Paleta = new Proxy({} as Paleta, { get: (_, chave) => atual[chave as keyof Paleta], ownKeys: () => Reflect.ownKeys(atual), getOwnPropertyDescriptor: (_, chave) => ({ enumerable: true, configurable: true, value: atual[chave as keyof Paleta] }) });
+const valendo = (): Paleta => tintaDoCartao()?.paleta ?? atual;
+export const c: Paleta = new Proxy({} as Paleta, { get: (_, chave) => valendo()[chave as keyof Paleta], ownKeys: () => Reflect.ownKeys(valendo()), getOwnPropertyDescriptor: (_, chave) => ({ enumerable: true, configurable: true, value: valendo()[chave as keyof Paleta] }) });
 /** (2026-12-11, CONTRATO_PEDIDOS 164) A paleta da marca SEM o visual da peça: a de uma coisa do mundo desenhada (o
     relógio, o frasco, a balança), que tem a cor dela em qualquer chão (no escuro com brilho, a tinta dos ponteiros
     viraria a cor clara da letra e sumiria no mostrador branco). */
@@ -305,5 +341,11 @@ export const brand: BrandColors = {
   get danger() { return c.bad; },
   get accent() { return c.second; },
 };
+
+/** (192) O desfoque atrás de uma caixa de vidro escolhida pela pessoa, ou nada. */
+export const desfoqueDoVidro = (ficha: EstiloDaConta | null | undefined): React.CSSProperties => (ficha?.cartao?.vidro ? { backdropFilter: VIDRO, WebkitBackdropFilter: VIDRO } : {});
+const VIDRO = "blur(34px) saturate(1.5)";
+/** (192) A sombra das letras quando não há caixa atrás delas, ou nada. */
+export const sombraDaLetraNua = (ficha: EstiloDaConta | null | undefined, u = 1): React.CSSProperties => (ficha?.cartao?.nu === "imagem" ? { textShadow: `0 ${6 * u}px ${40 * u}px rgba(0,0,0,.55), 0 ${2 * u}px ${8 * u}px rgba(0,0,0,.35)` } : {});
 
 export const shadow = "0 24px 60px rgba(8,10,20,.35), 0 4px 14px rgba(8,10,20,.18)";

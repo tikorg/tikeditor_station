@@ -1,6 +1,8 @@
 {
   "id": "filme",
   "nome": "Tira de filme que pula",
+  "curto": "Filme",
+  "grupo": "figuras",
   "resumo": "Uma tira de filme com os quadros do pedido e, em cima, o cartão que toca o vídeo, numa cena escura. A tira enche da esquerda para a direita e o cartão toca liso; os quadros do meio ficam na cor de alerta; depois eles apagam (só 1 a cada poucos fica) e o vídeo passa a pular: um anel salta de quadro aceso em quadro aceso e o cartão troca seco. O chip conta os quadros que sobraram.",
   "quando": "A fala explica que um vídeo é feito de quadros e o que acontece quando faltam quadros: \"o vídeo trava\", \"fica picotado\", \"perde quadros\", \"pula\", a diferença entre liso e travado. Os quadros são seguidos do vídeo do cliente (o agente corta uns 12: `ffmpeg -ss <s> -i <vídeo> -vf fps=8,scale=480:-2 -frames:v 12 projetos/<peça>/public/f%02d.jpg`). `marcaEm` na palavra do problema, `pulaEm` na que diz o efeito (\"trava\"). Uma tela cheia de 3 a 5 s, sem a pessoa.",
   "cheia": true,
@@ -13,6 +15,7 @@
     "rotulo": "o chip embaixo da tira, com {n} no lugar dos quadros acesos (\"{n} quadros\": conta para baixo quando pula) (opcional)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 3.6
   },

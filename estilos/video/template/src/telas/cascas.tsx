@@ -1,7 +1,8 @@
 import { createContext, useContext } from "react";
 import { useCurrentFrame } from "remotion";
 import { ease, F, fadeIn, ramp, SPRINGS, spr } from "../take";
-import { alpha, c, fonts, mix, type EstiloDaConta } from "../theme";
+import { alpha, c, desfoqueDoVidro, fonts, luminance, mix, type EstiloDaConta } from "../theme";
+import { useAparencia } from "./aparencia";
 import { cantoDa, useIdentidade } from "./identidade";
 import { BlocoCtx, useBloco } from "../peca/contexto";
 import type { Lado } from "./base";
@@ -52,7 +53,7 @@ export const coresDaCasca = (casca: Casca, ficha?: EstiloDaConta | null) => {
     const k = e.cartao;
     const fundo = k.fundo ?? c.light;
     const texto = k.texto ?? c.ink;
-    return { fundo, texto, suave: k.suave ?? mix(texto, fundo, 0.42), linha: k.linha ?? alpha(texto, 0.1), trilho: mix(texto, fundo, 0.93), botao: e.botao?.fundo ?? c.accent, noBotao: e.botao?.texto ?? c.onAccent, borda: k.linha ? `0 0 0 1px ${k.linha}` : "0 0 0 0 transparent", sombra: k.sombra ?? "0 0 0 0 transparent", vidro: false };
+    return { fundo, texto, suave: k.suave ?? mix(texto, fundo, 0.42), linha: k.linha ?? alpha(texto, 0.1), /* (192) a caixa escolhida pode ser vidro, degradê ou nenhuma: o trilho é uma camada da letra */ trilho: e.escolhida ? alpha(texto, luminance(texto) > 0.5 ? 0.13 : 0.08) : mix(texto, fundo, 0.93), botao: e.botao?.fundo ?? c.accent, noBotao: e.botao?.texto ?? c.onAccent, borda: k.linha ? `0 0 0 1px ${k.linha}` : "0 0 0 0 transparent", sombra: k.sombra ?? "0 0 0 0 transparent", vidro: k.vidro === true };
   }
   if (casca === "escuro")
     return { fundo: mix(c.accent, "#17171e", 0.93), texto: "#f4f3f8", suave: "#a3a1b0", linha: "rgba(255,255,255,.1)", trilho: "rgba(255,255,255,.07)", botao: "#ffffff", noBotao: "#16151b", borda: "0 0 0 1px rgba(255,255,255,.08)", sombra: "0 40px 90px -30px #000", vidro: false };
@@ -74,7 +75,9 @@ export const useMovimento = (em: number, ate: number, entrada?: unknown, saida?:
   // pela camada em volta do cartão (peca/passa.tsx): a mola de entrada e a saída do próprio cartão ficam de fora (a
   // saída ficaria nos 12 últimos quadros, e a camada congela o cartão no último quadro dele)
   const bloco = useBloco();
-  const daPeca = (p?: string) => p === "vira" || p === "quadradinhos" || p === "amassar";
+  const vidro = useAparencia()?.visual === "vidro";
+  // (192) e a chegada que a pessoa escolheu também: a camada dela (peca/Chega.tsx)
+  const daPeca = (p?: string) => p === "vira" || p === "quadradinhos" || p === "amassar" || (bloco?.chega === true && p === bloco.entra);
   // dentro do palco a perspectiva é dele: o giro do cartão herda, sem `perspective()` próprio
   const palco = usePalco();
   const at = F(em);
@@ -96,8 +99,9 @@ export const useMovimento = (em: number, ate: number, entrada?: unknown, saida?:
     if (x === "cair") transform = `translateY(${sai * 280}px) rotate(${sai * 9}deg)`;
     else if (x === "levado") transform = `translateX(${sai * -620}px) skewX(${sai * 8}deg)`;
     else transform = `scale(${1 - 0.3 * sai})`;
+    if (vidro) transform = `translateY(${(sai * 1500).toFixed(1)}px)`;
   }
-  return { frame, style: { opacity: (daPeca(bloco?.entra) ? (frame >= at ? 1 : 0) : fadeIn(e === "montar" ? mola : ramp(frame, at, at + 5))) * (1 - sai), transform, clipPath, transformOrigin: "center", position: "relative" } as React.CSSProperties };
+  return { frame, style: { opacity: (daPeca(bloco?.entra) ? (frame >= at ? 1 : 0) : fadeIn(e === "montar" ? mola : ramp(frame, at, at + 5))) * (vidro ? 1 : 1 - sai), transform, clipPath, transformOrigin: "center", position: "relative" } as React.CSSProperties };
 };
 
 /** A caixa do cartão na casca dele. */
@@ -106,7 +110,11 @@ export const Caixa: React.FC<{ casca: Casca; raio: number; style?: React.CSSProp
   const k = coresDaCasca(casca, ficha);
   // (o canto do produto, até 1,8× o do desenho do cartão: uma pílula não vira um cartão alto num círculo)
   if (casca === "conta") raio = cantoDa(ficha, raio);
-  return <div style={{ background: k.fundo, color: k.texto, borderRadius: raio, boxShadow: `${k.sombra}, ${k.borda}`, fontFamily: fonts.text, backdropFilter: k.vidro ? "blur(18px)" : undefined, WebkitBackdropFilter: k.vidro ? "blur(18px)" : undefined, ...style }}>{children}</div>;
+  return (
+    <div style={{ background: k.fundo, color: k.texto, borderRadius: raio, boxShadow: `${k.sombra}, ${k.borda}`, fontFamily: fonts.text, backdropFilter: k.vidro ? "blur(18px)" : undefined, WebkitBackdropFilter: k.vidro ? "blur(18px)" : undefined, ...desfoqueDoVidro(ficha), ...style }}>
+      {children}
+    </div>
+  );
 };
 
 /** Uma peça de dentro que entra no segundo dela: sobe, cresce ou vem do lado, numa mola. */

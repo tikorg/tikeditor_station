@@ -1,6 +1,8 @@
 {
   "id": "tomada",
   "nome": "Tomada de produto",
+  "curto": "Tela do produto",
+  "grupo": "venda",
   "resumo": "Um movimento inteiro de um filme de lançamento, com a interface do produto redesenhada (nunca um print): uma peça da tela enche o quadro, o cursor aperta, a peça muda de estado, e a câmera recua até a janela inteira, inclinada sobre a luz da marca, enquanto o título entra e o resto da tela se monta.",
   "quando": "Num vídeo de lançamento de um sistema, app ou site, para mostrar UMA função: a ação (o aperto), a reação (a peça muda) e onde ela mora (a tela inteira). Uma tomada por função, de 3 a 4 s. Os textos são os da tela de verdade (lidos do print ou do pedido).",
   "cheia": true,
@@ -20,6 +22,7 @@
     "recuoEm": "o segundo em que a câmera começa a recuar; sem ele, 0,45 s depois do aperto"
   },
   "origem": "geral",
+  "visuais": ["claro", "escuro"],
   "previa": {
     "quadro": 2.9
   },

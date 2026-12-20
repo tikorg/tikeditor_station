@@ -1,6 +1,8 @@
 {
   "id": "mensagem",
   "nome": "Mensagem recebida ou notificação",
+  "curto": "Mensagem",
+  "grupo": "conversa",
   "resumo": "Um cartão branco com a mensagem que alguém mandou: por onde chegou, a hora e o texto numa bolha. Pode ganhar um contador embaixo que sobe (\"Sem resposta há 2 h… 6 h\"), ficar cinza e levar um carimbo vermelho (\"Foi para o concorrente\"). Na forma \"notificacao\" é o aviso que cai no celular, vibra e pulsa.",
   "quando": "A fala conta de uma mensagem que chegou (um cliente que escreveu e ficou sem resposta, um pedido que entrou, um Pix, uma avaliação). A forma \"mensagem\" para a história de UMA mensagem; \"notificacao\" para algo que acabou de chegar. Uma conversa de vai e volta é a tela `conversa`. Os textos são os que a fala dá; o contador e o carimbo só quando a fala conta isso.",
   "campos": {
@@ -20,6 +22,7 @@
     "agoraEm": "notificacao: o segundo em que ela pulsa (a palavra em que a fala diz \"na hora\") (opcional)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 5.2
   },

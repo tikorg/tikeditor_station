@@ -1,0 +1,109 @@
+{
+  "id": "duas_letras",
+  "nome": "Título de duas letras",
+  "curto": "Duas letras",
+  "grupo": "frases",
+  "resumo": "Uma frase curta que enche a tela em duas letras: a da marca, pesada, e a itálica na palavra que fica. Cada linha chega quando é dita, uma luz acende atrás da palavra forte e ela passa gigante e quase apagada no fundo. Nasce em tela cheia, com a marca da conta em volta.",
+  "quando": "A virada ou a pergunta do vídeo, com 3 a 8 palavras (\"Cadê o paciente de ontem à noite?\"). De 1 a 2 por vídeo, entre trechos da pessoa falando. Uma frase que só precisa de destaque por cima da pessoa é a `destaque`; quando a frase nega uma coisa e afirma outra, a `riscada`.",
+  "campos": {
+    "rotulo": "a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece (\"No WhatsApp\", \"23:04\") (opcional)",
+    "linhas": "[{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: \"grande\" (a letra da marca, pesada; o padrão), \"apoio\" (menor e apagada: as palavras que só ligam), \"forte\" (a palavra que fica, na letra que se destaca: uma por cartão). `em`: quando a linha é dita (fala:\"…\"); as palavras dela entram uma a uma"
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "visualPadrao": "tela",
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Linha"
+        },
+        "jeito": {
+          "tipo": "opcao",
+          "rotulo": "Letra",
+          "opcoes": [
+            "grande",
+            "apoio",
+            "forte"
+          ]
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.2,
+    "lado": "centro",
+    "rotulo": "No WhatsApp",
+    "linhas": [
+      {
+        "texto": "Cadê",
+        "jeito": "forte",
+        "em": 0.5
+      },
+      {
+        "texto": "o paciente",
+        "jeito": "grande",
+        "em": 0.9
+      },
+      {
+        "texto": "de ontem à noite?",
+        "jeito": "apoio",
+        "em": 1.4
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "ganho": 0.16,
+      "sobre": "o cartão"
+    }
+  ],
+  "tempos": [
+    "linhas[].em"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "linhas[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "linhas[].texto",
+      "apagar": "item"
+    }
+  }
+}

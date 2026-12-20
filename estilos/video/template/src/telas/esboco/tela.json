@@ -1,6 +1,8 @@
 {
   "id": "esboco",
   "nome": "Esboço a lápis que vira a peça",
+  "curto": "Esboço",
+  "grupo": "figuras",
   "resumo": "Uma folha branca entra; um lápis desenha o contorno do quadro (o 9:16 de um reel, o 16:9 de um vídeo) e rabisca, de cima para baixo, um esboço em grafite de uma imagem do projeto; na palavra dita o lápis sai, a folha se endireita e o esboço ganha a cor da imagem: a ideia virou a peça.",
   "quando": "A fala passa da ideia para a coisa pronta (\"tudo começa num rascunho\", \"você imagina o vídeo… e ele fica assim\", \"do papel para a tela\"). `midia`: a imagem que fica pronta (um quadro do vídeo, uma foto, um print do resultado); `proporcao` a do que se mostra; `colorirEm` na palavra da virada (\"assim\", \"pronto\"). O desenho leva ~2 s: entre ao menos 2 s antes da virada. Uma vez no vídeo.",
   "campos": {
@@ -9,6 +11,7 @@
     "colorirEm": "o segundo em que o esboço ganha a cor (opcional: sem ele, logo depois de o lápis terminar, ~2 s depois de a folha entrar)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 1.6
   },

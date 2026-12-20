@@ -1,6 +1,8 @@
 {
   "id": "adesivo",
   "nome": "Adesivo",
+  "curto": "Adesivo",
+  "grupo": "figuras",
   "resumo": "Uma figurinha com volume, sem texto (dinheiro, estrela, brilho, câmera, coração, foguete, raio, troféu, ou uma imagem do cliente sem fundo), solta por cima do vídeo; ou a etiqueta de preço amarela e inclinada; ou um cartãozinho escuro inclinado com um desenho que se faz sozinho (barras, linha, lista, mapa, prédio, pulso). Ela VOA de fora do quadro girando e assenta numa mola, ou ESTOURA pequena e passa um pouco do tamanho. Depois flutua, devagar, até sair.",
   "quando": "Na palavra que diz a coisa: o dinheiro em \"ganhar\", \"faturar\"; o troféu em \"o melhor\"; o brilho numa novidade; a câmera em \"gravar\"; a etiqueta no preço dito (\"R$ 250 por vídeo\"). Um adesivo por cartão, no x e y que ficam livres da pessoa (um canto de cima); dois juntos entram um depois do outro (~0,3 s). O cartãozinho (`cartao`) é o assunto passando ao lado de um título: dois deles, um de cada lado da cabeça, cada um na palavra dele (\"gráfico\", \"mapa\"), 1 a 3 s; não mede nada, um dado dito é `barras` ou `numero`. Nunca em cima do rosto.",
   "campos": {
@@ -19,6 +21,7 @@
     "entra": "corte",
     "sai": "esmaecer"
   },
+  "visuais": [],
   "previa": {
     "quadro": 1.4
   },

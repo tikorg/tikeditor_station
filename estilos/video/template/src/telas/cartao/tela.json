@@ -1,5 +1,7 @@
 {
   "nome": "Cartão simples",
+  "curto": "Link da bio",
+  "grupo": "chamada",
   "resumo": "Uma frase curta num cartão escuro com um ponto na cor da marca. É o cartão que a pessoa põe à mão no editor (ela arrasta, muda o tamanho, escreve por cima).",
   "quando": "um aviso curto, um nome, um lembrete: uma frase só, que não pede lista nem destaque",
   "campos": {
@@ -15,6 +17,7 @@
     "lado": "embaixo",
     "texto": "Agende pelo link da bio"
   },
+  "visuais": [],
   "previa": {
     "quadro": 2
   },

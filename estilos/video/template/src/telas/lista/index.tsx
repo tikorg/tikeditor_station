@@ -3,6 +3,7 @@ import { bump, ease, F, fadeIn, ramp, SPRINGS, spr, squash } from "../../take";
 import { marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
 import { c, fonts, useLayout } from "../../theme";
 import { Cartao, Lugar, Pedaco, Selo, useEscala, useItem, type IconeId, type TelaBase, TomDoCartaoCtx, tonsDoCartao, useTomDoCartao, useTons, type TomDoCartao } from "../base";
+import { useEmTelaCheia, useLetraDeMao } from "../aparencia";
 import { useIdentidade } from "../identidade";
 import { pesoDoTexto, pesoDoTitulo } from "../peso_da_ficha";
 
@@ -92,7 +93,7 @@ const Etiqueta: React.FC<ListaProps> = ({ em, ate, titulo, itens, marcarEm }) =>
   );
 };
 
-const Item: React.FC<{ item: ListaItem; n: number; i: number; icone: IconeId; antecipar: boolean; marcadoEm?: number }> = ({ item, n, i, icone, antecipar, marcadoEm }) => {
+const Item: React.FC<{ item: ListaItem; n: number; i: number; icone: IconeId; antecipar: boolean; marcadoEm?: number; daVez?: boolean }> = ({ item, n, i, icone, antecipar, marcadoEm, daVez }) => {
   const s = useEscala();
   const k = useTons();
   const ficha = useIdentidade();
@@ -103,13 +104,26 @@ const Item: React.FC<{ item: ListaItem; n: number; i: number; icone: IconeId; an
   // o check de quando a fala dá a lista por resolvida: cada item 8 quadros depois do anterior
   const marcado = marcadoEm !== undefined && frame >= marcadoEm;
   const tique = marcadoEm === undefined ? 1 : spr(frame, marcadoEm, SPRINGS.pop);
+  const mao = useLetraDeMao();
+  if (daVez !== undefined) {
+    // (192) em "Tela cheia": a linha inteira é um bloco alto, e a da vez acende na cor da marca
+    const acesa = daVez && !marcado;
+    return (
+      <Pedaco id={`itens.${i}`} em={item.em}>
+        <div style={{ display: "flex", alignItems: "center", gap: s(16), minHeight: s(69), padding: `${s(8)}px ${s(20)}px`, borderTop: i ? `${s(1.5)}px solid rgba(255,255,255,.1)` : undefined, background: acesa ? c.accent : "transparent", color: acesa ? c.onAccent : "#ffffff", opacity: Math.min(1, surge * 1.5), transform: `translateX(${(1 - surge) * s(26)}px)` }}>
+          <Selo icone={marcado ? "check" : (item.icone ?? icone)} n={n} tamanho={s(34)} aceso={marcado || dito} naMarca={acesa} />
+          <div style={{ fontWeight: pesoDoTexto(ficha, 700), fontSize: s(28), lineHeight: 1.14, opacity: dito || marcado ? 1 : 0.42 }}>{item.texto}</div>
+        </div>
+      </Pedaco>
+    );
+  }
   return (
     <Pedaco id={`itens.${i}`} em={item.em}>
     <div style={{ display: "flex", alignItems: "center", gap: s(16), opacity: Math.min(1, surge * 1.5), transform: `translateY(${(1 - surge) * s(18)}px)` }}>
       <div style={{ transform: `scale(${marcado ? 0.8 + 0.2 * tique : dito ? 0.85 + 0.15 * e : 0.85})` }}>
         <Selo icone={marcado ? "check" : (item.icone ?? icone)} n={n} tamanho={s(38)} aceso={dito || marcado} />
       </div>
-      <div style={{ fontWeight: pesoDoTexto(ficha, 650), fontSize: s(27), lineHeight: 1.22, color: dito || marcado ? k.texto : k.apagado }}>{item.texto}</div>
+      <div style={{ fontWeight: pesoDoTexto(ficha, 650), fontSize: s(27), lineHeight: 1.22, color: dito || marcado ? k.texto : k.apagado, ...(mao ? { ...mao, fontSize: s(39) } : {}) }}>{item.texto}</div>
     </div>
     </Pedaco>
   );
@@ -180,7 +194,11 @@ const Cartaz: React.FC<ListaProps> = ({ em, ate, lado, titulo, itens, icone, mar
   const tom = useTomDoCartao(tomDito, em);
   const ficha = useIdentidade();
   const k = tonsDoCartao(tom, ficha);
+  const emTelaCheia = useEmTelaCheia();
+  const frame = useCurrentFrame();
+  const daVez = emTelaCheia ? itens.reduce((v, item, i) => (frame >= F(item.em) ? i : v), -1) : undefined;
   const selo: IconeId = icone ?? (marca === "certo" ? "check" : marca === "erro" ? "x" : "numero");
+  const linhas = itens.map((item, i) => <Item key={i} item={item} n={i + 1} i={i} icone={selo} antecipar={antecipar} marcadoEm={marcarEm === undefined ? undefined : F(marcarEm) + 4 + i * 8} daVez={daVez === undefined ? undefined : daVez === i} />);
   return (
     <TomDoCartaoCtx.Provider value={tom === "claro" ? "claro" : "escuro"}>
     <Lugar em={em} ate={ate} lado={lado}>
@@ -193,7 +211,7 @@ const Cartaz: React.FC<ListaProps> = ({ em, ate, lado, titulo, itens, icone, mar
             </div>
           </Pedaco>
         )}
-        {umPorVez ? <UmPorVez titulo={titulo} itens={itens} icone={selo} em={em} /> : itens.map((item, i) => <Item key={i} item={item} n={i + 1} i={i} icone={selo} antecipar={antecipar} marcadoEm={marcarEm === undefined ? undefined : F(marcarEm) + 4 + i * 8} />)}
+        {umPorVez ? <UmPorVez titulo={titulo} itens={itens} icone={selo} em={em} /> : emTelaCheia ? <div style={{ marginTop: s(8), borderRadius: s(20), overflow: "hidden", background: "rgba(255,255,255,.08)" }}>{linhas}</div> : linhas}
       </Cartao>
     </Lugar>
     </TomDoCartaoCtx.Provider>

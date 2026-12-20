@@ -312,6 +312,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "dados"
    ],
@@ -433,6 +442,15 @@
     ]
    },
    "vazioPedeCheia": true,
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "@numero": {
      "nome": "Número",
@@ -537,6 +555,10 @@
     "passos[].em"
    ],
    "cheia": true,
+   "visuais": [
+    "claro",
+    "escuro"
+   ],
    "listas": [
     "colunas",
     "passos"
@@ -618,6 +640,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -670,6 +701,15 @@
     "itens[].em"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -901,6 +941,10 @@
     "prontoEm"
    ],
    "cheia": true,
+   "visuais": [
+    "claro",
+    "escuro"
+   ],
    "listas": [
     "chips"
    ],
@@ -1058,6 +1102,10 @@
     "mostraEm"
    ],
    "cheia": true,
+   "visuais": [
+    "claro",
+    "escuro"
+   ],
    "pedacos": {
     "pasta": {
      "nome": "Nome da pasta",
@@ -1199,6 +1247,15 @@
     "carimboEm"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "rotulo": {
      "nome": "Rótulo",
@@ -2225,6 +2282,10 @@
     "chips[].em"
    ],
    "cheia": true,
+   "visuais": [
+    "claro",
+    "escuro"
+   ],
    "listas": [
     "chips"
    ],
@@ -2260,6 +2321,15 @@
     "itens[].em"
    ],
    "lado": "esquerda",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -2388,6 +2458,15 @@
     "acendeEm"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "ditas": {
     "texto": "texto",
     "campo": "palavrasEm",
@@ -2552,6 +2631,15 @@
     "notaEm"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "rotulo": {
      "nome": "Chamada",
@@ -2686,6 +2774,15 @@
     "resultadoEm"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "linhas"
    ],
@@ -2791,6 +2888,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "rotulo": {
      "nome": "Rótulo",
@@ -2921,6 +3027,9 @@
     ]
    },
    "naFrente": true,
+   "visuais": [
+    "tela"
+   ],
    "levaItens": [
     "mensagens"
    ],
@@ -3067,6 +3176,118 @@
    "pedacos": {},
    "tiposDasPecas": {}
   },
+  "degraus": {
+   "nome": "Degraus",
+   "campos": [
+    "rotulo",
+    "linhas",
+    "itens",
+    "aqui",
+    "aquiEm"
+   ],
+   "sons": [
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "ganho": 0.16,
+     "sobre": "o cartão"
+    },
+    {
+     "som": "blip-2",
+     "em": "cada:itens",
+     "ganho": 0.16,
+     "minimo": 0.15,
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
+     "sobre": "um degrau sobe"
+    },
+    {
+     "som": "pop",
+     "em": "campo:aquiEm",
+     "ganho": 0.26,
+     "se": "aqui",
+     "sobre": "a etiqueta chega",
+     "pedaco": "aqui"
+    }
+   ],
+   "tempos": [
+    "linhas[].em",
+    "itens[].em",
+    "aquiEm"
+   ],
+   "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
+   "visualPadrao": "tela",
+   "listas": [
+    "itens",
+    "linhas"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "apagar": {
+      "rotulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "linhas[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "linhas[].texto",
+     "apagar": "item"
+    },
+    "itens[]": {
+     "nome": "Degrau",
+     "tipo": "texto",
+     "campo": "itens[].texto",
+     "apagar": "item"
+    },
+    "aqui": {
+     "nome": "Etiqueta",
+     "tipo": "texto",
+     "campo": "aqui",
+     "apagar": {
+      "aqui": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "linhas[].texto": {
+     "tipo": "texto"
+    },
+    "itens[].texto": {
+     "tipo": "texto"
+    },
+    "aqui": {
+     "tipo": "texto"
+    }
+   }
+  },
   "destaque": {
    "nome": "Ideia-chave marcada",
    "campos": [
@@ -3117,6 +3338,15 @@
     "palavrasEm[].em"
    ],
    "lado": "esquerda",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "ditas": {
     "texto": "frase",
     "campo": "palavrasEm",
@@ -3366,6 +3596,148 @@
     }
    }
   },
+  "dois_lados": {
+   "nome": "Dois lados",
+   "campos": [
+    "rotulo",
+    "linhas",
+    "itens",
+    "conversa",
+    "para",
+    "correEm"
+   ],
+   "sons": [
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "ganho": 0.16,
+     "sobre": "o cartão"
+    },
+    {
+     "som": "whoosh-soft",
+     "em": "campo:correEm",
+     "ganho": 0.24,
+     "sobre": "a divisória corre"
+    }
+   ],
+   "tempos": [
+    "linhas[].em",
+    "correEm"
+   ],
+   "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
+   "visualPadrao": "tela",
+   "listas": [
+    "itens",
+    "linhas"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "apagar": {
+      "rotulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "linhas[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "linhas[].texto",
+     "apagar": "item"
+    },
+    "itens[]": {
+     "nome": "Etiqueta",
+     "tipo": "texto",
+     "campo": "itens[].etiqueta"
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "linhas[].texto": {
+     "tipo": "texto"
+    },
+    "itens[].etiqueta": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "duas_letras": {
+   "nome": "Título de duas letras",
+   "campos": [
+    "rotulo",
+    "linhas"
+   ],
+   "sons": [
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "ganho": 0.16,
+     "sobre": "o cartão"
+    }
+   ],
+   "tempos": [
+    "linhas[].em"
+   ],
+   "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
+   "visualPadrao": "tela",
+   "listas": [
+    "linhas"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "apagar": {
+      "rotulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "linhas[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "linhas[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "linhas[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "editor_video": {
    "nome": "Pedido virando vídeo",
    "campos": [
@@ -3509,6 +3881,10 @@
     ],
     "ausente": true
    },
+   "visuais": [
+    "claro",
+    "escuro"
+   ],
    "listas": [
     "clipes",
     "programas"
@@ -3606,6 +3982,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -3882,6 +4267,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "opcoes"
    ],
@@ -4030,6 +4424,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "fala": {
      "nome": "Fala",
@@ -4247,6 +4650,13 @@
     ],
     "ausente": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "papel"
+   ],
    "listas": [
     "linhas"
    ],
@@ -4383,6 +4793,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "linhas",
     "linhasDepois"
@@ -4472,6 +4891,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -4658,6 +5086,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -4837,6 +5274,13 @@
     "numeroEm"
    ],
    "cheia": true,
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "papel"
+   ],
    "listas": [
     "itens"
    ],
@@ -5003,6 +5447,15 @@
     "marcarEm"
    ],
    "lado": "esquerda",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "lugarProprioSe": {
     "campo": "forma",
     "valores": [
@@ -5058,6 +5511,88 @@
     }
    }
   },
+  "lista_trancada": {
+   "nome": "Lista trancada",
+   "campos": [
+    "rotulo",
+    "linhas",
+    "itens",
+    "abreEm",
+    "abertos"
+   ],
+   "sons": [
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "ganho": 0.16,
+     "sobre": "o cartão"
+    },
+    {
+     "som": "switch",
+     "em": "campo:abreEm",
+     "atraso": -0.1,
+     "ganho": 0.3,
+     "sobre": "o cadeado abre"
+    }
+   ],
+   "tempos": [
+    "linhas[].em",
+    "abreEm"
+   ],
+   "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
+   "visualPadrao": "tela",
+   "listas": [
+    "itens",
+    "linhas"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "apagar": {
+      "rotulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "linhas[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "linhas[].texto",
+     "apagar": "item"
+    },
+    "itens[]": {
+     "nome": "Item",
+     "tipo": "texto",
+     "campo": "itens[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "linhas[].texto": {
+     "tipo": "texto"
+    },
+    "itens[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "logo_animado": {
    "nome": "Logo que se mexe",
    "campos": [
@@ -5106,6 +5641,15 @@
     "marcadoEm"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "veiculo": {
      "nome": "Veículo",
@@ -5364,6 +5908,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "barras"
    ],
@@ -5545,6 +6098,15 @@
     "agoraEm"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "espera"
    ],
@@ -5825,6 +6387,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "titulo": {
      "nome": "Título",
@@ -5902,6 +6473,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "a": {
      "nome": "É",
@@ -6060,6 +6640,11 @@
     "carimboEm"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -6176,6 +6761,15 @@
    ],
    "lado": "centro",
    "aoPor": "a `numero` é da quantidade solta. Se este dado mora num objeto (uma hora ou um tanto de horas, um ano, uma data, um prazo, um peso, uma dose, uma nota), a tela dele é a `objeto`, que o desenha: troque (`projeto tirar <id>` deste cartão e `projeto cartao por --tela objeto`; a lista dos objetos está no campo `tipo` dela)",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "@numero": {
      "nome": "Número",
@@ -6219,6 +6813,104 @@
     }
    }
   },
+  "numero_video": {
+   "nome": "Vídeo dentro do número",
+   "campos": [
+    "rotulo",
+    "numero",
+    "palavra",
+    "midia",
+    "numeroEm",
+    "linhas"
+   ],
+   "sons": [
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "ganho": 0.16,
+     "sobre": "o cartão"
+    },
+    {
+     "som": "knock",
+     "em": "campo:numeroEm",
+     "atraso": 0.1,
+     "ganho": 0.34,
+     "sobre": "o número cai",
+     "pedaco": "@numero"
+    }
+   ],
+   "tempos": [
+    "numeroEm",
+    "linhas[].em"
+   ],
+   "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
+   "visualPadrao": "tela",
+   "listas": [
+    "linhas"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "apagar": {
+      "rotulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "@numero": {
+     "nome": "Número",
+     "tipo": "texto",
+     "campo": "numero"
+    },
+    "palavra": {
+     "nome": "Palavra",
+     "tipo": "texto",
+     "campo": "palavra",
+     "apagar": {
+      "palavra": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "linhas[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "linhas[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "numero": {
+     "tipo": "texto"
+    },
+    "palavra": {
+     "tipo": "texto"
+    },
+    "linhas[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "objeto": {
    "nome": "Objeto com o dado da fala",
    "campos": [
@@ -6258,6 +6950,15 @@
     ]
    },
    "vazioPedeCheia": true,
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "rotulo": {
      "nome": "Rótulo",
@@ -6336,6 +7037,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "etiquetas"
    ],
@@ -6459,6 +7169,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -6495,6 +7214,13 @@
    ],
    "tempos": [],
    "lado": "embaixo",
+   "visuais": [
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel"
+   ],
    "pedacos": {
     "@logo": {
      "nome": "Logo",
@@ -6556,6 +7282,15 @@
    ],
    "tempos": [],
    "lado": "esquerda",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "@selo": {
      "nome": "Selo",
@@ -6670,6 +7405,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "itens"
    ],
@@ -6707,6 +7451,13 @@
     "x": 28,
     "y": 13
    },
+   "visuais": [
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel"
+   ],
    "passagens": {
     "entra": "corte",
     "sai": "esmaecer"
@@ -7106,6 +7857,15 @@
    ],
    "tempos": [],
    "lado": "esquerda",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "titulo": {
      "nome": "Título",
@@ -7337,6 +8097,75 @@
     }
    }
   },
+  "riscada": {
+   "nome": "Palavra riscada",
+   "campos": [
+    "rotulo",
+    "linhas",
+    "riscaEm"
+   ],
+   "sons": [
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "ganho": 0.16,
+     "sobre": "o cartão"
+    },
+    {
+     "som": "swish-out",
+     "em": "campo:riscaEm",
+     "ganho": 0.3,
+     "sobre": "o risco passa"
+    }
+   ],
+   "tempos": [
+    "linhas[].em",
+    "riscaEm"
+   ],
+   "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
+   "visualPadrao": "tela",
+   "listas": [
+    "linhas"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "apagar": {
+      "rotulo": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "linhas[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "linhas[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "linhas[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "selo": {
    "nome": "Selo de garantia",
    "campos": [
@@ -7526,6 +8355,10 @@
     "instalaEm"
    ],
    "cheia": true,
+   "visuais": [
+    "claro",
+    "escuro"
+   ],
    "pedacos": {},
    "tiposDasPecas": {}
   },
@@ -7583,6 +8416,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "listas": [
     "etiquetas",
     "pessoas"
@@ -7821,6 +8663,15 @@
     "partes[].em"
    ],
    "lado": "centro",
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "lugarProprioSe": {
     "campo": "forma",
     "valores": [
@@ -8092,6 +8943,10 @@
     "recuoEm"
    ],
    "cheia": true,
+   "visuais": [
+    "claro",
+    "escuro"
+   ],
    "listas": [
     "janela.linhas",
     "janela.menu"
@@ -8313,6 +9168,15 @@
     "y": 50,
     "soDeitado": true
    },
+   "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+   ],
    "pedacos": {
     "selo": {
      "nome": "Selo",

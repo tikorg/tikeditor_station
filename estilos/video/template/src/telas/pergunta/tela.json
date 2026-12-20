@@ -1,12 +1,15 @@
 {
   "id": "pergunta",
   "nome": "Pergunta que abre um trecho",
+  "curto": "Pergunta",
+  "grupo": "frases",
   "resumo": "Um cartão com o selo de interrogação e a pergunta que a pessoa vai responder.",
   "quando": "A pessoa faz uma pergunta e responde em seguida (\"E qual a vantagem disso?\"): marca a virada de assunto. Sai quando a resposta começa a ter tela própria.",
   "campos": {
     "pergunta": "a pergunta, com as palavras dela, curta"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2
   },

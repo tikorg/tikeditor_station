@@ -72,12 +72,14 @@ export const quadrosDoNavegador = (linha: Linha): [number, number][] => {
       if (!longe && de < ate) deles.push([de, ate]);
     }
   // (CONTRATO_PEDIDOS 164) a pessoa numa moldura acesa: o chão escuro em volta e o halo são da página
+  // (CONTRATO_PEDIDOS 192) um cartão de vidro desfoca a gravação ATRÁS dele: na camada dos cartões não há nada atrás
+  const vidros = linha.cartoes.filter(x => x.vale?.visual === "vidro").map((x): [number, number] => [F(x.em), F(x.ate + SAIDA_DO_CARTAO) + 1]);
   const molduras = linha.trechos.filter(t => t.moldura).map((t): [number, number] => [t.f0, t.f0 + t.n]);
   const faixas: [number, number][] = [];
   for (let q = 0; q < linha.total; q++) {
     const t = q / FPS;
     const v = linha.veuEm(t);
-    const desfoca = linha.sobEm(t) > 0 || linha.sobAgora(t) !== null || deles.some(([de, ate]) => q >= de && q < ate) || molduras.some(([de, ate]) => q >= de && q < ate);
+    const desfoca = linha.sobEm(t) > 0 || linha.sobAgora(t) !== null || deles.some(([de, ate]) => q >= de && q < ate) || [...molduras, ...vidros].some(([de, ate]) => q >= de && q < ate);
     // (CONTRATO_PEDIDOS 150) os véus de luz desfocam o quadro de baixo (`brilho`), o bloco que se desfaz em
     // pontinhos passa da caixa dele e um vídeo por cima com a luz apagando é um filtro da página: quadros da página também
     const luz = !!v.brilho || desfazendo([...linha.cartoes, ...linha.sobre], t) || videoApagadoNoQuadro(linha, q);

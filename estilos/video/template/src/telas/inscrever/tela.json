@@ -1,6 +1,8 @@
 {
   "id": "inscrever",
   "nome": "Curtir e se inscrever, com cursor",
+  "curto": "Inscreva-se",
+  "grupo": "chamada",
   "resumo": "Os botões de curtir e se inscrever, pequenos no canto de baixo, com um cursor que clica nos dois.",
   "quando": "O pedido manda pedir like e inscrição, ou a pessoa pede (\"se inscreve no canal\"): entra quando ela fala disso, ou nos primeiros segundos se o pedido mandar no início. 3 a 5 segundos.",
   "campos": {
@@ -10,6 +12,7 @@
     "clique": "quantos segundos depois de entrar o cursor clica em curtir (padrão 0,9)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 1.4
   },

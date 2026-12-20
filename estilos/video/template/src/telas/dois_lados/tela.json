@@ -1,0 +1,189 @@
+{
+  "id": "dois_lados",
+  "nome": "Dois lados",
+  "curto": "Dois lados",
+  "grupo": "prova",
+  "resumo": "Duas cenas na mesma moldura com uma divisória no meio: ela corre, mostra uma, mostra a outra e para onde a fala pede. Cada lado tem a sua etiqueta. No lugar das cenas, a mesma conversa respondida e sem resposta. Nasce em tela cheia, com a marca da conta em volta.",
+  "quando": "A fala põe duas coisas lado a lado: o antes e o depois, no papel e pronto, coado e espresso, com e sem resposta. As duas mídias com o mesmo enquadramento ficam melhores. Nunca um antes e depois de paciente sem o pedido do cliente. Dois vídeos em pé com um vencedor é a `comparar`; muitos critérios, a `conta` ou a `lista`.",
+  "campos": {
+    "rotulo": "a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece (\"No WhatsApp\", \"23:04\") (opcional)",
+    "linhas": "[{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: \"grande\" (a letra da marca, pesada; o padrão), \"apoio\" (menor e apagada: as palavras que só ligam), \"forte\" (a palavra que fica, na letra que se destaca: uma por cartão). `em`: quando a linha é dita (fala:\"…\"); as palavras dela entram uma a uma. Aqui, 2 ou 3 linhas em cima da moldura",
+    "itens": "[{ midia, etiqueta }]: os dois lados, o da esquerda e o da direita. `midia`: o id de um vídeo ou de uma imagem do projeto; `etiqueta`: 1 ou 2 palavras (\"No papel\", \"Pronto\")",
+    "conversa": "no lugar das mídias, a mesma conversa nos dois lados: { mensagem, hora, resposta, feito, silencio }. Só com o que a fala ou o cliente diz (opcional)",
+    "para": "onde a divisória para, em % da largura: menos de 50 mostra mais o lado direito (padrão 50)",
+    "correEm": "o segundo em que a divisória corre (fala:\"…\"). Sempre: sem ele ela corre com a última palavra, sem som"
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "visualPadrao": "tela",
+  "previa": {
+    "quadro": 4.6
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Linha"
+        },
+        "jeito": {
+          "tipo": "opcao",
+          "rotulo": "Letra",
+          "opcoes": [
+            "grande",
+            "apoio",
+            "forte"
+          ]
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Lados",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Cena"
+        },
+        "etiqueta": {
+          "tipo": "texto",
+          "rotulo": "Etiqueta"
+        }
+      }
+    },
+    "conversa": {
+      "tipo": "grupo",
+      "rotulo": "Conversa",
+      "campos": {
+        "mensagem": {
+          "tipo": "texto",
+          "rotulo": "Mensagem"
+        },
+        "hora": {
+          "tipo": "texto",
+          "rotulo": "Hora"
+        },
+        "resposta": {
+          "tipo": "texto",
+          "rotulo": "Resposta"
+        },
+        "feito": {
+          "tipo": "texto",
+          "rotulo": "Combinado"
+        },
+        "silencio": {
+          "tipo": "texto",
+          "rotulo": "Sem resposta"
+        }
+      }
+    },
+    "para": {
+      "tipo": "numero",
+      "rotulo": "Divisória"
+    },
+    "correEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.6,
+    "lado": "centro",
+    "rotulo": "23:04",
+    "linhas": [
+      {
+        "texto": "Às onze da noite,",
+        "jeito": "apoio",
+        "em": 0.4
+      },
+      {
+        "texto": "silêncio ou",
+        "jeito": "grande",
+        "em": 1.1
+      },
+      {
+        "texto": "resposta?",
+        "jeito": "forte",
+        "em": 1.7
+      }
+    ],
+    "itens": [
+      {
+        "etiqueta": "Ninguém"
+      },
+      {
+        "etiqueta": "Alguém responde"
+      }
+    ],
+    "conversa": {
+      "mensagem": "Oi! Atendem sábado?",
+      "hora": "23:04",
+      "resposta": "Oi, Ana! Sim, tenho 9h ou 10h30. Qual prefere?",
+      "feito": "Sábado, 9h, marcado",
+      "silencio": "Sem resposta"
+    },
+    "para": 31,
+    "correEm": 2
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "ganho": 0.16,
+      "sobre": "o cartão"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "campo:correEm",
+      "ganho": 0.24,
+      "sobre": "a divisória corre"
+    }
+  ],
+  "tempos": [
+    "linhas[].em",
+    "correEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "linhas[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "linhas[].texto",
+      "apagar": "item"
+    },
+    "itens[]": {
+      "nome": "Etiqueta",
+      "tipo": "texto",
+      "campo": "itens[].etiqueta"
+    }
+  }
+}

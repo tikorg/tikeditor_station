@@ -1,10 +1,12 @@
 import { useCurrentFrame } from "remotion";
-import { F, fadeIn, ramp, SPRINGS, spr } from "../../take";
+import { ease, F, fadeIn, ramp, SPRINGS, spr } from "../../take";
 import { initials } from "../../marca";
-import { c, fonts, logoDaMarca, useLayout } from "../../theme";
+import { c, fonts, logoDaMarca, sombraDaLetraNua, useLayout } from "../../theme";
 import { cabeNaLinha } from "../../take/letra";
 import { useNomeDaMarca } from "../estacao";
 import { Cartao, LogoDaMarca, Lugar, Pedaco, TomDoCartaoCtx, tonsDoCartao, useEscala, useItem, useTomDoCartao, useTons, type TelaBase, type TomDoCartao } from "../base";
+import { useAparencia, useForteNaCaixa, useLetraForte } from "../aparencia";
+import { Risco } from "../papel";
 import { useIdentidade } from "../identidade";
 import { pesoDoTexto, pesoDoTitulo } from "../peso_da_ficha";
 
@@ -109,7 +111,122 @@ const MarcaNaFrase: React.FC<{ em: number; tamanho: number }> = ({ em, tamanho }
   );
 };
 
-export const Destaque: React.FC<DestaqueProps> = ({ em, ate, lado, rotulo, frase, texto, fraseEm, palavras = false, fraseFimEm, palavrasEm, tom: tomDito, marca: comMarca = false }) => {
+/** (CONTRATO_PEDIDOS 192) Sem caixa em volta ("Tela cheia" e "Só palavras"): o rótulo e o resto da frase grandes, a palavra
+    forte maior ainda, na letra que a pessoa escolheu. As palavras sobem de trás da linha; a forte é escrita da esquerda
+    para a direita. Os tempos são os de sempre (`fraseEm`, `palavrasEm`). */
+const Solta: React.FC<DestaqueProps & { forte?: NonNullable<ReturnType<typeof useLetraForte>>; naCaixa?: NonNullable<ReturnType<typeof useForteNaCaixa>> }> = ({ em, lado, rotulo, frase, texto, fraseEm, palavras, fraseFimEm, palavrasEm, marca: comMarca, forte, naCaixa }) => {
+  const frame = useCurrentFrame();
+  const layout = useLayout();
+  const ficha = useIdentidade();
+  const cheia = useAparencia()?.visual === "tela";
+  const u = Math.min(layout.width, layout.height) / 1080;
+  const s = useEscala();
+  const tons = useTons();
+  const largura = (naCaixa ? layout.coluna.width - 2 * s(28) - 4 : Math.min(1240, layout.width - layout.margem.left - layout.margem.right)) * 0.97;
+  // (a pontuação colada na palavra forte vai na letra dela: nunca sozinha na linha de baixo)
+  const grupos = trechos(frase).reduce<ReturnType<typeof trechos>>((juntos, g) => {
+    const antes = juntos[juntos.length - 1];
+    if (antes && g.palavras.length === 1 && !/[\p{L}\p{N}]/u.test(g.palavras[0]!)) antes.palavras[antes.palavras.length - 1] += g.palavras[0]!;
+    else juntos.push(g);
+    return juntos;
+  }, []);
+  const semMarca = !frase.includes("*");
+  const { vezes, ...letra } = forte ?? { vezes: 1, color: naCaixa?.cor };
+  // quanto mais texto, menor: a frase inteira cabe em umas quatro linhas e a palavra mais comprida numa só
+  const letras = (rotulo?.length ?? 0) * 0.6 + frase.length;
+  const teto = naCaixa ? (letras <= 16 ? 132 : letras <= 30 ? 116 : letras <= 48 ? 94 : 74) * Math.min(1, layout.coluna.width / (900 * u)) * u : (letras <= 16 ? 212 : letras <= 30 ? 168 : letras <= 48 ? 132 : 100) * (cheia ? 1 : 0.8) * u;
+  const maior = (pilha: string, gs: { palavras: string[] }[], corpo: number) => gs.flatMap(g => g.palavras).reduce((n, w) => Math.min(n, cabeNaLinha(w, corpo, largura, pilha)), corpo);
+  // a palavra forte fica numa linha só enquanto dá (até 60% do tamanho); uma mais comprida quebra entre as palavras
+  const fortes = grupos.filter(g => g.pinta || semMarca);
+  const pilhaForte = letra.fontFamily ?? fonts.display;
+  const numaLinha = Math.min(...fortes.map(g => cabeNaLinha(g.palavras.join(" "), Math.round(teto * vezes), largura * 0.94, pilhaForte)));
+  const corpoForte = numaLinha >= teto * vezes * 0.6 ? numaLinha : maior(pilhaForte, fortes, Math.round(teto * vezes));
+  const corpo = maior(fonts.display, [...grupos.filter(g => !g.pinta && !semMarca), { palavras: (rotulo ?? "").split(/\s+/) }], Math.round(teto * (naCaixa ? 0.86 : 0.7)));
+  const total = grupos.reduce((n, g) => n + g.palavras.filter(p => /[\p{L}\p{N}]/u.test(p)).length, 0);
+  const de = fraseEm ?? em + 0.2;
+  const passo = palavras && fraseFimEm !== undefined && total > 1 ? (fraseFimEm - de) / (total - 1) : 0.14;
+  const ditas = palavras && Array.isArray(palavrasEm) && palavrasEm.length === total && palavrasEm.every(p => p && Number.isFinite(p.em)) ? palavrasEm.map(p => p.em) : null;
+  const quando = (i: number) => (ditas ? ditas[Math.min(i, total - 1)]! : de + i * passo);
+  const sobe = (palavra: string, at: number, key: React.Key) => {
+    const x = ramp(frame, F(at), F(at) + 11, ease.out);
+    return (
+      <span key={key} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", padding: "0.1em 0.04em 0.12em", margin: "-0.1em 0.2em -0.12em -0.04em" }}>
+        <span style={{ display: "inline-block", transform: `translateY(${((1 - x) * 112).toFixed(2)}%)` }}>{palavra}</span>
+      </span>
+    );
+  };
+  let k = 0;
+  const centro = lado === "centro" && !cheia;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: centro ? "center" : "flex-start", textAlign: centro ? "center" : "left", gap: 10 * u, color: naCaixa ? tons.texto : "#ffffff", fontFamily: fonts.display, fontWeight: pesoDoTitulo(ficha, 800), fontSize: corpo, lineHeight: 1.04, letterSpacing: naCaixa?.jeito === "risco" ? "-0.015em" : "-0.045em", ...sombraDaLetraNua(cheia || naCaixa ? null : ficha, u) }}>
+      {comMarca && (
+        <Pedaco id="marca" style={{ display: "grid", marginBottom: 14 * u }}>
+          <MarcaNaFrase em={em} tamanho={84 * u} />
+        </Pedaco>
+      )}
+      {rotulo && (
+        <Pedaco id="rotulo">
+          <div>{rotulo.split(/\s+/).map((w, i) => sobe(w, em + 0.15 + i * 0.1, i))}</div>
+        </Pedaco>
+      )}
+      <Pedaco id="frase" em={de}>
+        <div>
+          {grupos.map((g, gi) => {
+            const cola = g.palavras.length === 1 && !/[\p{L}\p{N}]/u.test(g.palavras[0]!);
+            const pinta = g.pinta || semMarca;
+            if (cola) return <span key={gi} style={{ marginLeft: "-0.2em", marginRight: "0.2em", opacity: ramp(frame, F(quando(Math.max(0, k - 1))), F(quando(Math.max(0, k - 1))) + 4) }}>{g.palavras[0]}</span>;
+            return (
+              <span key={gi} style={pinta ? { ...letra, fontSize: corpoForte, lineHeight: naCaixa?.jeito === "chip" ? 1.18 : 0.98, ...(naCaixa?.jeito === "risco" ? { position: "relative", display: "inline-block", paddingBottom: "0.1em" } : {}), ...(naCaixa?.jeito === "chip" ? { backgroundImage: `linear-gradient(${naCaixa.risco}, ${naCaixa.risco})`, backgroundRepeat: "no-repeat", backgroundSize: `${(ramp(frame, F(quando(k)), F(quando(k)) + 12, ease.out) * 100).toFixed(1)}% 100%`, borderRadius: 16 * u, padding: "0.02em 0.16em 0.06em", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" } : {}) } : undefined}>
+                {pinta && naCaixa?.jeito === "risco" && <Risco cor={naCaixa.risco} p={ramp(frame, F(quando(k + g.palavras.length - 1)) + 8, F(quando(k + g.palavras.length - 1)) + 23, ease.out)} />}
+                {g.palavras.map((w, wi) => {
+                  const at = quando(k++);
+                  if (!pinta) return sobe(w, at, wi);
+                  // a forte é escrita: aparece da esquerda para a direita, com a ponta macia
+                  const x = ramp(frame, F(at), F(at) + 12, ease.out) * 118;
+                  const mascara = x < 118 ? `linear-gradient(90deg, #000 ${(x - 16).toFixed(1)}%, transparent ${x.toFixed(1)}%)` : undefined;
+                  return (
+                    <span key={wi} style={{ display: "inline-block", padding: "0.06em 0.08em 0.16em", margin: `-0.06em ${wi === g.palavras.length - 1 && naCaixa?.jeito === "chip" ? "-0.08em" : "0.14em"} -0.16em -0.08em`, ...(mascara ? { WebkitMaskImage: mascara, maskImage: mascara } : {}) }}>
+                      {w}
+                    </span>
+                  );
+                })}
+              </span>
+            );
+          })}
+        </div>
+      </Pedaco>
+      {texto && (
+        <Pedaco id="texto">
+          <div style={{ marginTop: 18 * u, fontFamily: fonts.text, fontWeight: pesoDoTexto(ficha, 600), fontSize: (cheia ? 52 : naCaixa ? 42 : 46) * u, lineHeight: 1.22, letterSpacing: "-0.015em", color: naCaixa ? tons.suave : "rgba(255,255,255,.82)", opacity: ramp(frame, F(quando(total - 1)) + 6, F(quando(total - 1)) + 14) }}>{texto}</div>
+        </Pedaco>
+      )}
+    </div>
+  );
+};
+
+export const Destaque: React.FC<DestaqueProps> = props => {
+  const forte = useLetraForte();
+  const naCaixa = useForteNaCaixa();
+  if (forte)
+    return (
+      <Lugar em={props.em} ate={props.ate} lado={props.lado}>
+        <Solta {...props} forte={forte} />
+      </Lugar>
+    );
+  // com caixa, a mesma frase grande dentro dela, com a palavra forte do jeito do visual; a pílula de abertura (a marca na
+  // frente de uma linha só) continua a de sempre, na pele dele
+  if (naCaixa && !(props.marca && props.palavras && !props.rotulo && !props.texto))
+    return (
+      <Lugar em={props.em} ate={props.ate} lado={props.lado}>
+        <Cartao>
+          <Solta {...props} naCaixa={naCaixa} />
+        </Cartao>
+      </Lugar>
+    );
+  return <NoCartao {...props} />;
+};
+
+const NoCartao: React.FC<DestaqueProps> = ({ em, ate, lado, rotulo, frase, texto, fraseEm, palavras = false, fraseFimEm, palavrasEm, tom: tomDito, marca: comMarca = false }) => {
   const s = useEscala();
   // (I1) sem `tom`, o do chão: claro sobre tela clara ou no painel claro, o da casa sobre a gravação
   const tom = useTomDoCartao(tomDito, em);

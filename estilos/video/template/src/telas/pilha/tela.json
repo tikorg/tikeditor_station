@@ -1,6 +1,8 @@
 {
   "id": "pilha",
   "nome": "Pílulas em profundidade",
+  "curto": "Pilha",
+  "grupo": "listas",
   "resumo": "De 2 a 4 pílulas largas empilhadas em profundidade, sem cartão em volta: a de frente inteira, as de trás menores e mais apagadas. Elas sobem uma a uma de trás da de frente. O cursor aperta a segunda: a da frente vai para o fundo e a segunda vem para a frente. No fim todas se juntam numa pílula só, com um check e a frase.",
   "quando": "A fala enumera coisas do mesmo tipo que o produto junta ou gera (documentos prontos, pedidos do dia, rotas salvas, modelos) e não precisa ler todas ao mesmo tempo: a de frente é a que se lê. Para uma lista que se lê inteira, a `lista`; para avisos que chegam, a `avisos`. Os nomes e os valores vêm da fala ou da tela do cliente. Varie a `casca`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -18,6 +20,7 @@
   },
   "camadas": 4,
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.6
   },

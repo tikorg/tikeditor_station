@@ -1,6 +1,8 @@
 {
   "id": "titulo",
   "nome": "Palavra-chave grande sobre o apoio",
+  "curto": "Título grande",
+  "grupo": "frases",
   "resumo": "A palavra-chave em caixa alta, grande, no alto da tela, com um traço na cor da marca embaixo.",
   "quando": "Por cima de uma imagem de apoio em tela cheia, para nomear o que ela mostra na palavra em que é dita (\"NOVO SUPLEMENTO\"). Entra com o apoio e some antes de ele sair (o conferir recusa o que passa: some por cima da testa). Nunca por cima do rosto. Também é a palavra gigante de um reel de autoridade: na tela cheia da frase forte, abaixo do rosto (`--y 80 --tamanho 150`), na palavra dita; a legenda sai enquanto ela está no quadro.",
   "campos": {
@@ -12,6 +14,7 @@
     "entrada": "\"letra\": cada palavra (ou parte) entra letra por letra, cada letra caindo no lugar dela, como num título animado; sem dizer, a palavra inteira sobe de uma vez (opcional)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2
   },

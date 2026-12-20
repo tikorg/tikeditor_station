@@ -1,6 +1,8 @@
 {
   "id": "camera",
   "nome": "Painel de câmera",
+  "curto": "Câmera",
+  "grupo": "figuras",
   "resumo": "O painel de uma câmera numa cena escura: a prévia com a imagem do pedido, a escada de enquadramento (do aberto ao fechado, o degrau de agora aceso), o número do zoom que rola e o gráfico do zoom desenhado ao vivo. Cada momento da fala mexe em tudo junto: aproxima salta numa mola, afasta desce em meio segundo, corte é um degrau seco, com um balão no gráfico.",
   "quando": "A fala explica um movimento de câmera ou de zoom na edição: \"aqui a gente aproxima\", \"afasta pra mostrar o todo\", \"e corta seco\", \"o zoom acompanha a fala\", \"plano aberto, médio e fechado\". A imagem é um quadro do vídeo do cliente (`ffmpeg -ss <s> -i <vídeo> -frames:v 1 projetos/<peça>/public/<nome>.jpg`), `foco` no rosto ou no que importa. Cada momento no segundo da palavra que o nomeia. Uma tela cheia de 3 a 6 s, sem a pessoa.",
   "cheia": true,
@@ -13,6 +15,7 @@
     "rotulo": "o nome do número (padrão \"Zoom\")"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 3.2
   },

@@ -1,0 +1,153 @@
+{
+  "id": "numero_video",
+  "nome": "Vídeo dentro do número",
+  "curto": "Vídeo no número",
+  "grupo": "numeros",
+  "resumo": "Um número enorme com um vídeo passando dentro dele, a palavra ao lado e a frase embaixo. Nasce em tela cheia, com a marca da conta em volta.",
+  "quando": "O número é o assunto e há uma cena que o mostra (\"3 passos\" com o celular na mão, \"92 graus\" com a água caindo, \"40 metros\" com a sala). A mídia é da gravação, da Galeria ou do banco, com movimento e sem texto nela. O número é dito na fala, com 1 a 4 sinais. Sem uma cena que sirva, o número que conta é a `numero`.",
+  "campos": {
+    "rotulo": "a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece (\"No WhatsApp\", \"23:04\") (opcional)",
+    "numero": "o número, como se escreve: \"3\", \"92°\", \"40\", \"10x\" (até 4 sinais: quanto menos, maior)",
+    "palavra": "a palavra ao lado, uma só (\"passos\") (opcional)",
+    "midia": "o id de um vídeo (ou de uma imagem) do projeto: passa dentro do número",
+    "numeroEm": "o segundo em que o número é dito (fala:\"…\"): ele cai aí, com o som. Sempre",
+    "linhas": "[{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: \"grande\" (a letra da marca, pesada; o padrão), \"apoio\" (menor e apagada: as palavras que só ligam), \"forte\" (a palavra que fica, na letra que se destaca: uma por cartão). `em`: quando a linha é dita (fala:\"…\"); as palavras dela entram uma a uma. Aqui, uma ou duas linhas embaixo do número"
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "visualPadrao": "tela",
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "numero": {
+      "tipo": "texto",
+      "rotulo": "Número"
+    },
+    "palavra": {
+      "tipo": "texto",
+      "rotulo": "Palavra"
+    },
+    "midia": {
+      "tipo": "midia",
+      "rotulo": "Vídeo"
+    },
+    "numeroEm": {
+      "tipo": "tempo"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Linha"
+        },
+        "jeito": {
+          "tipo": "opcao",
+          "rotulo": "Letra",
+          "opcoes": [
+            "grande",
+            "apoio",
+            "forte"
+          ]
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.8,
+    "lado": "centro",
+    "rotulo": "O conserto",
+    "numero": "3",
+    "palavra": "passos",
+    "numeroEm": 0.5,
+    "linhas": [
+      {
+        "texto": "da primeira mensagem",
+        "jeito": "apoio",
+        "em": 1.2
+      },
+      {
+        "texto": "até a consulta.",
+        "jeito": "forte",
+        "em": 2
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "ganho": 0.16,
+      "sobre": "o cartão"
+    },
+    {
+      "som": "knock",
+      "em": "campo:numeroEm",
+      "atraso": 0.1,
+      "ganho": 0.34,
+      "sobre": "o número cai",
+      "pedaco": "@numero"
+    }
+  ],
+  "tempos": [
+    "numeroEm",
+    "linhas[].em"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@numero": {
+      "nome": "Número",
+      "tipo": "texto",
+      "campo": "numero"
+    },
+    "palavra": {
+      "nome": "Palavra",
+      "tipo": "texto",
+      "campo": "palavra",
+      "apagar": {
+        "palavra": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "linhas[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "linhas[].texto",
+      "apagar": "item"
+    }
+  }
+}

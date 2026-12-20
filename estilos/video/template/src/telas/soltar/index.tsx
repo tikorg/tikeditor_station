@@ -1,6 +1,6 @@
 import { useCurrentFrame } from "remotion";
 import { clamp01, SPRINGS, spr } from "../../take";
-import { alpha, c, FPS, fonts, mix } from "../../theme";
+import { alpha, c, FPS, fonts, mix, tintaDoCartao } from "../../theme";
 import type { TelaBase } from "../base";
 import { ChaoDoComputador, coresDaCena, curvaMedida, IconeDeArquivo, IconeDoPrograma, Mao, noArco, saida3, Spinner, tempo, useQuadro, type Arquivo, type Programa } from "../computador";
 import { camera, deriva, Mundo, useAndando, type Chave } from "../motion";
@@ -125,7 +125,7 @@ export const Soltar: React.FC<SoltarProps> = ({ em, ate, programa, arquivo, chao
         {arquivo && <Mao x={pos.x + fileH * (0.2 + 0.25 * saida3(maoSai))} y={pos.y + fileH * (0.26 + 0.35 * saida3(maoSai))} tamanho={fileH * 0.6} pega={pega} opacidade={aparece * (1 - maoSai)} zIndex={5} />}
         {/* o cartão de instalação */}
         {comCartao && vem > 0 && (
-          <div style={{ position: "absolute", left: card.x, top: card.y, width: cw, height: ch, borderRadius: 26, background: alpha(mix(c.accent, "#141317", 0.9), 0.94), boxShadow: `0 40px 100px rgba(0,0,0,.5), 0 0 0 1.5px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.1)`, opacity: Math.min(1, vem * 1.6), transform: `scale(${0.6 + 0.4 * vem})`, transformOrigin: `${((canto.x - card.x) / cw) * 100}% ${((canto.y - card.y) / ch) * 100}%`, color: "#f4f3f7", fontFamily: fonts.text, padding: `${ch * 0.13}px ${cw * 0.05}px`, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", zIndex: 2 }}>
+          <div style={{ position: "absolute", left: card.x, top: card.y, width: cw, height: ch, borderRadius: 26, background: alpha(tintaDoCartao() && chao === "escuro" ? mix(c.card, "#ffffff", 0.06) : mix(c.accent, "#141317", 0.9), 0.94), boxShadow: `0 40px 100px rgba(0,0,0,.5), 0 0 0 1.5px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.1)`, opacity: Math.min(1, vem * 1.6), transform: `scale(${0.6 + 0.4 * vem})`, transformOrigin: `${((canto.x - card.x) / cw) * 100}% ${((canto.y - card.y) / ch) * 100}%`, color: "#f4f3f7", fontFamily: fonts.text, padding: `${ch * 0.13}px ${cw * 0.05}px`, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", zIndex: 2 }}>
             <div style={{ display: "flex", alignItems: "center", gap: cw * 0.035 }}>
               <IconeDeArquivo tipo={arquivo?.tipo} rotulo={arquivo?.rotulo} cor={arquivo?.cor} folha="clara" altura={ch * 0.36} />
               <div style={{ minWidth: 0 }}>
@@ -160,6 +160,6 @@ const ArcoDeLuz: React.FC<{ p: number; t: number; k: number; W: number; H: numbe
   const luz = mix(c.accent, "#ffffff", 0.25);
   const forca = escuro ? 1 : 0.55;
   return (
-    <div style={{ position: "absolute", left: (cx - r) * k, top: (cy - r) * k, width: r * 2 * k, height: r * 2 * k, borderRadius: "50%", opacity: p * forca * (0.9 + 0.1 * Math.sin(t * 1.3)), background: escuro ? mix(c.accent, "#0b0a0d", 0.88) : "transparent", boxShadow: `0 ${-6 * k}px ${18 * k}px ${-4 * k}px ${alpha(luz, 0.9)}, 0 ${-40 * k}px ${120 * k}px ${-10 * k}px ${alpha(c.accent, 0.55)}, inset 0 ${10 * k}px ${40 * k}px ${alpha(c.accent, 0.25)}` }} />
+    <div style={{ position: "absolute", left: (cx - r) * k, top: (cy - r) * k, width: r * 2 * k, height: r * 2 * k, borderRadius: "50%", opacity: p * forca * (0.9 + 0.1 * Math.sin(t * 1.3)), background: escuro ? (tintaDoCartao() ? mix(c.card, c.accent, 0.04) : mix(c.accent, "#0b0a0d", 0.88)) : "transparent", boxShadow: `0 ${-6 * k}px ${18 * k}px ${-4 * k}px ${alpha(luz, 0.9)}, 0 ${-40 * k}px ${120 * k}px ${-10 * k}px ${alpha(c.accent, 0.55)}, inset 0 ${10 * k}px ${40 * k}px ${alpha(c.accent, 0.25)}` }} />
   );
 };

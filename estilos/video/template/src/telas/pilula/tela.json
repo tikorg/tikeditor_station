@@ -1,6 +1,8 @@
 {
   "id": "pilula",
   "nome": "Pílula de título",
+  "curto": "Pílula",
+  "grupo": "frases",
   "resumo": "Uma pílula de cor com um título curto em caixa alta, que pula quando entra: o rótulo de um lado (\"NÃO COMPRO\", \"COMPRO\", \"MITO\", \"VERDADE\").",
   "quando": "Rótulos curtos que ficam na tela enquanto a fala julga coisas uma por uma: uma pílula por rótulo, cada uma um cartão com a hora dela (o \"COMPRO\" pode entrar só no primeiro \"compro\"). As coisas julgadas são imagens POR CIMA (projeto sobre por), uma por coisa, que aparecem grandes e vão pequenas para baixo da pílula com o movimento delas. O x e o y são o meio da pílula.",
   "campos": {
@@ -10,6 +12,7 @@
   "origem": "geral",
   "lugar": {"x": 28, "y": 13},
   "passagens": {"entra": "corte", "sai": "esmaecer"},
+  "visuais": ["claro", "cor", "escuro", "vidro", "papel"],
   "previa": {
     "quadro": 1.2
   },

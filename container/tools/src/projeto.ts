@@ -61,7 +61,9 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
 
   PEÇAS
   peca nova --formato youtube|reels|feed|quadrado [--nome "…"] [--id <id>] [--fundo "#0f172a" | transparente | <mídia de imagem ou vídeo>]
-            [--saida gif [--fundo-do-gif "#eaf7f6"] [--primeiro 1.6]] [--efeitos 145] [--visual brilho] [--nota 8.5 --motivo "por que este corte"]
+            [--saida gif [--fundo-do-gif "#eaf7f6"] [--primeiro 1.6]] [--efeitos 145] [--visual brilho] [--modelo jornal] [--aparencia claro] [--nota 8.5 --motivo "por que este corte"]
+            (--modelo: o vídeo pronto que o pedido disse com palavras ("no estilo documentário"); o que a pessoa escolheu no cartão já entra sozinho.
+             --aparencia: como os cartões do vídeo inteiro são: visual tela, claro, cor, escuro, vidro, papel, palavras ou misturado; entra desliza, sobe, vira, estoura ou seco; letra italica ou marca. Ganha do que cada cartão diz.)
             (--visual brilho: o vídeo inteiro escuro com brilho, folhas e cartões escuros com fio e halo da cor da marca, telas cheias num chão escuro com pontos; --visual normal tira.
             --primeiro: só com --saida gif; o segundo do laço em que o GIF, a figurinha e a capa abrem: o gesto no auge. --efeitos: o nível dos efeitos sonoros da peça, 100 = o da biblioteca)
             (--fundo-do-gif: só com --saida gif e só quando o pedido pede uma cor; sem ele o GIF sai sobre branco; é a cor atrás do GIF e do vídeo do laço de uma peça transparente; a figurinha continua sem fundo)
@@ -69,7 +71,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
             [--cores '<json>'] [--papel logo|mascote] [--grupo <nome>] [--pontos "#111,50,95" | "marca,8,93.5,esquerda"]
   peca copiar <id> --formato <formato> [--tamanho LxA] [--nome "…"] [--id <id>] [--grupo <nome>]   (imagem: copia e reescala, NÃO rearruma: abra o quadro da cópia e redistribua; as duas ficam no mesmo grupo)
   peca mudar <id> [--nome "…"] [--formato <formato>]
-            vídeo:  [--fundo "#0f172a" | vivo | vivo:escuro (a luz da marca andando devagar, sobre claro ou escuro) | transparente | <mídia>] [--saida gif|mp4] [--fundo-do-gif "#eaf7f6" | --fundo-do-gif "" (tira)] [--primeiro 1.6 | --primeiro 0 (tira)] [--efeitos 145] [--visual brilho|normal] [--nota 8.5 --motivo "…"]
+            vídeo:  [--fundo "#0f172a" | vivo | vivo:escuro (a luz da marca andando devagar, sobre claro ou escuro) | transparente | <mídia>] [--saida gif|mp4] [--fundo-do-gif "#eaf7f6" | --fundo-do-gif "" (tira)] [--primeiro 1.6 | --primeiro 0 (tira)] [--efeitos 145] [--visual brilho|normal] [--modelo jornal (só outro da mesma família; outro tipo de vídeo é outra peça)] [--aparencia claro | --aparencia '{"visual":"papel","entra":"vira"}' | --aparencia null] [--nota 8.5 --motivo "…"]
             imagem: [--tamanho LxA] [--cores '<json>'] [--papel logo|mascote] [--grupo <nome>] [--pontos …] [--dados '<json>']
   peca tirar <id>
 
@@ -94,7 +96,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
                                              a imagem é o que se vê (zoom por --caixa/--na-gravacao e cartao --segue imagem valem nela); um trecho por print
   trecho partir <trecho> --em 'fala:"isso pode ser"'   um trecho vira dois naquela palavra (ou num segundo da gravação): a frase forte sozinha, para a tela cheia
   trecho por --vazio 0.35                    uma pausa só com o fundo, por 0,35 s
-             em todos: [--encaixe inteiro|cobrir] [--filtro pb|noite] [--escuro baixo|cima|ambos] [--antes <trecho>]
+             em todos: [--encaixe inteiro|cobrir] [--filtro pb|noite|sepia] [--escuro baixo|cima|ambos] [--antes <trecho>]
   trechos --de-cortes <out/cortado/trechos.json> [--midia <id>] [--velocidade 1.15]     (a lista do \`cortar --trechos\`; --velocidade: a fala toda mais rápida, o som junto)
   trechos --de <lista.json> [--midia <id>]                          ([{ "de", "ate", "velocidade"? }], segundos da gravação)
   zoom por --em <t> [--ate <t>] [--chegada 0.6] [--volta 1 (segundos para voltar ao quadro inteiro; sem ela, a chegada)] [--nome "…"] [--som <som do kit> | --som false] e um destes:
@@ -127,7 +129,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
   cartao legenda [--em <t>] [--ate <t>] [--trocas '{"nucleofit":"Núcleo Fit"}'] [--vozes '{"C":"motorista","B":"Bruna"}'] [--campos '<json>'] [--x --y --tamanho]
             (--vozes: só a fala dessas vozes, as letras da transcrição do clipe; cada pessoa numa cor, a mesma na peça inteira; uma legenda por clipe)
   sobre por (--midia <id> | --slides <peça> [--slide <id>]) --em <t> --ate <t> [--entra <passagem>] [--sai <passagem>] [--inicio <s>] [--som <som do kit> | --som false]
-            [--solta --x 50 --y 40 --tamanho 40] [--forma circulo|retangulo] [--filtro pb|noite] [--escuro baixo|cima|ambos] [--aproxima 7] [--credito "…"] [--sem-som]
+            [--solta --x 50 --y 40 --tamanho 40] [--forma circulo|retangulo] [--filtro pb|noite|sepia] [--escuro baixo|cima|ambos] [--aproxima 7] [--credito "…"] [--sem-som]
             [--largura 100 [--borda degrade|rasgada|seca]]   a caixa com essa largura (% do quadro), a imagem cortada para cobrir e solta; sem --y/--tamanho ela
                                                         enche a parte que a gravação deixa livre (a tela dividida: projeto mudar <trecho> quadro=embaixo);
                                                         sobre uma faixa da gravação ela já some em degradê na emenda e entra com um sopro (--borda seca: linha reta)
@@ -204,13 +206,14 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
                     · lado= · campos.<campo>= · tela= · entra= sai= (passagem) · escurece=true · segue=imagem · off=true · grupo="<nome>"
                     · luzApagaEm=1.2 (o segundo, do começo do cartão, em que a luz apaga: o claro e sem cor vai ao escuro da marca e fica; o mesmo cartão segue, nada pula)
                     · atras=auto (o cartão que já está no vídeo passa para TRÁS da pessoa, como em cartao por --atras; atras=3.2 nesse segundo; sem-zoom=true sem o zoom seco; atras=nao volta para a frente)
+        cartão: aparencia.visual=papel aparencia.entra=vira (o visual SÓ dele) · aparencia=null (volta ao do vídeo)
         cartão e "por cima": sob=claro (com escurece: o vídeo embaixo vira vidro fosco) · sob.desfoque=60 sob.luz=40 (50 = o de sempre) · sob=null
                     · troca='fala:"…"' (vai para o lado, menor e inclinado; a seguinte volta ao centro) · trocas=12.4,15.1 · trocas=null · aoLado.x=25 aoLado.inclina=-3
         "por cima": em= ate= x= y= tamanho= (% da largura do quadro) entra= sai= off= · midia= peca= slide= · inicio=3 (s do arquivo) · solta=true
                     · escurece=true (o vídeo embaixo desfoca e escurece, como num cartão) · filtro=pb · escuro=baixo|cima|ambos (escuro=baixo:70:40 = força e altura; escuro=null tira) · aproxima=7 (0 a 20) · forma=circulo · largura=100 · borda=degrade|rasgada (borda=null = seca) · vai=28,27,30 (ou vai-para=<pílula>) vai-em=<t> vai-dur=0.55 (vai=null tira) · grupo="<nome>" (grupo=null tira)
                     · luzApagaEm=1.2 (o segundo, do começo do bloco, em que a luz apaga; luzApagaEm=null tira)
         trecho:     de= ate= (segundos DA GRAVAÇÃO; de='fala:"para minimizar"' começa na palavra, com o respiro) · velocidade=2 · volume=80 (0 a 100)
-                    · midia= · encaixe=inteiro|cobrir · filtro=pb|noite (filtro=null tira) · escuro=baixo|cima|ambos (a imagem escurece aos poucos a partir da beira; escuro=baixo:70:40 = força e altura; escuro=null tira) · trecho vazio: só ate=0.5 (quanto dura)
+                    · midia= · encaixe=inteiro|cobrir · filtro=pb|noite|sepia (filtro=null tira) · escuro=baixo|cima|ambos (a imagem escurece aos poucos a partir da beira; escuro=baixo:70:40 = força e altura; escuro=null tira) · trecho vazio: só ate=0.5 (quanto dura)
                     · trecho de áudio: imagem=<id de uma imagem> (o que se vê enquanto a narração toca; imagem=null tira)
                     · quadro=embaixo (a gravação na metade de baixo, cortada para cobrir: a tela dividida) · embaixo:40 · emcima[:45] · x,y,l,a (% do quadro)
                       · quadro=null (o quadro inteiro) · canto=5 (a caixa com canto redondo, 0 a 50; só com folga dos lados: quadro=50,67,88,60 canto=5; canto=null tira) · foco=50,30 (o ponto da gravação à vista na caixa, % dela; sem ele, a estação mede a pessoa e põe o rosto no meio da largura e o alto da cabeça logo abaixo de onde a imagem de cima some)

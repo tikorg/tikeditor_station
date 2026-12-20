@@ -1,8 +1,11 @@
 import { useCurrentFrame } from "remotion";
 import { ease, F, ramp } from "../../take";
-import { c, fonts, mix, sombraComBrilho, useLayout, visualDaPeca } from "../../theme";
+import { alpha, c, desfoqueDoVidro, fonts, luminance, mix, sombraComBrilho, sombraDaLetraNua, tintaDoCartao, useLayout, visualDaPeca } from "../../theme";
 import { marcaDaCaixa, useBloco } from "../../peca/contexto";
 import { Lugar, useEntrada, type Lado } from "../base";
+import { useAparencia, useAumento } from "../aparencia";
+import { cantoDa } from "../identidade";
+import { Fita } from "../papel";
 
 /* A folha branca das telas de dados (numero, barras, conta, manchete, citacao e a conversa solta): o
    cartão sólido e claro que vai SOBRE a imagem, no meio, um de cada vez. As medidas de dentro são as do
@@ -16,13 +19,20 @@ export const COLUNA = 900;
 export const useFolha = () => {
   const layout = useLayout();
   const u = layout.id === "youtube" ? 0.8 : layout.id === "reels" ? 1 : 0.86;
-  return { u, p: (n: number) => Math.round(n * u * 100) / 100, layout };
+  // (CONTRATO_PEDIDOS 192) sem caixa em volta a letra cresce um pouco (a coluna continua a mesma: `u`)
+  const vezes = useAumento("folha");
+  return { u, p: (n: number) => Math.round(n * u * vezes * 100) / 100, layout };
 };
 
 export const sombraDaFolha = "0 30px 80px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.25)";
 
 /** As cores claras em volta da marca: o fundo de um trilho, o marca-texto, a etiqueta. */
-export const tons = () =>
+export const tons = () => {
+  // (192) na aparência que a pessoa escolheu, os mesmos tons feitos da tinta do cartão: valem no claro e no escuro
+  if (tintaDoCartao()) return { inset: alpha(c.ink, 0.12), accentTint: alpha(luminance(c.accent) > 0.9 ? c.ink : c.accent, 0.15), secondTint: alpha(c.ink, 0.08), bolhaEu: alpha(c.accent, 0.22) };
+  return tonsDaFolha();
+};
+const tonsDaFolha = () =>
   // (CONTRATO_PEDIDOS 164) no visual com brilho, os mesmos tons puxados para o escuro da folha
   visualDaPeca() === "brilho"
     ? { inset: mix(c.light, "#ffffff", 0.06), accentTint: mix(c.accent, c.light, 0.72), secondTint: mix(c.second, c.light, 0.75), bolhaEu: mix(c.accent, c.light, 0.6) }
@@ -51,6 +61,12 @@ export const Coluna: React.FC<{ em: number; ate: number; lado?: Lado; largura?: 
 /** A folha: branca, sólida, com a sombra que a solta da imagem. */
 export const Folha: React.FC<{ style?: React.CSSProperties; children: React.ReactNode }> = ({ style, children }) => {
   const { p } = useFolha();
+  // (CONTRATO_PEDIDOS 192) a aparência que a pessoa escolheu: a folha é a caixa dela
+  const ficha = useAparencia()?.pele?.ficha;
+  if (ficha?.cartao) {
+    const k = ficha.cartao;
+    return <div style={{ position: "relative", background: k.fundo, borderRadius: p(cantoDa(ficha, 32)), boxShadow: k.sombra, border: k.nu ? undefined : `${p(2)}px solid ${k.linha}`, color: k.texto, fontFamily: fonts.text, ...style, ...desfoqueDoVidro(ficha), ...sombraDaLetraNua(ficha, p(1)), ...(k.nu ? { paddingLeft: 0, paddingRight: 0 } : {}) }}><Fita u={p(1)} folga />{children}</div>;
+  }
   // (CONTRATO_PEDIDOS 164) no visual com brilho, o fio e o halo da cor do brilho
   return <div style={{ background: c.light, borderRadius: p(32), boxShadow: visualDaPeca() === "brilho" ? sombraComBrilho(p(1)) : sombraDaFolha, color: c.ink, fontFamily: fonts.text, ...style }}>{children}</div>;
 };

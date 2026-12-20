@@ -1,9 +1,10 @@
 import { useCurrentFrame } from "remotion";
 import { F, fadeIn, SPRINGS, spr } from "../../take";
-import { c, fonts } from "../../theme";
+import { c, desfoqueDoVidro, fonts } from "../../theme";
 import { marcaDaCaixa, useBloco } from "../../peca/contexto";
 import { Pedaco, tonsDoCartao, useEntrada, useEscala, type TelaBase } from "../base";
-import { useIdentidade } from "../identidade";
+import { useAparencia, useLetraForte } from "../aparencia";
+import { cantoDa, useIdentidade } from "../identidade";
 import { pesoDoTitulo } from "../peso_da_ficha";
 import { useLayout } from "../../theme";
 import { cabeNaLinha } from "../../take/letra";
@@ -41,6 +42,9 @@ export const Titulo: React.FC<TituloProps> = ({ em, ate, texto, partes, forma, c
   const peso = pesoDoTitulo(ficha, 800);
   const pele = ficha?.cartao ? tonsDoCartao("claro", ficha) : null;
   const { visivel, e, opacidade } = useEntrada(em, ate);
+  const caixa = useAparencia()?.pele?.ficha.cartao;
+  const forte = useLetraForte();
+  const { vezes: _, ...daForte } = forte ?? { vezes: 1 };
   if (!visivel) return null;
   // no alto, sob a margem segura (no celular nascia na faixa dos cartões, em cima do assunto da imagem)
   const top = layout.id === "youtube" ? s(120) : layout.margem.top;
@@ -83,13 +87,37 @@ export const Titulo: React.FC<TituloProps> = ({ em, ate, texto, partes, forma, c
       </div>
     );
   }
+  // (CONTRATO_PEDIDOS 192) a aparência que a pessoa escolheu: numa caixa, o título é o cartão dela (a letra na cor da caixa,
+  // sem contorno); sem caixa, ele fica maior e o último pedaço vai na palavra forte
+  const naCaixa = caixa && !caixa.nu;
+  const partido = !!forte && !ditas.length && !letra && !!texto && /\s/.test(texto.trim());
+  const corpoDele = naCaixa ? s(60) : forte ? Math.round(s(layout.id === "youtube" ? 92 : 78) * (partido ? 0.82 : 1)) : s(layout.id === "youtube" ? 92 : 78);
+  const pintura: React.CSSProperties = naCaixa
+    ? { color: tinta(cor) ?? caixa.texto, padding: 0 }
+    : { color: tinta(cor) ?? "#ffffff", padding: `0 ${s(forte ? 0 : 60)}px`, ...(peso >= 700 && !forte ? { WebkitTextStroke: `${s(3)}px ${c.card}`, paintOrder: "stroke fill" } : {}), textShadow: `0 ${s(6)}px ${s(24)}px rgba(0,0,0,.55)` };
+  const emVolta: React.CSSProperties = naCaixa ? { background: caixa.fundo, border: `${s(1.5)}px solid ${caixa.linha}`, borderRadius: s(cantoDa(ficha, 30)), boxShadow: caixa.sombra, padding: `${s(30)}px ${s(44)}px ${s(34)}px`, maxWidth: layout.width - layout.margem.left - layout.margem.right, boxSizing: "border-box", ...desfoqueDoVidro(ficha) } : {};
+  // sem caixa a palavra forte cresce até a linha caber na área livre, nunca além da borda
+  const larguraLivre = layout.width - layout.margem.left - layout.margem.right;
+  const corpoForte = (t: string, vezes: number) => (forte ? cabeNaLinha(forte.fontStyle === "italic" ? t : t.toUpperCase(), corpoDele * forte.vezes * vezes, larguraLivre, String(forte.fontFamily ?? fonts.display)) : corpoDele);
+  const inteiro = () => {
+    if (!partido) return letra && texto ? <LetterDropWords text={texto} frame={frame} at={F(em)} stagger={1.1} from={-s(70)} tilt={-8} /> : forte ? <span style={{ ...daForte, fontSize: texto ? corpoForte(texto, 1.2) : undefined }}>{texto}</span> : texto;
+    const ws = texto!.trim().split(/\s+/);
+    const n = ws.length > 3 ? 2 : 1;
+    return (
+      <>
+        {ws.slice(0, -n).join(" ")}
+        <br />
+        <span style={{ ...daForte, fontSize: corpoForte(ws.slice(-n).join(" "), 1.5), lineHeight: 1 }}>{ws.slice(-n).join(" ")}</span>
+      </>
+    );
+  };
   return (
-    <div {...(posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: bloco.y! }) : marcaDaCaixa(bloco?.id))} style={{ position: "absolute", ...lugar, display: "flex", flexDirection: "column", alignItems: "center", opacity: opacidade, transform: `translateY(${(1 - e) * s(30)}px) scale(${0.92 + 0.08 * e})` }}>
-      <div style={{ fontFamily: fonts.display, fontWeight: peso, fontSize: s(layout.id === "youtube" ? 92 : 78), lineHeight: 1.05, color: tinta(cor) ?? "#ffffff", textTransform: "uppercase", textAlign: "center", padding: `0 ${s(60)}px`, ...(peso >= 700 ? { WebkitTextStroke: `${s(3)}px ${c.card}`, paintOrder: "stroke fill" } : {}), textShadow: `0 ${s(6)}px ${s(24)}px rgba(0,0,0,.55)` }}>
+    <div {...(posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: bloco.y! }) : marcaDaCaixa(bloco?.id))} style={{ position: "absolute", ...lugar, display: "flex", flexDirection: "column", alignItems: "center", opacity: opacidade, transform: `translateY(${(1 - e) * s(30)}px) scale(${0.92 + 0.08 * e})`, ...emVolta }}>
+      <div style={{ fontFamily: fonts.display, fontWeight: peso, fontSize: corpoDele, lineHeight: 1.05, textTransform: "uppercase", textAlign: "center", ...pintura }}>
         {ditas.length
           ? // uma parte que começa com uma quebra ("\nKLOW") abre uma linha nova: a palavra gigante empilhada
             ditas.flatMap((parte, i) => (parte.texto.startsWith("\n") ? [<br key={`q${i}`} />, palavra({ ...parte, texto: parte.texto.slice(1) }, i, s(40))] : [palavra(parte, i, s(40))]))
-          : <Pedaco id="texto">{letra && texto ? <LetterDropWords text={texto} frame={frame} at={F(em)} stagger={1.1} from={-s(70)} tilt={-8} /> : texto}</Pedaco>}
+          : <Pedaco id="texto">{inteiro()}</Pedaco>}
       </div>
       {traco === false ? null : (
         <Pedaco id="@traco" style={{ marginTop: s(22) }}>

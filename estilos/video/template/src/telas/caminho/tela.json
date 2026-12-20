@@ -1,6 +1,8 @@
 {
   "id": "caminho",
   "nome": "Pasta, programa e resultado",
+  "curto": "Caminho",
+  "grupo": "explicar",
   "resumo": "De onde vem, quem trabalha e o que sai, numa linha: a pasta de onde saem os arquivos, a janela do programa que os lê e o cartão 9:16 do resultado. As três peças nascem apagadas e acendem; o ponteiro clica a pasta, ela estufa e abre e as folhas saltam; o conector tracejado acende na cor da marca; os documentos voam um a um em arco e somem dentro da janela, que se enche de linhas com o spinner no canto; o conector até o cartão acende com uma seta correndo, o cartão se monta em quadradinhos mostrando o resultado e a janela ganha o check verde. Deitado da esquerda para a direita; em pé de cima para baixo.",
   "quando": "A fala conta um caminho de três passos: os arquivos de algum lugar, um programa que trabalha com eles, um resultado (\"peguei a pasta de prompts, o programa leu tudo e saiu o vídeo\"). A pasta leva o nome que a fala diz; o programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória); o resultado é uma imagem do projeto (um quadro do vídeo pronto, a arte) e/ou um título curto. `abreEm` quando a fala chega à pasta, `mostraEm` quando ela diz o resultado. De 3 a 5 s.",
   "cheia": true,
@@ -40,6 +42,7 @@
       "sombra": true
     }
   },
+  "visuais": ["claro", "escuro"],
   "previa": {
     "quadro": 4.4
   },

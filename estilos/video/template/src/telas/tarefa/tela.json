@@ -1,6 +1,8 @@
 {
   "id": "tarefa",
   "nome": "Tarefa com pessoas",
+  "curto": "Tarefa",
+  "grupo": "listas",
   "resumo": "Um cartão de tarefa: o título com a pílula do estado, um botão de marcar, as linhas do prazo, das pessoas (discos com as iniciais, sobrepostos) e das etiquetas coloridas, e um comentário que se digita letra por letra. O cursor marca: o botão e o estado ficam verdes e o cartão encolhe numa pílula com o anel, o check e a frase.",
   "quando": "A fala mostra um trabalho que o produto organiza e que termina: o retorno de um paciente, a encomenda que fica pronta, a lista antes da viagem, o pedido de um cliente. Título, prazo, nomes e comentário vêm da fala ou da tela do cliente; para ilustrar, nomes fictícios. Os nomes das linhas (\"Prazo\", \"Pessoas\") são campos: escreva na língua do vídeo. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -29,6 +31,7 @@
     "altura": 640
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

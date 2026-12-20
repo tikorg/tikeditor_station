@@ -1,6 +1,8 @@
 {
   "id": "busca",
   "nome": "Barra de busca",
+  "curto": "Busca",
+  "grupo": "prova",
   "resumo": "Uma barra de busca branca que digita o termo, letra por letra, e mostra as sugestões caindo embaixo.",
   "quando": "Quando a pessoa fala do que se procura ou do nome de algo (\"muita gente pesquisa…\", o nome de um remédio, de um exame, de uma técnica): o termo é digitado no momento em que é dito. Ao lado da pessoa ou sobre um apoio, nunca por cima do rosto. Uma vez ou duas no vídeo, não mais.",
   "campos": {
@@ -9,6 +11,7 @@
     "digitar": "quanto tempo leva para digitar, em segundos (opcional, padrão 1,2)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 2.6
   },

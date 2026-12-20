@@ -1,6 +1,8 @@
 {
   "id": "digitado",
   "nome": "Texto digitado num campo",
+  "curto": "Texto digitado",
+  "grupo": "frases",
   "resumo": "Um texto que se digita, letra por letra, com o cursor de texto piscando, dentro de um campo da gravação de uma tela ou de um print: fica preso ao campo e acompanha o zoom.",
   "quando": "Num vídeo que mostra uma tela, quando a fala diz o que se escreve num campo (\"você anota aqui a preferência do cliente\"). Ponha o cartão sobre o campo com `--segue imagem --x --y` (o centro do campo, em % da imagem) e dê a `largura` do campo; o cartão entra 0,3 s antes da palavra em que a digitação começa. Depois rode `projeto efeitos digitar <cartão>`: uma tecla por letra. Dê um zoom no campo antes (no celular o texto de uma tela inteira não se lê) e deixe o texto inteiro pelo menos 1 s. Com `fundo`, a caixa cobre o que estava escrito no campo.",
   "sobreAImagem": true,
@@ -17,6 +19,7 @@
     "marcado": "um trecho do `texto` (as mesmas palavras) que ganha o marca-texto na cor da marca: o fundo cresce atrás das letras dele enquanto são digitadas, e fica. Só a palavra-chave do que se pede (\"horário de amanhã\"), nunca o texto inteiro (opcional)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 1.4
   },

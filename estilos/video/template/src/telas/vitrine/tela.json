@@ -1,6 +1,8 @@
 {
   "id": "vitrine",
   "nome": "Foto com painel",
+  "curto": "Vitrine",
+  "grupo": "venda",
   "resumo": "Um cartão alto de foto: a foto do cliente abre de cima para baixo como uma cortina, uma pílula pousa no alto e um painel embaixo se preenche em cascata (título, apoio, a nota com a estrela, um detalhe, o botão). O cursor aperta o botão e a cor da marca toma o cartão com o check e a frase.",
   "quando": "A fala apresenta UMA coisa que se vê: um produto, um prato, um lugar, uma função nova com a imagem dela. A foto é do cliente (do projeto ou da Galeria): sem foto dele, pergunte se ele manda uma ou se fica sem; sem foto, o cartão sai na cor da marca. Nunca invente a nota: só a que o cliente dá. A `casca` é a pele do painel: \"vidro\" fica bem aqui, sobre a foto. Varie a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
   "campos": {
@@ -23,6 +25,7 @@
     "altura": 850
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.6
   },

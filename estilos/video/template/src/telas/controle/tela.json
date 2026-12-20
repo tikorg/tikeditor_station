@@ -1,6 +1,8 @@
 {
   "id": "controle",
   "nome": "Controle da interface, sozinho e grande",
+  "curto": "Botão",
+  "grupo": "venda",
   "resumo": "Uma linha só de um sistema, tirada da tela e posta grande: um ponto de estado, o que está rodando, o relógio que corre e um botão. O cursor aperta o botão e o estado muda (\"Gravando\" vira \"Resumo pronto\").",
   "quando": "A fala (ou a cena de um filme de lançamento) mostra UMA ação do produto: gravar, enviar, publicar, aprovar. O texto é o da tela de verdade do cliente (o print, o documento): nunca invente o estado nem o botão. Com o `cursor` no mesmo segundo do `apertoEm`. Varie a `casca` e a `entrada` entre os cartões do mesmo vídeo e entre os vídeos da conta. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -22,6 +24,7 @@
     "altura": 130
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.2
   },

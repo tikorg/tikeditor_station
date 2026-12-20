@@ -2,7 +2,8 @@
 
 ## Sim
 
-- Traço preto firme em volta de tudo, cor chapada com uma sombra de dois tons, luz de um lado.
+- Traço preto firme em volta de tudo, cor chapada com uma sombra de dois tons, luz de um lado (nos outros dois jeitos, veja
+  "Nos outros jeitos").
 - Um mundo grande e vivo: a cidade com carros andando, gente passando no fundo, árvores, postes; um interior cheio
   de coisas do lugar.
 - A câmera sempre andando: desce do céu, segue quem anda, gira em volta de quem fala, olha de baixo no susto.
@@ -37,6 +38,24 @@
 - Gente de verdade no meio do desenho.
 - A câmera atravessando um personagem, um prédio ou um carro (o quadro fica cheio de uma cor só).
 
+## Nos outros jeitos
+
+O resto desta página vale nos três. O que muda:
+
+**3D fofinho**
+
+- Sim: luz quente de janela, sombra macia, tudo redondo; o rosto grande no quadro, onde o olho e a pele aparecem.
+- Sim: a cara que passa de uma para a outra aos poucos.
+- Não: peça de quina viva feita à mão bem na frente da câmera; contorno preto; um lugar cinza.
+
+**Quadro branco**
+
+- Sim: muito branco em volta; a cor só no que importa (a roupa, o número, a tela); as linhas se desenhando quando um
+  lugar entra.
+- Sim: um objeto grande e simples por vez, que se lê só pelo contorno.
+- Não: o primeiro quadro vazio; mais de duas cores de caneta; a hora do dia contada pela luz (aqui não há noite: use o
+  relógio, o calendário ou a fala); coisas miúdas empilhadas atrás de quem fala (viram um borrão de riscos).
+
 ## Conferir na folha (`frame --folha`)
 
 Responda cada uma com o número ou com o segundo; cada "não" vira uma correção.
@@ -47,5 +66,7 @@ Responda cada uma com o número ou com o segundo; cada "não" vira uma correçã
 3. Algum quadro com o lugar vazio e nada se mexendo? (não pode ter)
 4. Quantos planos longos (5 a 8 s, a câmera andando)? O registro da tela já deu a conta: bate com a folha?
 5. Quem vive a história anda dentro do lugar principal, com a câmera junto, em algum plano? Qual?
-6. Em todo plano dá para ver de onde a luz vem (a janela com o sol baixo, a luminária, o poste)? A virada muda a luz?
+6. Em todo plano dá para ver de onde a luz vem (a janela com o sol baixo, a luminária, o poste)? A virada muda a luz? (No
+   quadro branco, não: o relógio, o calendário ou a fala contam a hora?)
 7. Quem fala está em foco, com a boca mexendo? A reação é maior que a vida (o susto pula, a risada levanta os braços)?
+8. No 3D fofinho e no quadro branco: todos os lugares saíram nesse jeito? O primeiro quadro está cheio?

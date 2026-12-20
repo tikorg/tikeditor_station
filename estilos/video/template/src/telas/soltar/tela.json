@@ -1,6 +1,8 @@
 {
   "id": "soltar",
   "nome": "Arquivo solto no programa",
+  "curto": "Soltar arquivo",
+  "grupo": "explicar",
   "resumo": "Um arquivo é arrastado pela mão até o ícone do programa, num quadro tracejado: a mão freia na chegada, solta, o ícone engole o arquivo e pulsa num anel de luz. Pode nascer um selo no canto do ícone e, depois, o cartão de instalação: o ícone vai para o canto dele, a barra enche numa curva em S com o número, e o texto de andamento vira o de pronto com o ponto verde.",
   "quando": "A fala diz que um arquivo vai para um programa (\"é só arrastar o arquivo pra dentro\", \"jogue a planilha no sistema\", \"instale o modelo\"): o arquivo e o programa são os do pedido (o logo do programa é uma imagem do projeto, nunca desenhado de memória). `soltaEm` no segundo em que a fala diz o verbo (soltar, jogar, colocar). Com \"instala\" ou \"pronto pra usar\" na fala, `instalar` com os dois textos, no chão \"escuro\". De 2 a 4,5 s.",
   "cheia": true,
@@ -19,6 +21,7 @@
     "instalaEm": "o segundo em que o cartão de instalação aparece (fala:\"...\"); a barra leva 1,3 s e o `feito` aparece 2,05 s depois. Sem ele, 0,55 s depois da chegada"
   },
   "pedacos": {},
+  "visuais": ["claro", "escuro"],
   "previa": {
     "quadro": 2.6
   },

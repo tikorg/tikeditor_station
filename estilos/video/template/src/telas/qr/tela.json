@@ -1,6 +1,8 @@
 {
   "id": "qr",
   "nome": "QR code com título",
+  "curto": "QR Code",
+  "grupo": "chamada",
   "resumo": "O QR code do cliente num cartão, com o que ele faz em cima e uma linha pequena embaixo.",
   "quando": "O pedido manda pôr um QR code quando a pessoa fala de algo (agendar, entrar num grupo, comprar). Entra quando ela fala disso e fica 8 s ou mais, até dar tempo de apontar a câmera.",
   "campos": {
@@ -9,6 +11,7 @@
     "rodape": "a linha pequena embaixo (opcional)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2
   },

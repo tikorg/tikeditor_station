@@ -1,6 +1,8 @@
 {
   "id": "avisos",
   "nome": "Avisos que caem e empilham",
+  "curto": "Avisos",
+  "grupo": "conversa",
   "resumo": "Notificações soltas, sem cartão em volta: cada uma cai no seu segundo e empurra as outras para baixo. O cursor aperta a de cima, todas ganham o check em fila e a pilha vira um anel com o check e uma frase (\"Tudo em dia\").",
   "quando": "A fala conta várias coisas que chegam ou cobram ao mesmo tempo (a dor: mensagens sem resposta, pedidos, cobranças) ou várias coisas que o produto resolveu sozinho (o resultado: pagamento recebido, consulta confirmada). De 2 a 5 avisos curtos, com os textos que a fala ou a tela do cliente dá. Para UMA mensagem com história, a `mensagem`. `lidoEm` e `resumo` só quando a fala diz que foi resolvido. Varie a `casca` entre os cartões do vídeo. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -17,6 +19,7 @@
     "altura": 660
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.6
   },

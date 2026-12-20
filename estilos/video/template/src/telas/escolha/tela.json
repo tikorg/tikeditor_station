@@ -1,6 +1,8 @@
 {
   "id": "escolha",
   "nome": "Opções com seleção e total",
+  "curto": "Pagamento",
+  "grupo": "venda",
   "resumo": "Um cartão alto: o título sobre um degradê na cor da marca, de 2 a 4 opções em linhas (ícone, nome, apoio, bolinha de seleção), o total grande e um botão na cor da marca. O cursor escolhe outra opção, a seleção muda de linha e o total conta até o valor novo; apertado o botão, a cor da marca toma o cartão com o check e a frase.",
   "quando": "A fala mostra uma escolha que o cliente do negócio faz e o que ela muda: a forma de pagar, o plano, o tamanho, o dia. Os nomes e os valores vêm da fala, do documento ou da tela do cliente: nunca invente preço. Sem valores, o total não aparece e fica só a escolha. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
   "campos": {
@@ -26,6 +28,7 @@
     "altura": 900
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

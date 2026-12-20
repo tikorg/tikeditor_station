@@ -4,7 +4,7 @@ import { initials } from "../marca";
 import { useArquivo } from "../peca/contexto";
 import { clamp01 } from "../take";
 import { letraNaPagina } from "../take/letra";
-import { alpha, c, fonts, logoDaMarca, luminance, mix, useLayout } from "../theme";
+import { alpha, c, fonts, logoDaMarca, luminance, mix, tintaDoCartao, useLayout } from "../theme";
 import { Icone, ICONES } from "./icones";
 import type { Vista } from "./motion";
 import { ChaoDeGrade } from "./vida_do_cartao";
@@ -66,9 +66,14 @@ export const useQuadro = () => {
 
 /** As cores da cena: o chão escuro é a cor da marca quase preta (de uma marca laranja sai um marrom quase preto), o claro é
     papel. A janela e o cartão sobem um degrau do chão. */
+/** (192) No escuro que a pessoa escolheu, os mesmos degraus saem da noite da marca, igual aos outros cartões do vídeo. */
+const degraus = () =>
+  tintaDoCartao()
+    ? { chao: c.card, centro: mix(c.card, c.accent, 0.07), janela: mix(c.card, "#ffffff", 0.07), barra: mix(c.card, "#ffffff", 0.1), campo: mix(c.card, "#ffffff", 0.12) }
+    : { chao: mix(c.accent, "#0b0a0d", 0.9), centro: mix(c.accent, "#121015", 0.82), janela: mix(c.accent, "#18171c", 0.93), barra: mix(c.accent, "#1d1c22", 0.93), campo: mix(c.accent, "#24232a", 0.93) };
 export const coresDaCena = (tom: "escuro" | "claro") =>
   tom === "escuro"
-    ? { chao: mix(c.accent, "#0b0a0d", 0.9), centro: mix(c.accent, "#121015", 0.82), janela: mix(c.accent, "#18171c", 0.93), barra: mix(c.accent, "#1d1c22", 0.93), linha: "rgba(255,255,255,.08)", tinta: "#f3f2f6", suave: "rgba(243,242,246,.55)", osso: "rgba(255,255,255,.09)", campo: mix(c.accent, "#24232a", 0.93), tracejado: alpha(mix(c.accent, "#ffffff", 0.2), 0.75), sombra: "0 40px 110px rgba(0,0,0,.6), 0 6px 18px rgba(0,0,0,.35)" }
+    ? { ...degraus(), linha: "rgba(255,255,255,.08)", tinta: "#f3f2f6", suave: "rgba(243,242,246,.55)", osso: "rgba(255,255,255,.09)",  tracejado: alpha(mix(c.accent, "#ffffff", 0.2), 0.75), sombra: "0 40px 110px rgba(0,0,0,.6), 0 6px 18px rgba(0,0,0,.35)" }
     : { chao: "#fbfaf8", centro: "#ffffff", janela: "#ffffff", barra: "#f4f3f6", linha: "rgba(20,18,28,.09)", tinta: "#17151d", suave: "rgba(23,21,29,.55)", osso: "rgba(20,18,28,.1)", campo: "#f5f4f7", tracejado: alpha(mix(c.accent, "#000000", 0.25), 0.7), sombra: "0 30px 80px rgba(20,18,40,.18), 0 4px 12px rgba(20,18,40,.08)" };
 export type CoresDaCena = ReturnType<typeof coresDaCena>;
 

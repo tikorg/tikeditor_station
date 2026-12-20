@@ -72,7 +72,7 @@ export type Passagem = "corte" | "empurrar" | "esmaecer" | "soco" | "clarao" | "
 export type EntraDe = { bloco: string; peca?: string } | { x: number; y: number };
 
 /** Um jeito de ver a imagem: preto e branco, ou escura e fria. */
-export type Filtro = "pb" | "noite";
+export type Filtro = "pb" | "noite" | "sepia";
 
 /** Um pedaço de uma mídia, em ordem. O relógio da peça é a soma de (ate - de) / velocidade. Sem `midia`:
     um trecho vazio (só o fundo da peça). */
@@ -137,6 +137,15 @@ export type Zoom = NoTempo & {
 };
 export type CurvaDoZoom = "suave" | "direta" | "constante";
 
+/** (2026-12-20, CONTRATO_PEDIDOS 192) A aparência que a PESSOA escolheu para os cartões, vendo o exemplo: o visual (a
+    pele), como entra e a letra da palavra forte. Na peça vale para todos; num cartão, só nele, e vence a da peça.
+    Vence também a casca, o tom e a ficha da conta (telas/aparencia.ts). Ausente: o cartão de sempre. */
+export type VisualDoCartao = "tela" | "claro" | "cor" | "escuro" | "vidro" | "papel" | "palavras";
+export type ChegadaDoCartao = "desliza" | "sobe" | "vira" | "estoura" | "seco";
+/** `misturado` (só na peça): um visual por cartão, sorteado pelo id dele, nunca dois iguais seguidos */
+export type Aparencia = { visual?: VisualDoCartao | "misturado"; entra?: ChegadaDoCartao; letra?: "italica" | "marca"; /** (só na peça) o tom de toda imagem e gravação dela que não diz um `filtro` */ imagens?: "sepia" };
+export type AparenciaValendo = { visual?: VisualDoCartao; entra?: ChegadaDoCartao; letra: "italica" | "marca"; /** a tela já tomava o quadro sozinha */ jaCheia?: true; /** a tela enche a altura da área livre: sem a marca e as barrinhas em volta */ semMoldura?: true; /** o chão da tela cheia é a cor da marca (a palavra riscada) */ naCor?: true; /** outra tela cheia entra logo que esta acaba: até que segundo esta espera parada (a outra já cobriu) */ emenda?: number; /** qual das telas cheias escolhidas é esta */ ordem?: { i: number; de: number } };
+
 export type Cartao = NoTempo & {
   /** uma tela da biblioteca (src/telas) */
   tela: string;
@@ -175,6 +184,10 @@ export type Cartao = NoTempo & {
   /** (CONTRATO_PEDIDOS 150) a luz apaga: dali (s, do `em` do bloco) o que é claro e sem cor no bloco vai ao
       escuro da marca em `LUZ_APAGA.dura`; o que tem cor ou já é escuro fica (luz_do_bloco.tsx) */
   luzApagaEm?: Seg;
+  /** (CONTRATO_PEDIDOS 192) "Só este": a aparência deste cartão */
+  aparencia?: Omit<Aparencia, "imagens"> & { visual?: VisualDoCartao };
+  /** (192) só a LINHA escreve (nunca o documento): a aparência que vale neste cartão, resolvida (telas/aparencia.ts) */
+  vale?: AparenciaValendo;
 };
 
 /** (CONTRATO_PEDIDOS 153) O vídeo por baixo de um bloco com `escurece`. Sem ele, o de sempre (`SOB`, linha.ts):
@@ -286,6 +299,8 @@ export type PecaVideo = {
   fundo?: string;
   /** (2026-12-11, CONTRATO_PEDIDOS 164) o visual da peça inteira: "brilho" = o escuro com brilho (theme.ts); ausente = o de sempre */
   visual?: "brilho";
+  /** (2026-12-20, CONTRATO_PEDIDOS 192) a aparência que a pessoa escolheu para todos os cartões; ausente = a de sempre */
+  aparencia?: Aparencia;
   nota?: number;
   motivo?: string;
   pacote?: string;

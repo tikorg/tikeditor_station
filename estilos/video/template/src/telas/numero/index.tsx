@@ -2,6 +2,7 @@ import { useCurrentFrame } from "remotion";
 import { count, F, fadeIn, ramp, SPRINGS, spr, squash } from "../../take";
 import { alpha, c, fonts, visualDaPeca } from "../../theme";
 import { Pedaco, tonsDoCartao, type TelaBase } from "../base";
+import { useAparencia } from "../aparencia";
 import { cantoDa, useIdentidade } from "../identidade";
 import { pesoDoTexto, pesoDoTitulo } from "../peso_da_ficha";
 import { Coluna, Folha, useFolha } from "./folha";
@@ -40,6 +41,9 @@ export const Numero: React.FC<NumeroProps> = ({ em, ate, lado, valor, texto, val
   // (ponto 3) numa marca com ficha a folha é o cartão da marca: o fundo, a letra, a linha, a sombra e o canto dela
   const ficha = useIdentidade();
   const pele = ficha?.cartao ? tonsDoCartao("claro", ficha) : null;
+  // (CONTRATO_PEDIDOS 192) sem caixa em volta, o número é o cartão: o maior que cabe na coluna, e o que ele é grande embaixo
+  const visual = useAparencia()?.visual;
+  const solta = ficha?.cartao?.nu ? (visual === "tela" ? "tela" : "palavras") : null;
   const naPele = (canto: number): React.CSSProperties =>
     pele ? { background: pele.fundo, color: pele.texto, border: `1px solid ${pele.linha}`, borderRadius: p(cantoDa(ficha, canto)), ...(pele.sombra ? { boxShadow: pele.sombra } : {}) } : {};
   const pousa = F(valorEm ?? em + 1);
@@ -53,11 +57,11 @@ export const Numero: React.FC<NumeroProps> = ({ em, ate, lado, valor, texto, val
   // um número comprido (12.000, R$ 1.250,00) encolhe para ficar numa linha, pelo texto final dele: nunca pula contando
   const final = `${prefixo ?? ""}${conta ? escrito(valor ?? 0, casas) : texto}${sufixo ?? ""}`;
   // com o traço (o número sozinho sobre a pessoa) o cartão abraça o número, com 200 de corpo; sem ele enche a coluna
-  const corpo = Math.min(!conta ? 104 : sublinha ? 200 : 230, Math.floor((conta ? 1230 : 1300) / Math.max(1, final.length)));
+  const corpo = Math.min(solta ? (solta === "tela" ? 620 : 420) : !conta ? 104 : sublinha ? 200 : 230, Math.floor((conta ? 1230 : 1300) / Math.max(1, final.length)));
   return (
     <Coluna em={em} ate={ate} lado={lado}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: p(18) }}>
-        <Folha style={sublinha ? { maxWidth: "100%", borderRadius: p(44), padding: `${p(26)}px ${p(64)}px ${p(40)}px`, textAlign: "center", ...naPele(44) } : { alignSelf: "stretch", padding: `${p(34)}px ${p(48)}px ${p(40)}px`, textAlign: "center", ...naPele(32) }}>
+        <Folha style={sublinha ? { maxWidth: "100%", borderRadius: p(44), padding: `${p(26)}px ${p(64)}px ${p(40)}px`, textAlign: "center", ...naPele(44) } : { alignSelf: "stretch", padding: `${p(34)}px ${p(48)}px ${p(40)}px`, textAlign: solta === "tela" ? "left" : "center", ...naPele(32) }}>
           <Pedaco id="@numero" em={pousa / 30}>
           <div style={{ minHeight: conta ? undefined : p(130), fontFamily: fonts.display, fontWeight: pesoDoTitulo(ficha, 800), fontSize: p(corpo), lineHeight: sublinha ? 1.05 : 1, letterSpacing: sublinha ? "-0.04em" : undefined, color: visualDaPeca() === "brilho" ? c.glow : c.accent, textShadow: visualDaPeca() === "brilho" ? `0 0 ${p(30)}px ${alpha(c.glow, 0.55)}` : undefined, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", transform: sublinha ? `scale(${bate.sx}, ${bate.sy})` : `scale(${incha})`, transformOrigin: sublinha ? "center bottom" : "center" }}>
             {prefixo && <span style={{ fontSize: "0.34em", marginRight: "0.12em", verticalAlign: "0.9em" }}>{prefixo.trim()}</span>}
@@ -66,7 +70,7 @@ export const Numero: React.FC<NumeroProps> = ({ em, ate, lado, valor, texto, val
           </div>
           </Pedaco>
           <Pedaco id="rotulo">
-            <div style={{ marginTop: p(10), fontWeight: pesoDoTexto(ficha, 600), fontSize: p(46), lineHeight: 1.2 }}>{rotulo}</div>
+            <div style={{ marginTop: p(10), fontWeight: pesoDoTexto(ficha, 600), fontSize: p(solta === "tela" ? 84 : solta ? 62 : 46), lineHeight: solta ? 1.06 : 1.2, ...(solta ? { fontFamily: fonts.display, letterSpacing: "-0.035em", fontWeight: pesoDoTitulo(ficha, 800) } : {}) }}>{rotulo}</div>
           </Pedaco>
           {sublinha && <div style={{ height: p(7), borderRadius: p(4), marginTop: p(18), background: c.accent, transformOrigin: "left center", transform: `scaleX(${traco})` }} />}
           {fonte && !fonteEmbaixo && (

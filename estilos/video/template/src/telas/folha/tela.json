@@ -1,6 +1,8 @@
 {
   "id": "folha",
   "nome": "Folha que se preenche",
+  "curto": "Folha",
+  "grupo": "listas",
   "resumo": "Uma folha creme no meio, balançando devagar, que vai sendo escrita seção por seção enquanto a pessoa fala: um cabeçalho pequeno na cor da marca, um título e as seções (um rótulo em versalete na cor da marca e o texto, que aparece palavra por palavra). Em cima, se quiser, uma palavra escrita à mão e uma seta ondulada que desce até a folha.",
   "quando": "A fala monta um documento em partes, uma depois da outra: um roteiro (\"o gancho… o problema… a virada… o convite\"), um plano, um briefing, uma receita, um passo a passo escrito. Cada seção com as palavras da fala, curtas (1 a 2 linhas), entrando na palavra em que a fala chega nela; o rótulo é o nome da parte (\"Gancho\", \"Dia 1\"). A `palavra` à mão nomeia a folha quando ela entra (\"roteiro\", \"seu plano\"). Para itens soltos de uma lista, a `lista`; para conferir e marcar, a `nota`.",
   "campos": {
@@ -10,6 +12,7 @@
     "secoes": "[{ rotulo?, texto, em }]: até 6 seções, na ordem. `rotulo`: o nome da parte, curto (\"Gancho\"); `texto`: 1 a 2 linhas, com as palavras da fala; `em`: quando a fala chega nela (fala:\"palavras\")"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 4.2
   },

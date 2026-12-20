@@ -6,7 +6,9 @@ import { initials, MARCA } from "../marca";
 import { MarcaCtx, marcaDaCaixa, useArquivo, useBloco, useLinha } from "../peca/contexto";
 import { BORRAO_DO_SOCO, forcaValida, SOCO, socoDaForca } from "../peca/soco";
 import type { PedacoDoCartao } from "../peca/tipos";
-import { alpha, c, FPS, fonts, logoDaMarca, luminance, mix, shadow, sombraComBrilho, useLayout, visualDaPeca, type EstiloDaConta, type Layout } from "../theme";
+import { alpha, c, desfoqueDoVidro, FPS, fonts, logoDaMarca, luminance, mix, shadow, sombraComBrilho, sombraDaLetraNua, useLayout, visualDaPeca, type EstiloDaConta, type Layout } from "../theme";
+import { useAparencia, useAumento, useEmTelaCheia } from "./aparencia";
+import { Fita } from "./papel";
 import { cantoDa, useIdentidade } from "./identidade";
 import { Icone } from "./icones";
 
@@ -41,6 +43,11 @@ const SAIDA = 0.35;
 export const useEntrada = (em: number, ate: number, capa = false) => {
   const frame = useCurrentFrame();
   const bloco = useBloco();
+  // (192) o vidro sai andando (peca/Chega.tsx), nunca esmaecendo: dentro de uma opacidade o desfoque de trás some
+  const aparencia = useAparencia();
+  const vidro = aparencia?.visual === "vidro";
+  // (2026-12-20) outra tela cheia entra logo depois: esta espera parada (peca/Chega.tsx segura o chão dela também)
+  const emenda = aparencia?.emenda;
   const entra = bloco?.entra ?? "empurrar";
   const sai = bloco?.sai ?? "esmaecer";
   const at = F(em);
@@ -60,7 +67,7 @@ export const useEntrada = (em: number, ate: number, capa = false) => {
     // (CONTRATO_PEDIDOS 150) os véus de luz com desfoque também; e o bloco que se desfaz em pontinhos some inteiro no
     // `ate` (a saída dele é o último segundo DENTRO do bloco: peca/luz_do_bloco.tsx)
     || p === "estouro" || p === "holofote" || p === "lampejo" || p === "particulas";
-  const visivel = frame >= at && frame < out + (seco(sai) ? 0 : F(saida));
+  const visivel = frame >= at && frame < (emenda !== undefined ? F(emenda) : out + (seco(sai) ? 0 : F(saida)));
   // `capa` (H2): quem começa com o vídeo já está inteiro no quadro 0, que é a capa padrão de quem posta (a
   // faixa do título de um corte entrava animada a partir de 0 e a capa saía sem ela)
   const pronto = capa && at <= 0;
@@ -68,27 +75,29 @@ export const useEntrada = (em: number, ate: number, capa = false) => {
   const mola = pronto ? 1 : entraDur && frame >= at ? spring({ frame: frame - at, fps: FPS, config: SPRINGS.soft, durationInFrames: Math.max(1, F(entraDur)) }) : spr(frame, at, SPRINGS.soft);
   const e = desliza(entra) ? mola : 1;
   const aparece = pronto ? 1 : desliza(entra) ? fadeIn(mola) : entra === "esmaecer" || entra === "dissolver" ? ramp(frame, at, at + F(entraDur ?? 0.4)) : 1;
-  const x = seco(sai) ? 0 : ramp(frame, out, out + F(saida));
+  const x = seco(sai) || emenda !== undefined ? 0 : ramp(frame, out, out + F(saida));
   // (2026-11-25) a força dita (`entraForca`, senão 1,1×) e, acima da de sempre, o borrão que some em ~0,1 s (em
   // larguras do quadro)
   const forte = socoDaForca(forcaValida(bloco?.entraForca), SOCO);
   const soco = entra === "soco" && !pronto ? forte * (1 - ramp(frame, at, at + F(entraDur ?? 0.3))) : 0;
   const borrao = entra === "soco" && !pronto && forte > SOCO ? BORRAO_DO_SOCO.largura * (forte - SOCO) * (1 - ramp(frame, at, at + F(BORRAO_DO_SOCO.dura))) : 0;
-  return { frame, visivel, e, x, opacidade: aparece * (1 - x), empurra: desliza(sai), soco, borrao };
+  return { frame, visivel, e, x, opacidade: vidro ? 1 : aparece * (1 - x), empurra: desliza(sai), soco, borrao };
 };
 
 /** A tela no lugar dela, com a entrada (desliza do lado de onde vem) e a saída. Num cartão com x e y no
     documento (o editor), o centro dela fica ali, no tamanho pedido; `abraca`: a largura é a do conteúdo. */
-export const Lugar: React.FC<{ em: number; ate: number; lado?: Lado; largura?: number; abraca?: boolean; solta?: boolean; children: React.ReactNode }> = ({ em, ate, lado = "esquerda", largura, abraca, solta, children }) => {
+export const Lugar: React.FC<{ em: number; ate: number; lado?: Lado; largura?: number; /** em "Tela cheia", até onde a coluna abre num quadro deitado */ cheiaAte?: number; abraca?: boolean; solta?: boolean; children: React.ReactNode }> = ({ em, ate, lado = "esquerda", largura, cheiaAte = 1240, abraca, solta, children }) => {
   const layout = useLayout();
   const bloco = useBloco();
+  const emTelaCheia = useEmTelaCheia();
   const { visivel, e, x, opacidade, empurra, soco, borrao } = useEntrada(em, ate);
   if (!visivel) return null;
   const dist = 70 * layout.escala;
   const borrado = borrao > 0 ? `blur(${(borrao * layout.width).toFixed(1)}px)` : undefined;
   if (bloco && bloco.x !== undefined && bloco.y !== undefined) {
     const k = (bloco.tamanho ?? 100) / 100;
-    const w = abraca || lado === "embaixo" ? "max-content" : layout.id === "youtube" && largura ? Math.round(largura * layout.escala) : layout.coluna.width;
+    // (192) em "Tela cheia" a coluna é a do quadro inteiro, dentro da área segura
+    const w = emTelaCheia && !abraca ? Math.min(cheiaAte, layout.width - layout.margem.left - layout.margem.right) : abraca || lado === "embaixo" ? "max-content" : layout.id === "youtube" && largura ? Math.round(largura * layout.escala) : layout.coluna.width;
     const de = bloco.x > 50 ? dist : -dist;
     // embaixo a tela abraça o conteúdo, mas nunca passa da coluna do formato (um texto comprido quebra a linha)
     const teto = lado === "embaixo" && !abraca ? layout.coluna.width : layout.width;
@@ -152,7 +161,9 @@ export const posicao = (layout: Layout, lado: Lado, largura?: number): React.CSS
 /** O tamanho de uma medida do YouTube no formato que renderiza. */
 export const useEscala = () => {
   const layout = useLayout();
-  return (px: number) => Math.round(px * layout.escala);
+  // (CONTRATO_PEDIDOS 192) sem caixa em volta (a pessoa escolheu "Tela cheia" ou "Só palavras") a letra cresce
+  const vezes = useAumento("escala");
+  return (px: number) => Math.round(px * layout.escala * vezes);
 };
 
 /** O tom de um cartão: "escuro" (o da casa: a cor da marca bem escura, letra branca) ou "claro" (branco,
@@ -189,8 +200,11 @@ export const Cartao: React.FC<{ titulo?: string; children?: React.ReactNode; sty
   const s = useEscala();
   const k = useTons();
   const ficha = useIdentidade();
+  const visualPapel = useAparencia()?.visual === "papel";
   return (
-    <div style={{ background: k.fundo, borderRadius: k.canto === undefined ? s(22) : s(cantoDa(ficha, 22)), padding: `${s(26)}px ${s(28)}px`, boxShadow: k.canto !== undefined || k.sombra ? (k.sombra ?? "none") : visualDaPeca() === "brilho" ? sombraComBrilho(s(100) / 100) : shadow, border: `1px solid ${k.linha}`, color: k.texto, fontFamily: fonts.text, display: "flex", flexDirection: "column", gap: s(16), ...style }}>
+    <div style={{ background: k.fundo, borderRadius: k.canto === undefined ? s(22) : s(cantoDa(ficha, 22)), padding: `${s(26)}px ${s(28)}px`, boxShadow: k.canto !== undefined || k.sombra ? (k.sombra ?? "none") : visualDaPeca() === "brilho" ? sombraComBrilho(s(100) / 100) : shadow, border: `1px solid ${k.linha}`, color: k.texto, fontFamily: fonts.text, display: "flex", flexDirection: "column", gap: s(16), ...(ficha?.escolhida ? { position: "relative" as const } : {}), ...desfoqueDoVidro(ficha), ...sombraDaLetraNua(ficha, s(100) / 100), ...style, ...(ficha?.cartao?.nu ? { padding: 0, border: 0 } : {}) }}>
+      {ficha?.escolhida && <Fita u={s(100) / 130} />}
+      {visualPapel && <span aria-hidden style={{ height: 0 }} />}
       {titulo && (
         <Pedaco id="titulo">
           <div style={{ fontFamily: fonts.display, fontWeight: ficha?.titulo?.peso ?? 800, fontSize: s(34), lineHeight: 1.12, letterSpacing: 0 }}>{titulo}</div>
@@ -216,10 +230,15 @@ export const LogoDaMarca: React.FC<{ tamanho: number; style?: React.CSSPropertie
 export type IconeId = "numero" | "check" | "x" | "ponto" | "pergunta" | "alerta";
 
 /** O selo de um item: número, check, x, ponto, pergunta ou alerta, na cor da marca (check verde, x vermelho). */
-export const Selo: React.FC<{ icone: IconeId; n?: number; tamanho: number; aceso?: boolean }> = ({ icone, n = 1, tamanho, aceso = true }) => {
+export const Selo: React.FC<{ icone: IconeId; n?: number; tamanho: number; aceso?: boolean; /** (192) sobre uma linha já na cor da marca */ naMarca?: boolean }> = ({ icone, n = 1, tamanho, aceso = true, naMarca = false }) => {
   const claro = useTons().claro;
-  const fundo = !aceso ? (claro ? "rgba(23,21,31,.10)" : "rgba(255,255,255,.14)") : icone === "check" ? c.good : icone === "x" || icone === "alerta" ? c.bad : c.accent;
-  const cor = !aceso ? (claro ? "rgba(23,21,31,.45)" : "rgba(255,255,255,.55)") : icone === "check" || icone === "x" || icone === "alerta" ? "#ffffff" : c.onAccent;
+  // (192) no visual escolhido: no papel um quadradinho à mão, no vidro um disco branco, na cor um disco escuro; em
+  // "Só palavras", só o desenho, sem disco. O certo e o errado seguem verde e vermelho onde há disco
+  const visual = useAparencia()?.visual;
+  const deDizer = icone === "check" || icone === "x" || icone === "alerta";
+  const nu = visual === "papel" || visual === "palavras";
+  const fundo = naMarca ? c.onAccent : nu ? "transparent" : !aceso ? (claro ? "rgba(23,21,31,.10)" : "rgba(255,255,255,.14)") : icone === "check" ? c.good : icone === "x" || icone === "alerta" ? c.bad : visual === "vidro" ? "rgba(255,255,255,.92)" : visual === "cor" ? c.second : c.accent;
+  const cor = naMarca ? c.accent : nu && aceso ? (icone === "check" ? c.good : deDizer ? c.bad : c.accent) : !aceso ? (claro ? "rgba(23,21,31,.45)" : "rgba(255,255,255,.55)") : deDizer ? "#ffffff" : visual === "cor" ? "#ffffff" : c.onAccent;
   const t = tamanho;
   const traco = Math.max(2, t * 0.11);
   const desenho =
@@ -237,7 +256,7 @@ export const Selo: React.FC<{ icone: IconeId; n?: number; tamanho: number; aceso
       <span style={{ width: t * 0.3, height: t * 0.3, borderRadius: 999, background: cor }} />
     );
   return (
-    <span data-fundo-da-peca="" style={{ width: t, height: t, borderRadius: icone === "pergunta" ? t * 0.28 : 999, background: fundo, color: cor, display: "grid", placeItems: "center", flex: "none" }}>
+    <span data-fundo-da-peca="" style={{ width: t, height: t, borderRadius: icone === "pergunta" ? t * 0.28 : visual === "papel" ? t * 0.22 : 999, ...(visual === "papel" ? { boxShadow: `inset 0 0 0 ${Math.max(2, t * 0.09)}px ${alpha(c.ink, aceso ? 1 : 0.3)}` } : visual === "palavras" ? { transform: "scale(1.35)" } : {}), background: fundo, color: cor, display: "grid", placeItems: "center", flex: "none" }}>
       {desenho}
     </span>
   );

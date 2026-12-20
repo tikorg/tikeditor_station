@@ -1,6 +1,8 @@
 {
   "id": "manchete",
   "nome": "Manchete de jornal",
+  "curto": "Manchete",
+  "grupo": "prova",
   "resumo": "Um cartão branco como um recorte de jornal: o veículo e a data em cima, o chapéu em vermelho, o título em letra serifada com um trecho que o marca-texto pinta na cor da marca.",
   "quando": "A fala cita uma notícia. Só de um documento que o cliente mandou (o veículo, a data e as palavras como estão impressos): nunca invente veículo, data nem título.",
   "campos": {
@@ -13,6 +15,7 @@
     "marcadoEm": "o segundo em que a pessoa cita o trecho: o marca-texto passa aí (opcional; sem ele, quando o cartão entra)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

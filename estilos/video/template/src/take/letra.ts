@@ -25,3 +25,16 @@ export const cabeNaLinha = (texto: string, corpo: number, largura: number, pilha
   }
   return Math.min(corpo, Math.floor(largura / Math.max(0.1, em)));
 };
+
+/** O desenho de verdade de um texto a 100 px (quanto sai para cada lado da linha de base), ou a conta larga quando a letra
+    ainda não está na página: é com ela que um número enche a caixa dele sem sobra em volta. */
+export const medeLetra = (texto: string, pilha: string, peso: number) => {
+  pena ??= typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
+  const fonte = `${peso} 100px ${pilha}`;
+  if (pena && letraNaPagina(pilha) && document.fonts.check(fonte)) {
+    pena.font = fonte;
+    const d = pena.measureText(texto);
+    return { esquerda: d.actualBoundingBoxLeft, direita: d.actualBoundingBoxRight, sobe: d.actualBoundingBoxAscent, desce: d.actualBoundingBoxDescent };
+  }
+  return { esquerda: 0, direita: Math.max(1, texto.length) * 62, sobe: 74, desce: 2 };
+};

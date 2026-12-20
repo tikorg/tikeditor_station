@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { initials, MARCA } from "../marca";
 import { MarcaCtx, marcaDaCaixa, useArquivo, useBloco, useLinha } from "../peca/contexto";
 import { ease, F, ramp, SPRINGS, spr } from "../take";
-import { alpha, c, fonts, logoDaMarca, mix } from "../theme";
+import { alpha, c, cDaCoisa, fonts, logoDaMarca, mix, tintaDoCartao } from "../theme";
 import { LogoDaMarca } from "./base";
 import { Caixa, type Casca } from "./cascas";
 
@@ -75,7 +75,9 @@ export const Chao: React.FC<{ foto?: string; n?: number }> = ({ foto, n = 0 }) =
   const arquivo = useArquivo();
   const src = foto ? arquivo(foto) : null;
   if (src) return <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />;
-  const a = n % 2 ? mix(c.accent, c.second, 0.6) : c.accent;
+  // (192) na aparência escolhida a cor do cartão pode ser branca: a foto que falta segue na cor da marca
+  const m = tintaDoCartao() ? cDaCoisa : c;
+  const a = n % 2 ? mix(m.accent, m.second, 0.6) : m.accent;
   const claro = mix(a, "#ffffff", 0.28 + 0.1 * (n % 3));
   const fundo = mix(a, "#101018", 0.5 + 0.08 * (n % 3));
   return <div style={{ position: "absolute", inset: 0, background: `radial-gradient(90% 60% at ${20 + 25 * (n % 3)}% 12%, ${alpha("#ffffff", 0.4)}, transparent 60%), radial-gradient(80% 70% at ${85 - 20 * (n % 3)}% 100%, ${alpha("#000000", 0.35)}, transparent 62%), linear-gradient(160deg, ${claro}, ${a} 46%, ${fundo})` }} />;

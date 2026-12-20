@@ -1,6 +1,8 @@
 {
   "id": "chat",
   "nome": "Pedido num chat",
+  "curto": "Chat",
+  "grupo": "conversa",
   "resumo": "A janela de chat de um programa, redesenhada (nunca um print): o logo do programa no alto e o compositor embaixo. O arquivo pode chegar arrastado pela mão (a barra ganha o contorno tracejado de soltar e vira o compositor com o anexo); o pedido é digitado no tempo da fala, com marca-texto atrás das palavras pedidas e as palavras-chave virando chips coloridos com ícone no meio da linha; a câmera chega perto e segue o cursor de texto; ao enviar, o texto sobe e some, o balão aparece e, se quiser, a resposta do programa com o spinner.",
   "quando": "A fala conta o que se pede a um programa (\"eu mando o vídeo e peço…\", \"escrevo pra IA…\"): `texto` é o pedido dito, com *asteriscos* no trecho que a fala destaca; cada palavra-chave que a fala enumera vira um chip (`chips`, cada um no segundo em que é dita). O programa, o logo e o arquivo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória). `enviaEm` quando a fala diz \"enviei\", \"mando\", e `resposta` quando ela diz o que o programa faz em seguida. De 3 a 6 s.",
   "cheia": true,
@@ -23,6 +25,7 @@
     "dica": "o texto apagado do compositor vazio (\"Pergunte qualquer coisa\") (opcional)"
   },
   "pedacos": {},
+  "visuais": ["claro", "escuro"],
   "previa": {
     "quadro": 3.9
   },

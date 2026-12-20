@@ -133,7 +133,9 @@ export const Cena3d: React.FC<Cena3dProps> = ({ em, ate, falas = false, escala =
           conferido.current = true;
           const conta = motor.current.m.conferir();
           const sons = sonsDeclarados(cena as Record<string, unknown>);
-          if (conta || sons) console.log("TIK_TELA_AVISO " + JSON.stringify({ linhas: [], avisos: [], ...conta, ...(sons ? { sons } : {}) }));
+          // (2026-12-20) os jeitos do desenho que a cena usa: a estação compara com o que a pessoa escolheu
+          const jeitos = motor.current.m.jeitos();
+          if (conta || sons || jeitos.length) console.log("TIK_TELA_AVISO " + JSON.stringify({ linhas: [], avisos: [], ...conta, ...(sons ? { sons } : {}), ...(jeitos.length ? { jeitos } : {}) }));
         }
         // (2026-12-11) a cena desenhada para um clipe (`imagem video --peca`): só a imagem dela, sem rótulo, painel
         // ou legenda (o modelo do clipe redesenharia as letras; na peça elas ficam por cima do clipe), e o plano

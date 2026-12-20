@@ -35,6 +35,10 @@ biblioteca. Leia antes `biblioteca/src/telas/base.tsx` e uma tela parecida.
 - `textos`: os campos que são um texto que o cliente escreve à mão no editor, na ordem.
 - `tempos`: os campos que são um segundo do vídeo (`["fraseEm", "itens[].em"]`).
 - `sons`: um som por coisa que acontece, nunca por palavra. Nenhum: `[]`.
+- `visuais`: os visuais que a pessoa pode dar ao cartão no editor: `tela`, `claro`, `cor`, `escuro`, `vidro`,
+  `papel`, `palavras`. A tela pinta só com `c` e `fonts`, dentro de `<Folha>` ou `<Cartao>`: escreva os sete.
+  É um desenho próprio, com cores fixas (uma cena, um mapa, um objeto): `[]`. Sem essa linha o cartão fica
+  de fora quando a pessoa troca o visual de todos.
 - `exemplo`: `em`, `ate`, `lado` e um valor de cada campo.
 
 ## Registrar e usar

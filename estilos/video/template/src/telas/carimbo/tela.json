@@ -1,6 +1,8 @@
 {
   "id": "carimbo",
   "nome": "Carimbo num papel",
+  "curto": "Carimbo",
+  "grupo": "prova",
   "resumo": "Um papel branco com um rótulo pequeno e um texto; na palavra dita, um risco passa pelo texto (quando pedido) e um carimbo cai e bate nele, com o som do carimbo: REMOVIDO, APROVADO, PROIBIDO, MITO, VERDADE.",
   "quando": "A fala diz que uma coisa MUDOU DE ESTADO por uma decisão ou um veredito: um órgão tirou um aviso da bula, uma lei proibiu, um produto foi aprovado, um mito caiu, um estoque esgotou (\"o FDA tirou da bula\", \"foi aprovado pela Anvisa\", \"isso é mito\"). Não é a garantia do negócio (essa é a `selo`) nem uma ideia-chave da fala (a `destaque`). Só o que a fala ou um documento do cliente dá: nunca invente o órgão nem a decisão. O texto até 40 letras, o carimbo até 12.",
   "campos": {
@@ -12,6 +14,7 @@
     "carimboEm": "o segundo em que a pessoa diz a mudança: o carimbo bate aí, com o som (fala:\"tirou\"). Sempre: sem ele bate 1 s depois de o papel entrar"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

@@ -21,6 +21,8 @@ export { Icone, ICONES, type IconeDaBiblioteca } from "./icones";
 export { useFolha } from "./numero/folha";
 export { Chao, CursorDoCartao, Disco, DiscoDaMarca, Fim, LogoInteiro, NomeDaMarca, TelaCheia, useFim, useTomDoChao } from "./pecas_do_cartao";
 export { cantoDa, useIdentidade } from "./identidade";
+// (2026-12-20) o visual que a pessoa escolheu para o cartão, ou null: ninguém escolheu
+export { useAparencia } from "./aparencia";
 export { usePalco } from "./palco_contexto";
 // (2026-12-06) a vida do vídeo feito à mão: letra por letra, o chão de grade, o papel de parede e o fio do WhatsApp que rola
 export { Celular, ChaoDaFicha, ChaoDeGrade, Digitando, GradeDaFicha, FioDaConversa, LetraPorLetra, LinhaDoFio, medidasDoCelular, PAPEL_DO_WHATSAPP, PapelDeParede, peDoWhatsApp, segundosDasLetras, TelaDoWhatsApp, topoDoFio, useBolha, useGradeDaFicha } from "./vida_do_cartao";

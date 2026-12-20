@@ -1,6 +1,8 @@
 {
   "id": "barras",
   "nome": "Barras que crescem com a fala",
+  "curto": "Barras",
+  "grupo": "numeros",
   "resumo": "Um cartão branco com um título e uma barra por valor: cada uma cresce quando a pessoa diz o valor dela. Em \"linhas\" as barras se medem pela maior; em \"colunas\" todas numa escala de 0 a 100, com a que importa na cor da marca.",
   "quando": "A fala dá dois a quatro valores da mesma coisa: uma evolução (120 em janeiro, 480 em março) ou uma comparação (85% contra 20%). Só valores que a fala ou um documento do cliente dá, todos na mesma unidade.",
   "campos": {
@@ -13,6 +15,7 @@
     "fonte": "de onde os valores vêm, com as palavras do cliente (opcional)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 5
   },

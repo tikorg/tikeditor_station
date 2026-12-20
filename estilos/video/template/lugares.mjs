@@ -91,6 +91,10 @@ for (const d of fs.readdirSync(DIR, { withFileTypes: true }).sort((a, b) => a.na
     //               enquanto ele passa para trás; sem a pessoa na frente, avisa que ele fica no rosto
     ...(t.atrasDaPessoa === true ? { atrasDaPessoa: true } : {}),
     ...(t.longa === true ? { longa: true } : {}),
+    // (2026-12-20, CONTRATO_PEDIDOS 192) visuais  as aparências que a tela aceita (src/telas/aparencia.ts); a que não diz fica como é
+    ...(Array.isArray(t.visuais) && t.visuais.length ? { visuais: t.visuais } : {}),
+    //               visualPadrao  a aparência com que ela nasce quando ninguém escolheu (a família de cartões: "tela")
+    ...(typeof t.visualPadrao === "string" ? { visualPadrao: t.visualPadrao } : {}),
     ...(t.ditas ? { ditas: t.ditas } : {}),
     ...(Array.isArray(t.levaItens) ? { levaItens: t.levaItens } : {}),
     ...(t.lugarProprioSe ? { lugarProprioSe: t.lugarProprioSe } : {}),

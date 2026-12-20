@@ -48,6 +48,7 @@ Como escolher:
   bronca bem-humorada, uma noite, um anúncio, uma demonstração séria) e que material combina com o que a
   conta vende e com as cores dela. Um jeito que usa muito a cor da marca (`chapado`, `recorte`) pede uma
   marca de cor viva; uma marca quase preta ou quase branca fica melhor num jeito que traz o próprio fundo.
+- **O cliente já escolheu no cartão** (`PEDIDO.md`): é esse, e o `projeto` já o põe em toda cena.
 - **O pedido manda.** "De papel", "tipo colagem" = `recorte`; "desenhado", "quadrinho", "caneta" = `traco`;
   "neon", "letreiro" = `neon`; "cartaz", "flat", "minimalista", "bloco de cor" = `chapado`; "3D", "realista",
   "com luz e sombra" = `estudio`. Um exemplo que veio no pedido: o jeito mais parecido com ele.

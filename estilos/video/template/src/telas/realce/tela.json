@@ -1,6 +1,8 @@
 {
   "id": "realce",
   "nome": "Realce sobre uma tela gravada",
+  "curto": "Realce",
+  "grupo": "figuras",
   "resumo": "Uma marca presa num ponto da gravação de uma tela ou de um print: um anel na cor da marca em volta do que a fala aponta, uma caixa lisa que cobre um pedaço (um dado que não pode aparecer, o texto antigo de um campo), o botão que afunda no instante do clique, ou um contorno fino que acende com brilho em volta do que é novo.",
   "quando": "Num vídeo que mostra uma tela (um tutorial, a demonstração de um sistema), sobre o trecho da gravação ou do print: ponha o cartão com `--segue imagem --x --y` (o centro, em % da imagem) e ele acompanha o zoom. \"anel\": a fala diz \"clique aqui\", \"este campo\"; \"caixa\": cobrir um pedaço (com a `digitado` por cima, para escrever outro texto num campo); \"aperto\": junto com o clique do `cursor` num botão, no mesmo segundo; \"brilho\": a fala apresenta uma coisa NOVA da tela (um conector que apareceu, a linha que acabou de entrar, o cartão da página seguinte): acende em 2 quadros, sem crescer, e fica até a cena sair, de preferência com um zoom no trecho chegando nela. Aparece no lugar, sem deslizar.",
   "sobreAImagem": true,
@@ -12,6 +14,7 @@
     "canto": "o arredondado do canto, em % da altura do realce (opcional, padrão 18; 50 = pílula)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 2
   },

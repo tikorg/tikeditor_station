@@ -1,6 +1,8 @@
 {
   "id": "conversa",
   "nome": "Conversa no celular",
+  "curto": "WhatsApp",
+  "grupo": "conversa",
   "resumo": "Uma conversa de mensagens dentro de um celular grande: cada mensagem entra quando é dita, o fio rola sozinho, a pílula do dia e um aviso colorido que troca de texto, os três pontos de quem digita, o relógio que anda. Com `celular: false`, só as bolhas grandes sobre a imagem.",
   "quando": "A fala conta uma troca de mensagens: o cliente que perguntou e ficou sem resposta, o pedido que chegou, a resposta que resolveu. As mensagens com palavras plausíveis de quem escreve, curtas. `app: \"whatsapp\"` só quando a fala diz WhatsApp. O celular é alto: ponha o cartão no meio do quadro (y perto de 50) e nada mais na tela enquanto ele está. Num vídeo que mostra um sistema (a conversa é uma estação, entre outras telas cheias), `forma: \"cheia\"`: ela toma o quadro com o chão claro da marca; outra tela cheia pode entrar NO MEIO dela (com `--entra viagem` e `--sai viagem` a câmera vai e volta) e a conversa continua de onde estava: um cartão só para a conversa inteira, nunca dois. Uma mensagem pode ser LEVADA para a tela que chega (a bolha \"Agendado!\" que voa e pousa na vaga da agenda): é o `--leva <este cartão>:mensagens.<índice>:<alvo>` do cartão que chega em viagem, numa tela que tenha o campo `leva`; a mensagem precisa ter entrado uns 0,6 s antes da viagem.",
   "levaItens": ["mensagens"],
@@ -31,6 +33,8 @@
     ]
   },
   "tomDoChao": "claro",
+  "visuais": ["tela"],
+  "moldura": false,
   "previa": {
     "quadro": 6
   },

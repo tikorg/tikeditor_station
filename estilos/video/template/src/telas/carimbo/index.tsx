@@ -1,6 +1,6 @@
 import { useCurrentFrame } from "remotion";
 import { bump, clamp01, ease, F, lerp, ramp, spr, SPRINGS } from "../../take";
-import { c, fonts } from "../../theme";
+import { c, fonts, tintaDoCartao } from "../../theme";
 import { Pedaco, type TelaBase } from "../base";
 import { useIdentidade } from "../identidade";
 import { pesoDoTitulo } from "../peso_da_ficha";
@@ -33,7 +33,9 @@ export const Carimbo: React.FC<CarimboProps> = ({ em, ate, lado, rotulo, texto, 
   const frame = useCurrentFrame();
   const { p } = useFolha();
   const ficha = useIdentidade();
-  const tinta = cor === "marca" ? c.accent : CORES[cor] ?? CORES.vermelho;
+  // (192) na aparência escolhida, o vermelho, o verde e o cinza que se leem no chão dela
+  const escolhida = tintaDoCartao() !== null;
+  const tinta = cor === "marca" ? c.accent : escolhida ? { vermelho: c.bad, verde: c.good, cinza: c.muted }[cor] ?? c.bad : CORES[cor] ?? CORES.vermelho;
   // sem o segundo dito, o carimbo bate 1 s depois de o papel entrar
   const bate = carimboEm !== undefined ? F(carimboEm) : F(em) + 30;
   // o risco passa nos 9 quadros antes da batida; o carimbo cai de grande e assenta; o papel treme um instante
@@ -77,7 +79,7 @@ export const Carimbo: React.FC<CarimboProps> = ({ em, ate, lado, rotulo, texto, 
                   opacity: visto * 0.94,
                   transform: `rotate(-8deg) scale(${lerp(2.1, 1, cai).toFixed(4)})`,
                   border: `${p(7)}px solid ${tinta}`,
-                  boxShadow: `inset 0 0 0 ${p(4)}px #ffffff, inset 0 0 0 ${p(7)}px ${tinta}`,
+                  ...(escolhida ? { outline: `${p(3)}px solid ${tinta}`, outlineOffset: -p(14) } : { boxShadow: `inset 0 0 0 ${p(4)}px #ffffff, inset 0 0 0 ${p(7)}px ${tinta}` }),
                   borderRadius: p(18),
                   padding: `${p(10)}px ${p(30)}px`,
                   color: tinta,

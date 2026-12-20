@@ -1,0 +1,128 @@
+{
+  "id": "riscada",
+  "nome": "Palavra riscada",
+  "curto": "Palavra riscada",
+  "grupo": "frases",
+  "resumo": "\"O problema não é o preço, é o silêncio.\" A palavra errada chega grande, um risco passa por cima dela e ela apaga; a certa é escrita embaixo. Em tela cheia, o chão é a cor da marca.",
+  "quando": "A fala nega uma coisa e afirma outra (\"não é falta de tempo, é falta de ordem\"). As duas palavras são as da fala, nunca inventadas. Uma por vídeo: é o cartão mais forte da família.",
+  "campos": {
+    "rotulo": "a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece (\"No WhatsApp\", \"23:04\") (opcional)",
+    "linhas": "[{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: \"grande\" (a letra da marca, pesada; o padrão), \"apoio\" (menor e apagada: as palavras que só ligam), \"forte\" (a palavra que fica, na letra que se destaca: uma por cartão), \"riscada\" (a palavra errada, por onde o risco passa: uma por cartão). `em`: quando a linha é dita (fala:\"…\"); as palavras dela entram uma a uma. Na ordem: o que abre (\"apoio\"), a errada (\"riscada\"), o que liga (\"apoio\"), a certa (\"forte\")",
+    "riscaEm": "o segundo em que o risco passa (fala:\"…\"): logo depois de a palavra errada ser dita. Sempre: sem ele o risco passa 0,5 s depois de ela chegar, sem som"
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "visualPadrao": "tela",
+  "chaoNaCor": true,
+  "previa": {
+    "quadro": 3.6
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Linha"
+        },
+        "jeito": {
+          "tipo": "opcao",
+          "rotulo": "Letra",
+          "opcoes": [
+            "grande",
+            "apoio",
+            "forte",
+            "riscada"
+          ]
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "riscaEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.6,
+    "lado": "centro",
+    "rotulo": "O motivo",
+    "linhas": [
+      {
+        "texto": "O problema não é o",
+        "jeito": "apoio",
+        "em": 0.5
+      },
+      {
+        "texto": "preço,",
+        "jeito": "riscada",
+        "em": 1.3
+      },
+      {
+        "texto": "é o",
+        "jeito": "apoio",
+        "em": 2.1
+      },
+      {
+        "texto": "silêncio.",
+        "jeito": "forte",
+        "em": 2.4
+      }
+    ],
+    "riscaEm": 1.75
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "ganho": 0.16,
+      "sobre": "o cartão"
+    },
+    {
+      "som": "swish-out",
+      "em": "campo:riscaEm",
+      "ganho": 0.3,
+      "sobre": "o risco passa"
+    }
+  ],
+  "tempos": [
+    "linhas[].em",
+    "riscaEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "linhas[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "linhas[].texto",
+      "apagar": "item"
+    }
+  }
+}

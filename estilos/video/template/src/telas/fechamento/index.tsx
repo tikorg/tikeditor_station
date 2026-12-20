@@ -106,7 +106,7 @@ const Sobre: React.FC<FechamentoProps & { nome: string }> = ({ em, ate, lado = "
   const ficha = useIdentidade();
   const pele = ficha?.cartao ? tonsDoCartao("claro", ficha) : null;
   // (o dono 2026-11-25) uma marca feita (com ficha) e sem logo: só o nome, nunca a inicial num disco
-  const soNome = !!ficha && logoDaMarca() === null;
+  const soNome = !!ficha && !ficha.escolhida && logoDaMarca() === null;
   const at = F(em) + 4;
   const salta = spr(f, at, { mass: 0.7, damping: 9, stiffness: 150 });
   const nomeAt = F(nomeEm ?? em + 0.25);
@@ -187,12 +187,14 @@ const Cheia: React.FC<FechamentoProps & { nome: string }> = ({ em, ate, chao, li
   // (o mesmo tom que quem fica por cima lê: `tomDoChao.daMarca` no tela.json, legenda/chao.ts)
   const tomDaMarca = tomDoChaoDaFicha(ficha);
   const noite = tomDaMarca ? tomDaMarca === "escuro" : chao ? chao === "escuro" : pecaEscura;
-  const tinta = noite ? "#ffffff" : c.ink;
+  const tinta = ficha?.escolhida ? c.ink : noite ? "#ffffff" : c.ink;
+  // (192) no escuro escolhido, a 2ª pílula é só o contorno: a letra dela é clara
+  const vazada = !!ficha?.escolhida && luminance(c.ink) > 0.5;
   // (ponto 3) no chão escuro da marca o logo vai numa placa na cor do cartão da ficha: um logo de cor some no chão
   // da própria marca (o azul da Wedofi no azul escuro). Só com logo: as iniciais já têm o disco delas
   const comPlaca = tomDaMarca === "escuro" && logoDaMarca() !== null;
   // (ponto 3, o dono 2026-11-25) uma marca feita (com ficha) e sem logo: só o nome, nunca a inicial num disco
-  const soNome = !!ficha && logoDaMarca() === null;
+  const soNome = !!ficha && !ficha.escolhida && logoDaMarca() === null;
   const placa = (conteudo: React.ReactNode) =>
     comPlaca ? (
       <div data-placa-do-logo="1" style={{ background: ficha?.cartao?.fundo ?? "#ffffff", borderRadius: cantoDa(ficha, 28), padding: "26px 40px", display: "grid", placeItems: "center", boxShadow: ficha?.cartao?.sombra }}>
@@ -288,7 +290,7 @@ const Cheia: React.FC<FechamentoProps & { nome: string }> = ({ em, ate, chao, li
                 const toque = l.botao ? squash(f, F(l.em) + 14, 0.12, 12) : { sx: 1, sy: 1 };
                 return (
                   <Pedaco key={i} id={`linhas.${l.i}`} em={(F(l.em) - 2) / 30}>
-                  <div style={{ padding: primeira ? "26px 54px" : "18px 40px", borderRadius: 999, background: primeira ? c.accent : "#fff", color: primeira ? c.onAccent : c.ink, border: primeira ? "none" : `4px solid ${c.accent}`, fontFamily: fonts.display, fontWeight: pesoDoTitulo(ficha, 700), fontSize: corpoQueCabe(l.texto, primeira ? 60 : 50, largura * 0.8), whiteSpace: "nowrap", boxShadow: primeira ? `0 18px 40px ${alpha(mix(c.accent, "#000000", 0.2), 0.33)}` : "0 10px 24px rgba(23,19,31,.10)", opacity: f < F(l.em) - 2 ? 0 : fadeIn(e), transform: `scale(${(0.6 + 0.4 * e) * toque.sx}, ${(0.6 + 0.4 * e) * toque.sy})` }}>
+                  <div style={{ padding: primeira ? "26px 54px" : "18px 40px", borderRadius: 999, background: primeira ? c.accent : vazada ? "rgba(255,255,255,.08)" : "#fff", color: primeira ? c.onAccent : c.ink, border: primeira ? "none" : `4px solid ${c.accent}`, fontFamily: fonts.display, fontWeight: pesoDoTitulo(ficha, 700), fontSize: corpoQueCabe(l.texto, primeira ? 60 : 50, largura * 0.8), whiteSpace: "nowrap", boxShadow: primeira ? `0 18px 40px ${alpha(mix(c.accent, "#000000", 0.2), 0.33)}` : "0 10px 24px rgba(23,19,31,.10)", opacity: f < F(l.em) - 2 ? 0 : fadeIn(e), transform: `scale(${(0.6 + 0.4 * e) * toque.sx}, ${(0.6 + 0.4 * e) * toque.sy})` }}>
                     {l.texto}
                   </div>
                   </Pedaco>

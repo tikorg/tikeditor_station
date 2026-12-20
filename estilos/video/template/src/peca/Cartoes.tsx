@@ -2,7 +2,7 @@ import { Component, useMemo } from "react";
 import { Freeze, useCurrentFrame } from "remotion";
 import { TELAS } from "../telas";
 import { comListas } from "../telas/listas";
-import { FPS, useLayout } from "../theme";
+import { FPS, TintaDoCartaoCtx, useLayout } from "../theme";
 import { batida, type EnfaseTipo } from "./enfase";
 import { BlocoCtx, useLinha, type Bloco } from "./contexto";
 import { LuzDoBloco } from "./luz_do_bloco";
@@ -13,6 +13,8 @@ import { camposNoTempo, origensNoQuadro, pontoDaImagem, transformDaJanela } from
 import type { Cartao } from "./tipos";
 import { PalcoCtx, type Palco } from "../telas/palco_contexto";
 import { IdentidadeCtx, type Identidade } from "../telas/identidade";
+import { AparenciaCtx, peleDoVisual } from "../telas/aparencia";
+import { Chega } from "./Chega";
 import { LadoDaPessoaCtx } from "./atravessa";
 import { frenteEm } from "./recorte";
 
@@ -113,18 +115,37 @@ const UmCartao: React.FC<{ c: Cartao; estrito: boolean; aoErrar?: (texto: string
   // (K8) uma lista declarada pela tela que não chegou como lista vira lista vazia: o quadro não quebra com
   // "itens.map is not a function" (quem recusa o campo errado é a ferramenta)
   const campos = useMemo(() => comListas(camposNoTempo(c.campos, c.em), daTela?.listas ?? []), [c.campos, c.em, daTela]);
-  const { x, y, tamanho, janela } = useLugar(c);
+  const lugar = useLugar(c);
+  const { janela } = lugar;
+  // (2026-12-20, CONTRATO_PEDIDOS 192) um cartão solto em "Tela cheia" fica no meio da área segura do quadro, como toda tela cheia
+  const { width, height, margem } = useLayout();
+  const solto = c.vale?.visual === "tela" && !c.vale.jaCheia;
+  // (o tamanho do cartão é o da caixa dele: a 170% a tela cheia saía do quadro; ele volta com outro visual)
+  const tamanho = solto ? 100 : lugar.tamanho;
+  const x = solto ? (100 * (margem.left + width - margem.right)) / 2 / width : lugar.x;
+  const y = solto ? (100 * (margem.top + height - margem.bottom)) / 2 / height : lugar.y;
   // (peças, 2026-11-15) o que a pessoa mudou nas peças do cartão: cada <Pedaco> da tela lê a sua (telas/base.tsx)
   const bloco = useMemo<Bloco>(
-    () => ({ id: c.id, x, y, tamanho, entra: c.entra, sai: c.sai, entraDur: c.entraDur, saiDur: c.saiDur, entraForca: c.entraForca, em: c.em, ...(c.pedacos ? { pedacos: c.pedacos } : {}), ...(c.finalQuadros ? { finalQuadros: c.finalQuadros } : {}) }),
-    [c.id, x, y, tamanho, c.entra, c.sai, c.entraDur, c.saiDur, c.entraForca, c.em, c.pedacos, c.finalQuadros],
+    () => ({ id: c.id, x, y, tamanho, entra: c.entra, sai: c.sai, entraDur: c.entraDur, saiDur: c.saiDur, entraForca: c.entraForca, em: c.em, ...(c.pedacos ? { pedacos: c.pedacos } : {}), ...(c.finalQuadros ? { finalQuadros: c.finalQuadros } : {}), ...(c.vale?.entra ? { chega: true as const } : {}) }),
+    [c.id, x, y, tamanho, c.entra, c.sai, c.entraDur, c.saiDur, c.entraForca, c.em, c.pedacos, c.finalQuadros, c.vale?.entra],
   );
+  // (2026-12-20, CONTRATO_PEDIDOS 192) a aparência que a pessoa escolheu (a linha resolveu: `vale`): a pele pela ficha e
+  // pela tinta, e a chegada pela camada em volta. Sem escolha, nada disto existe no cartão
+  // (sem `useMemo`: a pele sai da marca que vale neste quadro, que não é dependência de nada aqui)
+  const pele = c.vale?.visual ? peleDoVisual(c.vale.visual, c.vale.naCor) : undefined;
   if (!Tela) return null;
   // (o campo `identidade` do cartão: o pedido do cliente por cima do estilo do produto da conta)
-  const naTela = (
+  const semPele = (
     <IdentidadeCtx.Provider value={(c.campos as { identidade?: Identidade } | undefined)?.identidade}>
       <Tela {...campos} em={c.em} ate={c.ate} />
     </IdentidadeCtx.Provider>
+  );
+  const naTela = c.vale ? (
+    <AparenciaCtx.Provider value={{ ...c.vale, pele }}>
+      <TintaDoCartaoCtx.Provider key={c.vale.visual ?? "casa"} value={pele?.tinta ?? null}>{semPele}</TintaDoCartaoCtx.Provider>
+    </AparenciaCtx.Provider>
+  ) : (
+    semPele
   );
   // dentro da janela: a caixa dela é o chão do cartão, e o palco é quem tem a perspectiva
   const desenho = janela ? (
@@ -135,12 +156,21 @@ const UmCartao: React.FC<{ c: Cartao; estrito: boolean; aoErrar?: (texto: string
     naTela
   );
   // (motion) a card with an emphasis is drawn inside it on every frame; one without stays exactly as before
-  const tela = c.enfase ? (
-    <ComEnfase id={c.id} tipo={c.enfase.tipo} em={c.em + c.enfase.em} x={x} y={y}>
-      {desenho}
-    </ComEnfase>
+  const chegando = c.vale ? (
+    <TintaDoCartaoCtx.Provider value={pele?.tinta ?? null}>
+      <Chega tipo={c.vale.entra} visual={c.vale.visual} jaCheia={c.vale.jaCheia} semMoldura={c.vale.semMoldura} chao={c.vale.naCor ? pele?.ficha.chao?.degrade : undefined} tinta={c.vale.naCor ? pele?.tinta.paleta.ink : undefined} ordem={c.vale.ordem} sai={c.sai} emenda={c.vale.emenda} em={c.em} ate={c.ate} x={x ?? 50} y={y ?? 50}>
+        {desenho}
+      </Chega>
+    </TintaDoCartaoCtx.Provider>
   ) : (
     desenho
+  );
+  const tela = c.enfase ? (
+    <ComEnfase id={c.id} tipo={c.enfase.tipo} em={c.em + c.enfase.em} x={x} y={y}>
+      {chegando}
+    </ComEnfase>
+  ) : (
+    chegando
   );
   // (2026-12-07, CONTRATO_PEDIDOS 152) a passagem que nasce da peça, por fora da ênfase; sem ela, o de sempre
   const passada = temPassagemDaPeca(c) ? <Passa c={c}>{tela}</Passa> : tela;

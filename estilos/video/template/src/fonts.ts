@@ -19,6 +19,11 @@ export const MANROPE = load("Manrope", "Manrope.ttf");
     container/fonts/biblioteca/playfairdisplay. Its own family name, so a slide's roman Playfair never picks it. */
 export const PLAYFAIR_ITALICA = load("Titulo Playfair Italica", "PlayfairDisplay-Italic[wght].ttf", "400 900", "italic");
 
+/** (2026-12-20, CONTRATO_PEDIDOS 192) The serif of the "papel" look the person picks: DM Serif Display, a byte copy of
+    container/fonts/biblioteca/dmserifdisplay, loaded on its first use. */
+let serifa: string | null = null;
+export const serifaDoPapel = () => (serifa ??= load("Papel DM Serif", "DMSerifDisplay-Regular.ttf", "400"));
+
 /** The file of each font an account may pick (the contract's FONTES but "marca"). */
 const ARQUIVOS_DA_MARCA = {
   Sora: "Sora.ttf",

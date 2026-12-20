@@ -1,4 +1,4 @@
-import { alpha, c, fonts, mix, shadow, useLayout } from "../../theme";
+import { alpha, c, desfoqueDoVidro, fonts, mix, shadow, useLayout } from "../../theme";
 import { Lugar, Pedaco, Selo, tonsDoCartao, useEscala, useItem, useTomDoCartao, type IconeId, type TelaBase, type TomDoCartao } from "../base";
 import { cantoDa, useIdentidade } from "../identidade";
 import { pesoDoTexto, pesoDoTitulo } from "../peso_da_ficha";
@@ -36,7 +36,7 @@ const NoCartao: React.FC<ChipsProps> = ({ em, ate, lado, titulo, itens }) => {
   const corpo = s(layout.id === "youtube" ? 26 : 31);
   return (
     <Lugar em={inicio} ate={ate} lado={lado}>
-      <div style={{ background: pele ? pele.fundo : c.light, border: `2px solid ${pele ? pele.linha : "#e3e3ea"}`, borderRadius: s(pele ? cantoDa(ficha, 26) : 26), boxShadow: pele?.sombra ?? shadow, color: pele ? pele.texto : c.ink, fontFamily: fonts.text, padding: `${s(22)}px ${s(26)}px ${s(26)}px`, display: "flex", flexDirection: "column", alignItems: "center", gap: s(18) }}>
+      <div style={{ background: pele ? pele.fundo : c.light, border: `2px solid ${pele ? pele.linha : "#e3e3ea"}`, borderRadius: s(pele ? cantoDa(ficha, 26) : 26), boxShadow: pele?.sombra ?? shadow, color: pele ? pele.texto : c.ink, ...desfoqueDoVidro(ficha), fontFamily: fonts.text, padding: `${s(22)}px ${s(26)}px ${s(26)}px`, display: "flex", flexDirection: "column", alignItems: "center", gap: s(18) }}>
         {titulo && (
           <Pedaco id="titulo" como="span" style={{ display: "flex" }}>
             <span style={{ fontFamily: fonts.display, fontWeight: pesoDoTitulo(ficha, 800), fontSize: corpo * 1.35, lineHeight: 1.15, letterSpacing: "-0.01em", textAlign: "center" }}>{titulo}</span>
@@ -74,7 +74,7 @@ const Chip: React.FC<{ item: ChipsItem; n: number; icone: IconeId }> = ({ item, 
   if (!dito) return null;
   return (
     <Pedaco id={`itens.${n - 1}`} em={item.em} style={{ alignSelf: "flex-start" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: s(14), background: pele ? pele.fundo : c.card, color: pele ? pele.texto : c.cardText, borderRadius: 999, padding: `${s(12)}px ${s(28)}px ${s(12)}px ${s(12)}px`, boxShadow: pele?.sombra ?? shadow, border: `1px solid ${pele ? pele.linha : c.cardLine}`, opacity: Math.min(1, e * 1.6), transform: `translateX(${(1 - e) * -s(30)}px) scale(${0.9 + 0.1 * e})`, transformOrigin: "0% 50%" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: s(14), background: pele ? pele.fundo : c.card, color: pele ? pele.texto : c.cardText, borderRadius: 999, padding: `${s(12)}px ${s(28)}px ${s(12)}px ${s(12)}px`, boxShadow: pele?.sombra ?? shadow, border: `1px solid ${pele ? pele.linha : c.cardLine}`, ...desfoqueDoVidro(ficha), opacity: Math.min(1, e * 1.6), transform: `translateX(${(1 - e) * -s(30)}px) scale(${0.9 + 0.1 * e})`, transformOrigin: "0% 50%" }}>
       <Selo icone={item.icone ?? icone} n={n} tamanho={s(40)} />
       <span style={{ fontFamily: fonts.text, fontWeight: pesoDoTexto(ficha, 650), fontSize: s(30), lineHeight: 1.2 }}>{item.texto}</span>
     </div>

@@ -1,6 +1,8 @@
 {
   "id": "lista",
   "nome": "Lista que acende com a fala",
+  "curto": "Lista",
+  "grupo": "listas",
   "resumo": "Um cartão com título e itens; todos aparecem apagados e cada um acende quando a pessoa diz.",
   "quando": "A pessoa enumera: os tópicos do vídeo, passos, prós e contras, quem pode e quem não pode, sintomas, efeitos colaterais. De 2 a 6 itens curtos.",
   "campos": {
@@ -17,6 +19,7 @@
     "chipNoPrimeiro": "true: o item que entra junto com o cartão (menos de 0,15 s depois) também toca o chip dele; padrão: esse fica calado, porque o cartão já soou"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 4
   },

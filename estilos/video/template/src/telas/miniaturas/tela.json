@@ -1,6 +1,8 @@
 {
   "id": "miniaturas",
   "nome": "Miniaturas que contam",
+  "curto": "Miniaturas",
+  "grupo": "numeros",
   "resumo": "Uma grade de quadros pequenos (as imagens do pedido, repetidas até encher) numa cena escura, que nasce e conta: uma a uma em fila, ou do meio para fora com o chip contando até o total. Opcionais: a chave em cima (\"um segundo de vídeo\"), a lupa que salta de casa em casa acendendo as que visita, as outras que apagam, e o recolher até um cartão.",
   "quando": "A fala fala de QUANTIDADE de imagens ou de quadros: \"um vídeo são 30 fotos por segundo\", \"900 imagens em 30 segundos\", \"escolhemos as melhores entre centenas\", \"olhamos quadro a quadro\". As imagens são quadros do vídeo do cliente (o agente corta uns 8 a 12 com ffmpeg: `ffmpeg -i <vídeo> -vf fps=2,scale=480:-2 projetos/<peça>/public/q%02d.jpg`) ou fotos dele. `contaEm` na palavra do número, `lupaEm` na que procura (\"olhamos\", \"escolhemos\"), `apagaEm` na que descarta, `recolheEm` quando a fala fica com uma. Uma tela cheia de 2 a 6 s, sem a pessoa.",
   "cheia": true,
@@ -20,6 +22,7 @@
     "recolheEm": "o segundo em que a grade recolhe e fica só um cartão no meio (a primeira visitada) (opcional)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 3.1
   },

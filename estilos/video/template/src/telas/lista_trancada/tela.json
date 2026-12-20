@@ -1,0 +1,155 @@
+{
+  "id": "lista_trancada",
+  "nome": "Lista trancada",
+  "curto": "Lista trancada",
+  "grupo": "listas",
+  "resumo": "Uma lista inteira à vista, com os itens fora de foco e um cadeado em cada um; na palavra certa o cadeado do primeiro treme, abre e a cor da marca acende a linha. Nasce em tela cheia, com a marca da conta em volta.",
+  "quando": "A fala promete uma lista e entrega um item agora (\"são três ajustes; o primeiro já dá pra fazer hoje\"): segura quem assiste até o fim, ou leva para a legenda do post. Os itens são os da fala ou do cliente: quem pausar lê quantos são. Todos os itens ditos um a um é a `lista`.",
+  "campos": {
+    "rotulo": "a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece (\"No WhatsApp\", \"23:04\") (opcional)",
+    "linhas": "[{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: \"grande\" (a letra da marca, pesada; o padrão), \"apoio\" (menor e apagada: as palavras que só ligam), \"forte\" (a palavra que fica, na letra que se destaca: uma por cartão). `em`: quando a linha é dita (fala:\"…\"); as palavras dela entram uma a uma. Aqui, 2 ou 3 linhas em cima da lista",
+    "itens": "[{ texto }]: de 3 a 6 itens, 1 a 4 palavras cada, na ordem",
+    "abreEm": "o segundo em que o primeiro destranca (fala:\"…\"). Sempre: sem ele abre 0,5 s depois da última palavra, sem som",
+    "abertos": "quantos destrancam, do primeiro em diante (padrão 1)"
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "visualPadrao": "tela",
+  "previa": {
+    "quadro": 4
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Linha"
+        },
+        "jeito": {
+          "tipo": "opcao",
+          "rotulo": "Letra",
+          "opcoes": [
+            "grande",
+            "apoio",
+            "forte"
+          ]
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Item"
+        }
+      }
+    },
+    "abreEm": {
+      "tipo": "tempo"
+    },
+    "abertos": {
+      "tipo": "numero",
+      "rotulo": "Quantos abrem"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.2,
+    "lado": "centro",
+    "rotulo": "Sem mudar nada",
+    "linhas": [
+      {
+        "texto": "O primeiro",
+        "jeito": "forte",
+        "em": 0.4
+      },
+      {
+        "texto": "já dá pra",
+        "jeito": "grande",
+        "em": 1
+      },
+      {
+        "texto": "fazer hoje.",
+        "jeito": "grande",
+        "em": 1.6
+      }
+    ],
+    "itens": [
+      {
+        "texto": "Responder na hora"
+      },
+      {
+        "texto": "Explicar sem pressa"
+      },
+      {
+        "texto": "Oferecer dois horários"
+      }
+    ],
+    "abreEm": 2.6
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "ganho": 0.16,
+      "sobre": "o cartão"
+    },
+    {
+      "som": "switch",
+      "em": "campo:abreEm",
+      "atraso": -0.1,
+      "ganho": 0.3,
+      "sobre": "o cadeado abre"
+    }
+  ],
+  "tempos": [
+    "linhas[].em",
+    "abreEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "linhas[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "linhas[].texto",
+      "apagar": "item"
+    },
+    "itens[]": {
+      "nome": "Item",
+      "tipo": "texto",
+      "campo": "itens[].texto",
+      "apagar": "item"
+    }
+  }
+}

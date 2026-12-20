@@ -22,7 +22,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 /** A camada do que nunca leva contorno: personagens (cartões virados pra câmera), céu, nuvens, fumaça. */
 export const SEM_TINTA = 3;
 
-const VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+export const VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
 // ---------------------------------------------------------------- contorno
 const TINTA = {
@@ -310,7 +310,7 @@ void main() {
 const PRE = { TAPS: 16, SPREAD: '0.2870', NEAR_TAPS: 0, ROT: '0.6100' };
 const PRINCIPAL = { TAPS: 64, SPREAD: '0.9580', NEAR_TAPS: 32, ROT: '0.0000' };
 
-class Foco {
+export class Foco {
   constructor({ maxCoC = 24, nearScale = 1.2 } = {}) {
     this.resolucao = new THREE.Vector2(1, 1); this.texel = new THREE.Vector2(1, 1);
     const mat = defines => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FOCO_FRAG, defines, depthTest: false, depthWrite: false, uniforms: {
@@ -427,7 +427,7 @@ void main() {
   gl_FragColor = vec4(o, 1.0);
 }`;
 
-class Saida {
+export class Saida {
   constructor() {
     this.mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: SAIDA_FRAG, depthTest: false, depthWrite: false, uniforms: {
       inputBuffer: { value: null }, exposicao: { value: 1 },

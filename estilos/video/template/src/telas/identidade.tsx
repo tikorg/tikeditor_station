@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { useAparencia } from "./aparencia";
 import { estiloDaConta, lerEstilo, type EstiloDaConta } from "../theme";
 
 /* O estilo do produto da conta vale SEMPRE por padrão (theme.ts, `estiloDaConta`). O pedido do cliente vence
@@ -19,6 +20,9 @@ const junta = (a: EstiloDaConta | null, b: EstiloDaConta | null): EstiloDaConta 
 /** A ficha que vale para o cartão em que este componente está, ou null (o cartão da casa). */
 export const useIdentidade = (): EstiloDaConta | null => {
   const dita = useContext(IdentidadeCtx);
+  // (2026-12-20, CONTRATO_PEDIDOS 192) a aparência que a pessoa escolheu vence a ficha da conta e o que o cartão dizia
+  const escolhida = useAparencia()?.pele?.ficha;
+  if (escolhida) return escolhida;
   if (dita === "livre") return null;
   return dita && typeof dita === "object" ? junta(estiloDaConta(), lerEstilo(dita)) : estiloDaConta();
 };

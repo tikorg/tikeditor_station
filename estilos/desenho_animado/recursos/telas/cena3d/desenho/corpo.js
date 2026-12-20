@@ -332,7 +332,7 @@ function gesto(nome, w, m) {
 }
 
 // ---------------- um personagem ----------------
-class Corpo {
+export class Corpo {
   constructor(pai, o, semente, i) {
     this.o = o; this.semente = semente; this.i = i;
     const m = (this.m = medidas(o));
@@ -591,10 +591,10 @@ class Corpo {
 }
 
 /** Uma troca de gesto de `D.anima.passa`: { de, para, k }. */
-function eTroca(g) { return !!g && typeof g === 'object' && !Array.isArray(g) && typeof g.k === 'number' && ('de' in g || 'para' in g); }
+export function eTroca(g) { return !!g && typeof g === 'object' && !Array.isArray(g) && typeof g.k === 'number' && ('de' in g || 'para' in g); }
 /** O `bracos` de uma pessoa por lado: a troca do `bracos` inteiro (`passa(t, em, { dir: 'mostra' }, { dir: 'alto' })`)
     vira uma troca em cada lado que muda. */
-function trocaPorLado(b) {
+export function trocaPorLado(b) {
   if (!eTroca(b)) return b;
   const de = b.de || {}, para = b.para || {}, out = {};
   for (const lado of ['esq', 'dir']) {
@@ -747,6 +747,16 @@ class Coisa {
   }
 }
 
+/** O corpo de cada `jeito` do desenho (`kit.desenho.mundo(cena, { jeito })`; index.js põe aqui os outros). Sem `jeito`, o
+ *  de sempre. */
+export const CORPOS = {};
+function corpoDaCena(raiz) {
+  let c = raiz; while (c.parent) c = c.parent;
+  const jeito = (c.userData.estudio && c.userData.estudio.jeito) || null;
+  c.userData.temGente = true;
+  return (jeito && CORPOS[jeito]) || Corpo;
+}
+
 /**
  * `criarCorpos(raiz)`: o elenco 3D de uma cena. `elenco.pessoa({ roupa, semente, pele, cabelo })` dá um personagem; a cada
  * quadro, no fim do `atualizar` (com a câmera já no lugar): `elenco.quadro(camera, t, [ { quem, x, z, … } ], efeitos)`.
@@ -760,7 +770,7 @@ export function criarCorpos(raiz) {
       const roupa = typeof def.roupa === 'string' ? ROUPAS[def.roupa] : def.roupa || ROUPAS.paciente;
       const o = { ...roupa, ...(def.pele ? { skin: def.pele } : {}), ...(def.cabelo ? { hair: def.cabelo } : {}) };
       const semente = def.semente || ((pessoas.length * 5 + 3) % 7) + 1;
-      const c = new Corpo(raiz, o, semente, pessoas.length); c.nome = def.nome || 'p' + pessoas.length;
+      const c = new (corpoDaCena(raiz))(raiz, o, semente, pessoas.length); c.nome = def.nome || 'p' + pessoas.length;
       pessoas.push(c); return c;
     },
     /** Muita gente de uma vez (uma multidão, uma plateia, um exército): `n` pessoas com roupas sorteadas pela

@@ -1,6 +1,8 @@
 {
   "id": "cursor",
   "nome": "Ponteiro do mouse com cliques",
+  "curto": "Cursor",
+  "grupo": "figuras",
   "resumo": "O ponteiro do mouse sobre a gravação de uma tela ou um print: vai de clique em clique num arco curto, afunda e abre um anel em cada clique, e vira cursor de texto ao clicar num campo.",
   "quando": "Num vídeo que mostra uma tela parada (um print) ou uma gravação sem o ponteiro, para a pessoa ver ONDE se clica: nada muda na tela sozinho, é o ponteiro que clica. UM cartão por trecho de tela, do começo ao fim dele, com `--segue imagem` (os pontos são da imagem e acompanham o zoom). Cada ponto é um clique, no segundo em que a fala o diz; junto do clique vão o `realce` (forma \"aperto\") no botão ou a `digitado` no campo.",
   "cheia": true,
@@ -11,6 +13,7 @@
     "de": "de onde o ponteiro vem antes do primeiro clique: { x, y } (opcional; sem ele, de baixo e da direita do primeiro ponto)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 1.63
   },

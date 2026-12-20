@@ -1,6 +1,8 @@
 {
   "id": "fechamento",
   "nome": "Fechamento com a marca",
+  "curto": "Fechamento",
+  "grupo": "chamada",
   "resumo": "O fim do vídeo. \"cheia\": corte seco para um fundo claro com as cores da marca, o logo salta com um anel (sem logo, um disco com as iniciais), o nome cai letra a letra, e embaixo o chamado: as linhas que a fala diz, cada uma na palavra, ou um botão com ícone que é tocado. \"sobre\": um cartão com a marca e o botão sobre a imagem. \"toque\": só o chamado solto sobre a imagem: a linha, o botão grande com brilho, o dedo que chega e aperta, e as setas para baixo.",
   "quando": "Os últimos segundos, quando a fala faz o chamado (\"link na bio\", \"manda para um amigo\", \"chama no WhatsApp\"). Só a marca da conta. Sem chamado na fala e sem pedido: só a marca. As linhas são as palavras que a pessoa diz; nunca um chamado que ela não fez. Se a legenda continua por cima do fundo claro, ela vai com `tom: \"escuro\"`. A \"toque\" é o fim de um ANÚNCIO, que tem o botão da rede embaixo do vídeo (\"toque em saiba mais\", \"clique no botão aqui embaixo\"): o `botao` é o nome do botão como a fala diz, `toqueEm` na última palavra, e o cartão vai com `--escurece` (a pessoa atrás escurece e desfoca).",
   "campos": {
@@ -35,6 +37,13 @@
     "padrao": "claro",
     "daMarca": true
   },
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "papel"
+  ],
   "previa": {
     "quadro": 4.5
   },

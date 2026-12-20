@@ -1,6 +1,8 @@
 {
   "id": "enquadre",
   "nome": "Enquadre (16:9 → 9:16)",
+  "curto": "Enquadre",
+  "grupo": "explicar",
   "resumo": "Uma imagem deitada (16:9) numa cena escura, apagada, com a janela de outro formato dentro dela (9:16, 4:5 ou 1:1) entre colchetes e as duas etiquetas. A janela acende; quando a fala diz que corta, as laterais apagam e o cartão no formato novo vai para o meio e cresce. Mostra o mesmo vídeo virando Reels, Feed ou quadrado.",
   "quando": "A fala explica que um vídeo deitado vira em pé (ou quadrado), que o enquadramento muda de formato, que se corta as laterais, que se escolhe o que fica no quadro: \"o mesmo vídeo vira Reels\", \"cortamos para 9:16\", \"o que importa fica no meio\". A imagem é um quadro do vídeo deitado do cliente (`ffmpeg -ss <s> -i <vídeo> -frames:v 1 projetos/<peça>/public/<nome>.jpg`) ou uma foto deitada; `foco` no que tem que ficar (o rosto, o produto). `acendeEm` na palavra do formato novo, `cortaEm` na palavra que corta. Uma tela cheia de 2,5 a 4 s, sem a pessoa.",
   "cheia": true,
@@ -15,6 +17,7 @@
     "cortaEm": "o segundo em que as laterais apagam e o cartão vai pro meio (fala:\"corta\"); sem ele, 1,2 s depois de entrar"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 0.95
   },

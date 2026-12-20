@@ -1,7 +1,7 @@
 import { useCurrentFrame } from "remotion";
 import { marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
 import { ease, F, ramp } from "../../take";
-import { alpha, c, fonts, mix, useLayout } from "../../theme";
+import { alpha, c, fonts, mix, tintaDoCartao, useLayout } from "../../theme";
 import { Pedaco, useEntrada, type TelaBase } from "../base";
 import { SERIFADA } from "../manchete";
 import { Coluna, Folha, MarcaTexto, useFolha } from "../numero/folha";
@@ -42,7 +42,7 @@ const CitacaoNoCartao: React.FC<CitacaoProps> = ({ em, ate, lado, texto, marcado
   const quem = [cargo, fonte].filter(Boolean).join(" · ");
   return (
     <Coluna em={em} ate={ate} lado={lado}>
-      <Folha style={{ padding: `${p(34)}px ${p(46)}px ${p(40)}px`, color: "#16161a" }}>
+      <Folha style={{ padding: `${p(34)}px ${p(46)}px ${p(40)}px`, color: tintaDoCartao() ? c.ink : "#16161a" }}>
         <Pedaco id="@aspas">
           <div style={{ fontFamily: SERIFADA, fontWeight: 700, fontSize: p(150), lineHeight: 0.8, height: p(76), color: c.accent }}>“</div>
         </Pedaco>

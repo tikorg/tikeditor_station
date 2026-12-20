@@ -1,6 +1,8 @@
 {
   "id": "comparar",
   "nome": "Comparar e julgar",
+  "curto": "Comparar",
+  "grupo": "explicar",
   "resumo": "Dois cartões em pé lado a lado, com um vídeo ou uma imagem cada. Os dois aproximam no assunto; no segundo do julgamento o vencedor ganha um halo dourado e brilhinhos que piscam em volta, e o outro perde a cor até o cinza. A cor diz quem ganhou, sem texto.",
   "quando": "Quando a fala compara duas coisas e diz qual é a boa: o original e a cópia, o antes e o depois, o certo e o errado. `julgaEm` na palavra do veredito (\"esse é o original\", \"esse funciona\"). Ponha o cartão com `--escurece`: a pessoa atrás escurece e desfoca.",
   "campos": {
@@ -13,6 +15,7 @@
     "x": 50,
     "y": 48
   },
+  "visuais": [],
   "previa": {
     "quadro": 1.6
   },

@@ -1,6 +1,8 @@
 {
   "id": "comentar",
   "nome": "Comenta a palavra",
+  "curto": "Comenta",
+  "grupo": "chamada",
   "resumo": "Um cartão branco com \"Comenta\" e um campo na cor da marca onde a palavra pedida se digita, letra por letra, quando é dita; com ela inteira, uma seta desce apontando os comentários.",
   "quando": "A fala pede um comentário com uma palavra (\"comenta AGENDA que eu te mando o link\"). No fim do vídeo, uma vez. A palavra é a que a fala diz, em maiúsculas, até 12 letras. Só num vídeo que vai para uma rede com comentários (Reels, Feed, YouTube).",
   "campos": {
@@ -11,6 +13,7 @@
     "notaEm": "quando a linha de baixo entra (opcional; sem ele, entra com o cartão)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

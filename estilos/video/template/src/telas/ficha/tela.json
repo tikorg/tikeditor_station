@@ -1,6 +1,8 @@
 {
   "id": "ficha",
   "nome": "Ficha de uma pessoa",
+  "curto": "Ficha",
+  "grupo": "venda",
   "resumo": "Um cartão alto com uma pessoa: a foto (ou as iniciais) num disco, o nome com o selo verde, duas abas, um número grande que conta dentro de uma caixa e linhas de nome e valor. O cursor troca de aba (o marcador desliza e as linhas mudam), aperta o botão e o cartão vira para o verso, na cor da marca, com o check e a frase.",
   "quando": "A fala fala de UMA pessoa atendida pelo negócio ou de quem atende: o paciente, a cliente, o guia, o aluno. Nome, números e linhas vêm da fala, do documento ou da tela do cliente; para ilustrar sem dado dele, use nome fictício e diga que é exemplo. A foto é do cliente: sem ela, pergunte se manda ou se fica sem; sem foto saem as iniciais. Para os dados da própria conta, o `perfil`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 130 a 150.",
   "campos": {
@@ -32,6 +34,7 @@
     "altura": 900
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.4
   },

@@ -1,6 +1,8 @@
 {
   "id": "cabos",
   "nome": "Cabos até o programa",
+  "curto": "Cabos",
+  "grupo": "explicar",
   "resumo": "As coisas que se juntam num programa, como chips coloridos com ícone, cada um com uma porta: de cada porta sai um cabo com o plugue na ponta, os cabos se curvam e convergem num nó que pulsa, um cabo só vai do nó ao ícone do programa e encaixa; a corrente na cor da marca corre dos chips ao ícone e a pílula de pronto (\"Conectado\") nasce embaixo dele.",
   "quando": "A fala conta que várias coisas se ligam a um programa ou viram uma coisa só (\"junto a iluminação, as sombras e os cortes numa skill\", \"conecto a agenda, o WhatsApp e o pagamento\"): um chip por coisa, na ordem em que a fala diz. O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória). `ligaEm` quando a fala diz o verbo (junta, liga, conecta), `pronto` quando ela diz que ficou pronto. Depois da `chat` com os mesmos chips, continua a ideia. De 3 a 5 s.",
   "cheia": true,
@@ -19,6 +21,7 @@
     "prontoEm": "o segundo em que a pílula nasce (fala:\"...\"); sem ele, 1 s depois da corrente"
   },
   "pedacos": {},
+  "visuais": ["claro", "escuro"],
   "previa": {
     "quadro": 3.5
   },

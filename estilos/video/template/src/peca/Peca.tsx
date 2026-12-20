@@ -266,7 +266,7 @@ const PecaInteira: React.FC<Props> = props => {
   const marco = useRef<HTMLDivElement>(null);
   // a marca do documento vale para todas as telas daqui para baixo (theme.ts)
   // (2026-12-11, CONTRATO_PEDIDOS 164) e o visual da peça (o escuro com brilho), na mesma paleta
-  usarMarca(marca, peca?.visual);
+  usarMarca(marca, peca?.visual, linha.cartoes.some(x => x.vale?.visual !== undefined));
   // (cores, 2026-11-18) a fonte que a peça de um cartão pede começa a carregar antes do primeiro quadro (o render espera
   // por ela, como pela da marca); uma que não é das FONTES fica de fora (o <Pedaco> a descarta)
   for (const cartao of peca?.cartoes ?? []) for (const p of Object.values(cartao?.pedacos ?? {})) if (p && typeof p === "object" && p.fonte !== "marca") fonteDaMarca(p.fonte);

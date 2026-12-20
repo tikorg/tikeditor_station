@@ -1,6 +1,8 @@
 {
   "id": "numero",
   "nome": "Número que conta e pousa",
+  "curto": "Número",
+  "grupo": "numeros",
   "resumo": "Um cartão branco no meio com um número grande na cor da marca: ele conta de zero e pousa na palavra em que é dito, com o que ele é embaixo e de onde vem.",
   "quando": "A fala dá uma quantidade SOLTA que prova ou que impressiona: um total, uma contagem, um aumento ou uma queda (\"4.800 vendidos\", \"três unidades\", \"cresceu 12%\"). Uma parte de um todo (uma porcentagem DE um grupo, \"73% dos pacientes\", \"9 em cada 10\") vai na tela `anel`; um dado que mora num objeto (uma hora ou um tanto de horas, um ano, uma data, um prazo em dias, um peso, uma dose, uma nota: \"às 19h\", \"12 horas de jejum\", \"desde 2008\", \"em 10 dias\") vai na tela `objeto`, que o desenha, e não aqui. Na dúvida entre as duas, olhe a lista do campo `tipo` da `objeto`: havendo um objeto para o dado, é ela. Um por vez. Só um número que a fala ou um documento do cliente dá; nunca invente o número nem a fonte. O preço de uma coisa que se vende, com a data e o botão, é a `oferta`; o total de um período com os dias dele (a semana, o mês, \"o dia mais cheio\"), o `medidor`.",
   "aoPor": "a `numero` é da quantidade solta. Se este dado mora num objeto (uma hora ou um tanto de horas, um ano, uma data, um prazo, um peso, uma dose, uma nota), a tela dele é a `objeto`, que o desenha: troque (`projeto tirar <id>` deste cartão e `projeto cartao por --tela objeto`; a lista dos objetos está no campo `tipo` dela)",
@@ -18,6 +20,7 @@
     "popTarde": "true: o pop do cartão toca quando ele assenta (0,18 s depois de entrar), e não na entrada: para o número que entra junto com outro som (o da seção, o do corte)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

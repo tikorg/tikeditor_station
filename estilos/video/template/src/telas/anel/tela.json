@@ -1,6 +1,8 @@
 {
   "id": "anel",
   "nome": "Anel de porcentagem",
+  "curto": "Anel",
+  "grupo": "numeros",
   "resumo": "Um anel que enche enquanto o número conta: os dois pousam juntos na palavra em que o número é dito, com o que ele é uma parte escrito junto.",
   "quando": "A fala dá uma PARTE DE UM TODO: uma porcentagem DE um grupo (\"73% dos pacientes\", \"2% das visitas\") ou uma fração (\"9 em cada 10\": `valor` 9, `total` 10). Uma porcentagem de MUDANÇA (um aumento, uma queda, um desconto: \"cresceu 12%\", \"40% a menos\", \"15% de desconto\") não é parte de um todo, e o anel a desenharia como se fosse: vai na tela `numero`. Uma quantidade solta (\"4.800 vendidos\") também vai na `numero`; um dado que mora num objeto (uma hora, um ano, um prazo) vai na `objeto`. Um por vez. Só um número que a fala ou um documento do cliente dá; nunca invente o número nem a fonte. Há três visuais e a tela cheia: varie de um anel para o outro no mesmo vídeo e de um vídeo para o outro. Sobre a pessoa, \"medidor\" é o que menos cobre. `forma: \"cheia\"` quando o número é a ideia da frase inteira e nada mais precisa aparecer.",
   "campos": {
@@ -16,6 +18,7 @@
     "forma": "\"sobre\" (padrão): um cartão sobre a imagem; \"cheia\": o anel grande toma o quadro, sobre o chão claro da marca, com o rótulo em letra grande embaixo (x, y e lado não a movem). Num vídeo sem gravação nem imagem por baixo (só o fundo da peça), use \"cheia\": um cartão pequeno num quadro vazio fica perdido (opcional)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 3
   },

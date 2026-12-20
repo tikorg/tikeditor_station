@@ -1,6 +1,8 @@
 {
   "id": "orbita",
   "nome": "Marca no centro e ligações",
+  "curto": "Ligações",
+  "grupo": "explicar",
   "resumo": "Sem cartão em volta: a marca da conta num disco no centro, com um brilho na cor dela, dois anéis que se traçam e de 3 a 6 discos com ícone em volta. Cada um se liga ao centro por um fio que se desenha no segundo dele. O cursor aperta um, ele acende e uma frase aparece no alto; no fim todos voltam para o centro, a marca vira um check e a frase fica embaixo.",
   "quando": "A fala diz que o produto junta, liga ou centraliza várias coisas (\"tudo num lugar só\", \"conversa com o WhatsApp, a agenda e o pagamento\"). Cada item entra na palavra dele. Só ícones da biblioteca: nunca o logo de outra empresa. Para as partes do produto lado a lado, a `grade`. Varie a `casca`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -19,6 +21,7 @@
     "altura": 720
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.8
   },

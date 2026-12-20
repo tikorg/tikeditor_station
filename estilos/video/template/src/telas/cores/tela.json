@@ -1,6 +1,8 @@
 {
   "id": "cores",
   "nome": "Painel de cores",
+  "curto": "Cores",
+  "grupo": "figuras",
   "resumo": "O painel de cores numa cena escura: a prévia com a imagem do pedido; uma linha de varredura atravessa a prévia e cada cor lida acende num anel quando a linha passa; as pílulas de cor entram em fila com o nome; as barras enchem com o número contando, na ordem da fala.",
   "quando": "A fala fala de COR, de tom, de paleta ou de proporção de cores numa imagem: \"as cores do seu vídeo\", \"a pele fica mais quente\", \"70% do quadro é o fundo\", \"a paleta da marca\". A imagem é um quadro do vídeo do cliente ou uma foto dele; cada `amostra` é uma cor LIDA dessa imagem no ponto (o agente lê o pixel: `ffmpeg -i <img> -vf \"crop=1:1:<x>:<y>\" -f rawvideo -pix_fmt rgb24 - | xxd -p`), nunca inventada. `varreEm` na palavra que olha as cores; cada barra no segundo em que a fala diz o número. Uma tela cheia de 3 a 6 s, sem a pessoa.",
   "cheia": true,
@@ -12,6 +14,7 @@
     "varreEm": "o segundo em que a linha atravessa a prévia (fala:\"...\"); sem ele, 0,5 s depois de entrar"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 3.4
   },

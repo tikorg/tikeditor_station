@@ -3,6 +3,7 @@ import { marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
 import { F, ramp, Shutter } from "../../take";
 import { LEVA_DURA, suave, viaja } from "../../peca/linha";
 import { c, chaoComBrilho, FPS, mix, useLayout, visualDaPeca } from "../../theme";
+import { useAparencia } from "../aparencia";
 import { GradeDaFicha, useGradeDaFicha } from "../vida_do_cartao";
 
 /* Uma tela que toma o quadro inteiro (a lâmina, a tela de sistema): o fundo claro da marca e o que vai
@@ -80,6 +81,9 @@ export const cheiaNoQuadro = (frame: number, eu: { id?: string; em: number; ate:
 export const ChaoDaMarca: React.FC<{ grade?: boolean }> = ({ grade }) => {
   const daFicha = useGradeDaFicha();
   // (2026-12-11, CONTRATO_PEDIDOS 164) o visual com brilho: o chão escuro dele, com a grade de pontos
+  // (192) o visual que a pessoa escolheu: o chão dele, e nada da casa por cima
+  const escolhido = useAparencia()?.pele?.ficha.chao?.degrade;
+  if (escolhido) return <AbsoluteFill style={{ background: escolhido }} />;
   if (visualDaPeca() === "brilho") return <AbsoluteFill style={{ background: chaoComBrilho() }} />;
   return (
     <>
@@ -99,11 +103,12 @@ const Corpo: React.FC<{ em: number; ate: number; grade?: boolean; children: Reac
   const linha = useLinha();
   const q = cheiaNoQuadro(frame, { id: bloco?.id, em, ate, entra: bloco?.entra, sai: bloco?.sai }, linha?.cheias ?? [], linha?.chegamViajando);
   const daFicha = useGradeDaFicha();
+  const escolhido = useAparencia()?.pele?.ficha.chao?.degrade;
   if (!q.visivel) return null;
   // (2026-12-11, CONTRATO_PEDIDOS 164) o visual com brilho: o chão escuro dele (a grade já vem nele), o resto igual
-  if (visualDaPeca() === "brilho")
+  if (escolhido || visualDaPeca() === "brilho")
     return (
-      <AbsoluteFill {...marcaDaCaixa(bloco?.id)} style={{ background: chaoComBrilho(frame / FPS - em), opacity: q.opacidade, transform: q.x ? `translate${linha?.eixoEm(frame / FPS) === "y" ? "Y" : "X"}(${(q.x * 100).toFixed(3)}%)` : undefined, overflow: "hidden" }}>
+      <AbsoluteFill {...marcaDaCaixa(bloco?.id)} style={{ background: escolhido ?? chaoComBrilho(frame / FPS - em), opacity: q.opacidade, transform: q.x ? `translate${linha?.eixoEm(frame / FPS) === "y" ? "Y" : "X"}(${(q.x * 100).toFixed(3)}%)` : undefined, overflow: "hidden" }}>
         {children}
       </AbsoluteFill>
     );

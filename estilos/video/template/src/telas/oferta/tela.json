@@ -1,6 +1,8 @@
 {
   "id": "oferta",
   "nome": "Oferta com preço",
+  "curto": "Oferta",
+  "grupo": "venda",
   "resumo": "Um cartão com a marca da conta num disco, um botão de guardar no canto, o que se oferece, uma linha grande (a data, o plano), etiquetas, o preço e um botão. O cursor guarda (o botão do canto enche na cor da marca), aperta o botão principal e o cartão encolhe numa pílula com o anel que se fecha, o check e a frase.",
   "quando": "A fala faz a oferta: o serviço com dia e hora, o plano com o preço, o produto com a condição. Preço, data e condição só os que o cliente deu, escritos como ele escreve: nunca invente valor. Para escolher entre opções, a `escolha`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -26,6 +28,7 @@
     "altura": 620
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 2.6
   },

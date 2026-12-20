@@ -3,6 +3,7 @@ import "./sem_safari";
 import { Player, type PlayerRef } from "@remotion/player";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Grade, type PedidoDaGrade } from "./grade";
 import { guardarArquivo } from "./peca/arquivos";
 import { enderecoDe } from "./peca/contexto";
 import { EVENTO_DA_FALHA } from "./peca/falhas";
@@ -21,7 +22,7 @@ import { FPS } from "./theme";
                        { t: "tempo", s }   { t: "tocar" }   { t: "pausar" }   { t: "volume", v }  (v: 0 a 100)
                        { t: "pedacos", cartao }   (peças: o cartão escolhido no editor, ou null)
                        { t: "arquivo", midia, arquivo }   (2026-11-19: o arquivo de uma mídia, baixado inteiro pela página)
-     player → editor   { t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1, descida: 1 }   { t: "tempo", s } (tocando, a cada quadro)   { t: "fim" }
+     player → editor   { t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1, descida: 1, aparencia: 1, grade: 1 }   { t: "tempo", s } (tocando, a cada quadro)   { t: "fim" }
                        { t: "geometria", itens: [{ id, x, y, l, a }] }   { t: "erro", texto }
                        { t: "midia_falhou", src }   (2026-11-18: um arquivo do documento falhou ao carregar, um link
                        vencido talvez; o editor relê o projeto e manda links novos. Um editor de antes ignora)
@@ -46,6 +47,12 @@ import { FPS } from "./theme";
    (descida, 2026-12-11, CONTRATO_PEDIDOS 165) `descida: 1`: este player faz a música entrar em `entraDur` e sair em
    `saiDur` de cada bloco (0 = corte seco; `peca/descida_da_musica.ts`); um pacote de antes não diz, toca sempre 1 s e
    1,5 s, e o editor não oferece "Entrada"/"Saída" nem as alças de uma música de um vídeo que toca nele.
+   (aparência, 2026-12-20, CONTRATO_PEDIDOS 192) `aparencia: 1`: este player desenha o visual que a pessoa escolheu para os
+   cartões (`PecaVideo.aparencia`, `Cartao.aparencia`; telas/aparencia.ts); um pacote de antes não diz, e o editor mostra
+   a escolha desligada, com o motivo, num vídeo que toca nele.
+   (grade, 2026-12-20, CONTRATO_PEDIDOS 192) `grade: 1`: esta página também desenha a grade de exemplos do visual
+   (grade.tsx): { t: "grade", peca, midias, pecas, marca, faces, quadro: { midia, trecho }, celulas: [...], anda }, e responde
+   { t: "grade_pronta" } quando a 1ª foto está desenhada. Uma página assim não toca o vídeo: o painel abre outra só para ela.
    (carregando, 2026-11-19, dono: "sempre que o projeto abrir, tem que já carregar tudo daquele projeto") `arquivos: 1`:
    este player toca um vídeo ou áudio do arquivo que a página baixou inteiro (peca/arquivos.ts; um elemento que já está
    montado continua no link com que montou); `espera: 1`: este player diz quando para esperando um arquivo. As imagens
@@ -53,7 +60,7 @@ import { FPS } from "./theme";
 
 const CANAL = "tikeditor";
 
-type Saida = { t: "pronto"; pedacos: 1; cores: 1; arquivos: 1; espera: 1; sombra: 1; forma: 1; fica: 1; descida: 1 } | { t: "espera"; ativa: boolean } | { t: "tempo"; s: number } | { t: "fim" } | { t: "geometria"; itens: (Caixa | CaixaDePedaco)[] } | { t: "erro"; texto: string } | { t: "midia_falhou"; src: string };
+type Saida = { t: "pronto"; pedacos: 1; cores: 1; arquivos: 1; espera: 1; sombra: 1; forma: 1; fica: 1; descida: 1; aparencia: 1; grade: 1 } | { t: "grade_pronta" } | { t: "espera"; ativa: boolean } | { t: "tempo"; s: number } | { t: "fim" } | { t: "geometria"; itens: (Caixa | CaixaDePedaco)[] } | { t: "erro"; texto: string } | { t: "midia_falhou"; src: string };
 
 /** Para o editor (a página de fora). Aberta sozinha (um teste, alguém olhando), as mensagens ficam em
     window.__tikeditor, sem voltar para ela mesma. */
@@ -82,6 +89,7 @@ function aquecer(midias: Documento["midias"] | undefined) {
 
 const App: React.FC = () => {
   const [doc, setDoc] = useState<Documento | null>(null);
+  const [grade, setGrade] = useState<PedidoDaGrade | null>(null);
   const ref = useRef<PlayerRef>(null);
   /** o segundo pedido antes de o player existir, ou que ainda não coube na duração */
   const pedido = useRef<number | null>(null);
@@ -119,6 +127,8 @@ const App: React.FC = () => {
       if (m.t === "projeto") {
         aquecer(m.midias);
         setDoc({ peca: m.peca, midias: m.midias, pecas: m.pecas, marca: m.marca, faces: m.faces });
+      } else if (m.t === "grade") {
+        setGrade({ peca: m.peca, midias: m.midias, pecas: m.pecas, marca: m.marca, faces: m.faces, quadro: m.quadro, celulas: Array.isArray(m.celulas) ? m.celulas : [], anda: m.anda !== false });
       } else if (m.t === "arquivo") {
         if (typeof m.midia === "string" && m.midia && m.arquivo instanceof Blob) guardarArquivo(m.midia, m.arquivo);
       }
@@ -134,7 +144,7 @@ const App: React.FC = () => {
       }
     };
     window.addEventListener("message", ouvir);
-    enviar({ t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1, descida: 1 });
+    enviar({ t: "pronto", pedacos: 1, cores: 1, arquivos: 1, espera: 1, sombra: 1, forma: 1, fica: 1, descida: 1, aparencia: 1, grade: 1 });
     return () => window.removeEventListener("message", ouvir);
   }, [pular]);
 
@@ -190,6 +200,8 @@ const App: React.FC = () => {
   const medirPedacosDe = tocando ? null : pedacosDe;
   const props = useMemo<Props>(() => ({ ...doc, aoMedir, aoErrar, pedacosDe: medirPedacosDe }), [doc, aoMedir, aoErrar, medirPedacosDe]);
 
+  const gradePronta = useCallback(() => enviar({ t: "grade_pronta" }), []);
+  if (grade) return <Grade pedido={grade} aoPronta={gradePronta} />;
   if (!doc || !linha) return null;
   return (
     <Player

@@ -443,6 +443,10 @@ try {
                 // (2026-12-17) the sounds the scene's code declares, by scene (the station checks them: `sons_da_cena.ts`)
                 ...(lido.sons && typeof lido.sons === 'object'
                   ? { sons: lido.sons }
+                  : {}),
+                // (2026-12-20) the ways of drawing its scenes were built in (the station holds them to the model picked)
+                ...(Array.isArray(lido.jeitos)
+                  ? { jeitos: lido.jeitos.map(String).slice(0, 8) }
                   : {})
               }
           } else if (log.text.startsWith('TIK_CENA_PLANO ')) {

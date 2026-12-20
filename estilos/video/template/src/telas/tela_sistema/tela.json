@@ -1,6 +1,8 @@
 {
   "id": "tela_sistema",
   "nome": "Tela de sistema montada com blocos",
+  "curto": "Agenda do dia",
+  "grupo": "listas",
   "resumo": "A tela inteira com o fundo claro da marca: frases grandes em cima e UM cartão branco com cabeçalho e blocos em fila, que mudam na fala (uma linha que fica verde com o selo \"Pronto\", um campo que se escreve, um número que conta, barras, uma assinatura). É a tela do sistema ou do aplicativo de que a fala trata, reconstruída em vez de filmada.",
   "quando": "A fala mostra como algo funciona num sistema, num aplicativo ou numa lista que o negócio mantém (os pedidos do dia, a ficha de um cliente, as vendas do mês, um contrato) e não há gravação da tela, ou a gravação não se lê num celular. Toma o quadro inteiro; o `y` do cartão diz a altura do meio dela dentro da área livre (padrão: o meio) e o `tamanho` a encolhe (um anúncio, em que a plataforma cobre mais: `--y 40 --tamanho 85`). Duas seguidas, a segunda com `--entra viagem` no segundo em que a primeira acaba, viajam de uma para a outra. O conteúdo é sempre real e plausível (nomes, itens, valores do assunto do cliente): nunca linha cinza, nunca \"exemplo\". Até 5 blocos altos: a coluna encolhe para caber.",
   "cheia": true,
@@ -16,6 +18,7 @@
     "marca": "true: o selo da conta no alto da tela (o logo, ou um disco com as iniciais, e o nome) (opcional)"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 5
   },

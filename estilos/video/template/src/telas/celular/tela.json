@@ -1,6 +1,8 @@
 {
   "id": "celular",
   "nome": "Celular com vídeo",
+  "curto": "Celular",
+  "grupo": "venda",
   "resumo": "Um celular em pé com o vídeo do cliente enchendo a tela e a interface de uma rede por cima (o @ embaixo, curtir, comentar e enviar na coluna da direita, sem a marca de nenhuma rede). No segundo de cada item o clipe troca num corte seco e faíscas na cor da marca estouram em volta do aparelho.",
   "quando": "Quando a fala fala do que se posta (\"esse vídeo bombou\", \"posta assim\", \"o Reels que trouxe 30 pacientes\"): o aparelho mostra o vídeo do cliente como ele aparece na rede. Um item por vídeo, cada um entrando na palavra que o apresenta. Fica no meio; põe `--escurece` quando ele é o assunto do quadro.",
   "campos": {
@@ -12,6 +14,7 @@
     "x": 50,
     "y": 50
   },
+  "visuais": [],
   "previa": {
     "quadro": 1.4
   },

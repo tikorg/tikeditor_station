@@ -1,6 +1,8 @@
 {
   "id": "objeto",
   "nome": "Objeto com o dado da fala",
+  "curto": "Objeto",
+  "grupo": "figuras",
   "resumo": "Um objeto desenhado que carrega o dado da fala: um calendário com o ano, um relógio com a hora, uma etiqueta com o preço, uma balança com o peso, um frasco com a dose, um troféu com a posição… (22 objetos). Ele entra na palavra do assunto e o movimento dele termina na palavra do dado.",
   "quando": "A fala dá um dado que MORA num objeto do mundo: uma data, uma hora ou um tanto de horas, um prazo, um preço, um peso, uma medida, uma dose, uma nota, uma posição, uma distância. Vale em qualquer vídeo, mesmo quando o pedido não fala em dados: é a tela desse dado, antes da `numero`. Escolha o objeto pelo que o dado É (a lista está no campo `tipo`), nunca pelo assunto do vídeo. Um dado que não mora em nenhum deles vai na tela `numero` (uma quantidade solta) ou `anel` (uma parte de um todo). Um por vez. Só um dado que a fala ou um documento do cliente dá. Há 22 objetos, dois visuais e a tela cheia: num vídeo com vários dados, varie o objeto e o visual de um para o outro.",
   "campos": {
@@ -15,6 +17,15 @@
     "forma": "\"sobre\" (padrão): sobre a imagem; \"cheia\": o objeto grande toma o quadro, sobre o chão claro da marca, com o rótulo em letra grande embaixo (x, y e lado não a movem). Num vídeo sem gravação nem imagem por baixo (só o fundo da peça), use \"cheia\": um cartão pequeno num quadro vazio fica perdido (opcional)"
   },
   "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
   "previa": {
     "quadro": 3
   },

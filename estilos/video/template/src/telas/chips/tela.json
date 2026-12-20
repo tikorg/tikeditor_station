@@ -1,6 +1,8 @@
 {
   "id": "chips",
   "nome": "Pílulas que entram com a fala",
+  "curto": "Etiquetas",
+  "grupo": "listas",
   "resumo": "Pílulas empilhadas, sem cartão em volta, cada uma entrando quando é dita.",
   "quando": "Dados soltos que vão se somando: os números de um estudo, as características de algo, o passo a passo de como algo age. Mais leve que a lista.",
   "campos": {
@@ -10,6 +12,7 @@
     "tom": "sem dizer, segue o CHÃO: sobre a gravação as pílulas soltas, empilhadas, escuras (\"escuro\"); sobre uma tela clara e no painel claro do YouTube em pé, o cartão branco (\"claro\"). \"claro\": UM cartão branco com o `titulo` grande no meio e as pílulas lado a lado, cada uma com um check na cor da marca (o cartão dos vídeos de vendas: o nome do produto e o que ele tem) (opcional)"
   },
   "origem": "geral",
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 5
   },

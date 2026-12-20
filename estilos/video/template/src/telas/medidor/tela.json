@@ -1,6 +1,8 @@
 {
   "id": "medidor",
   "nome": "Número com o período em barras",
+  "curto": "Semana",
+  "grupo": "numeros",
   "resumo": "Um cartão com o nome do que se mede, um número grande que conta até o valor e, ao lado, as barras do período (os dias da semana, os meses) crescendo uma a uma. O cursor aponta uma barra: as outras se apagam e uma pílula diz o valor dela.",
   "quando": "A fala dá um número E como ele se distribui num período (a semana, os últimos meses): consultas da semana com o dia mais cheio, vendas do mês, treinos. Só números que a fala, um documento ou a tela do cliente dá: nunca invente as barras. Um número solto é a `numero`; uma comparação entre coisas é a `barras`; parte de um todo é o `anel`. Varie a `casca` e a `entrada`. Tamanho de partida (`--tamanho`): em pé 100 a 115; deitado 170 a 200.",
   "campos": {
@@ -26,6 +28,7 @@
     "altura": 420
   },
   "lugar": {"x": 50, "y": 50, "soDeitado": true},
+  "visuais": ["tela", "claro", "cor", "escuro", "vidro", "papel", "palavras"],
   "previa": {
     "quadro": 4
   },

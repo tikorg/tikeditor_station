@@ -1,6 +1,8 @@
 {
   "id": "conta",
   "nome": "Conta com resultado",
+  "curto": "Conta",
+  "grupo": "numeros",
   "resumo": "Um cartão branco com uma soma: cada parcela entra quando é dita, um traço, e o total conta e pousa em verde, com o que ele é embaixo. \"orcamento\": uma folha com cada item à esquerda e o valor ou a medida dele à direita, e o total, que conta ou fica escondido em bolinhas.",
   "quando": "A fala faz uma conta em voz alta (\"quatro por dia, a trezentos cada, dá mil e duzentos\"). Os valores do cliente vão sem etiqueta; valores inventados para ilustrar levam a `etiqueta` (\"Exemplo\"). O visual \"orcamento\" é para a fala que diz quanto uma coisa custava ou custa, item a item (\"uma animação de um minuto custava milhares de reais\"); quando ela não diz o número, `escondido: true`: nunca invente o valor.",
   "campos": {
@@ -15,23 +17,71 @@
     "etiqueta": "uma etiqueta pequena em cima quando os valores não são do cliente (\"Exemplo\"); no orçamento, o cabeçalho da folha (\"Orçamento\") (opcional)"
   },
   "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
   "previa": {
     "quadro": 5
   },
   "tipos": {
-    "visual": { "tipo": "opcao", "opcoes": ["soma", "orcamento"], "rotulo": "Visual" },
-    "linhas": { "tipo": "lista", "rotulo": "Parcelas", "itens": {
-        "texto": { "tipo": "texto", "rotulo": "Parcela" },
-        "valor": { "tipo": "texto", "rotulo": "Valor" },
-        "em": { "tipo": "tempo" }
-      } },
-    "resultado": { "tipo": "numero", "rotulo": "Total" },
-    "resultadoEm": { "tipo": "tempo" },
-    "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
-    "casas": { "tipo": "numero", "rotulo": "Casas decimais" },
-    "unidade": { "tipo": "texto", "rotulo": "Unidade" },
-    "escondido": { "tipo": "simnao", "rotulo": "Total escondido" },
-    "etiqueta": { "tipo": "texto", "rotulo": "Etiqueta" }
+    "visual": {
+      "tipo": "opcao",
+      "opcoes": [
+        "soma",
+        "orcamento"
+      ],
+      "rotulo": "Visual"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Parcelas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Parcela"
+        },
+        "valor": {
+          "tipo": "texto",
+          "rotulo": "Valor"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "resultado": {
+      "tipo": "numero",
+      "rotulo": "Total"
+    },
+    "resultadoEm": {
+      "tipo": "tempo"
+    },
+    "prefixo": {
+      "tipo": "texto",
+      "rotulo": "Prefixo"
+    },
+    "casas": {
+      "tipo": "numero",
+      "rotulo": "Casas decimais"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "escondido": {
+      "tipo": "simnao",
+      "rotulo": "Total escondido"
+    },
+    "etiqueta": {
+      "tipo": "texto",
+      "rotulo": "Etiqueta"
+    }
   },
   "exemplo": {
     "em": 0.3,
@@ -90,9 +140,46 @@
     "resultadoEm"
   ],
   "pedacos": {
-    "etiqueta": {"nome": "Etiqueta", "tipo": "texto", "campo": "etiqueta", "apagar": {"etiqueta": null}, "cores": ["cor"], "fonte": true, "sombra": true},
-    "linhas[]": {"nome": "Parcela", "tipo": "texto", "campo": "linhas[].texto", "apagar": "item"},
-    "@total": {"nome": "Total", "tipo": "texto", "cores": ["cor"], "fonte": true, "sombra": true},
-    "unidade": {"nome": "Unidade", "tipo": "texto", "campo": "unidade", "apagar": {"unidade": null}, "cores": ["cor"], "fonte": true, "sombra": true}
+    "etiqueta": {
+      "nome": "Etiqueta",
+      "tipo": "texto",
+      "campo": "etiqueta",
+      "apagar": {
+        "etiqueta": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "linhas[]": {
+      "nome": "Parcela",
+      "tipo": "texto",
+      "campo": "linhas[].texto",
+      "apagar": "item"
+    },
+    "@total": {
+      "nome": "Total",
+      "tipo": "texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "unidade": {
+      "nome": "Unidade",
+      "tipo": "texto",
+      "campo": "unidade",
+      "apagar": {
+        "unidade": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
   }
 }

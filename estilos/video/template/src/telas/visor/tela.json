@@ -1,6 +1,8 @@
 {
   "id": "visor",
   "nome": "Visor de câmera",
+  "curto": "Visor",
+  "grupo": "figuras",
   "resumo": "Uma imagem do pedido vira o quadro de uma câmera, numa cena escura: o quadro pousa, os quatro cantos do visor entram de fora para dentro com o REC piscando e o relógio correndo, e a câmera de dentro aproxima do foco devagar no começo e cada vez mais depressa até o fim. Com `alvo`, colchetes pequenos pousam no ponto que a fala nomeia, com uma pílula do que é.",
   "quando": "A fala fala de FILMAR, de uma câmera, de aproximar, de um enquadramento ou de olhar de perto algo de uma imagem: \"a câmera se aproxima\", \"olha de perto\", \"o detalhe aqui\". A imagem é do pedido: uma foto do cliente ou um quadro do vídeo dele (`ffmpeg -ss <s> -i <vídeo> -frames:v 1 projetos/<peça>/public/<nome>.jpg` e `midia` com esse caminho). `foco` é onde está o que importa, em % da imagem; `zoomEm` na palavra que pede o movimento. Uma tela cheia de 2 a 4 s, sem a pessoa. Para uma imagem que só aparece, um por cima; para a mesma imagem em outro formato (16:9 → 9:16), a `enquadre`.",
   "cheia": true,
@@ -17,6 +19,7 @@
     "alvoEm": "o segundo em que o alvo é marcado (fala:\"...\")"
   },
   "origem": "geral",
+  "visuais": [],
   "previa": {
     "quadro": 2.6
   },
