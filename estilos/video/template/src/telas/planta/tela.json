@@ -1,0 +1,268 @@
+{
+  "id": "planta",
+  "nome": "Planta que ganha vida",
+  "curto": "Planta",
+  "grupo": "explicar",
+  "resumo": "A planta de um apartamento que nasce como desenho técnico, levanta as paredes, ganha o piso de madeira e recebe os móveis, um ambiente por vez. A metragem conta junto, e uma etiqueta marca cada cômodo na hora em que ele é dito. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.",
+  "quando": "A fala descreve um imóvel por dentro: a metragem (\"setenta e dois metros quadrados\"), os cômodos (\"duas suítes, varanda gourmet\"). Só a metragem e os cômodos que a fala, um documento ou a tela do cliente dá, cada um no segundo em que é dito. O desenho é sempre o mesmo apartamento da biblioteca (duas suítes, dois banheiros, cozinha, sala e varanda): não cite um cômodo que ele não mostra, e deixe o `aviso`. Com a planta ou a foto do imóvel do cliente, use a dele. O prédio por fora é o `predio`; o caminho até lá, o `mapa`.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "rotulo": "a linha pequena do alto (\"Residencial\") (opcional)",
+    "nome": "o nome do lugar, como a fala diz (opcional)",
+    "area": "a metragem que conta, só o número (opcional)",
+    "unidade": "a unidade da metragem (padrão \"m²\")",
+    "ergueEm": "o segundo em que as paredes sobem: a palavra da metragem",
+    "mobiliaEm": "o segundo em que os móveis caem no lugar (o primeiro cômodo dito)",
+    "itens": "[{ comodo, nome, area, em }]: até 7 etiquetas; `comodo` é onde ela fica (\"cozinha\", \"sala\", \"varanda\", \"quarto1\", \"quarto2\", \"banheiro1\", \"banheiro2\"), `nome` o que se lê (\"Suíte\"), `area` só o número (opcional), `em` quando é dito",
+    "aviso": "o aviso do canto (padrão \"imagem ilustrativa\")",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 6
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "area": {
+      "tipo": "numero",
+      "rotulo": "Metragem"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "ergueEm": {
+      "tipo": "tempo"
+    },
+    "mobiliaEm": {
+      "tipo": "tempo"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Cômodos",
+      "itens": {
+        "comodo": {
+          "tipo": "opcao",
+          "opcoes": [
+            "cozinha",
+            "sala",
+            "varanda",
+            "quarto1",
+            "quarto2",
+            "banheiro1",
+            "banheiro2"
+          ],
+          "rotulo": "Lugar"
+        },
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Etiqueta"
+        },
+        "area": {
+          "tipo": "numero",
+          "rotulo": "Área"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "aviso": {
+      "tipo": "texto",
+      "rotulo": "Aviso"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 8,
+    "lado": "centro",
+    "rotulo": "Residencial",
+    "nome": "Vista Clara",
+    "area": 72,
+    "letra": "serifa",
+    "ergueEm": 1.4,
+    "mobiliaEm": 2.8,
+    "itens": [
+      {
+        "comodo": "quarto1",
+        "nome": "Suíte",
+        "area": 14,
+        "em": 4
+      },
+      {
+        "comodo": "quarto2",
+        "nome": "Suíte",
+        "area": 12,
+        "em": 4.5
+      },
+      {
+        "comodo": "varanda",
+        "nome": "Varanda",
+        "area": 9,
+        "em": 5.2
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "paper",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.16,
+      "sobre": "a planta se risca"
+    },
+    {
+      "som": "rise",
+      "em": "campo:ergueEm",
+      "padrao": 0.9,
+      "ganho": 0.14,
+      "sobre": "as paredes sobem",
+      "pedaco": "@numero"
+    },
+    {
+      "som": "knock",
+      "em": "campo:mobiliaEm",
+      "padrao": 2.4,
+      "atraso": 0.2,
+      "ganho": 0.26,
+      "sobre": "os móveis caem no lugar"
+    },
+    {
+      "som": "pop",
+      "em": "cada:itens",
+      "atraso": 0.03,
+      "ganho": 0.26,
+      "sobre": "a etiqueta do cômodo"
+    }
+  ],
+  "tempos": [
+    "ergueEm",
+    "mobiliaEm",
+    "itens[].em"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Nome",
+      "tipo": "texto",
+      "campo": "nome",
+      "apagar": {
+        "nome": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@numero": {
+      "nome": "Metragem",
+      "tipo": "texto",
+      "apagar": {
+        "area": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "itens[]": {
+      "nome": "Etiqueta",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    },
+    "aviso": {
+      "nome": "Aviso",
+      "tipo": "texto",
+      "campo": "aviso",
+      "apagar": {
+        "aviso": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

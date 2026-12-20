@@ -61,7 +61,10 @@ export type Passagem = "corte" | "empurrar" | "esmaecer" | "soco" | "clarao" | "
   | "estouro" | "holofote" | "lampejo" | "particulas"
   // (2026-12-11, CONTRATO_PEDIDOS 163) `tunel`: só no corte de um trecho (no 1º, a abertura): a gravação vem de longe,
   // esticada, sobre riscos que saem do meio, e assenta
-  | "tunel";
+  | "tunel"
+  // (2026-12-20, CONTRATO_PEDIDOS 191) `varredura`: só no corte entre dois trechos na mesma caixa: uma linha de luz desce
+  // e deixa a gravação nova acima dela (a troca de roupa)
+  | "varredura";
 
 /** (2026-12-07, CONTRATO_PEDIDOS 152) De onde uma entrada nasce: um bloco no quadro naquele segundo (um cartão ou uma
     imagem por cima) e, se quiser, uma peça do cartão (a chave do `data-pedaco`); ou um ponto do quadro (% dele). O
@@ -98,8 +101,10 @@ export type Trecho = {
   entraDe?: EntraDe;
   entraCor?: string;
   /** (2026-11-20, CONTRATO_PEDIDOS 96, a tela dividida) a caixa do quadro em que a imagem é desenhada, cobrindo-a: o
-      meio e o tamanho em % do quadro; `foco` = o ponto da imagem que fica à vista (% dela). Ausente = a do formato. */
-  quadro?: { x: number; y: number; l: number; a: number; foco?: { x: number; y: number } };
+      meio e o tamanho em % do quadro; `foco` = o ponto da imagem que fica à vista (% dela). Ausente = a do formato.
+      (2026-12-20, CONTRATO_PEDIDOS 191) `canto` = o canto redondo da caixa, em % do menor lado dela (0 a 50), com a
+      sombra de um cartão. Ausente = reta. */
+  quadro?: { x: number; y: number; l: number; a: number; foco?: { x: number; y: number }; canto?: number };
   /** (2026-11-22, o filme de lançamento) a imagem (um print da tela do produto) numa JANELA solta no quadro: canto
       redondo, sombra e inclinada em 3D, com o fundo da peça em volta. A câmera (os zooms) move a JANELA inteira: o
       ponto do zoom (em % dela) vai para o meio do quadro e, de perto, ela fica de frente (a inclinação zera a partir

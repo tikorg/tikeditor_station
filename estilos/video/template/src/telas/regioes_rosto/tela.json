@@ -1,0 +1,233 @@
+{
+  "id": "regioes_rosto",
+  "nome": "Regiões do rosto",
+  "curto": "Rosto",
+  "grupo": "explicar",
+  "resumo": "Um rosto de frente que se desenha em linha num painel claro e mostra, uma por vez, as regiões que a fala cita: a mira chega, a câmera se aproxima, o músculo debaixo aparece (se pedido) e o nome sai pelo fio. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.",
+  "quando": "Para dar nome a uma região do rosto que a fala cita (\"a testa\", \"a glabela, entre as sobrancelhas\", \"o bigode chinês\"): cada uma no segundo em que é dita, com o nome que a pessoa usou. Para ver acontecer por dentro (a pele em camadas, o produto agindo), é o clipe de `referencias/por-dentro-filmado.md`, que é pago. Não escreva dose, ponto de aplicação nem resultado que a fala não disse, e não use para o antes e depois de um paciente (`comparar`, com as fotos dele). A `nota` é só o que a fala explica.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "rotulo": "a linha pequena do alto (opcional)",
+    "nome": "o título do alto, curto (opcional)",
+    "itens": "[{ regiao, nome, nota, em }]: até 6, na ordem da fala; `regiao` é onde a mira vai (\"testa\", \"glabela\", \"olhos\", \"olheiras\", \"macas\", \"nariz\", \"bigode\", \"labios\", \"mandibula\", \"queixo\", \"papada\"; `macas` são as maçãs do rosto, `olhos` o canto de fora), `nome` o que se lê, `nota` uma linha curta (opcional), `em` quando é dito",
+    "musculos": "true: o músculo debaixo de cada região aparece com ela (a fala fala do músculo)",
+    "aproxima": "a câmera chega perto da região da vez (padrão true)",
+    "pele": "o tom da pele do desenho: \"clara\" (padrão), \"media\", \"escura\"",
+    "aviso": "o aviso do canto (padrão \"ilustração\")",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\"",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "claro",
+  "previa": {
+    "quadro": 4.6
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Regiões",
+      "itens": {
+        "regiao": {
+          "tipo": "opcao",
+          "opcoes": [
+            "testa",
+            "glabela",
+            "olhos",
+            "olheiras",
+            "macas",
+            "nariz",
+            "bigode",
+            "labios",
+            "mandibula",
+            "queixo",
+            "papada"
+          ],
+          "rotulo": "Região"
+        },
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "nota": {
+          "tipo": "texto",
+          "rotulo": "Nota"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "musculos": {
+      "tipo": "simnao",
+      "rotulo": "Músculos"
+    },
+    "aproxima": {
+      "tipo": "simnao",
+      "rotulo": "Aproximar"
+    },
+    "pele": {
+      "tipo": "opcao",
+      "opcoes": [
+        "clara",
+        "media",
+        "escura"
+      ],
+      "rotulo": "Pele"
+    },
+    "aviso": {
+      "tipo": "texto",
+      "rotulo": "Aviso"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 7,
+    "lado": "centro",
+    "musculos": true,
+    "itens": [
+      {
+        "regiao": "testa",
+        "nome": "Testa",
+        "nota": "as linhas de expressão",
+        "em": 1.4
+      },
+      {
+        "regiao": "glabela",
+        "nome": "Glabela",
+        "nota": "entre as sobrancelhas",
+        "em": 3.2
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "write",
+      "em": "entrada",
+      "atraso": 0.15,
+      "ganho": 0.12,
+      "sobre": "o rosto se desenha"
+    },
+    {
+      "som": "blip-2",
+      "em": "cada:itens",
+      "atraso": 0.03,
+      "ganho": 0.16,
+      "sobre": "a mira chega na região"
+    }
+  ],
+  "tempos": [
+    "itens[].em"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "nome",
+      "apagar": {
+        "nome": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "itens[]": {
+      "nome": "Região",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    },
+    "aviso": {
+      "nome": "Aviso",
+      "tipo": "texto",
+      "campo": "aviso",
+      "apagar": {
+        "aviso": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

@@ -1,24 +1,28 @@
 {
   "id": "conta",
   "nome": "Conta com resultado",
-  "resumo": "Um cartão branco com uma soma: cada parcela entra quando é dita, um traço, e o total conta e pousa em verde, com o que ele é embaixo.",
-  "quando": "A fala faz uma conta em voz alta (\"quatro por dia, a trezentos cada, dá mil e duzentos\"). Os valores do cliente vão sem etiqueta; valores inventados para ilustrar levam a `etiqueta` (\"Exemplo\").",
+  "resumo": "Um cartão branco com uma soma: cada parcela entra quando é dita, um traço, e o total conta e pousa em verde, com o que ele é embaixo. \"orcamento\": uma folha com cada item à esquerda e o valor ou a medida dele à direita, e o total, que conta ou fica escondido em bolinhas.",
+  "quando": "A fala faz uma conta em voz alta (\"quatro por dia, a trezentos cada, dá mil e duzentos\"). Os valores do cliente vão sem etiqueta; valores inventados para ilustrar levam a `etiqueta` (\"Exemplo\"). O visual \"orcamento\" é para a fala que diz quanto uma coisa custava ou custa, item a item (\"uma animação de um minuto custava milhares de reais\"); quando ela não diz o número, `escondido: true`: nunca invente o valor.",
   "campos": {
-    "linhas": "[{ texto, em }]: cada parcela como se escreve (\"4 caixas × R$ 300\") e quando é dita (fala:\"palavras\"); até 4, curtas",
+    "visual": "\"soma\" (padrão: as parcelas no meio e o total grande) ou \"orcamento\" (a folha, item à esquerda e valor à direita)",
+    "linhas": "[{ texto, valor, em }]: cada parcela como se escreve (\"4 caixas × R$ 300\") e quando é dita (fala:\"palavras\"); até 4, curtas. `valor`: só no orçamento, o que vai à direita do item (\"1 minuto\", \"R$ 300\") (opcional)",
     "resultado": "o total, um número",
     "resultadoEm": "o segundo em que o total é dito (fala:\"mil e duzentos\")",
     "prefixo": "a moeda antes do total (\"R$\", \"US$\"); sem ele, uma contagem (opcional)",
     "casas": "casas depois da vírgula (opcional, padrão 0)",
-    "unidade": "o que o total é, embaixo (\"por dia\", \"por ano\") (opcional)",
-    "etiqueta": "uma etiqueta pequena em cima quando os valores não são do cliente (\"Exemplo\") (opcional)"
+    "unidade": "o que o total é, embaixo (\"por dia\", \"por ano\"); no orçamento, à esquerda dele (\"Total\") (opcional)",
+    "escondido": "true, só no orçamento: o total sai em bolinhas, uma por algarismo do `resultado` (a fala diz \"milhares de reais\" e não diz quanto) (opcional)",
+    "etiqueta": "uma etiqueta pequena em cima quando os valores não são do cliente (\"Exemplo\"); no orçamento, o cabeçalho da folha (\"Orçamento\") (opcional)"
   },
   "origem": "geral",
   "previa": {
     "quadro": 5
   },
   "tipos": {
+    "visual": { "tipo": "opcao", "opcoes": ["soma", "orcamento"], "rotulo": "Visual" },
     "linhas": { "tipo": "lista", "rotulo": "Parcelas", "itens": {
         "texto": { "tipo": "texto", "rotulo": "Parcela" },
+        "valor": { "tipo": "texto", "rotulo": "Valor" },
         "em": { "tipo": "tempo" }
       } },
     "resultado": { "tipo": "numero", "rotulo": "Total" },
@@ -26,6 +30,7 @@
     "prefixo": { "tipo": "texto", "rotulo": "Prefixo" },
     "casas": { "tipo": "numero", "rotulo": "Casas decimais" },
     "unidade": { "tipo": "texto", "rotulo": "Unidade" },
+    "escondido": { "tipo": "simnao", "rotulo": "Total escondido" },
     "etiqueta": { "tipo": "texto", "rotulo": "Etiqueta" }
   },
   "exemplo": {

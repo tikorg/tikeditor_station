@@ -170,6 +170,11 @@ muda: a forma 6 e a faixa de baixo.
    projeto mudar t6 quadro=null entra=soco
    projeto cartao legenda --campos '{"caixaAlta":true,"fonte":"Anton","tamanho":80,"contorno":3,"cor":"#FFD400","altura":0.5,"fortes":["lipedema","não resolvem"],"impacto":["inflamada"]}'
    ```
+6a. **A pessoa num cartão.** A caixa com folga dos lados e o canto arredondado, sobre o próprio desfoque: `projeto
+   mudar t3 quadro=50,66.7,88,60 canto=5` (`canto` em % do menor lado da caixa; 50 numa caixa quadrada é um círculo;
+   `canto=null` volta a reta). O que é dito se monta na faixa livre em cima dela, e um cartão posto ali já nasce no
+   meio da faixa. É o jeito "Você explicando": `explicacao-ao-vivo.md` tem os lugares e a ordem. A tela dividida
+   (`embaixo`, `emcima`) vai de um lado ao outro e não tem canto.
 6b. **A pessoa separada do fundo.** A estação recorta a pessoa da gravação só no pedaço que você marca
    (`projeto pessoa por --em <t> --ate <t>`): ~17 s de máquina por segundo, então poucos segundos, de 1 a 8 s
    por bloco. Três jeitos:

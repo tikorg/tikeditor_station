@@ -1,25 +1,64 @@
 {
   "id": "editor_video",
   "nome": "Pedido virando vídeo",
-  "resumo": "O pedido virando vídeo, com duas janelas: o chat do programa (o pedido no balão e a resposta \"Criando…\" com o spinner) e um editor de vídeo (a prévia 9:16, a trilha dos clipes, a da onda do som e a agulha). Os clipes saem do chat um a um, voam em arco e encaixam na trilha com um tranco; a onda cresce com eles; o spinner vira check; depois a agulha anda e a prévia mostra o clipe que está debaixo dela. Deitado as janelas ficam lado a lado; em pé, o chat em cima e o editor embaixo.",
-  "quando": "A fala conta que o programa montou o vídeo a partir do pedido (\"ele pegou os cortes e montou o vídeo sozinho\", \"em minutos saiu a edição\"). O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória); `pedido` é o que foi pedido, em uma ou duas linhas; os clipes são imagens do projeto (quadros do vídeo, as fotos do pedido), na ordem da edição. `montaEm` quando a fala diz que montou, `tocaEm` quando ela diz o vídeo pronto. De 3 a 6 s.",
-  "cheia": true,
+  "resumo": "O pedido virando vídeo, com duas janelas: o chat do programa (o pedido no balão e a resposta \"Criando…\" com o spinner) e um editor de vídeo (a prévia 9:16, a trilha dos clipes, a da onda do som e a agulha). Os clipes saem do chat um a um, voam em arco e encaixam na trilha com um tranco; a onda cresce com eles; o spinner vira check; depois a agulha anda e a prévia mostra o clipe que está debaixo dela. Deitado as janelas ficam lado a lado; em pé, o chat em cima e o editor embaixo. Isso é o visual \"janelas\". \"trilhas\": um cartão sobre a gravação, com os programas em pílulas no alto, a linha que desce deles e um editor que se monta, o título se escrevendo e três trilhas se enchendo atrás da agulha.",
+  "quando": "A fala conta que o programa montou o vídeo a partir do pedido (\"ele pegou os cortes e montou o vídeo sozinho\", \"em minutos saiu a edição\"). O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória); `pedido` é o que foi pedido, em uma ou duas linhas; os clipes são imagens do projeto (quadros do vídeo, as fotos do pedido), na ordem da edição. `montaEm` quando a fala diz que montou, `tocaEm` quando ela diz o vídeo pronto. De 3 a 6 s. O visual \"trilhas\" quando a fala diz que um programa faz a edição e a pessoa continua aparecendo (\"transforma o ChatGPT numa máquina de edição\"): `programas` são os que a fala diz, cada um na palavra dele, e `montaEm` quando ela diz que edita.",
+  "cheiaSe": {
+    "campo": "visual",
+    "valores": [
+      "janelas"
+    ],
+    "ausente": true
+  },
+  "natural": {
+    "largura": 900,
+    "altura": 620
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
   "tomDoChao": {
     "campo": "chao",
     "padrao": "escuro"
   },
   "origem": "geral",
   "campos": {
+    "visual": "\"janelas\" (padrão: a tela inteira, o chat e o editor) ou \"trilhas\" (um cartão sobre a gravação)",
+    "casca": "só nas trilhas, a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "programas": "[{ nome, em }] só nas trilhas: os programas do alto, de 1 a 3, com \"ou\" entre eles, cada um quando é dito (opcional)",
+    "titulo": "só nas trilhas: o que o editor é, escrito letra a letra (\"Máquina de edição\") (opcional)",
+    "tituloEm": "só nas trilhas: o segundo em que o título se escreve (fala:\"...\")",
     "chao": "\"escuro\" (padrão: a cor da marca quase preta) ou \"claro\" (papel)",
     "programa": "{ nome, logo, cor }: o programa do chat, o nome e o ícone no alto e na resposta. `logo` é o id de uma imagem do projeto; sem ele, o logo da conta; sem os dois, as iniciais do nome. `cor`: o fundo do ícone (#rrggbb)",
     "pedido": "o pedido no balão do chat, em uma ou duas linhas (opcional)",
     "resposta": "a linha do programa ao lado do spinner (padrão \"Criando…\")",
     "projeto": "o nome do projeto no alto do editor (\"consulta.mp4\") (opcional)",
     "clipes": "[{ imagem }]: os clipes, na ordem da trilha, de 3 a 6. `imagem`: o id de uma imagem do projeto (um quadro do vídeo, uma foto do pedido); sem ela, o clipe sai na cor da marca. Com menos de 3, os que faltam saem na cor da marca",
-    "montaEm": "o segundo em que o 1º clipe sai do chat (fala:\"...\"); um a cada 0,25 s, cada um encaixa 0,45 s depois de sair. Sem ele, 0,9 s depois de a tela entrar",
+    "montaEm": "o segundo em que o 1º clipe sai do chat (fala:\"...\"); um a cada 0,25 s, cada um encaixa 0,45 s depois de sair. Sem ele, 0,9 s depois de a tela entrar. Nas trilhas, quando os blocos começam a encher",
     "tocaEm": "o segundo em que a agulha começa a andar e a prévia toca (fala:\"...\"); nunca antes de 0,3 s depois de o último clipe encaixar. Sem ele, esse momento"
   },
   "pedacos": {
+    "programas[]": {
+      "nome": "Programa",
+      "tipo": "texto",
+      "campo": "programas[].nome",
+      "apagar": "item"
+    },
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "apagar": {
+        "titulo": null
+      },
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    },
     "pedido": {
       "nome": "Pedido",
       "tipo": "texto",
@@ -45,6 +84,44 @@
     "quadro": 3.4
   },
   "tipos": {
+    "visual": {
+      "tipo": "opcao",
+      "rotulo": "Visual",
+      "opcoes": [
+        "janelas",
+        "trilhas"
+      ]
+    },
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "programas": {
+      "tipo": "lista",
+      "rotulo": "Programas",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "tituloEm": {
+      "tipo": "tempo"
+    },
     "chao": {
       "tipo": "opcao",
       "rotulo": "Chão",
@@ -124,37 +201,112 @@
       "som": "air",
       "em": "campo:montaEm",
       "padrao": 0.9,
-      "sobre": "o 1º clipe sai do chat"
+      "sobre": "o 1º clipe sai do chat",
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "janelas"
+        ],
+        "ausente": true
+      }
     },
     {
       "som": "bloop",
       "em": "campo:montaEm",
       "padrao": 0.9,
       "atraso": 0.45,
-      "sobre": "o 1º clipe encaixa"
+      "sobre": "o 1º clipe encaixa",
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "janelas"
+        ],
+        "ausente": true
+      }
     },
     {
       "som": "bloop",
       "em": "campo:montaEm",
       "padrao": 0.9,
       "atraso": 0.7,
-      "sobre": "o 2º clipe encaixa"
+      "sobre": "o 2º clipe encaixa",
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "janelas"
+        ],
+        "ausente": true
+      }
     },
     {
       "som": "bloop",
       "em": "campo:montaEm",
       "padrao": 0.9,
       "atraso": 0.95,
-      "sobre": "o 3º clipe encaixa"
+      "sobre": "o 3º clipe encaixa",
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "janelas"
+        ],
+        "ausente": true
+      }
     },
     {
       "som": "switch",
       "em": "campo:tocaEm",
       "ganho": 0.26,
-      "sobre": "a agulha começa a andar"
+      "sobre": "a agulha começa a andar",
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "janelas"
+        ],
+        "ausente": true
+      }
+    },
+    {
+      "som": "pop",
+      "em": "cada:programas",
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "trilhas"
+        ]
+      },
+      "sobre": "um programa chega"
+    },
+    {
+      "som": "write",
+      "em": "campo:tituloEm",
+      "ganho": 0.12,
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "trilhas"
+        ]
+      },
+      "sobre": "o título se escreve",
+      "pedaco": "titulo"
+    },
+    {
+      "som": "tick",
+      "em": "campo:montaEm",
+      "atraso": 0.1,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "visual",
+        "valores": [
+          "trilhas"
+        ]
+      },
+      "sobre": "os blocos começam a encher"
     }
   ],
   "tempos": [
+    "programas[].em",
+    "tituloEm",
     "montaEm",
     "tocaEm"
   ]

@@ -8,16 +8,17 @@ Os sons de cada tela entram junto (um por coisa que acontece; `--sem-som` não p
 
 ## `adesivo`: Adesivo
 
-Uma figurinha com volume, sem texto (dinheiro, estrela, brilho, câmera, coração, foguete, raio, troféu, ou uma imagem do cliente sem fundo), solta por cima do vídeo; ou a etiqueta de preço amarela e inclinada. Ela VOA de fora do quadro girando e assenta numa mola, ou ESTOURA pequena e passa um pouco do tamanho. Depois flutua, devagar, até sair.
+Uma figurinha com volume, sem texto (dinheiro, estrela, brilho, câmera, coração, foguete, raio, troféu, ou uma imagem do cliente sem fundo), solta por cima do vídeo; ou a etiqueta de preço amarela e inclinada; ou um cartãozinho escuro inclinado com um desenho que se faz sozinho (barras, linha, lista, mapa, prédio, pulso). Ela VOA de fora do quadro girando e assenta numa mola, ou ESTOURA pequena e passa um pouco do tamanho. Depois flutua, devagar, até sair.
 
-**Quando:** Na palavra que diz a coisa: o dinheiro em "ganhar", "faturar"; o troféu em "o melhor"; o brilho numa novidade; a câmera em "gravar"; a etiqueta no preço dito ("R$ 250 por vídeo"). Um adesivo por cartão, no x e y que ficam livres da pessoa (um canto de cima); dois juntos entram um depois do outro (~0,3 s). Nunca em cima do rosto.
+**Quando:** Na palavra que diz a coisa: o dinheiro em "ganhar", "faturar"; o troféu em "o melhor"; o brilho numa novidade; a câmera em "gravar"; a etiqueta no preço dito ("R$ 250 por vídeo"). Um adesivo por cartão, no x e y que ficam livres da pessoa (um canto de cima); dois juntos entram um depois do outro (~0,3 s). O cartãozinho (`cartao`) é o assunto passando ao lado de um título: dois deles, um de cada lado da cabeça, cada um na palavra dele ("gráfico", "mapa"), 1 a 3 s; não mede nada, um dado dito é `barras` ou `numero`. Nunca em cima do rosto.
 
 **Campos:**
 
 - `desenho`: "brilho", "estrela", "coracao", "camera", "dinheiro", "foguete", "raio" ou "trofeu" (padrão "brilho")
 - `imagem`: uma imagem do cliente sem fundo (PNG) no lugar do desenho (opcional)
 - `etiqueta`: o texto da etiqueta de preço ("R$ 250"): com ela o cartão é a etiqueta amarela inclinada, não um adesivo
-- `entrada`: "voa" (padrão do adesivo: vem de fora do quadro girando) ou "estoura" (padrão da etiqueta: nasce pequena e passa um pouco do tamanho)
+- `cartao`: o cartãozinho escuro no lugar do adesivo, pelo desenho: "barras", "linha", "lista", "mapa", "predio" ou "pulso" (opcional)
+- `entrada`: "voa" (padrão do adesivo: vem de fora do quadro girando) ou "estoura" (padrão da etiqueta e do cartãozinho: nasce pequena e passa um pouco do tamanho)
 
 **Peças:** nenhuma (o cartão inteiro é uma coisa só)
 
@@ -611,19 +612,21 @@ projeto cartao por --tela comparar --em 'fala:"..."' --ate 'fim:"..."+1.5' --cam
 
 ## `conta`: Conta com resultado
 
-Um cartão branco com uma soma: cada parcela entra quando é dita, um traço, e o total conta e pousa em verde, com o que ele é embaixo.
+Um cartão branco com uma soma: cada parcela entra quando é dita, um traço, e o total conta e pousa em verde, com o que ele é embaixo. "orcamento": uma folha com cada item à esquerda e o valor ou a medida dele à direita, e o total, que conta ou fica escondido em bolinhas.
 
-**Quando:** A fala faz uma conta em voz alta ("quatro por dia, a trezentos cada, dá mil e duzentos"). Os valores do cliente vão sem etiqueta; valores inventados para ilustrar levam a `etiqueta` ("Exemplo").
+**Quando:** A fala faz uma conta em voz alta ("quatro por dia, a trezentos cada, dá mil e duzentos"). Os valores do cliente vão sem etiqueta; valores inventados para ilustrar levam a `etiqueta` ("Exemplo"). O visual "orcamento" é para a fala que diz quanto uma coisa custava ou custa, item a item ("uma animação de um minuto custava milhares de reais"); quando ela não diz o número, `escondido: true`: nunca invente o valor.
 
 **Campos:**
 
-- `linhas`: [{ texto, em }]: cada parcela como se escreve ("4 caixas × R$ 300") e quando é dita (fala:"palavras"); até 4, curtas. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `visual`: "soma" (padrão: as parcelas no meio e o total grande) ou "orcamento" (a folha, item à esquerda e valor à direita)
+- `linhas`: [{ texto, valor, em }]: cada parcela como se escreve ("4 caixas × R$ 300") e quando é dita (fala:"palavras"); até 4, curtas. `valor`: só no orçamento, o que vai à direita do item ("1 minuto", "R$ 300") (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `resultado`: o total, um número
 - `resultadoEm`: o segundo em que o total é dito (fala:"mil e duzentos"). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `prefixo`: a moeda antes do total ("R$", "US$"); sem ele, uma contagem (opcional)
 - `casas`: casas depois da vírgula (opcional, padrão 0)
-- `unidade`: o que o total é, embaixo ("por dia", "por ano") (opcional)
-- `etiqueta`: uma etiqueta pequena em cima quando os valores não são do cliente ("Exemplo") (opcional)
+- `unidade`: o que o total é, embaixo ("por dia", "por ano"); no orçamento, à esquerda dele ("Total") (opcional)
+- `escondido`: true, só no orçamento: o total sai em bolinhas, uma por algarismo do `resultado` (a fala diz "milhares de reais" e não diz quanto) (opcional)
+- `etiqueta`: uma etiqueta pequena em cima quando os valores não são do cliente ("Exemplo"); no orçamento, o cabeçalho da folha ("Orçamento") (opcional)
 
 **Peças:** `etiqueta` (Etiqueta, campo `etiqueta`, cor, fonte e sombra), `linhas.<n>` (Parcela, campo `linhas[].texto`, sai da lista), `@total` (Total, cor, fonte e sombra), `unidade` (Unidade, campo `unidade`, cor, fonte e sombra)
 
@@ -798,24 +801,55 @@ Um texto que se digita, letra por letra, com o cursor de texto piscando, dentro 
 projeto cartao por --tela digitado --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"texto":"Prefere retirar na loja às terças","digitar":2.2,"largura":46,"altura":16,"corpo":4.4,"fundo":"#ffffff"}'
 ```
 
-## `editor_video`: Pedido virando vídeo
+## `disco`: Disco
 
-O pedido virando vídeo, com duas janelas: o chat do programa (o pedido no balão e a resposta "Criando…" com o spinner) e um editor de vídeo (a prévia 9:16, a trilha dos clipes, a da onda do som e a agulha). Os clipes saem do chat um a um, voam em arco e encaixam na trilha com um tranco; a onda cresce com eles; o spinner vira check; depois a agulha anda e a prévia mostra o clipe que está debaixo dela. Deitado as janelas ficam lado a lado; em pé, o chat em cima e o editor embaixo.
+Um botão redondo grande que pousa sobre a gravação com uma sigla, uma palavra curta ou um ícone, com um anel que se fecha em volta; na palavra certa ele vira um certo verde. Uma linha embaixo, se pedida.
 
-**Quando:** A fala conta que o programa montou o vídeo a partir do pedido ("ele pegou os cortes e montou o vídeo sozinho", "em minutos saiu a edição"). O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória); `pedido` é o que foi pedido, em uma ou duas linhas; os clipes são imagens do projeto (quadros do vídeo, as fotos do pedido), na ordem da edição. `montaEm` quando a fala diz que montou, `tocaEm` quando ela diz o vídeo pronto. De 3 a 6 s.
+**Quando:** A fala cita uma coisa só, por uma sigla ou palavra curta ("a IA", "em PDF", "pelo SUS"), ou diz que algo está feito: `okEm` na palavra ("pronto", "aprovado"). Um selo de garantia ou de qualidade é o `selo`; várias coisas com certo, `lista`; um botão que a pessoa deve tocar, `fechamento` ou `comentar`.
 
 **Campos:**
 
+- `texto`: a sigla ou a palavra curta de dentro, até 7 letras; sem ela, o ícone
+- `icone`: o ícone de dentro quando não há texto, da biblioteca (padrão: sparkles)
+- `okEm`: o segundo em que vira um certo (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `rotulo`: a linha embaixo do disco (opcional)
+- `cor`: a cor do disco (padrão: a da conta)
+- `entrada`: como o disco entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o disco sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `texto` (Sigla, campo `texto`, cor, fonte e sombra), `icone` (Ícone, campo `icone`), `rotulo` (Linha de baixo, campo `rotulo`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/disco/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela disco --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"texto":"PDF","okEm":"fala:\"...\"","rotulo":"Receita enviada"}'
+```
+
+## `editor_video`: Pedido virando vídeo
+
+O pedido virando vídeo, com duas janelas: o chat do programa (o pedido no balão e a resposta "Criando…" com o spinner) e um editor de vídeo (a prévia 9:16, a trilha dos clipes, a da onda do som e a agulha). Os clipes saem do chat um a um, voam em arco e encaixam na trilha com um tranco; a onda cresce com eles; o spinner vira check; depois a agulha anda e a prévia mostra o clipe que está debaixo dela. Deitado as janelas ficam lado a lado; em pé, o chat em cima e o editor embaixo. Isso é o visual "janelas". "trilhas": um cartão sobre a gravação, com os programas em pílulas no alto, a linha que desce deles e um editor que se monta, o título se escrevendo e três trilhas se enchendo atrás da agulha.
+
+**Quando:** A fala conta que o programa montou o vídeo a partir do pedido ("ele pegou os cortes e montou o vídeo sozinho", "em minutos saiu a edição"). O programa e o logo são os do pedido (o logo é uma imagem do projeto, nunca desenhado de memória); `pedido` é o que foi pedido, em uma ou duas linhas; os clipes são imagens do projeto (quadros do vídeo, as fotos do pedido), na ordem da edição. `montaEm` quando a fala diz que montou, `tocaEm` quando ela diz o vídeo pronto. De 3 a 6 s. O visual "trilhas" quando a fala diz que um programa faz a edição e a pessoa continua aparecendo ("transforma o ChatGPT numa máquina de edição"): `programas` são os que a fala diz, cada um na palavra dele, e `montaEm` quando ela diz que edita.
+
+**Campos:**
+
+- `visual`: "janelas" (padrão: a tela inteira, o chat e o editor) ou "trilhas" (um cartão sobre a gravação)
+- `casca`: só nas trilhas, a pele: "claro" (padrão), "cor", "escuro", "vidro" (só sobre imagem ou fundo vivo)
+- `programas`: [{ nome, em }] só nas trilhas: os programas do alto, de 1 a 3, com "ou" entre eles, cada um quando é dito (opcional)
+- `titulo`: só nas trilhas: o que o editor é, escrito letra a letra ("Máquina de edição") (opcional)
+- `tituloEm`: só nas trilhas: o segundo em que o título se escreve (fala:"..."). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `chao`: "escuro" (padrão: a cor da marca quase preta) ou "claro" (papel)
 - `programa`: { nome, logo, cor }: o programa do chat, o nome e o ícone no alto e na resposta. `logo` é o id de uma imagem do projeto; sem ele, o logo da conta; sem os dois, as iniciais do nome. `cor`: o fundo do ícone (#rrggbb)
 - `pedido`: o pedido no balão do chat, em uma ou duas linhas (opcional)
 - `resposta`: a linha do programa ao lado do spinner (padrão "Criando…")
 - `projeto`: o nome do projeto no alto do editor ("consulta.mp4") (opcional)
 - `clipes`: [{ imagem }]: os clipes, na ordem da trilha, de 3 a 6. `imagem`: o id de uma imagem do projeto (um quadro do vídeo, uma foto do pedido); sem ela, o clipe sai na cor da marca. Com menos de 3, os que faltam saem na cor da marca
-- `montaEm`: o segundo em que o 1º clipe sai do chat (fala:"..."); um a cada 0,25 s, cada um encaixa 0,45 s depois de sair. Sem ele, 0,9 s depois de a tela entrar. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `montaEm`: o segundo em que o 1º clipe sai do chat (fala:"..."); um a cada 0,25 s, cada um encaixa 0,45 s depois de sair. Sem ele, 0,9 s depois de a tela entrar. Nas trilhas, quando os blocos começam a encher. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `tocaEm`: o segundo em que a agulha começa a andar e a prévia toca (fala:"..."); nunca antes de 0,3 s depois de o último clipe encaixar. Sem ele, esse momento. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 
-**Peças:** `pedido` (Pedido, campo `pedido`, cor, fonte e sombra), `projeto` (Nome do projeto, campo `projeto`, cor, fonte e sombra)
+**Peças:** `programas.<n>` (Programa, campo `programas[].nome`, sai da lista, fonte), `titulo` (Título, campo `titulo`, fonte e sombra), `pedido` (Pedido, campo `pedido`, cor, fonte e sombra), `projeto` (Nome do projeto, campo `projeto`, cor, fonte e sombra)
 
 **Prévia:** `src/telas/editor_video/previa.jpg`
 
@@ -823,6 +857,32 @@ O pedido virando vídeo, com duas janelas: o chat do programa (o pedido no balã
 
 ```
 projeto cartao por --tela editor_video --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"chao":"escuro","programa":{"nome":"Atende"},"pedido":"Monta um vídeo curto com os melhores momentos da consulta","resposta":"Criando…","projeto":"consulta.mp4","clipes":[{},{},{},{},{}],"montaEm":"fala:\"...\""}'
+```
+
+## `elo`: O que liga os dois
+
+Duas fotos lado a lado com o nome de cada uma, que acendem com um certo quando são ditas; no meio, um círculo com um ícone que se abre e vira a palavra que liga as duas.
+
+**Quando:** A fala mostra o que duas pessoas, lugares ou produtos têm em comum: "os dois com a mesma voz", "o mesmo médico nos dois endereços", "a mesma equipe de dia e de noite". `eloEm` na palavra que liga. Quando um dos dois ganha, é o `comparar`; o antes e o depois, também. As duas fotos são do cliente (o pedido, a Galeria, o clone dele): sem elas, não use.
+
+**Campos:**
+
+- `casca`: a pele: "claro" (padrão), "cor", "escuro", "vidro" (só sobre imagem ou fundo vivo)
+- `itens`: as duas fotos, da esquerda para a direita: [{ midia, foco, nome, em }] (o id da mídia do projeto; `foco` { x, y } em 0 a 100, o que fica no meio; `nome` curto; `em` quando é dita). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `icone`: o ícone do círculo, da biblioteca (padrão: link)
+- `palavra`: a palavra em que o círculo vira, 1 a 2 palavras ("mesma voz") (opcional)
+- `eloEm`: o segundo em que ele vira (a palavra dita). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `entrada`: como o cartão entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o cartão sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `itens.<n>` (Nome, campo `itens[].nome`, fonte e sombra), `icone` (Ícone, campo `icone`), `palavra` (Palavra, campo `palavra`, fonte e sombra)
+
+**Prévia:** `src/telas/elo/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela elo --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"itens":[{"nome":"Centro","em":"fala:\"...\""},{"nome":"Praia","em":"fala:\"...\""}],"icone":"pessoa","palavra":"mesma médica","eloEm":"fala:\"...\""}'
 ```
 
 ## `enquadre`: Enquadre (16:9 → 9:16)
@@ -909,15 +969,16 @@ projeto cartao por --tela escolha --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado
 
 ## `faixa`: Faixa do título
 
-Uma faixa de cor de lado a lado do quadro com um título em caixa alta, na letra mais pesada: o assunto do vídeo, de cara.
+O assunto do vídeo, de cara. "faixa": uma faixa de cor de lado a lado do quadro com o título em caixa alta, na letra mais pesada. "etiqueta": um cartãozinho branco de cantos redondos com o título em até duas linhas, que salta torto e endireita.
 
-**Quando:** Os primeiros segundos de um corte ou de um vídeo curto (uns 3 s): o título que faz a pessoa ficar. Nunca em cima do rosto: a altura é a do cartão (`y`), abaixo do rosto e acima dos botões da rede. Enquanto ela está na tela, a legenda não está no mesmo lugar.
+**Quando:** Os primeiros segundos de um corte ou de um vídeo curto (uns 3 s): o título que faz a pessoa ficar. Nunca em cima do rosto: a altura é a do cartão (`y`), abaixo do rosto e acima dos botões da rede. Enquanto ela está na tela, a legenda não está no mesmo lugar. A "etiqueta" é o nome do assunto em duas a quatro palavras ("Botox em 1 minuto"), acima da cabeça de quem fala (`y` perto de 14).
 
 **Campos:**
 
-- `texto`: o título, curto (até umas 45 letras: duas linhas); sai em caixa alta
-- `cor`: a cor da faixa (opcional, padrão vermelho #E8130F)
-- `corTexto`: a cor do texto (opcional, padrão branco)
+- `forma`: "faixa" (padrão: de lado a lado, em caixa alta) ou "etiqueta" (um cartãozinho no meio, como a fala diz)
+- `texto`: o título, curto (na faixa até umas 45 letras, em caixa alta; na etiqueta até umas 28)
+- `cor`: a cor da faixa (opcional, padrão vermelho #E8130F) ou da etiqueta (padrão branca)
+- `corTexto`: a cor do texto (opcional, padrão branco na faixa; na etiqueta, preto ou branco pela cor dela)
 
 **Peças:** `texto` (Título, campo `texto`, cor, fonte e sombra)
 
@@ -929,22 +990,49 @@ Uma faixa de cor de lado a lado do quadro com um título em caixa alta, na letra
 projeto cartao por --tela faixa --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"texto":"O erro que deixa todo degradê torto"}'
 ```
 
-## `fechamento`: Fechamento com a marca
+## `fala_vira`: A fala vira
 
-O fim do vídeo. "cheia": corte seco para um fundo claro com as cores da marca, o logo salta com um anel (sem logo, um disco com as iniciais), o nome cai letra a letra, e embaixo o chamado: as linhas que a fala diz, cada uma na palavra, ou um botão com ícone que é tocado. "sobre": um cartão com a marca e o botão sobre a imagem.
+À esquerda, um microfone com a onda da voz andando; a linha leva até a direita, onde o resultado se escreve letra por letra com o desenho dele (gráfico, texto, vídeo ou imagem). Embaixo, se pedido, uma trilha que se monta sozinha.
 
-**Quando:** Os últimos segundos, quando a fala faz o chamado ("link na bio", "manda para um amigo", "chama no WhatsApp"). Só a marca da conta. Sem chamado na fala e sem pedido: só a marca. As linhas são as palavras que a pessoa diz; nunca um chamado que ela não fez. Se a legenda continua por cima do fundo claro, ela vai com `tom: "escuro"`.
+**Quando:** A fala diz que falar (ou gravar) vira outra coisa: "eu falo e a explicação vai sendo montada", "o áudio vira a receita", "do que você fala sai o post". `viraEm` na palavra do resultado. Para um processo com mais passos, `fluxo`; para um áudio de mensagem, `conversa`; para uma tarefa que roda sozinha, `tarefa`.
 
 **Campos:**
 
-- `forma`: "cheia" (padrão): a tela inteira, corte seco; "sobre": um cartão sobre a imagem (a pessoa continua aparecendo)
+- `casca`: a pele: "claro" (padrão), "cor", "escuro", "vidro" (só sobre imagem ou fundo vivo)
+- `fala`: o que está escrito embaixo do microfone (padrão "você fala")
+- `vira`: no que vira, 1 a 3 palavras ("explicação")
+- `viraEm`: o segundo em que o resultado se escreve (a palavra dita). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `desenho`: o desenho do resultado: "grafico" (padrão), "texto", "video", "imagem"
+- `trilha`: o nome da trilha que se monta embaixo ("trilha"); sem ele, sem trilha
+- `entrada`: como o cartão entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o cartão sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `fala` (Fala, campo `fala`, fonte e sombra), `vira` (Resultado, campo `vira`, fonte e sombra), `trilha` (Nome da trilha, campo `trilha`, fonte e sombra)
+
+**Prévia:** `src/telas/fala_vira/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela fala_vira --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"vira":"explicação","viraEm":"fala:\"...\"","desenho":"grafico","trilha":"trilha"}'
+```
+
+## `fechamento`: Fechamento com a marca
+
+O fim do vídeo. "cheia": corte seco para um fundo claro com as cores da marca, o logo salta com um anel (sem logo, um disco com as iniciais), o nome cai letra a letra, e embaixo o chamado: as linhas que a fala diz, cada uma na palavra, ou um botão com ícone que é tocado. "sobre": um cartão com a marca e o botão sobre a imagem. "toque": só o chamado solto sobre a imagem: a linha, o botão grande com brilho, o dedo que chega e aperta, e as setas para baixo.
+
+**Quando:** Os últimos segundos, quando a fala faz o chamado ("link na bio", "manda para um amigo", "chama no WhatsApp"). Só a marca da conta. Sem chamado na fala e sem pedido: só a marca. As linhas são as palavras que a pessoa diz; nunca um chamado que ela não fez. Se a legenda continua por cima do fundo claro, ela vai com `tom: "escuro"`. A "toque" é o fim de um ANÚNCIO, que tem o botão da rede embaixo do vídeo ("toque em saiba mais", "clique no botão aqui embaixo"): o `botao` é o nome do botão como a fala diz, `toqueEm` na última palavra, e o cartão vai com `--escurece` (a pessoa atrás escurece e desfoca).
+
+**Campos:**
+
+- `forma`: "cheia" (padrão): a tela inteira, corte seco; "sobre": um cartão sobre a imagem (a pessoa continua aparecendo); "toque": a linha, o botão grande e o dedo, soltos sobre a imagem, sem a marca
 - `chao`: (só na "cheia") "claro" ou "escuro": o chão do fecho. Sem dizer, é o da peça (escuro numa peça de fundo vivo:escuro)
 - `linhas`: [{ texto, em, botao?, digitado? }] (só na "cheia"): as linhas do chamado, cada uma quando é dita; a primeira vai cheia na cor da marca, as outras com contorno; `botao: true` afunda como um toque; `digitado: true`: a linha é escrita letra a letra no meio da tela, sai, e só então a marca chega (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
-- `botao`: o texto de um botão com ícone embaixo da marca ("Peça a sua caixa") (opcional)
+- `botao`: o texto de um botão com ícone embaixo da marca ("Peça a sua caixa") (opcional); na "toque", o nome do botão da rede ("Saiba mais")
 - `acao`: o ícone e a cor do botão: "link" (padrão), "whatsapp", "agenda", "comprar"
 - `botaoEm`: o segundo em que o botão entra (fala:"palavras"). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `toqueEm`: o segundo em que o botão é tocado (a palavra da ação) (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
-- `linha`: uma linha pequena embaixo do botão: o endereço, o horário, a condição que o cliente deu (opcional)
+- `linha`: uma linha pequena embaixo do botão: o endereço, o horário, a condição que o cliente deu (opcional); na "toque", a linha grande acima do botão ("Toque em")
 - `semNome`: true quando o logo da conta já traz o nome escrito: o nome não é escrito de novo (opcional)
 - `nomeEm`: só na "sobre": o segundo em que o nome da marca cai, letra a letra (a palavra em que a pessoa diz o nome); sem ele, logo depois de o cartão entrar (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `linhaEm`: o segundo em que a `linha` entra, quando ela é dita (a oferta: "Primeira consulta"); na "sobre", com ele a linha vira o TÍTULO do cartão, grande, acima do botão (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
@@ -1300,6 +1388,42 @@ Um cartão branco como um recorte de jornal: o veículo e a data em cima, o chap
 projeto cartao por --tela manchete --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"veiculo":"Diário da Cidade","data":"12 de março de 2026","chapeu":"Economia","antes":"Vendas pela internet","marcado":"crescem pelo terceiro ano","depois":"no comércio local","marcadoEm":"fala:\"...\""}'
 ```
 
+## `mapa`: Mapa com o caminho
+
+Um mapa de ruas inclinado à noite: o pino finca no lugar, o caminho se desenha pelas ruas e chega ao destino, com os minutos contando junto e a placa do destino saltando no fim. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.
+
+**Quando:** A fala diz onde um lugar fica ou a que distância está de outro ("a quatro minutos do metrô", "pertinho do shopping"): a clínica, a loja, o imóvel. Só o tempo e os nomes que a fala, um documento ou a tela do cliente dá. É um mapa desenhado, de lugar nenhum: deixe o `aviso`, e não escreva uma rua que ninguém disse. Com o mapa ou a foto do lugar no pedido, use a do cliente. O prédio é o `predio`; o apartamento por dentro, a `planta`.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `rotulo`: a linha pequena do alto ("Residencial") (opcional)
+- `nome`: o nome do lugar, como a fala diz (opcional)
+- `tempo`: o número que conta enquanto o caminho se desenha (os minutos); sem ele, só o caminho (opcional)
+- `unidade`: a unidade do número (padrão "min")
+- `pinoEm`: o segundo em que o pino finca (o nome do lugar). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `rotaEm`: o segundo em que o caminho começa a se desenhar. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `chegaEm`: o segundo em que ele chega: o destino dito. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `destino`: a placa do destino ("Metrô") (opcional)
+- `icone`: o ícone da placa, da biblioteca (padrão: local)
+- `rua`: o nome da rua do caminho, só se a fala disser (opcional)
+- `travessa`: o nome da rua que cruza, só se a fala disser (opcional)
+- `aviso`: o aviso do canto (padrão "mapa ilustrativo")
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `nome` (Nome, campo `nome`, cor, fonte e sombra), `@numero` (Tempo, cor, fonte e sombra), `destino` (Destino, campo `destino`, cor, fonte e sombra), `aviso` (Aviso, campo `aviso`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/mapa/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela mapa --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"rotulo":"Residencial","nome":"Vista Clara","tempo":4,"letra":"serifa","pinoEm":"fala:\"...\"","rotaEm":"fala:\"...\"","chegaEm":"fala:\"...\"","destino":"Metrô","icone":"local","rua":"Rua das Flores"}'
+```
+
 ## `medidor`: Número com o período em barras
 
 Um cartão com o nome do que se mede, um número grande que conta até o valor e, ao lado, as barras do período (os dias da semana, os meses) crescendo uma a uma. O cursor aponta uma barra: as outras se apagam e uma pílula diz o valor dela.
@@ -1398,6 +1522,62 @@ Uma grade de quadros pequenos (as imagens do pedido, repetidas até encher) numa
 projeto cartao por --tela miniaturas --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"imagens":[{"midia":"telas/foto/balao-01.jpg"},{"midia":"telas/foto/balao-02.jpg"},{"midia":"telas/foto/balao-03.jpg"},{"midia":"telas/foto/balao-04.jpg"},{"midia":"telas/foto/balao-05.jpg"},{"midia":"telas/foto/balao-06.jpg"},{"midia":"telas/foto/balao-07.jpg"},{"midia":"telas/foto/balao-08.jpg"},{"midia":"telas/foto/balao-09.jpg"},{"midia":"telas/foto/balao-10.jpg"},{"midia":"telas/foto/balao-11.jpg"},{"midia":"telas/foto/balao-12.jpg"}],"total":30,"rotulo":"fotos","chave":"um segundo de vídeo","contaEm":"fala:\"...\"","lupaEm":"fala:\"...\"","visitas":8,"apagaEm":"fala:\"...\"","recolheEm":"fala:\"...\""}'
 ```
 
+## `multidao`: Um na multidão
+
+Uma grade de pessoas apagadas num cartão; na palavra certa uma (ou poucas) acende na cor da conta, com um ícone em cima, e as outras recuam.
+
+**Quando:** A fala separa um de muitos SEM dizer um número: "quase ninguém está usando isso", "só você aparece", "poucos médicos oferecem". `acesoEm` na palavra. Com uma porcentagem ou uma conta dita ("três em cada dez"), é o `anel` ou o `numero`: a grade desenha gente, não mede nada, e por isso não escreva um número nela.
+
+**Campos:**
+
+- `casca`: a pele: "claro" (padrão), "cor", "escuro", "vidro" (só sobre imagem ou fundo vivo)
+- `titulo`: o título do alto, curto (opcional)
+- `total`: quantas pessoas na grade, de 4 a 30 (padrão 12)
+- `acesos`: quantas acendem (padrão 1)
+- `acesoEm`: o segundo em que acendem (a palavra dita). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `rotulo`: a linha de baixo, que chega com quem acende ("quem já faz assim") (opcional)
+- `icone`: o ícone em cima de quem acende, da biblioteca (padrão: ok)
+- `entrada`: como o cartão entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o cartão sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `titulo` (Título, campo `titulo`, fonte e sombra), `rotulo` (Linha de baixo, campo `rotulo`, fonte e sombra)
+
+**Prévia:** `src/telas/multidao/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela multidao --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"titulo":"Todo mundo posta igual","total":12,"acesos":1,"acesoEm":"fala:\"...\"","rotulo":"quem se destaca","icone":"estrela"}'
+```
+
+## `nao_e`: Não é a mesma coisa
+
+Uma palavra, o sinal de diferente em vermelho e a outra palavra, que leva um risco vermelho à mão na hora certa. Solto sobre a gravação ou num cartão. Palavras compridas descem para duas linhas.
+
+**Quando:** A fala desfaz uma confusão entre duas coisas: "botox não é preenchimento", "exame não é consulta", "barato não é econômico". `naoEm` no "não é", `riscaEm` na segunda palavra. Duas imagens julgadas, `comparar`; um mito respondido com a verdade em frase, `destaque`; itens certos e errados, `lista`.
+
+**Campos:**
+
+- `forma`: "solto" (padrão: as palavras sobre a gravação) ou "cartao" (na pele do cartão)
+- `casca`: a pele: "claro" (padrão), "cor", "escuro", "vidro" (só sobre imagem ou fundo vivo) (só no `cartao`)
+- `a`: o que é, 1 a 2 palavras ("Botox")
+- `b`: com o que se confunde, 1 a 2 palavras ("preenchimento")
+- `icone`: o ícone ao lado da segunda, da biblioteca (opcional)
+- `naoEm`: o segundo em que o sinal de diferente e a segunda palavra entram. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `riscaEm`: o segundo em que o risco passa pela segunda. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `entrada`: como ele entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como ele sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `a` (É, campo `a`, fonte e sombra), `b` (Não é, campo `b`, fonte e sombra), `icone` (Ícone, campo `icone`)
+
+**Prévia:** `src/telas/nao_e/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela nao_e --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"a":"Exame","b":"consulta","naoEm":"fala:\"...\"","riscaEm":"fala:\"...\""}'
+```
+
 ## `nota`: Nota de papel com checklist
 
 Uma folha arrancada de um bloco (a borda de cima rasgada), presa por um clipe e levemente torta: o título, um subtítulo e os itens separados por linhas tracejadas, cada um com uma caixinha e, se quiser, uma miniatura redonda. Cada item entra na palavra dele; depois uma caneta marca as caixinhas uma a uma com um ✓ à mão, e um carimbo bate no canto.
@@ -1456,16 +1636,16 @@ projeto cartao por --tela numero --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado 
 
 ## `objeto`: Objeto com o dado da fala
 
-Um objeto desenhado que carrega o dado da fala: um calendário com o ano, um relógio com a hora, uma etiqueta com o preço, uma balança com o peso, um frasco com a dose, um troféu com a posição… (20 objetos). Ele entra na palavra do assunto e o movimento dele termina na palavra do dado.
+Um objeto desenhado que carrega o dado da fala: um calendário com o ano, um relógio com a hora, uma etiqueta com o preço, uma balança com o peso, um frasco com a dose, um troféu com a posição… (22 objetos). Ele entra na palavra do assunto e o movimento dele termina na palavra do dado.
 
-**Quando:** A fala dá um dado que MORA num objeto do mundo: uma data, uma hora ou um tanto de horas, um prazo, um preço, um peso, uma medida, uma dose, uma nota, uma posição, uma distância. Vale em qualquer vídeo, mesmo quando o pedido não fala em dados: é a tela desse dado, antes da `numero`. Escolha o objeto pelo que o dado É (a lista está no campo `tipo`), nunca pelo assunto do vídeo. Um dado que não mora em nenhum deles vai na tela `numero` (uma quantidade solta) ou `anel` (uma parte de um todo). Um por vez. Só um dado que a fala ou um documento do cliente dá. Há 20 objetos, dois visuais e a tela cheia: num vídeo com vários dados, varie o objeto e o visual de um para o outro.
+**Quando:** A fala dá um dado que MORA num objeto do mundo: uma data, uma hora ou um tanto de horas, um prazo, um preço, um peso, uma medida, uma dose, uma nota, uma posição, uma distância. Vale em qualquer vídeo, mesmo quando o pedido não fala em dados: é a tela desse dado, antes da `numero`. Escolha o objeto pelo que o dado É (a lista está no campo `tipo`), nunca pelo assunto do vídeo. Um dado que não mora em nenhum deles vai na tela `numero` (uma quantidade solta) ou `anel` (uma parte de um todo). Um por vez. Só um dado que a fala ou um documento do cliente dá. Há 22 objetos, dois visuais e a tela cheia: num vídeo com vários dados, varie o objeto e o visual de um para o outro.
 
 **Campos:**
 
-- `tipo`: o objeto, pelo que o dado é. TEMPO: "calendario" (um ano, um mês, um dia: a folha vira), "relogio" (uma hora do dia ou um tanto de horas, "às 19h", "12 h", "o dia todo": os ponteiros param nela), "ampulheta" (um prazo que corre ou acaba: a areia desce), "cronometro" (uma duração curta, segundos ou minutos: o ponteiro varre e para). DINHEIRO: "etiqueta" (o preço de uma coisa: balança no barbante), "moeda" (um valor pequeno ou por unidade: gira e para), "cofrinho" (uma economia, um valor guardado: a moeda cai), "carrinho" (itens ou o total de uma compra: chega e freia), "recibo" (o total de uma conta: imprime linha a linha). CORPO E SAÚDE: "balanca" (um peso: a agulha para), "fita" (uma medida em cm ou m: a fita corre), "termometro" (uma temperatura: a coluna sobe), "seringa" (uma dose em ml ou UI: enche até a dose), "frasco" (uma dose em mg ou comprimidos: no rótulo), "coracao" (batimentos ou pressão: bate), "gota" (uma medida do sangue ou de líquido, glicemia, ml: cai e assenta). RESULTADO: "trofeu" (uma posição, um lugar: "1º"), "estrela" (uma nota ou avaliação: "4,9"), "celular" (quantas mensagens, ligações ou avisos chegaram: vibra e mostra a conta), "alfinete" (um lugar ou uma distância: cai no mapa)
+- `tipo`: o objeto, pelo que o dado é. TEMPO: "calendario" (um ano, um mês, um dia: a folha vira), "relogio" (uma hora do dia ou um tanto de horas, "às 19h", "12 h", "o dia todo": os ponteiros param nela), "ampulheta" (um prazo que corre ou acaba: a areia desce), "cronometro" (uma duração curta, segundos ou minutos: o ponteiro varre e para), "semana" (dias que se perdem ou passam: os dias são riscados um a um; "3 dias" risca três, "1 semana" os sete). DINHEIRO: "etiqueta" (o preço de uma coisa: balança no barbante), "preco" (um preço grande, de imóvel, carro ou cirurgia, "R$ 1.100.000": a etiqueta deitada, o número corre e para; até umas 13 letras), "moeda" (um valor pequeno ou por unidade: gira e para), "cofrinho" (uma economia, um valor guardado: a moeda cai), "carrinho" (itens ou o total de uma compra: chega e freia), "recibo" (o total de uma conta: imprime linha a linha). CORPO E SAÚDE: "balanca" (um peso: a agulha para), "fita" (uma medida em cm ou m: a fita corre), "termometro" (uma temperatura: a coluna sobe), "seringa" (uma dose em ml ou UI: enche até a dose), "frasco" (uma dose em mg ou comprimidos: no rótulo), "coracao" (batimentos ou pressão: bate), "gota" (uma medida do sangue ou de líquido, glicemia, ml: cai e assenta). RESULTADO: "trofeu" (uma posição, um lugar: "1º"), "estrela" (uma nota ou avaliação: "4,9"), "celular" (quantas mensagens, ligações ou avisos chegaram: vibra e mostra a conta), "alfinete" (um lugar ou uma distância: cai no mapa)
 - `texto`: o dado como vai escrito no objeto, curto (até umas 6 letras): "1997", "14", "7h30", "R$ 89", "72 kg", "38,5°"
 - `dadoEm`: o segundo em que o dado é dito: o movimento do objeto termina aí e o dado aparece, com o som (fala:"mil novecentos"). Sempre: sem ele o dado aparece 0,8 s depois de entrar, sem som. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
-- `topo`: uma palavra curta na cabeça do objeto: o mês do calendário ("março"), o "por" ou "de" da etiqueta, o nome curto no rótulo do frasco (opcional; os outros objetos não mostram)
+- `topo`: uma palavra curta na cabeça do objeto: o mês do calendário ("março"), o "por" ou "de" da etiqueta, o "a partir de" do preço, o nome curto no rótulo do frasco (opcional; os outros objetos não mostram)
 - `rotulo`: o que o dado é, numa linha curta embaixo do objeto (opcional)
 - `nivel`: só nos objetos que enchem ou apontam (termômetro, balança, seringa, cronômetro): até onde vai, de 0 a 100 (padrão 70) (opcional)
 - `ponteiros`: só no relógio: onde os ponteiros param, "HH:MM" ("07:30"); para uma duração ("24h", "15 min") deixe sem (opcional, padrão 10:10)
@@ -1687,6 +1867,38 @@ Um placar pequeno no canto, "3/10", que fica na tela enquanto a fala conta uma l
 projeto cartao por --tela placar --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"total":10,"itens":[{"em":"fala:\"...\""},{"em":"fala:\"...\""},{"em":"fala:\"...\""}],"rotulo":"vídeos"}'
 ```
 
+## `planta`: Planta que ganha vida
+
+A planta de um apartamento que nasce como desenho técnico, levanta as paredes, ganha o piso de madeira e recebe os móveis, um ambiente por vez. A metragem conta junto, e uma etiqueta marca cada cômodo na hora em que ele é dito. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.
+
+**Quando:** A fala descreve um imóvel por dentro: a metragem ("setenta e dois metros quadrados"), os cômodos ("duas suítes, varanda gourmet"). Só a metragem e os cômodos que a fala, um documento ou a tela do cliente dá, cada um no segundo em que é dito. O desenho é sempre o mesmo apartamento da biblioteca (duas suítes, dois banheiros, cozinha, sala e varanda): não cite um cômodo que ele não mostra, e deixe o `aviso`. Com a planta ou a foto do imóvel do cliente, use a dele. O prédio por fora é o `predio`; o caminho até lá, o `mapa`.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `rotulo`: a linha pequena do alto ("Residencial") (opcional)
+- `nome`: o nome do lugar, como a fala diz (opcional)
+- `area`: a metragem que conta, só o número (opcional)
+- `unidade`: a unidade da metragem (padrão "m²")
+- `ergueEm`: o segundo em que as paredes sobem: a palavra da metragem. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `mobiliaEm`: o segundo em que os móveis caem no lugar (o primeiro cômodo dito). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `itens`: [{ comodo, nome, area, em }]: até 7 etiquetas; `comodo` é onde ela fica ("cozinha", "sala", "varanda", "quarto1", "quarto2", "banheiro1", "banheiro2"), `nome` o que se lê ("Suíte"), `area` só o número (opcional), `em` quando é dito. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `aviso`: o aviso do canto (padrão "imagem ilustrativa")
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `nome` (Nome, campo `nome`, cor, fonte e sombra), `@numero` (Metragem, cor, fonte e sombra), `itens.<n>` (Etiqueta, campo `itens[].nome`, sai da lista), `aviso` (Aviso, campo `aviso`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/planta/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela planta --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"rotulo":"Residencial","nome":"Vista Clara","area":72,"letra":"serifa","ergueEm":"fala:\"...\"","mobiliaEm":"fala:\"...\"","itens":[{"comodo":"quarto1","nome":"Suíte","area":14,"em":"fala:\"...\""},{"comodo":"quarto2","nome":"Suíte","area":12,"em":"fala:\"...\""},{"comodo":"varanda","nome":"Varanda","area":9,"em":"fala:\"...\""}]}'
+```
+
 ## `prancha`: Prancha de quadros (muitos → 1)
 
 A folha de contato numa janela, numa cena escura: a janela entra vazia, os quadros fazem pop um a um com o chip contando, a grade apaga um pouco e um destaque passa de quadro em quadro (claro, com a borda na cor da marca e um selo no canto) até parar no escolhido, com os outros mais apagados.
@@ -1711,6 +1923,37 @@ A folha de contato numa janela, numa cena escura: a janela entra vazia, os quadr
 
 ```
 projeto cartao por --tela prancha --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"imagens":[{"midia":"telas/foto/balao-01.jpg"},{"midia":"telas/foto/balao-02.jpg"},{"midia":"telas/foto/balao-03.jpg"},{"midia":"telas/foto/balao-04.jpg"},{"midia":"telas/foto/balao-05.jpg"},{"midia":"telas/foto/balao-06.jpg"},{"midia":"telas/foto/balao-07.jpg"},{"midia":"telas/foto/balao-08.jpg"},{"midia":"telas/foto/balao-09.jpg"}],"rotulo":"quadros → 1 capa","cheiaEm":"fala:\"...\"","passaEm":"fala:\"...\"","escolheEm":"fala:\"...\"","escolhida":5}'
+```
+
+## `predio`: Prédio que sobe
+
+Um prédio com volume que sobe andar por andar numa cidade à noite, com as janelas acendendo e o número de andares contando junto; no alto, o nome do lugar. O que ainda não subiu aparece em linha fina. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.
+
+**Quando:** A fala diz quantos andares um prédio tem, ou apresenta um empreendimento, uma torre, uma clínica num edifício ("são dezoito andares"). Só o número que a fala, um documento ou a tela do cliente dá. É um desenho, nunca o prédio de verdade: com a foto ou o projeto do cliente, use a foto. Deixe o `aviso`. Para o caminho até lá, o `mapa`; para o apartamento por dentro, a `planta`; as três juntas contam o empreendimento. Um número sem prédio é a `numero`.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `rotulo`: a linha pequena do alto ("Residencial") (opcional)
+- `nome`: o nome do lugar, como a fala diz (opcional)
+- `andares`: quantos andares: o número que conta (o desenho mostra de 4 a 30)
+- `unidade`: a palavra embaixo do número (padrão "andares")
+- `sobeEm`: o segundo em que o prédio começa a subir. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `prontoEm`: o segundo em que o último andar chega: a palavra do número. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `aviso`: o aviso do canto (padrão "imagem ilustrativa"; "" tira, só se for mesmo o prédio do cliente)
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `nome` (Nome, campo `nome`, cor, fonte e sombra), `@numero` (Número, cor, fonte e sombra), `embaixo` (Unidade, campo `unidade`, cor, fonte e sombra), `aviso` (Aviso, campo `aviso`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/predio/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela predio --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"rotulo":"Residencial","nome":"Vista Clara","andares":18,"letra":"serifa","sobeEm":"fala:\"...\"","prontoEm":"fala:\"...\""}'
 ```
 
 ## `qr`: QR code com título
@@ -1779,6 +2022,37 @@ Uma marca presa num ponto da gravação de uma tela ou de um print: um anel na c
 
 ```
 projeto cartao por --tela realce --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"forma":"anel","largura":24,"altura":12}'
+```
+
+## `regioes_rosto`: Regiões do rosto
+
+Um rosto de frente que se desenha em linha num painel claro e mostra, uma por vez, as regiões que a fala cita: a mira chega, a câmera se aproxima, o músculo debaixo aparece (se pedido) e o nome sai pelo fio. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.
+
+**Quando:** Para dar nome a uma região do rosto que a fala cita ("a testa", "a glabela, entre as sobrancelhas", "o bigode chinês"): cada uma no segundo em que é dita, com o nome que a pessoa usou. Para ver acontecer por dentro (a pele em camadas, o produto agindo), é o clipe de `referencias/por-dentro-filmado.md`, que é pago. Não escreva dose, ponto de aplicação nem resultado que a fala não disse, e não use para o antes e depois de um paciente (`comparar`, com as fotos dele). A `nota` é só o que a fala explica.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `rotulo`: a linha pequena do alto (opcional)
+- `nome`: o título do alto, curto (opcional)
+- `itens`: [{ regiao, nome, nota, em }]: até 6, na ordem da fala; `regiao` é onde a mira vai ("testa", "glabela", "olhos", "olheiras", "macas", "nariz", "bigode", "labios", "mandibula", "queixo", "papada"; `macas` são as maçãs do rosto, `olhos` o canto de fora), `nome` o que se lê, `nota` uma linha curta (opcional), `em` quando é dito. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `musculos`: true: o músculo debaixo de cada região aparece com ela (a fala fala do músculo)
+- `aproxima`: a câmera chega perto da região da vez (padrão true)
+- `pele`: o tom da pele do desenho: "clara" (padrão), "media", "escura"
+- `aviso`: o aviso do canto (padrão "ilustração")
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa"
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `nome` (Título, campo `nome`, cor, fonte e sombra), `itens.<n>` (Região, campo `itens[].nome`, sai da lista, cor, fonte e sombra), `aviso` (Aviso, campo `aviso`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/regioes_rosto/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela regioes_rosto --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"musculos":true,"itens":[{"regiao":"testa","nome":"Testa","nota":"as linhas de expressão","em":"fala:\"...\""},{"regiao":"glabela","nome":"Glabela","nota":"entre as sobrancelhas","em":"fala:\"...\""}]}'
 ```
 
 ## `selo`: Selo de garantia
@@ -1937,6 +2211,34 @@ O título grande de abertura em serifada itálica branca, na altura da cabeça: 
 
 ```
 projeto cartao por --tela titulo_brilho --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"texto":"Resposta rápida"}'
+```
+
+## `titulo_cena`: Título da cena
+
+O nome grande que abre uma parte do vídeo, solto sobre a gravação: uma linha pequena em cima e o nome embaixo, que bate na palavra dele. Em letra de metal com a beira na cor da conta, na cor da conta com brilho, ou como a placa de um lugar (ícone, linha espaçada e o nome letra por letra).
+
+**Quando:** A fala muda de assunto, de personagem ou de produto e diz o nome do que vem: "se eu fosse um corretor", "conteúdo dois ponto zero", "o Residencial Vista Clara". `nomeEm` na palavra. Uma vez por parte, 1 a 2 s. No começo de um vídeo em pé, passando atrás da cabeça da pessoa, é o `titulo_brilho`; a palavra-chave sobre uma imagem, `titulo`; a lista das partes, `capitulos`. Ponha no alto, longe do rosto.
+
+**Campos:**
+
+- `antes`: a linha pequena de cima ("Se eu fosse") (opcional)
+- `nome`: o nome grande, como a fala diz: até 12 letras numa linha, mais que isso em duas
+- `nomeEm`: o segundo em que o nome bate (a palavra dita). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `visual`: "brilho" (padrão: na cor da conta, com a luz dela), "metal" (letra de aço com a beira na cor da conta) ou "emblema" (ícone, linha espaçada e o nome letra por letra)
+- `icone`: o ícone do `emblema`, da biblioteca (padrão: estrela)
+- `cor`: a cor do brilho, da beira ou do ícone (padrão: a da conta)
+- `letra`: "marca" (a letra da conta) ou "serifa"; sem ela, marca, e serifa no `emblema`
+- `entrada`: como o título entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o título sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `antes` (Linha pequena, campo `antes`, cor, fonte e sombra), `nome` (Nome, campo `nome`, cor, fonte e sombra), `@icone` (Ícone, campo `icone`, cor)
+
+**Prévia:** `src/telas/titulo_cena/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela titulo_cena --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"antes":"Se eu fosse","nome":"Arquiteta","nomeEm":"fala:\"...\""}'
 ```
 
 ## `tomada`: Tomada de produto

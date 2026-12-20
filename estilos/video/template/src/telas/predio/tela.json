@@ -1,0 +1,211 @@
+{
+  "id": "predio",
+  "nome": "Prédio que sobe",
+  "curto": "Prédio",
+  "grupo": "explicar",
+  "resumo": "Um prédio com volume que sobe andar por andar numa cidade à noite, com as janelas acendendo e o número de andares contando junto; no alto, o nome do lugar. O que ainda não subiu aparece em linha fina. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.",
+  "quando": "A fala diz quantos andares um prédio tem, ou apresenta um empreendimento, uma torre, uma clínica num edifício (\"são dezoito andares\"). Só o número que a fala, um documento ou a tela do cliente dá. É um desenho, nunca o prédio de verdade: com a foto ou o projeto do cliente, use a foto. Deixe o `aviso`. Para o caminho até lá, o `mapa`; para o apartamento por dentro, a `planta`; as três juntas contam o empreendimento. Um número sem prédio é a `numero`.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "rotulo": "a linha pequena do alto (\"Residencial\") (opcional)",
+    "nome": "o nome do lugar, como a fala diz (opcional)",
+    "andares": "quantos andares: o número que conta (o desenho mostra de 4 a 30)",
+    "unidade": "a palavra embaixo do número (padrão \"andares\")",
+    "sobeEm": "o segundo em que o prédio começa a subir",
+    "prontoEm": "o segundo em que o último andar chega: a palavra do número",
+    "aviso": "o aviso do canto (padrão \"imagem ilustrativa\"; \"\" tira, só se for mesmo o prédio do cliente)",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "andares": {
+      "tipo": "numero",
+      "rotulo": "Andares"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "sobeEm": {
+      "tipo": "tempo"
+    },
+    "prontoEm": {
+      "tipo": "tempo"
+    },
+    "aviso": {
+      "tipo": "texto",
+      "rotulo": "Aviso"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 6,
+    "lado": "centro",
+    "rotulo": "Residencial",
+    "nome": "Vista Clara",
+    "andares": 18,
+    "letra": "serifa",
+    "sobeEm": 0.8,
+    "prontoEm": 2.8
+  },
+  "sons": [
+    {
+      "som": "air",
+      "em": "campo:sobeEm",
+      "padrao": 0.6,
+      "ganho": 0.1,
+      "sobre": "o prédio sobe"
+    },
+    {
+      "som": "rise",
+      "em": "campo:sobeEm",
+      "padrao": 0.6,
+      "atraso": 0.1,
+      "ganho": 0.14,
+      "sobre": "os andares contam",
+      "pedaco": "@numero"
+    },
+    {
+      "som": "knock",
+      "em": "campo:prontoEm",
+      "padrao": 2.4,
+      "atraso": 0.1,
+      "ganho": 0.34,
+      "sobre": "a cobertura pousa"
+    }
+  ],
+  "tempos": [
+    "sobeEm",
+    "prontoEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Nome",
+      "tipo": "texto",
+      "campo": "nome",
+      "apagar": {
+        "nome": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@numero": {
+      "nome": "Número",
+      "tipo": "texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "embaixo": {
+      "nome": "Unidade",
+      "tipo": "texto",
+      "campo": "unidade",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "aviso": {
+      "nome": "Aviso",
+      "tipo": "texto",
+      "campo": "aviso",
+      "apagar": {
+        "aviso": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

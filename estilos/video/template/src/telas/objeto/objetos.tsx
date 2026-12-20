@@ -541,6 +541,65 @@ const Alfinete: React.FC<Desenho> = d => {
   );
 };
 
+/** Uma semana riscada: a folha com os sete dias, e um risco em cada um, um atrás do outro, até o dado. "3 dias" risca três. */
+const Semana: React.FC<Desenho> = d => {
+  const dias = /^\s*([1-7])\s*dia/i.exec(d.texto);
+  const n = dias ? Number(dias[1]) : 7;
+  const passo = Math.max(1, (d.pousa - d.entra - 6) / n);
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div style={{ position: "absolute", left: 4, right: 4, top: 46, height: 308, borderRadius: 40, background: PAPEL, overflow: "hidden" }}>
+        <div style={{ height: 94, background: `linear-gradient(180deg, ${mix(c.accent, "#ffffff", 0.14)}, ${c.accent})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Dado d={{ ...d, pousa: d.entra + 5 }} cor={c.onAccent} max={56} largura={330} />
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 10, padding: "20px 14px 0" }}>
+          {[..."STQQSSD"].map((dia, i) => {
+            const q = i < n ? ramp(d.f, d.entra + 6 + i * passo, d.entra + 6 + i * passo + 5, ease.out) : 0;
+            return (
+              <div key={i} style={{ position: "relative", width: 81, height: 77, borderRadius: 18, background: mix(c.accent, "#ffffff", 0.93 - 0.13 * q), display: "grid", placeItems: "center", fontFamily: fonts.display, fontWeight: 800, fontSize: 36, color: alpha(c.ink, 1 - 0.55 * q) }}>
+                {dia}
+                <svg viewBox="0 0 81 77" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+                  <path d={`M14 62L${14 + 53 * q} ${62 - 47 * q}`} stroke={c.accent} strokeWidth={8} strokeLinecap="round" opacity={q > 0 ? 1 : 0} />
+                </svg>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** Um preço grande numa etiqueta deitada, pendurada pelo barbante: o número corre e para no que é dito. */
+const Preco: React.FC<Desenho> = d => {
+  const t = Math.max(0, d.f - d.entra);
+  const balanco = -3 + 13 * Math.exp(-t / 12) * Math.cos(t / 4);
+  const [inteiro = ""] = /\d[\d.]*/.exec(d.texto) ?? [];
+  const valor = Number(inteiro.replace(/\./g, ""));
+  const q = ramp(d.f, d.entra + 5, d.pousa, ease.out);
+  // corre do meio até o valor, de passo em passo do tamanho dele (nunca um número quebrado que ninguém disse)
+  const passo = 10 ** Math.max(0, String(valor).length - 3);
+  const agora = q >= 1 || !inteiro ? d.texto : d.texto.replace(inteiro, (Math.round((valor * (0.4 + 0.6 * q)) / passo) * passo).toLocaleString("pt-BR"));
+  const bate = 1 + 0.05 * bump(d.f, d.pousa, 8);
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div style={{ position: "absolute", inset: 0, transformOrigin: "46px 214px", transform: `rotate(${balanco}deg)` }}>
+        <svg width={LADO} height={LADO} viewBox="0 0 400 400" style={{ position: "absolute", inset: 0 }}>
+          <path d="M66 128H376A22 22 0 0 1 398 150V278A22 22 0 0 1 376 300H66A22 22 0 0 1 50 293L8 229A26 26 0 0 1 8 199L50 135A22 22 0 0 1 66 128Z" fill={mix(c.accent, "#0d0c14", 0.72)} stroke={mix(c.accent, "#ffffff", 0.35)} strokeWidth={4} />
+          <circle cx={46} cy={214} r={11} fill="none" stroke={mix(c.accent, "#ffffff", 0.5)} strokeWidth={5} />
+        </svg>
+        <div style={{ position: "absolute", left: 76, top: 128, width: 312, height: 172, display: "flex", flexDirection: "column", justifyContent: "center", gap: 10 }}>
+          {d.topo && <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: cabe(d.topo, 22, 290), letterSpacing: ".08em", textTransform: "uppercase", color: mix(c.accent, "#ffffff", 0.6), whiteSpace: "nowrap" }}>{d.topo}</div>}
+          <div data-dado="" style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: cabe(d.texto, 80, 312), lineHeight: 1, letterSpacing: "-0.03em", color: "#ffffff", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", transform: `scale(${bate})`, transformOrigin: "left center" }}>{agora}</div>
+        </div>
+      </div>
+      <svg width={LADO} height={LADO} viewBox="0 0 400 400" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        <path d="M120 16C90 70 60 130 46 208" fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" opacity={0.9} />
+      </svg>
+    </div>
+  );
+};
+
 export const OBJETOS = {
   calendario: Calendario,
   relogio: Relogio,
@@ -562,6 +621,8 @@ export const OBJETOS = {
   estrela: Estrela,
   celular: Celular,
   alfinete: Alfinete,
+  semana: Semana,
+  preco: Preco,
 } as const;
 
 export type TipoDeObjeto = keyof typeof OBJETOS;

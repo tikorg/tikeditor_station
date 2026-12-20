@@ -576,6 +576,13 @@ export function segundoDoGrupo(
 export const SOM_DO_TUNEL = { som: 'impact', depois: 0.45 } as const
 
 /**
+ * (2026-12-20, CONTRATO_PEDIDOS 191) The line of light's sound, seconds after
+ * its cut: the kit's whoosh, at its loudest in the middle of the way down
+ * (`PASSAGEM.varredura`, 0,53 s), where the approved video had it.
+ */
+export const SOM_DA_VARREDURA = { som: 'whoosh', depois: 0.3 } as const
+
+/**
  * The sound of each cut. One that opens the video, or sits in its first
  * 0,2 s, is silent, but for the tunnel (`SOM_DO_TUNEL`: it is the
  * opening). The film burn and the blackout play one of their family
@@ -606,6 +613,18 @@ export function sonsDosCortes(
             som: SOM_DO_TUNEL.som,
             grupo: grupoDoCorte(corte),
             sobre: 'passagem tunel'
+          }
+        ]
+
+      // (2026-12-20, CONTRATO_PEDIDOS 191) the line of light: the air goes
+      // down with it
+      if (corte.tipo === 'varredura')
+        return [
+          {
+            t: corte.t + SOM_DA_VARREDURA.depois,
+            som: SOM_DA_VARREDURA.som,
+            grupo: grupoDoCorte(corte),
+            sobre: 'passagem varredura'
           }
         ]
 

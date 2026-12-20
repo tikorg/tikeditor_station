@@ -20,8 +20,9 @@ export type Recorte = {
   velocidade?: number;
   /** quando o trecho NÃO enche o quadro (`encaixe: "inteiro"`: a imagem inteira sobre o próprio desfoque): a
       caixa dele no quadro, em px; o resto do quadro é o desfoque do mesmo arquivo (Gravacao.tsx). `some`: a beira
-      da faixa de uma tela dividida que some no desfoque (`someDaFaixa`) */
-  caixa?: { x: number; y: number; l: number; a: number; some?: Parada[] };
+      da faixa de uma tela dividida que some no desfoque (`someDaFaixa`). (2026-12-20, CONTRATO_PEDIDOS 191) `raio`: o
+      canto redondo da caixa, em px (`quadro.canto`); a sombra e o fio dela vão na camada dos cartões (Gravacao.tsx) */
+  caixa?: { x: number; y: number; l: number; a: number; some?: Parada[]; raio?: number };
   /** (2026-12-12, CONTRATO_PEDIDOS 175) num trecho com a luz feita, a IMAGEM deste quadro: o arquivo iluminado (`url`;
       sem ela, a gravação, num buraco que nenhum pedaço cobre) e o segundo dele que a página mostra
       (`imagemDaLuzNoQuadro`). O retângulo segue em px da gravação (o render o leva ao tamanho do arquivo), e o
@@ -45,6 +46,10 @@ export const DESFOQUE = { raio: 40, brilho: 0.7, escala: 1.15 };
     nem o diminui no tempo). Antes, um cartão que escurece mandava a peça INTEIRA para a página.
     (CONTRATO_PEDIDOS 152) E as passagens que nascem da peça (`janelasDaPeca`). Antes, uma delas mandava a peça INTEIRA
     para a página: num vídeo deitado de 10 min, 53 min de render em vez de 6. */
+/** (191) Até onde a sombra de uma caixa de canto redondo chega, em partes do lado menor do quadro (`BeiraDaCaixa`,
+    varredura.tsx: 30 px para baixo e 80 de desfoque num quadro de 1080). */
+export const SOMBRA_DA_CAIXA = 110 / 1080;
+
 export const quadrosDoNavegador = (linha: Linha): [number, number][] => {
   const F = (s: number) => Math.round(s * FPS);
   const daPecaJanelas = janelasDaPeca(linha);
@@ -57,6 +62,15 @@ export const quadrosDoNavegador = (linha: Linha): [number, number][] => {
         return trocas.length ? [[F(trocas[0]!), F(s.em) + quadrosDaSobre(s)]] : [];
       }),
   ];
+  // (2026-12-20, CONTRATO_PEDIDOS 191) um vídeo por cima que passa sobre uma caixa de canto redondo: a sombra e o fio dela
+  // vão na camada dos cartões, que o render põe por cima de todo vídeo; nesses quadros a página desenha na ordem certa
+  for (const s of linha.sobre.filter(sobreDoFfmpeg))
+    for (const t of linha.trechos.filter(x => x.raio > 0 && !x.moldura)) {
+      const [b, c, folga] = [t.caixa, s.caixa, SOMBRA_DA_CAIXA * Math.min(linha.layout.width, linha.layout.height)];
+      const longe = c.width !== null && !s.vai && (c.left >= b.left + b.width + folga || c.left + c.width <= b.left - folga || c.top >= b.top + b.height + folga || c.top + c.height <= b.top - folga);
+      const [de, ate] = [Math.max(F(s.em), t.f0), Math.min(F(s.em) + quadrosDaSobre(s), t.f0 + t.n)];
+      if (!longe && de < ate) deles.push([de, ate]);
+    }
   // (CONTRATO_PEDIDOS 164) a pessoa numa moldura acesa: o chão escuro em volta e o halo são da página
   const molduras = linha.trechos.filter(t => t.moldura).map((t): [number, number] => [t.f0, t.f0 + t.n]);
   const faixas: [number, number][] = [];
@@ -69,7 +83,8 @@ export const quadrosDoNavegador = (linha: Linha): [number, number][] => {
     const luz = !!v.brilho || desfazendo([...linha.cartoes, ...linha.sobre], t) || videoApagadoNoQuadro(linha, q);
     const nasce = daPecaJanelas.some(([de, ate]) => q >= de && q < ate);
     // (CONTRATO_PEDIDOS 163) o túnel de um corte (a imagem pequena e esticada sobre os riscos): a página desenha
-    if (!v.queimado && !v.luz && !linha.camera(t).borrao && !linha.camera(t).tunel && !desfoca && !linha.pessoaEm(t).length && !luz && !nasce) continue;
+    // (CONTRATO_PEDIDOS 191) a varredura (dois trechos no mesmo quadro, e a linha de luz): a página também
+    if (!v.queimado && !v.luz && !linha.camera(t).borrao && !linha.camera(t).tunel && !linha.varreEm(t) && !desfoca && !linha.pessoaEm(t).length && !luz && !nasce) continue;
     const ultima = faixas[faixas.length - 1];
     if (ultima && ultima[1] === q) ultima[1] = q + 1;
     else faixas.push([q, q + 1]);
@@ -267,7 +282,7 @@ export const recorteDoQuadro = (linha: Linha, frame: number): Recorte | null => 
     l: r2(b.width / cam.escala / c.k),
     a: r2(b.height / cam.escala / c.k),
     volume: trecho.volume,
-    ...(trecho.fundoDesfocado ? { caixa: { x: r2(b.left), y: r2(b.top), l: r2(b.width), a: r2(b.height), ...someDoRecorte(trecho, linha) } } : {}),
+    ...(trecho.fundoDesfocado ? { caixa: { x: r2(b.left), y: r2(b.top), l: r2(b.width), a: r2(b.height), ...someDoRecorte(trecho, linha), ...(trecho.raio ? { raio: r2(trecho.raio) } : {}) } } : {}),
     ...(daLuz ? { luz: { ...(daLuz.url ? { url: daLuz.url } : {}), segundo: Math.round(daLuz.segundo * 1e9) / 1e9 } } : {}),
   };
 };

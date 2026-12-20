@@ -1,0 +1,199 @@
+{
+  "id": "disco",
+  "nome": "Disco",
+  "curto": "Disco",
+  "grupo": "explicar",
+  "resumo": "Um botão redondo grande que pousa sobre a gravação com uma sigla, uma palavra curta ou um ícone, com um anel que se fecha em volta; na palavra certa ele vira um certo verde. Uma linha embaixo, se pedida.",
+  "quando": "A fala cita uma coisa só, por uma sigla ou palavra curta (\"a IA\", \"em PDF\", \"pelo SUS\"), ou diz que algo está feito: `okEm` na palavra (\"pronto\", \"aprovado\"). Um selo de garantia ou de qualidade é o `selo`; várias coisas com certo, `lista`; um botão que a pessoa deve tocar, `fechamento` ou `comentar`.",
+  "campos": {
+    "texto": "a sigla ou a palavra curta de dentro, até 7 letras; sem ela, o ícone",
+    "icone": "o ícone de dentro quando não há texto, da biblioteca (padrão: sparkles)",
+    "okEm": "o segundo em que vira um certo (opcional)",
+    "rotulo": "a linha embaixo do disco (opcional)",
+    "cor": "a cor do disco (padrão: a da conta)",
+    "entrada": "como o disco entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o disco sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 460,
+    "altura": 380
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "previa": {
+    "quadro": 1.3
+  },
+  "tipos": {
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Sigla"
+    },
+    "icone": {
+      "tipo": "opcao",
+      "opcoes": [
+        "chat",
+        "agenda",
+        "ok",
+        "x",
+        "predio",
+        "pessoa",
+        "dinheiro",
+        "alerta",
+        "relogio",
+        "documento",
+        "estrela",
+        "telefone",
+        "grafico",
+        "coracao",
+        "pacote",
+        "sacola",
+        "xicara",
+        "garrafa",
+        "talheres",
+        "tesoura",
+        "balanca",
+        "livro",
+        "presente",
+        "local",
+        "fogo",
+        "mic",
+        "check",
+        "sparkles",
+        "clock",
+        "arrow-up",
+        "arrow-down",
+        "trending",
+        "pin",
+        "calendar",
+        "link",
+        "file",
+        "pill",
+        "bell",
+        "rotate",
+        "video",
+        "activity",
+        "utensils",
+        "repeat",
+        "chevron-left",
+        "zap",
+        "plus",
+        "shirt",
+        "square",
+        "image",
+        "message",
+        "tag",
+        "star",
+        "wallet",
+        "arrow",
+        "sliders",
+        "spark",
+        "wheat",
+        "sun",
+        "snow",
+        "flame",
+        "bag",
+        "layers",
+        "seta-mao",
+        "circulo-mao"
+      ],
+      "rotulo": "Ícone"
+    },
+    "okEm": {
+      "tipo": "tempo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Legenda"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 3.6,
+    "lado": "centro",
+    "texto": "PDF",
+    "okEm": 2,
+    "rotulo": "Receita enviada"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.3,
+      "sobre": "o disco pousa"
+    },
+    {
+      "som": "success",
+      "em": "campo:okEm",
+      "ganho": 0.22,
+      "sobre": "vira um certo"
+    }
+  ],
+  "tempos": [
+    "okEm"
+  ],
+  "pedacos": {
+    "texto": {
+      "nome": "Sigla",
+      "tipo": "texto",
+      "campo": "texto",
+      "apagar": {
+        "texto": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "icone": {
+      "nome": "Ícone",
+      "tipo": "icone",
+      "campo": "icone",
+      "cores": [
+        "cor"
+      ]
+    },
+    "rotulo": {
+      "nome": "Linha de baixo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

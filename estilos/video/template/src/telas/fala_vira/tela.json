@@ -1,0 +1,160 @@
+{
+  "id": "fala_vira",
+  "nome": "A fala vira",
+  "curto": "Fala vira",
+  "grupo": "explicar",
+  "resumo": "À esquerda, um microfone com a onda da voz andando; a linha leva até a direita, onde o resultado se escreve letra por letra com o desenho dele (gráfico, texto, vídeo ou imagem). Embaixo, se pedido, uma trilha que se monta sozinha.",
+  "quando": "A fala diz que falar (ou gravar) vira outra coisa: \"eu falo e a explicação vai sendo montada\", \"o áudio vira a receita\", \"do que você fala sai o post\". `viraEm` na palavra do resultado. Para um processo com mais passos, `fluxo`; para um áudio de mensagem, `conversa`; para uma tarefa que roda sozinha, `tarefa`.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "fala": "o que está escrito embaixo do microfone (padrão \"você fala\")",
+    "vira": "no que vira, 1 a 3 palavras (\"explicação\")",
+    "viraEm": "o segundo em que o resultado se escreve (a palavra dita)",
+    "desenho": "o desenho do resultado: \"grafico\" (padrão), \"texto\", \"video\", \"imagem\"",
+    "trilha": "o nome da trilha que se monta embaixo (\"trilha\"); sem ele, sem trilha",
+    "entrada": "como o cartão entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o cartão sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "natural": {
+    "largura": 900,
+    "altura": 460
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "fala": {
+      "tipo": "texto",
+      "rotulo": "Fala"
+    },
+    "vira": {
+      "tipo": "texto",
+      "rotulo": "Resultado"
+    },
+    "viraEm": {
+      "tipo": "tempo"
+    },
+    "desenho": {
+      "tipo": "opcao",
+      "opcoes": [
+        "grafico",
+        "texto",
+        "video",
+        "imagem"
+      ],
+      "rotulo": "Desenho"
+    },
+    "trilha": {
+      "tipo": "texto",
+      "rotulo": "Trilha"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5,
+    "lado": "centro",
+    "vira": "explicação",
+    "viraEm": 1.4,
+    "desenho": "grafico",
+    "trilha": "trilha"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.15,
+      "ganho": 0.22,
+      "sobre": "o microfone chega"
+    },
+    {
+      "som": "write",
+      "em": "campo:viraEm",
+      "padrao": 1.1,
+      "ganho": 0.14,
+      "sobre": "o resultado se escreve",
+      "pedaco": "vira"
+    }
+  ],
+  "tempos": [
+    "viraEm"
+  ],
+  "pedacos": {
+    "fala": {
+      "nome": "Fala",
+      "tipo": "texto",
+      "campo": "fala",
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    },
+    "vira": {
+      "nome": "Resultado",
+      "tipo": "texto",
+      "campo": "vira",
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    },
+    "trilha": {
+      "nome": "Nome da trilha",
+      "tipo": "texto",
+      "campo": "trilha",
+      "apagar": {
+        "trilha": null
+      },
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    }
+  }
+}

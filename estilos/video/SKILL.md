@@ -40,7 +40,8 @@ pedido pede), em qualquer formato e duração.
   passagem que diz algo (`--entra`/`--sai` no `projeto sobre por` e no cartão): `viagem` ou `descida` (o
   swipe, energia), `dissolver` (uma coisa vira a outra), `queimado` (filme queimando), `luz` (luz vazando),
   `clarao` (a virada, a boa notícia), `preto` (fim de capítulo), `soco` (a palavra forte), `tunel` (a abertura com
-  energia: só o 1º trecho), `estouro` (a troca de capítulo, com desfoque), `lampejo` (desfaz um estado ou pula), `vira` (a coisa citada vira a cena), `amassar` (a
+  energia: só o 1º trecho), `varredura` (a linha de luz que troca a roupa ou o lugar da pessoa: só entre dois
+  trechos na mesma caixa), `estouro` (a troca de capítulo, com desfoque), `lampejo` (desfaz um estado ou pula), `vira` (a coisa citada vira a cena), `amassar` (a
   ideia descartada), `particulas` (a ideia que sai de cena). Um Reels de 30 a 60 s tem de 2 a 4, escolhidas pelo
   tom; nunca o vídeo inteiro só de corte seco, nunca uma a cada corte. Como e onde: `referencias/transicoes.md`.
 - **A música.** Um Reels, um anúncio, um vídeo curto narrado: uma música baixa por baixo da voz, do começo ao
@@ -255,8 +256,10 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/fala.md` | antes da primeira `voz`, quando é você que escreve a fala: a 1ª frase, os degraus, a virada, o fim |
 | `referencias/texto-na-tela.md` | ao escrever o texto de uma tela: encurtar, o tempo de ler, o que a tela pode afirmar |
 | `referencias/apoio.md` | as imagens de apoio: o que mostrar, onde não, achar no banco |
+| `referencias/por-dentro-filmado.md` | a fala ou o pedido explica algo que acontece onde câmera não entra (um procedimento, um mecanismo) e pede ver acontecer, realista: o clipe que entra, mostra e volta, sem corte |
 | `referencias/transicoes.md` | sempre que uma seção muda: o respiro (`voz --pausa`), os três tempos (imagem, voz, cartão), as passagens (corte, dissolver, viagem, queimado, luz, preto…) e quando um efeito quer dizer algo |
 | `referencias/enquadramento.md` | uma tela disputa o quadro com a pessoa; aproximar, abrir espaço; o chão embaixo do cartão e o cartão que vai ao lado; a pessoa separada do fundo; numa gravação de tela, mirar o campo ou o botão |
+| `referencias/explicacao-ao-vivo.md` | o jeito "Você explicando": a pessoa num cartão de canto arredondado e, em cima dela, o que ela diz se montando (o prédio, a planta, o mapa, o rosto); ela muda de roupa e vira um personagem |
 | `referencias/chamadas.md` | o pedido pede o @, os botões, um QR |
 | `referencias/som.md` | música (pedida ou não), os efeitos, o que não pode ser ouvido (o bipe), o silêncio |
 | `referencias/legenda.md` | só quando o pedido pede legenda |

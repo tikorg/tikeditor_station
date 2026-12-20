@@ -1,0 +1,215 @@
+{
+  "id": "titulo_cena",
+  "nome": "Título da cena",
+  "curto": "Título da cena",
+  "grupo": "frases",
+  "resumo": "O nome grande que abre uma parte do vídeo, solto sobre a gravação: uma linha pequena em cima e o nome embaixo, que bate na palavra dele. Em letra de metal com a beira na cor da conta, na cor da conta com brilho, ou como a placa de um lugar (ícone, linha espaçada e o nome letra por letra).",
+  "quando": "A fala muda de assunto, de personagem ou de produto e diz o nome do que vem: \"se eu fosse um corretor\", \"conteúdo dois ponto zero\", \"o Residencial Vista Clara\". `nomeEm` na palavra. Uma vez por parte, 1 a 2 s. No começo de um vídeo em pé, passando atrás da cabeça da pessoa, é o `titulo_brilho`; a palavra-chave sobre uma imagem, `titulo`; a lista das partes, `capitulos`. Ponha no alto, longe do rosto.",
+  "campos": {
+    "antes": "a linha pequena de cima (\"Se eu fosse\") (opcional)",
+    "nome": "o nome grande, como a fala diz: até 12 letras numa linha, mais que isso em duas",
+    "nomeEm": "o segundo em que o nome bate (a palavra dita)",
+    "visual": "\"brilho\" (padrão: na cor da conta, com a luz dela), \"metal\" (letra de aço com a beira na cor da conta) ou \"emblema\" (ícone, linha espaçada e o nome letra por letra)",
+    "icone": "o ícone do `emblema`, da biblioteca (padrão: estrela)",
+    "cor": "a cor do brilho, da beira ou do ícone (padrão: a da conta)",
+    "letra": "\"marca\" (a letra da conta) ou \"serifa\"; sem ela, marca, e serifa no `emblema`",
+    "entrada": "como o título entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o título sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 900,
+    "altura": 300
+  },
+  "lugar": {
+    "x": 50,
+    "y": 21
+  },
+  "previa": {
+    "quadro": 1.9
+  },
+  "tipos": {
+    "antes": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "nomeEm": {
+      "tipo": "tempo"
+    },
+    "visual": {
+      "tipo": "opcao",
+      "opcoes": [
+        "brilho",
+        "metal",
+        "emblema"
+      ],
+      "rotulo": "Visual"
+    },
+    "icone": {
+      "tipo": "opcao",
+      "opcoes": [
+        "chat",
+        "agenda",
+        "ok",
+        "x",
+        "predio",
+        "pessoa",
+        "dinheiro",
+        "alerta",
+        "relogio",
+        "documento",
+        "estrela",
+        "telefone",
+        "grafico",
+        "coracao",
+        "pacote",
+        "sacola",
+        "xicara",
+        "garrafa",
+        "talheres",
+        "tesoura",
+        "balanca",
+        "livro",
+        "presente",
+        "local",
+        "fogo",
+        "mic",
+        "check",
+        "sparkles",
+        "clock",
+        "arrow-up",
+        "arrow-down",
+        "trending",
+        "pin",
+        "calendar",
+        "link",
+        "file",
+        "pill",
+        "bell",
+        "rotate",
+        "video",
+        "activity",
+        "utensils",
+        "repeat",
+        "chevron-left",
+        "zap",
+        "plus",
+        "shirt",
+        "square",
+        "image",
+        "message",
+        "tag",
+        "star",
+        "wallet",
+        "arrow",
+        "sliders",
+        "spark",
+        "wheat",
+        "sun",
+        "snow",
+        "flame",
+        "bag",
+        "layers",
+        "seta-mao",
+        "circulo-mao"
+      ],
+      "rotulo": "Ícone"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 3,
+    "lado": "centro",
+    "antes": "Se eu fosse",
+    "nome": "Arquiteta",
+    "nomeEm": 0.8
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "ganho": 0.06,
+      "sobre": "a linha pequena chega"
+    },
+    {
+      "som": "air-hit",
+      "em": "campo:nomeEm",
+      "padrao": 0.45,
+      "ganho": 0.3,
+      "sobre": "o nome bate",
+      "pedaco": "nome"
+    }
+  ],
+  "tempos": [
+    "nomeEm"
+  ],
+  "pedacos": {
+    "antes": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "antes",
+      "apagar": {
+        "antes": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Nome",
+      "tipo": "texto",
+      "campo": "nome",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@icone": {
+      "nome": "Ícone",
+      "tipo": "icone",
+      "campo": "icone",
+      "cores": [
+        "cor"
+      ]
+    }
+  }
+}

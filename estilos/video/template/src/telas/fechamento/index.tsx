@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
-import { clamp01, F, fadeIn, LetterDrop, ramp, Ring, SPRINGS, spr, squash } from "../../take";
+import { clamp01, ease, F, fadeIn, LetterDrop, ramp, Ring, SPRINGS, spr, squash } from "../../take";
 import { initials, MARCA } from "../../marca";
 import { MarcaCtx, marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
 import { alpha, c, fonts, logoDaMarca, luminance, mix, useLayout } from "../../theme";
@@ -24,8 +24,8 @@ export type LinhaDoFechamento = {
 };
 
 export type FechamentoProps = TelaBase & {
-  /** "cheia" (padrão): corte seco para o fundo claro da marca, a tela inteira. "sobre": um cartão com a marca e o botão sobre a imagem */
-  forma?: "cheia" | "sobre";
+  /** "cheia" (padrão): corte seco para o fundo claro da marca, a tela inteira. "sobre": um cartão com a marca e o botão sobre a imagem; "toque": só o chamado, solto sobre a imagem (a linha, o botão grande, o dedo que toca e as setas) */
+  forma?: "cheia" | "sobre" | "toque";
   /** (só na "cheia") o chão: "claro" ou "escuro" (a cor da marca bem escura, letra branca). Sem dizer, é o da
       peça: escuro numa peça de fundo `vivo:escuro`, claro em todas as outras */
   chao?: "claro" | "escuro";
@@ -302,8 +302,62 @@ const Cheia: React.FC<FechamentoProps & { nome: string }> = ({ em, ate, chao, li
   );
 };
 
+/* (2026-12-20) O toque: o fim de um anúncio, com o botão que a rede põe embaixo do vídeo. A linha ("Toque em"), o botão
+   grande com a luz dele, o dedo que chega e aperta, e as setas que apontam para baixo. Vai com `escurece`: a pessoa atrás
+   escurece e desfoca. Sem a marca: ela já apareceu, ou está no botão da rede. */
+const Toque: React.FC<FechamentoProps> = ({ em, ate, lado = "centro", botao = "", botaoEm, toqueEm, linha = "" }) => {
+  const f = useCurrentFrame();
+  const { p } = useFolha();
+  const ficha = useIdentidade();
+  const entra = F(botaoEm ?? em + 0.25);
+  const aperta = F(toqueEm ?? (botaoEm ?? em + 0.25) + 0.9);
+  const fundo = ficha?.botao?.fundo ?? c.accent;
+  const letra = ficha?.botao?.texto ?? c.onAccent;
+  const e = spr(f, entra, SPRINGS.pop);
+  const eLinha = spr(f, F(em) + 2, SPRINGS.soft);
+  const mao = ramp(f, aperta - 14, aperta - 2, ease.out);
+  const dentro = ramp(f, aperta - 2, aperta + 2) - ramp(f, aperta + 4, aperta + 10);
+  const onda = ramp(f, aperta, aperta + 16);
+  const corpo = corpoQueCabe(botao, 68, 600);
+  const canto = ficha?.botao?.canto;
+  return (
+    <Lugar em={em} ate={ate} lado={lado} abraca>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: `${p(10)}px ${p(40)}px`, fontFamily: fonts.display }}>
+        {linha && <Pedaco id="linha">
+          <div style={{ fontWeight: pesoDoTitulo(ficha, 800), fontSize: p(corpoQueCabe(linha, 92, 820)), letterSpacing: "-.035em", lineHeight: 1.15, color: "#ffffff", whiteSpace: "nowrap", textShadow: `0 ${p(4)}px ${p(26)}px rgba(0,0,0,.6)`, opacity: fadeIn(eLinha), transform: `translateY(${((1 - eLinha) * p(34)).toFixed(1)}px)` }}>{linha}</div>
+        </Pedaco>}
+        {botao && <div style={{ position: "relative", marginTop: p(26) }}>
+          <div style={{ height: p(146), minWidth: p(560), padding: `0 ${p(62)}px`, boxSizing: "border-box", borderRadius: canto === undefined || canto === "pilula" ? 999 : p(Math.min(73, canto * 3)), background: `linear-gradient(180deg, ${mix(fundo, "#ffffff", 0.16)}, ${fundo})`, boxShadow: `0 0 ${p(64 + 22 * Math.sin(f * 0.2))}px ${alpha(fundo, 0.55)}, inset 0 ${p(3)}px 0 rgba(255,255,255,.28)`, display: "flex", alignItems: "center", justifyContent: "center", gap: p(22), color: letra, opacity: f < entra ? 0 : fadeIn(e), transform: `scale(${(e * (1 - 0.06 * dentro)).toFixed(4)})` }}>
+            <Pedaco id="botao" em={entra / 30}>
+              <div style={{ fontWeight: pesoDoTexto(ficha, 800), fontSize: p(corpo), letterSpacing: "-.025em", whiteSpace: "nowrap" }}>{botao}</div>
+            </Pedaco>
+            <svg width={p(30)} height={p(46)} viewBox="0 0 30 46" style={{ flex: "none", transform: `translateX(${(Math.sin(f * 0.25) * p(4)).toFixed(1)}px)` }}>
+              <path d="M6 6L23 23L6 40" fill="none" stroke={letra} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          {/* o dedo: chega de baixo, encosta no canto do botão e aperta */}
+          {mao > 0 && (
+            <div style={{ position: "absolute", right: p(52 - 190 * (1 - mao)), bottom: p(-26 - 260 * (1 - mao)), width: p(88), height: p(88), opacity: mao }}>
+              <div style={{ position: "absolute", inset: p(-50 * onda), borderRadius: 999, border: `${p(5)}px solid rgba(255,255,255,${(0.8 * (1 - onda) * (onda > 0 ? 1 : 0)).toFixed(3)})` }} />
+              <div style={{ position: "absolute", inset: 0, borderRadius: 999, background: "rgba(255,255,255,.66)", boxShadow: `0 ${p(8)}px ${p(30)}px rgba(0,0,0,.35)`, transform: `scale(${(1 - 0.24 * dentro).toFixed(3)})` }} />
+            </div>
+          )}
+        </div>}
+        <div style={{ marginTop: p(64), display: "flex", flexDirection: "column", alignItems: "center", gap: p(8), opacity: f < entra ? 0 : fadeIn(e) }}>
+          {[0, 1, 2].map(i => (
+            <svg key={i} width={p(76)} height={p(40)} viewBox="0 0 84 44" style={{ opacity: 1 - i * 0.28, transform: `translateY(${(Math.sin(f * 0.23 - i * 0.6) * p(8)).toFixed(1)}px)` }}>
+              <path d="M8 8L42 36L76 8" fill="none" stroke="#ffffff" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          ))}
+        </div>
+      </div>
+    </Lugar>
+  );
+};
+
 /** O fim do vídeo: a marca da conta e o chamado que a fala faz. Só a marca da conta, nunca outra. */
 export const Fechamento: React.FC<FechamentoProps> = props => {
   const nome = useNome();
+  if (props.forma === "toque") return <Toque {...props} />;
   return props.forma === "sobre" ? <Sobre {...props} nome={nome} /> : <Cheia {...props} nome={nome} />;
 };

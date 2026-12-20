@@ -2778,22 +2778,34 @@ try {
 
           // the band of a split screen fades into its blur at the edge that meets it (the template's `someDaFaixa`):
           // the same alpha, row by row, from the box's own top, laid where the box is laid
+          // (2026-12-20, CONTRATO_PEDIDOS 191) and the box with round corners (`caixa.raio`): the same mask, its corner's
+          // alpha point by point; its shadow comes with the cards (Gravacao.tsx, `BeiraDoTrecho`)
           const some = caixa.some
-          const faixa = some
-            ? (() => {
-                const arquivo = path.join(work, `faixa-${i}.pgm`)
-                const y0 = Math.round(caixa.y)
+          const raio = caixa.raio
+          const faixa =
+            some || raio
+              ? (() => {
+                  const arquivo = path.join(work, `faixa-${i}.pgm`)
+                  const x0 = Math.round(caixa.x) - caixa.x
+                  const y0 = Math.round(caixa.y) - caixa.y
+                  const canto = raio
+                    ? noCantoRedondo(caixa.l, caixa.a, raio)
+                    : null
 
-                escreverMascara(arquivo, bl, ba, y =>
-                  alfaDasParadas(some, y0 + y + 0.5 - caixa.y)
-                )
+                  escreverMascara(
+                    arquivo,
+                    bl,
+                    ba,
+                    y => (some ? alfaDasParadas(some, y0 + y + 0.5) : 1),
+                    canto ? (x, y) => canto(x0 + x, y0 + y) : null
+                  )
 
-                return `,format=yuva420p[fm${i}];[${entrada(['-loop', '1', '-framerate', String(fps), '-t', segundosDaMascara.toFixed(3), '-i', arquivo])}:v]format=gray[fk${i}];[fm${i}][fk${i}]alphamerge`
-              })()
-            : ''
+                  return `,format=yuva420p[fm${i}];[${entrada(['-loop', '1', '-framerate', String(fps), '-t', segundosDaMascara.toFixed(3), '-i', arquivo])}:v]format=gray[fk${i}];[fm${i}][fk${i}]alphamerge`
+                })()
+              : ''
           // (a moving camera moves the picture in its box, the ground stays; the band's fade is a picture on the
           // piece's own frames: the clock first then)
-          const antesDoRelogio = muitos || janelas || some
+          const antesDoRelogio = muitos || janelas || some || raio
           gravacao =
             `${antesDoRelogio ? `${noRelogio},` : ''}${cor},split[fa${i}][fb${i}];` +
             `[fb${i}]${fundo}[bg${i}];[fa${i}]${janelas ? janelaExata(janelas, fonte.largura, fonte.altura, bl, ba) : `${crop},scale=${bl}:${ba}:flags=lanczos`}${faixa}[fg${i}];` +

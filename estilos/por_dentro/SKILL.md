@@ -97,6 +97,10 @@ passos 1 e 2: a voz e os segundos já são os da peça.
 O 3D quase sempre desenha sem placa de vídeo: um plano com muito vidro ou muitas partículas deixa o vídeo lento para baixar. Prefira o vidro em
 uma ou duas peças por plano.
 
+**Realista, como se fosse filmado?** Quando o pedido quer ver a coisa de verdade acontecendo (um procedimento na pele,
+uma referência com cara de filmagem), uns segundos disso saem de um clipe gerado que passa por imagens suas, sozinho ou
+no meio do 3D (o `por-dentro-filmado.md` das referências da skill Vídeo). Ele é pago; o 3D desenhado não.
+
 ## Antes de responder, olhe
 
 - Um quadro do meio de cada plano: dá para dizer o que é a coisa principal sem ler o rótulo? Ao lado da foto de

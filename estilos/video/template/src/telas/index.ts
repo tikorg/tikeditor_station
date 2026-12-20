@@ -157,6 +157,26 @@ import { Isolar } from "./isolar";
 import isolarJson from "./isolar/tela.json";
 import { sonsDe, type TelaJson } from "./registro";
 import { listasDeclaradas } from "./listas";
+import { Predio } from "./predio";
+import predioJson from "./predio/tela.json";
+import { Planta } from "./planta";
+import plantaJson from "./planta/tela.json";
+import { Mapa } from "./mapa";
+import mapaJson from "./mapa/tela.json";
+import { RegioesRosto } from "./regioes_rosto";
+import regioes_rostoJson from "./regioes_rosto/tela.json";
+import { TituloCena } from "./titulo_cena";
+import titulo_cenaJson from "./titulo_cena/tela.json";
+import { FalaVira } from "./fala_vira";
+import fala_viraJson from "./fala_vira/tela.json";
+import { Multidao } from "./multidao";
+import multidaoJson from "./multidao/tela.json";
+import { Disco } from "./disco";
+import discoJson from "./disco/tela.json";
+import { NaoE } from "./nao_e";
+import nao_eJson from "./nao_e/tela.json";
+import { Elo } from "./elo";
+import eloJson from "./elo/tela.json";
 
 /* A biblioteca de telas deste projeto: cada uma é uma pasta (index.tsx + tela.json + previa.jpg) e uma
    linha aqui. O catálogo (CATALOGO.md) diz o que cada uma mostra, quando usar e os campos.
@@ -258,6 +278,16 @@ export const TELAS = {
   canal: tela(Canal, canalJson),
   celular: tela(Celular, celularJson),
   isolar: tela(Isolar, isolarJson),
+  predio: tela(Predio, predioJson),
+  planta: tela(Planta, plantaJson),
+  mapa: tela(Mapa, mapaJson),
+  regioes_rosto: tela(RegioesRosto, regioes_rostoJson),
+  titulo_cena: tela(TituloCena, titulo_cenaJson),
+  fala_vira: tela(FalaVira, fala_viraJson),
+  multidao: tela(Multidao, multidaoJson),
+  disco: tela(Disco, discoJson),
+  nao_e: tela(NaoE, nao_eJson),
+  elo: tela(Elo, eloJson),
 } as const;
 
 export type TelaId = keyof typeof TELAS;

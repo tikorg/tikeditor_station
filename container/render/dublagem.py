@@ -4,6 +4,7 @@
 #
 #   python3 dublagem.py fatos --spec fatos.json
 #   python3 dublagem.py vozes --spec vozes.json
+#   python3 dublagem.py som --spec som.json
 #   python3 dublagem.py janelas --spec janelas.json
 #   python3 dublagem.py juntar --spec juntar.json
 #
@@ -18,6 +19,9 @@
 # written as `pecas/<id>.wav`, and all of them, one after the other with a second of silence between, as
 # `conferir.mp3`: the cloud hears that ONE file and each word falls in its own take (never in the next one's,
 # as when a whole track is heard).
+#
+# `som` (194): the new voice of one window alone, for a window whose picture was cut on another machine (the
+# account's agent's): the same sum `janelas` writes next to its own.
 #
 # `janelas`: what goes to the lipsync, per window: the original's picture AND sound (the lipsync refuses a
 # video with no sound), on whole frames at the copy's rate and size (`janelas/<id>.mp4`), and the new voice of
@@ -246,6 +250,12 @@ def voz_em(frases, de, ate):
     return x
 
 
+def som(spec):
+    """The new voice of `segundos` from `de` of the original's clock, one wav."""
+    gravar_wav(spec['saida'], voz_em(spec['frases'], spec['de'], spec['de'] + spec['segundos']))
+    ok({'arquivo': spec['saida'], 'segundos': spec['segundos']})
+
+
 # ---------- fatos ----------
 
 def fatos_do_video(spec):
@@ -344,7 +354,7 @@ def juntar(spec):
     for i, (arq, x, y) in enumerate(partes):
         fim = partes[i + 1][1] if i + 1 < len(partes) else y
         linhas += [f"file '{os.path.basename(arq)}'", f'inpoint {x:.6f}', f'duration {fim - x:.6f}']
-    with open('partes/lista.txt', 'w') as out:
+    with open('partes/lista.txt', 'w', encoding='utf-8') as out:
         out.write('\n'.join(linhas) + '\n')
     # the sound, the whole length: the original's, quiet where the new voice speaks, plus the new voice at the
     # level the original speech had (its RMS over the sentences; the provider's takes have their own level)
@@ -401,13 +411,13 @@ def juntar(spec):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('comando', choices=['fatos', 'vozes', 'janelas', 'juntar'])
+    p.add_argument('comando', choices=['fatos', 'vozes', 'som', 'janelas', 'juntar'])
     p.add_argument('--spec', required=True)
     a = p.parse_args()
-    with open(a.spec) as f:
+    with open(a.spec, encoding='utf-8') as f:
         spec = json.load(f)
     try:
-        {'fatos': fatos_do_video, 'vozes': vozes, 'janelas': janelas, 'juntar': juntar}[a.comando](spec)
+        {'fatos': fatos_do_video, 'vozes': vozes, 'som': som, 'janelas': janelas, 'juntar': juntar}[a.comando](spec)
     except RuntimeError as e:
         erro('ffmpeg', str(e))
 

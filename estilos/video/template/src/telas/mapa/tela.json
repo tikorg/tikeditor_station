@@ -1,0 +1,316 @@
+{
+  "id": "mapa",
+  "nome": "Mapa com o caminho",
+  "curto": "Mapa",
+  "grupo": "explicar",
+  "resumo": "Um mapa de ruas inclinado à noite: o pino finca no lugar, o caminho se desenha pelas ruas e chega ao destino, com os minutos contando junto e a placa do destino saltando no fim. Num painel (sobre a gravação ou na metade livre da tela dividida) ou no quadro inteiro.",
+  "quando": "A fala diz onde um lugar fica ou a que distância está de outro (\"a quatro minutos do metrô\", \"pertinho do shopping\"): a clínica, a loja, o imóvel. Só o tempo e os nomes que a fala, um documento ou a tela do cliente dá. É um mapa desenhado, de lugar nenhum: deixe o `aviso`, e não escreva uma rua que ninguém disse. Com o mapa ou a foto do lugar no pedido, use a do cliente. O prédio é o `predio`; o apartamento por dentro, a `planta`.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "rotulo": "a linha pequena do alto (\"Residencial\") (opcional)",
+    "nome": "o nome do lugar, como a fala diz (opcional)",
+    "tempo": "o número que conta enquanto o caminho se desenha (os minutos); sem ele, só o caminho (opcional)",
+    "unidade": "a unidade do número (padrão \"min\")",
+    "pinoEm": "o segundo em que o pino finca (o nome do lugar)",
+    "rotaEm": "o segundo em que o caminho começa a se desenhar",
+    "chegaEm": "o segundo em que ele chega: o destino dito",
+    "destino": "a placa do destino (\"Metrô\") (opcional)",
+    "icone": "o ícone da placa, da biblioteca (padrão: local)",
+    "rua": "o nome da rua do caminho, só se a fala disser (opcional)",
+    "travessa": "o nome da rua que cruza, só se a fala disser (opcional)",
+    "aviso": "o aviso do canto (padrão \"mapa ilustrativo\")",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 4.2
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "tempo": {
+      "tipo": "numero",
+      "rotulo": "Tempo"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "pinoEm": {
+      "tipo": "tempo"
+    },
+    "rotaEm": {
+      "tipo": "tempo"
+    },
+    "chegaEm": {
+      "tipo": "tempo"
+    },
+    "destino": {
+      "tipo": "texto",
+      "rotulo": "Destino"
+    },
+    "icone": {
+      "tipo": "opcao",
+      "opcoes": [
+        "chat",
+        "agenda",
+        "ok",
+        "x",
+        "predio",
+        "pessoa",
+        "dinheiro",
+        "alerta",
+        "relogio",
+        "documento",
+        "estrela",
+        "telefone",
+        "grafico",
+        "coracao",
+        "pacote",
+        "sacola",
+        "xicara",
+        "garrafa",
+        "talheres",
+        "tesoura",
+        "balanca",
+        "livro",
+        "presente",
+        "local",
+        "fogo",
+        "mic",
+        "check",
+        "sparkles",
+        "clock",
+        "arrow-up",
+        "arrow-down",
+        "trending",
+        "pin",
+        "calendar",
+        "link",
+        "file",
+        "pill",
+        "bell",
+        "rotate",
+        "video",
+        "activity",
+        "utensils",
+        "repeat",
+        "chevron-left",
+        "zap",
+        "plus",
+        "shirt",
+        "square",
+        "image",
+        "message",
+        "tag",
+        "star",
+        "wallet",
+        "arrow",
+        "sliders",
+        "spark",
+        "wheat",
+        "sun",
+        "snow",
+        "flame",
+        "bag",
+        "layers",
+        "seta-mao",
+        "circulo-mao"
+      ],
+      "rotulo": "Ícone"
+    },
+    "rua": {
+      "tipo": "texto",
+      "rotulo": "Rua"
+    },
+    "travessa": {
+      "tipo": "texto",
+      "rotulo": "Travessa"
+    },
+    "aviso": {
+      "tipo": "texto",
+      "rotulo": "Aviso"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 6,
+    "lado": "centro",
+    "rotulo": "Residencial",
+    "nome": "Vista Clara",
+    "tempo": 4,
+    "letra": "serifa",
+    "pinoEm": 0.8,
+    "rotaEm": 1.6,
+    "chegaEm": 3.2,
+    "destino": "Metrô",
+    "icone": "local",
+    "rua": "Rua das Flores"
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "ganho": 0.06,
+      "sobre": "o mapa abre"
+    },
+    {
+      "som": "stamp",
+      "em": "campo:pinoEm",
+      "padrao": 0.5,
+      "atraso": 0.12,
+      "ganho": 0.24,
+      "sobre": "o pino finca"
+    },
+    {
+      "som": "rise",
+      "em": "campo:rotaEm",
+      "padrao": 1.3,
+      "ganho": 0.12,
+      "sobre": "o caminho se desenha"
+    },
+    {
+      "som": "notify",
+      "em": "campo:chegaEm",
+      "padrao": 2.7,
+      "ganho": 0.2,
+      "sobre": "chegou ao destino"
+    }
+  ],
+  "tempos": [
+    "pinoEm",
+    "rotaEm",
+    "chegaEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Nome",
+      "tipo": "texto",
+      "campo": "nome",
+      "apagar": {
+        "nome": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@numero": {
+      "nome": "Tempo",
+      "tipo": "texto",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "tempo": null
+      }
+    },
+    "destino": {
+      "nome": "Destino",
+      "tipo": "texto",
+      "campo": "destino",
+      "apagar": {
+        "destino": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "aviso": {
+      "nome": "Aviso",
+      "tipo": "texto",
+      "campo": "aviso",
+      "apagar": {
+        "aviso": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

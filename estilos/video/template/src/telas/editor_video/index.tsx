@@ -8,6 +8,8 @@ import { ChaoDoComputador, comTudoNoQuadro, coresDaCena, IconeDoPrograma, Janela
 import { Icone } from "../icones";
 import { deriva, Mundo, type Vista } from "../motion";
 import { TelaCheia } from "../pecas_do_cartao";
+import type { CascaPedida } from "../cascas";
+import { Trilhas } from "./trilhas";
 
 /* EDITOR DE VÍDEO (2026-12-07): o pedido virando vídeo, com duas janelas: o chat do programa (o pedido enviado e
    a resposta "Criando…" com o spinner) e um editor de vídeo (a prévia 9:16, a trilha dos clipes, a da onda do som
@@ -21,6 +23,13 @@ import { TelaCheia } from "../pecas_do_cartao";
 export type ClipeDoEditor = { imagem?: string };
 
 export type EditorVideoProps = TelaBase & {
+  /** "janelas" (padrão: a tela inteira, o chat e o editor) ou "trilhas" (um cartão sobre a gravação: os programas no alto e o editor que se monta) */
+  visual?: "janelas" | "trilhas";
+  /** só nas trilhas: a pele do cartão, os programas do alto e o título que se escreve, cada um quando é dito */
+  casca?: CascaPedida;
+  programas?: { nome: string; em?: number }[];
+  titulo?: string;
+  tituloEm?: number;
   /** o chão: "escuro" (padrão) ou "claro" */
   chao?: "escuro" | "claro";
   /** o programa do chat: o nome e o ícone (o logo é uma imagem do projeto) */
@@ -48,7 +57,10 @@ const suave = (p: number) => {
 /** alturas da onda, fixas (0..1) */
 const onda = (i: number) => 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43 + 1.1));
 
-export const EditorVideo: React.FC<EditorVideoProps> = ({ em, ate, chao = "escuro", programa, pedido, resposta = "Criando…", projeto, clipes = [], montaEm, tocaEm }) => {
+/** O pedido que vira vídeo: as duas janelas de tela cheia, ou o cartão das trilhas. */
+export const EditorVideo: React.FC<EditorVideoProps> = props => (props.visual === "trilhas" ? <Trilhas {...props} /> : <Janelas {...props} />);
+
+const Janelas: React.FC<EditorVideoProps> = ({ em, ate, chao = "escuro", programa, pedido, resposta = "Criando…", projeto, clipes = [], montaEm, tocaEm }) => {
   const frame = useCurrentFrame();
   const q = useQuadro();
   const arquivo = useArquivo();

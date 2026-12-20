@@ -17,6 +17,8 @@ vídeos que mandei", "mais imagens" valem mais que tudo aqui.
   perna", um lago para "as pernas não condizem com o corpo": quem assiste vê que não é aquilo. Busque com
   outra palavra (a coisa, não o assunto), gere o vídeo da cena (`imagem video "<a cena>" --saida
   midias/<nome>.mp4`: 4 s feitos para aquela frase, `AGENTS.md`), ou deixe a pessoa.
+- **A frase explica uma ação por dentro** (a agulha entra, o líquido desce, a peça encaixa): um vídeo de uma cena só
+  não conta isso. Veja `referencias/por-dentro-filmado.md`.
 - **Na tela dividida** (`referencias/enquadramento.md`, forma 6) cada apoio enche a parte livre do quadro
   (`--largura 100`), um depois do outro, sem buraco: a parte de cima nunca fica vazia enquanto a gravação
   está embaixo. De 2 a 4 s cada, um por frase ou termo: num reel de 1:30, de 20 a 30 imagens.

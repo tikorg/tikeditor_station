@@ -1,0 +1,219 @@
+{
+  "id": "multidao",
+  "nome": "Um na multidão",
+  "curto": "Multidão",
+  "grupo": "explicar",
+  "resumo": "Uma grade de pessoas apagadas num cartão; na palavra certa uma (ou poucas) acende na cor da conta, com um ícone em cima, e as outras recuam.",
+  "quando": "A fala separa um de muitos SEM dizer um número: \"quase ninguém está usando isso\", \"só você aparece\", \"poucos médicos oferecem\". `acesoEm` na palavra. Com uma porcentagem ou uma conta dita (\"três em cada dez\"), é o `anel` ou o `numero`: a grade desenha gente, não mede nada, e por isso não escreva um número nela.",
+  "campos": {
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo)",
+    "titulo": "o título do alto, curto (opcional)",
+    "total": "quantas pessoas na grade, de 4 a 30 (padrão 12)",
+    "acesos": "quantas acendem (padrão 1)",
+    "acesoEm": "o segundo em que acendem (a palavra dita)",
+    "rotulo": "a linha de baixo, que chega com quem acende (\"quem já faz assim\") (opcional)",
+    "icone": "o ícone em cima de quem acende, da biblioteca (padrão: ok)",
+    "entrada": "como o cartão entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o cartão sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "natural": {
+    "largura": 900,
+    "altura": 620
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "previa": {
+    "quadro": 2.8
+  },
+  "tipos": {
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "total": {
+      "tipo": "numero",
+      "rotulo": "Pessoas"
+    },
+    "acesos": {
+      "tipo": "numero",
+      "rotulo": "Acesas"
+    },
+    "acesoEm": {
+      "tipo": "tempo"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Legenda"
+    },
+    "icone": {
+      "tipo": "opcao",
+      "opcoes": [
+        "chat",
+        "agenda",
+        "ok",
+        "x",
+        "predio",
+        "pessoa",
+        "dinheiro",
+        "alerta",
+        "relogio",
+        "documento",
+        "estrela",
+        "telefone",
+        "grafico",
+        "coracao",
+        "pacote",
+        "sacola",
+        "xicara",
+        "garrafa",
+        "talheres",
+        "tesoura",
+        "balanca",
+        "livro",
+        "presente",
+        "local",
+        "fogo",
+        "mic",
+        "check",
+        "sparkles",
+        "clock",
+        "arrow-up",
+        "arrow-down",
+        "trending",
+        "pin",
+        "calendar",
+        "link",
+        "file",
+        "pill",
+        "bell",
+        "rotate",
+        "video",
+        "activity",
+        "utensils",
+        "repeat",
+        "chevron-left",
+        "zap",
+        "plus",
+        "shirt",
+        "square",
+        "image",
+        "message",
+        "tag",
+        "star",
+        "wallet",
+        "arrow",
+        "sliders",
+        "spark",
+        "wheat",
+        "sun",
+        "snow",
+        "flame",
+        "bag",
+        "layers",
+        "seta-mao",
+        "circulo-mao"
+      ],
+      "rotulo": "Ícone"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.4,
+    "lado": "centro",
+    "titulo": "Todo mundo posta igual",
+    "total": 12,
+    "acesos": 1,
+    "acesoEm": 1.6,
+    "rotulo": "quem se destaca",
+    "icone": "estrela"
+  },
+  "sons": [
+    {
+      "som": "blip-1",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.12,
+      "sobre": "a grade aparece"
+    },
+    {
+      "som": "sparkle",
+      "em": "campo:acesoEm",
+      "padrao": 1.2,
+      "ganho": 0.2,
+      "sobre": "um acende"
+    }
+  ],
+  "tempos": [
+    "acesoEm"
+  ],
+  "pedacos": {
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo",
+      "apagar": {
+        "titulo": null
+      },
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    },
+    "rotulo": {
+      "nome": "Linha de baixo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    }
+  }
+}

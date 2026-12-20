@@ -50,7 +50,9 @@ export const PASSAGEM: Record<Passagem, number> = { corte: 0, empurrar: 0.2, esm
   // (2026-12-07, CONTRATO_PEDIDOS 150) a luz
   estouro: 0.43, holofote: 0.43, lampejo: 0.37, particulas: 1,
   // (2026-12-11, CONTRATO_PEDIDOS 163) o túnel de um corte da gravação (`TUNEL`)
-  tunel: 0.5 };
+  tunel: 0.5,
+  // (2026-12-20, CONTRATO_PEDIDOS 191) a varredura de um corte da gravação (`VARREDURA`): 16 quadros
+  varredura: 16 / FPS };
 /** (2026-11-17, o dono: "filme queimando, um swipe, ou qualquer coisa que soe mais natural") As passagens que
     COBREM um corte seco, como o clarão: o bloco entra (ou sai) no corte e um véu por cima de tudo esconde a
     emenda. `antes`/`depois` em segundos em volta do corte, `segura` no auge. `preto`: mergulho no preto (fim de
@@ -75,8 +77,10 @@ export type Veu = keyof typeof VEU;
 export const ehVeu = (p: string | undefined): p is Veu => p === "preto" || p === "queimado" || p === "luz" || p === "apagao" || p === "forma" || p === "estouro" || p === "holofote" || p === "lampejo";
 /** (2026-11-19) As passagens de um corte da PRÓPRIA gravação (`Trecho.entra`/`sai`): só as que cobrem um corte seco.
     Dissolver e deslizar entre dois trechos pedem os dois vídeos tocando juntos: não existem aqui. */
-export const PASSAGEM_DO_TRECHO: readonly Passagem[] = ["corte", "preto", "queimado", "apagao", "luz", "clarao", "soco", "forma", "estouro", "holofote", "lampejo", "tunel"];
-const DITAS_DO_TRECHO = '"corte", "preto", "queimado", "apagao", "luz", "clarao", "soco", "forma", "estouro", "holofote", "lampejo" ou "tunel"';
+export const PASSAGEM_DO_TRECHO: readonly Passagem[] = ["corte", "preto", "queimado", "apagao", "luz", "clarao", "soco", "forma", "estouro", "holofote", "lampejo", "tunel", "varredura"];
+const DITAS_DO_TRECHO = '"corte", "preto", "queimado", "apagao", "luz", "clarao", "soco", "forma", "estouro", "holofote", "lampejo", "tunel" ou "varredura"';
+/** (163, 191) As que são SÓ do corte da gravação: um cartão ou uma imagem por cima nunca as leva. */
+const SO_DO_CORTE: readonly Passagem[] = ["tunel", "varredura"];
 
 /* (2026-12-11, CONTRATO_PEDIDOS 163; a entrada de um vídeo de referência, medida quadro a quadro) O TÚNEL num corte da
    gravação (no 1º trecho: como o vídeo abre). No corte a imagem nova está longe, pequena e esticada na direção de quem
@@ -88,6 +92,22 @@ const DITAS_DO_TRECHO = '"corte", "preto", "queimado", "apagao", "luz", "clarao"
 export const TUNEL = { longe: 0.36, estica: 3, ponto: { x: 50, y: 38 }, borrao: 0.002 };
 /** Quanto do túnel aberto em `em` ainda falta em `t`: 1 no corte, 0 quando a imagem assentou (e fora dele). */
 export const tunelEm = (em: number, t: number) => (t >= em && t < em + PASSAGEM.tunel ? (1 - (t - em) / PASSAGEM.tunel) ** 3 : 0);
+
+/* (2026-12-20, CONTRATO_PEDIDOS 191; o anúncio do clone aprovado pelo o dono: a pessoa troca de roupa falando) A
+   VARREDURA num corte entre dois trechos da gravação na MESMA caixa: o trecho novo começa no corte, com o som dele, e é
+   visto só acima da linha; o ÚLTIMO quadro do de antes fica parado por baixo, no mesmo elemento dele (`Trechos`,
+   Gravacao.tsx: nunca dois vídeos tocando). `caminho`: em que altura da caixa a linha está em cada parte do tempo (sai
+   devagar do alto e desce depressa). Só a página desenha esses quadros (camadas.ts). */
+export const VARREDURA = { caminho: [[0, 0.02], [0.35, 0.22], [1, 1.04]] as [number, number][] };
+/** A varredura de um corte: do trecho `de` para o `id`, do quadro `f0` por `n` quadros, na caixa dos dois. */
+export type Varredura = { id: string; de: string; f0: number; n: number; caixa: Area; raio: number };
+/** A altura da linha (0 no alto da caixa, 1 no pé dela) com `p` do tempo andado (0 a 1). */
+export const linhaDaVarredura = (p: number) => {
+  const c = VARREDURA.caminho;
+  const i = p <= c[1]![0] ? 0 : 1;
+  const [a, b] = [c[i]!, c[i + 1]!];
+  return a[1] + ((b[1] - a[1]) * Math.max(0, Math.min(1, p) - a[0])) / (b[0] - a[0]);
+};
 
 /* (2026-12-07, CONTRATO_PEDIDOS 152, um vídeo de referência,
    medido quadro a quadro) As passagens que NASCEM DA PEÇA. Num cartão e numa imagem por cima
@@ -252,6 +272,9 @@ export type TrechoNaLinha = Trecho & {
       solta no quadro (`soltaNoQuadro`). Em volta, o chão escuro com brilho no lugar do próprio desfoque; a caixa com
       canto, fio e halo da marca (Gravacao.tsx); a página desenha os quadros dele (camadas.ts). */
   moldura?: boolean;
+  /** (2026-12-20, CONTRATO_PEDIDOS 191) o canto redondo da caixa (`quadro.canto`), em px do quadro; 0 = reta. Só numa caixa
+      solta sobre o próprio desfoque: a faixa da tela dividida (da largura do quadro) some na emenda e não tem canto. */
+  raio: number;
 };
 
 /** (CONTRATO_PEDIDOS 164) Uma caixa que não toca nenhuma beira do quadro: só ela vira moldura no visual com brilho
@@ -729,6 +752,10 @@ export type Linha = {
   camera: (t: number) => Camera;
   /** (2026-12-11, CONTRATO_PEDIDOS 163) a câmera sem o túnel: a janela do arquivo do caminho rápido (camadas.ts) */
   cameraDoArquivo: (t: number) => Camera;
+  /** (2026-12-20, CONTRATO_PEDIDOS 191) as varreduras que vão ser desenhadas, na ordem */
+  varreduras: Varredura[];
+  /** a varredura no quadro do segundo `t`, com a altura da linha (0 a 1 da caixa, passando um pouco do pé), ou null */
+  varreEm: (t: number) => (Varredura & { linha: number }) | null;
   cartoes: Cartao[];
   /** os mesmos cartões na ordem em que são desenhados: as telas cheias por baixo (pilhaDe) */
   pilha: Cartao[];
@@ -808,7 +835,7 @@ export type Linha = {
 
 const vazia = (fatal: string): Linha => {
   const layout = layoutOf("youtube", "deitado");
-  return { fatal, erros: [fatal], avisos: [], formato: "youtube", orientacao: "deitado", layout, total: FPS, fim: 1, dims: null, trechos: [], zooms: [], camera: () => ({ escala: 1, x: 0, y: 0 }), cameraDoArquivo: () => ({ escala: 1, x: 0, y: 0 }), cartoes: [], pilha: [], cheias: [], entradas: [], chegamViajando: [], levas: [], cartaoClaroEm: () => false, apoioEm: () => false, tomEm: () => "escuro", sobre: [], musicas: [], efeitos: [], bipes: [], caladoNoQuadro: () => false, pessoas: [], pessoaEm: () => [], empurrada: () => 0, viajando: () => false, janelaAndando: () => false, eixoEm: () => "x", claraoEm: () => 0, veuEm: () => ({ preto: 0, queimado: null, luz: null, apagao: null, forma: null, brilho: null }), nascem: [], saidasDaPeca: {}, sobEm: () => 0, sobAgora: () => null, centralEm: () => false, trechoEm: () => null, fundo: { cor: "#000", midia: null }, fundoPadrao: true, embaixoEm: () => false, cartaoEm: () => false, soltoEm: () => false, midias: {}, pecas: [] };
+  return { fatal, erros: [fatal], avisos: [], formato: "youtube", orientacao: "deitado", layout, total: FPS, fim: 1, dims: null, trechos: [], zooms: [], camera: () => ({ escala: 1, x: 0, y: 0 }), cameraDoArquivo: () => ({ escala: 1, x: 0, y: 0 }), varreduras: [], varreEm: () => null, cartoes: [], pilha: [], cheias: [], entradas: [], chegamViajando: [], levas: [], cartaoClaroEm: () => false, apoioEm: () => false, tomEm: () => "escuro", sobre: [], musicas: [], efeitos: [], bipes: [], caladoNoQuadro: () => false, pessoas: [], pessoaEm: () => [], empurrada: () => 0, viajando: () => false, janelaAndando: () => false, eixoEm: () => "x", claraoEm: () => 0, veuEm: () => ({ preto: 0, queimado: null, luz: null, apagao: null, forma: null, brilho: null }), nascem: [], saidasDaPeca: {}, sobEm: () => 0, sobAgora: () => null, centralEm: () => false, trechoEm: () => null, fundo: { cor: "#000", midia: null }, fundoPadrao: true, embaixoEm: () => false, cartaoEm: () => false, soltoEm: () => false, midias: {}, pecas: [] };
 };
 
 /** As telas que existem (src/telas): quem chama passa, para a linha não importar os componentes. */
@@ -932,9 +959,9 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
     if (quadroLido !== undefined) {
       const q = quadroLido as unknown;
       const pct = (v: unknown, a: number) => num(v) && v >= a && v <= 100;
-      const ok = objeto(q) && pct(q.x, 0) && pct(q.y, 0) && pct(q.l, 5) && pct(q.a, 5) && (q.foco === undefined || (objeto(q.foco) && pct(q.foco.x, 0) && pct(q.foco.y, 0)));
+      const ok = objeto(q) && pct(q.x, 0) && pct(q.y, 0) && pct(q.l, 5) && pct(q.a, 5) && (q.foco === undefined || (objeto(q.foco) && pct(q.foco.x, 0) && pct(q.foco.y, 0))) && (q.canto === undefined || (num(q.canto) && q.canto >= 0 && q.canto <= 50));
       if (!ok) {
-        erros.push(`trecho ${t.id}: quadro ${JSON.stringify(q)}; {x, y, l, a, foco?}: o meio e o tamanho em % do quadro (l e a de 5 a 100), foco {x, y} em % da gravação`);
+        erros.push(`trecho ${t.id}: quadro ${JSON.stringify(q)}; {x, y, l, a, foco?, canto?}: o meio e o tamanho em % do quadro (l e a de 5 a 100), foco {x, y} em % da gravação, canto de 0 a 50 (% do menor lado da caixa)`);
         quadroLido = undefined;
       }
     }
@@ -974,7 +1001,9 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
   const trechos: TrechoNaLinha[] = lidos.map(t => {
     const lugar = caixaDoTrecho(layout, t.encaixe, dimsDe(t), t.quadro, !!t.janela);
     const moldura = brilho && !!t.quadro && !t.janela && lugar.fundoDesfocado && soltaNoQuadro(lugar.caixa, layout);
-    return { ...t, ...lugar, ...(moldura ? { moldura } : {}) };
+    const b = lugar.caixa;
+    const raio = t.quadro?.canto && lugar.fundoDesfocado && !t.janela && b.width < layout.width - 2 ? Math.round((t.quadro.canto / 100) * Math.min(b.width, b.height) * 10) / 10 : 0;
+    return { ...t, ...lugar, raio, ...(moldura ? { moldura } : {}) };
   });
   const trechoEm = (t: number): TrechoNaLinha | null => {
     const f = t * FPS;
@@ -1000,6 +1029,26 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
     ponta: c.ponta,
     abre: c.abre
   }));
+
+  /* (2026-12-20, CONTRATO_PEDIDOS 191) as varreduras: só onde os dois lados do corte têm imagem, na mesma caixa; noutro
+     corte ela é um corte seco, e o aviso diz por quê (uma caixa mudada depois nunca quebra o documento) */
+  const varreduras = cortesDaGravacao.flatMap((corte): Varredura[] => {
+    if (corte.tipo !== "varredura") return [];
+    const i = trechos.findIndex(x => x.id === corte.id) + (corte.ponta === "sai" ? 1 : 0);
+    const [antes, novo] = [trechos[i - 1], trechos[i]];
+    const semEla = (motivo: string): Varredura[] => (avisos.push(`trecho ${corte.id}: a varredura em ${seg(corte.t)} sai como um corte seco (${motivo})`), []);
+    if (!antes || !novo) return semEla("ela troca uma gravação por outra: só entre dois trechos");
+    const sem = [antes, novo].find(x => !x.figura || x.janela);
+    if (sem) return semEla(sem.janela ? `o trecho ${sem.id} é uma janela` : `o trecho ${sem.id} não tem imagem`);
+    const [a, b] = [antes.caixa, novo.caixa];
+    if ((["left", "top", "width", "height"] as const).some(k => Math.abs(a[k] - b[k]) > 0.5)) return semEla(`${antes.id} e ${novo.id} estão em lugares diferentes do quadro`);
+    return [{ id: novo.id, de: antes.id, f0: novo.f0, n: Math.min(novo.n, Math.round(PASSAGEM.varredura * FPS)), caixa: b, raio: novo.raio }];
+  });
+  const varreEm = (t: number) => {
+    const f = t * FPS + 1e-6;
+    const v = varreduras.find(x => f >= x.f0 && f < x.f0 + x.n);
+    return v ? { ...v, linha: linhaDaVarredura(v.n > 1 ? (f - v.f0) / (v.n - 1) : 1) } : null;
+  };
 
   const zooms = blocos<Zoom>("zoom", peca.zooms)
     .filter(z => {
@@ -1042,8 +1091,8 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
       if (c.campos !== undefined && !objeto(c.campos)) return erros.push(`cartão ${c.id}: campos tem que ser um objeto`), false;
       if ((c.x !== undefined || c.y !== undefined) && (!num(c.x) || !num(c.y))) return erros.push(`cartão ${c.id}: x e y são o centro, em % do quadro`), false;
       if (c.tamanho !== undefined && (!num(c.tamanho) || c.tamanho <= 0)) return erros.push(`cartão ${c.id}: tamanho ${String(c.tamanho)}; em % (100 = o padrão)`), false;
-      // (CONTRATO_PEDIDOS 163) o túnel é só do corte de um trecho
-      for (const campo of ["entra", "sai"] as const) if (c[campo] !== undefined && (!(c[campo]! in PASSAGEM) || c[campo] === "tunel")) return erros.push(`cartão ${c.id}: ${campo} "${String(c[campo])}"; ${PASSAGENS_DITAS}`), false;
+      // (CONTRATO_PEDIDOS 163, 191) o túnel e a varredura são só do corte de um trecho
+      for (const campo of ["entra", "sai"] as const) if (c[campo] !== undefined && (!(c[campo]! in PASSAGEM) || SO_DO_CORTE.includes(c[campo]!))) return erros.push(`cartão ${c.id}: ${campo} "${String(c[campo])}"; ${PASSAGENS_DITAS}`), false;
       if (c.segue !== undefined && c.segue !== "quadro" && c.segue !== "imagem") return erros.push(`cartão ${c.id}: segue "${String(c.segue)}"; "quadro" ou "imagem"`), false;
       if (c.segue === "imagem" && (c.x === undefined || c.y === undefined)) return erros.push(`cartão ${c.id}: com segue "imagem", x e y dizem o ponto da imagem`), false;
       // (2026-11-25) uma força do soco torta é dita, e o cartão entra com a de sempre
@@ -1064,7 +1113,7 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
       s = lerSob("por cima", s, erros, avisos);
       // (152) a ponta errada e o `entraDe` torto: o erro dito e a de sempre (`pontasCertas`)
       const base = pontasCertas("por cima", { ...s, inicio: num(s.inicio) && s.inicio > 0 ? s.inicio : 0, x: num(s.x) ? s.x : 50, y: num(s.y) ? s.y : 50, tamanho: num(s.tamanho) && s.tamanho > 0 ? s.tamanho : 100, entra: s.entra in PASSAGEM ? s.entra : "corte", sai: s.sai in PASSAGEM ? s.sai : "corte" } as Sobreposta, { entra: "corte", sai: "corte" });
-      for (const campo of ["entra", "sai"] as const) if (s[campo] !== undefined && (!(s[campo] in PASSAGEM) || s[campo] === "tunel")) erros.push(`por cima ${s.id}: ${campo} "${String(s[campo])}"; ${PASSAGENS_DITAS}`);
+      for (const campo of ["entra", "sai"] as const) if (s[campo] !== undefined && (!(s[campo] in PASSAGEM) || SO_DO_CORTE.includes(s[campo]))) erros.push(`por cima ${s.id}: ${campo} "${String(s[campo])}"; ${PASSAGENS_DITAS}`);
       if (s.filtro !== undefined && !(s.filtro in FILTRO)) erros.push(`por cima ${s.id}: filtro "${String(s.filtro)}"; "pb" ou "noite"`);
       if (s.escuro !== undefined && erroDoEscuro(s.escuro)) erros.push(`por cima ${s.id}: ${erroDoEscuro(s.escuro)}`);
       if (s.entraForca !== undefined && forcaValida(s.entraForca) === undefined) erros.push(`por cima ${s.id}: entraForca ${String(s.entraForca)}; a força do soco é um número inteiro de ${FORCA_DO_SOCO.min} a ${FORCA_DO_SOCO.max} (fica a de sempre)`);
@@ -1346,6 +1395,8 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
     zooms,
     camera,
     cameraDoArquivo,
+    varreduras,
+    varreEm,
     cartoes,
     pilha: pilhaDe(cartoes, telas),
     cheias: cheiasDaPeca,

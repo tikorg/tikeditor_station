@@ -11,6 +11,7 @@
 #   python3 midia.py imagem --entrada <bytes from the web> --saida <out without extension> [--lado 2400]
 #   python3 midia.py cena --entrada <pose.png> (--fundo <scene> | --cor <css>) --saida <out.jpg> --largura W --altura H
 #                         --lugar <left,top,w,h> [--sombra <cx,cy,w>]
+#   python3 midia.py vestir --entrada <drawn.png> --real <photo> --saida <out.png> [--no-rosto]
 #
 # `audio`: any audio or video ffmpeg reads (webm/opus, m4a, mp4, mov, mp3, wav…) → mp3 mono 44.1 kHz
 # 192 kbps, bit-exact (the same stretch cut twice gives the same bytes: the face cache keys on them).
@@ -51,6 +52,10 @@
 # the pose (transparent) resized to its place and laid on top. A JPEG q92. The face model then moves the mouth
 # of a character exactly where the `personagem` card had him, so the caption and the cards the agent placed
 # around the card stay off his face (an image model asked to put him "in the lower half" drew him at the top).
+#
+# `vestir` (2026-12-20, `imagem editar --visual`): the clone in other clothes, with glasses or on another ground: the
+# person's own face, from the clone's photo, put back over the picture the model drew (`vestir.py` says why and how).
+# A drawing that does not serve (another pose, another light on the face…) is an `erro` with its reason as the code.
 #
 # `fala`: the speech of a long recording for the cloud transcription (the Cortes style): mp3 mono 16 kHz 48 kbps,
 # ~22 MB per hour, read straight from the file (never copied: it may be tens of GB).
@@ -175,6 +180,20 @@ def vertical(picture):
     return picture.crop((0, top, width, top + new_height))
 
 
+def deitada(picture):
+    """(2026-12-20) The upright picture cut to 16:9 (`foto --deitada`), from its middle; already 16:9 = as it is."""
+    width, height = picture.size
+    if abs(width / height - 16 / 9) <= 0.005 * 16 / 9:
+        return picture
+    if width / height > 16 / 9:
+        new_width = max(2, int(height * 16 / 9) // 2 * 2)
+        left = (width - new_width) // 2
+        return picture.crop((left, 0, left + new_width, height))
+    new_height = max(2, int(width * 9 / 16) // 2 * 2)
+    top = (height - new_height) // 2
+    return picture.crop((0, top, width, top + new_height))
+
+
 def foto(args):
     from PIL import Image, ImageOps
 
@@ -192,6 +211,8 @@ def foto(args):
                 upright = upright.convert("RGB")
             if args.vertical:
                 upright = vertical(upright)
+            if args.deitada:
+                upright = deitada(upright)
             upright.thumbnail((args.lado, args.lado))
             upright.save(args.saida, "JPEG", quality=args.qualidade)
     except Exception as error:  # Pillow raises many kinds for a file it cannot read
@@ -544,6 +565,36 @@ def glb(args):
     })
 
 
+def vestir_clone(args):
+    from PIL import Image, ImageOps
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.dont_write_bytecode = True
+    sys.path[:0] = [here, os.path.join(here, "..", "tools")]
+
+    import rostos
+    import vestir
+
+    try:
+        with Image.open(args.real) as image:
+            real = ImageOps.exif_transpose(image).convert("RGB")
+        with Image.open(args.entrada) as image:
+            nova = ImageOps.exif_transpose(image).convert("RGB")
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"a foto não abre: {type(error).__name__}")
+
+    session = rostos.detector()
+
+    try:
+        saida, medida = vestir.vestir(real, nova, lambda p: rostos.faces_of(session, p), args.no_rosto)
+    except vestir.Recusa as recusa:
+        return fail(recusa.codigo, json.dumps(recusa.medida))
+
+    saida.save(args.saida, "PNG")
+
+    return answer({"largura": saida.size[0], "altura": saida.size[1], "medida": medida})
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="acao", required=True)
@@ -559,6 +610,7 @@ def main():
     f.add_argument("--saida", required=True)
     f.add_argument("--lado", type=int, default=1024)
     f.add_argument("--vertical", action="store_true")
+    f.add_argument("--deitada", action="store_true")
     f.add_argument("--qualidade", type=int, default=85)
     fl = sub.add_parser("fala")
     fl.add_argument("--entrada", required=True)
@@ -593,6 +645,11 @@ def main():
     ce.add_argument("--altura", type=int, required=True)
     ce.add_argument("--lugar", required=True)
     ce.add_argument("--sombra")
+    ve = sub.add_parser("vestir")
+    ve.add_argument("--entrada", required=True)
+    ve.add_argument("--real", required=True)
+    ve.add_argument("--saida", required=True)
+    ve.add_argument("--no-rosto", action="store_true")
     g = sub.add_parser("glb")
     g.add_argument("--entrada", required=True)
     g.add_argument("--saida", required=True)
@@ -603,8 +660,11 @@ def main():
         return fail("ilegivel", "o arquivo não existe")
     if args.acao == "cena" and args.fundo and not os.path.isfile(args.fundo):
         return fail("ilegivel", "o fundo não existe")
+    if args.acao == "vestir" and not os.path.isfile(args.real):
+        return fail("ilegivel", "a foto do clone não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
-            "imagem": imagem, "glb": glb, "cena": cena, "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
+            "imagem": imagem, "glb": glb, "cena": cena, "vestir": vestir_clone,
+            "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
 
 
 if __name__ == "__main__":

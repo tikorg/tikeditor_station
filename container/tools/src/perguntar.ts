@@ -70,11 +70,18 @@
  * made, "Melhorar com IA"), each with its still: the customer sees the
  * three side by side. At most one per card.
  *
+ * (owner, 2026-12-20, CONTRATO_PEDIDOS 190: "dar opções pro nosso cliente
+ * sempre") PICTURES on an ordinary question: `"foto": "midias/blazer.png"`
+ * on each option ("Qual roupa?"), and the customer picks by seeing. Every
+ * option has one or none has; at most one such question per card, never
+ * one of tick boxes.
+ *
  * The JSON comes on stdin (a heredoc: the shell quotes nothing inside it)
  * or as ONE argument. The station reads the file with {@link lerPerguntas}
  * too: one rule for what the agent wrote and for what the customer gets.
  */
 
+import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
@@ -107,6 +114,7 @@ export const USAGE = [
   'quem narra, se ninguém foi escolhido: mais um item { "voz": true } (sem texto e sem opções)',
   'a voz de cada outra pessoa que fala (um papel): { "voz": true, "para": "<papel, até 40>" }, um item por papel',
   'um link de post que não baixou (entrada/ANEXOS.md): { "link": "arq_…" }, um item por link',
+  'uma escolha que se vê (2 a 4 visuais, roupas, capas já feitos): a foto em cada opção, { "texto": "Blazer", "foto": "midias/blazer.png" }; uma pergunta assim por cartão',
   'a luz de uma gravação, depois de `luz previas <gravação>`: { "luz": "<gravação>" } (as fotos e as opções são deste comando)',
   'pedido que ainda não diz o que fazer: { "ideias": [{ "texto": "<até 40>", "peca": "video" }, …] } (2 a 4 ideias; peca: imagem, motion, video ou 3d)',
   'o roteiro escrito na resposta, para ele aprovar: { "roteiro": { "titulo": "<até 60>", "peca": "video", "segundos": 30 } } (o cartão diz "Pode montar" e "Outra ideia")',
@@ -231,6 +239,85 @@ export function comFotosDaLuz(item: unknown, env: Env, cwd = process.cwd()) {
     )
 
   return { tipo: 'luz', opcoes }
+}
+
+/** The sides and qualities a photo is tried at, until it fits the card ({@link WORKER_LUZ_IMAGE_CHARS}). */
+const LADOS_DA_FOTO = [640, 560, 480, 400, 320]
+const QUALIDADES_DA_FOTO = [4, 7, 11]
+
+/** A picture of `/work` as the card carries it: a small JPEG in a data URI. */
+function fotoDoCartao(rel: string, env: Env) {
+  const arquivo = absoluteWorkPath(rel, env)
+
+  for (const lado of LADOS_DA_FOTO)
+    for (const qualidade of QUALIDADES_DA_FOTO) {
+      const feita = spawnSync(
+        'ffmpeg',
+        [
+          ...['-nostdin', '-v', 'error', '-i', arquivo, '-frames:v', '1'],
+          '-vf',
+          `scale=w='min(iw,${lado})':h='min(ih,${lado})':force_original_aspect_ratio=decrease,format=yuvj420p`,
+          ...['-q:v', String(qualidade), '-c:v', 'mjpeg', '-f', 'image2pipe'],
+          'pipe:1'
+        ],
+        { maxBuffer: 8 * 1024 * 1024, timeout: 60_000 }
+      )
+
+      if (feita.status !== 0 || !feita.stdout?.length)
+        throw new ToolError('foto_ilegivel', `não consegui ler a foto: ${rel}`)
+
+      const imagem = FOTO_JPEG + feita.stdout.toString('base64')
+
+      if (imagem.length <= WORKER_LUZ_IMAGE_CHARS) return imagem
+    }
+
+  throw new ToolError('foto_grande', `a foto não coube no cartão: ${rel}`)
+}
+
+/**
+ * (2026-12-20, CONTRATO_PEDIDOS 190) An ordinary question whose options are
+ * SEEN: `{ "texto": "Blazer", "foto": "midias/blazer.png" }`, each photo made
+ * small here. The customer picks by looking (owner: "dar opções pro nosso
+ * cliente sempre"), before anything dearer is made. All the options or none.
+ */
+export function comFotosDasOpcoes(
+  item: unknown,
+  env: Env,
+  cwd = process.cwd()
+): unknown {
+  const opcoes = (item as { opcoes?: unknown } | null)?.opcoes
+
+  if (
+    !Array.isArray(opcoes) ||
+    !opcoes.some(o => o && typeof o === 'object' && 'foto' in o)
+  )
+    return item
+
+  return {
+    ...(item as object),
+    opcoes: opcoes.map((opcao, k) => {
+      const { foto, ...resto } = (
+        opcao && typeof opcao === 'object' ? opcao : { texto: opcao }
+      ) as Record<string, unknown>
+
+      if (typeof foto !== 'string' || !foto.trim())
+        throw new UsageError(
+          `opção ${k + 1}: falta a "foto". Numa pergunta com fotos, toda opção tem a dela: { "texto": "Blazer", "foto": "midias/blazer.png" }`
+        )
+
+      const rel = toWorkPath(foto.trim(), env, cwd)
+
+      if (!/\.(png|jpe?g|webp)$/i.test(rel))
+        throw new UsageError(
+          `opção ${k + 1}: a foto é .png, .jpg ou .webp, não ${foto}`
+        )
+
+      if (!existsSync(absoluteWorkPath(rel, env)))
+        throw new UsageError(`opção ${k + 1}: a foto não existe: ${foto}`)
+
+      return { ...resto, imagem: fotoDoCartao(rel, env) }
+    })
+  }
 }
 
 /** The look question's title: fixed, never the agent's words. */
@@ -441,6 +528,7 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
   let visual = false
   let duracao = false
   let luz = false
+  let fotos = false
   let antes = false
 
   const lidas = lista.map((item, i): WorkerQuestion => {
@@ -774,6 +862,30 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
 
     const ditas = new Set<string>()
 
+    // (190) the options seen: a photo in each, one such question per card
+    const comFoto = opcoes.filter(
+      o => (o as { imagem?: unknown } | null)?.imagem !== undefined
+    ).length
+
+    if (comFoto) {
+      if (fotos)
+        throw new UsageError(
+          `${onde}: só uma pergunta do cartão mostra fotos nas opções`
+        )
+
+      if (comFoto !== opcoes.length)
+        throw new UsageError(
+          `${onde}: numa pergunta com fotos, toda opção tem a dela`
+        )
+
+      if (campos.multipla === true)
+        throw new UsageError(
+          `${onde}: com fotos, ele escolhe uma: tire "multipla"`
+        )
+
+      fotos = true
+    }
+
     return {
       id: `q${i + 1}`,
       texto,
@@ -810,10 +922,23 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
           ((opcao as { musica?: unknown } | null)?.musica === true ||
             OPCAO_DE_MUSICA.test(fold(dito)))
 
+        const imagem = (opcao as { imagem?: unknown } | null)?.imagem
+
+        if (
+          imagem !== undefined &&
+          (typeof imagem !== 'string' ||
+            !imagem.startsWith(FOTO_JPEG) ||
+            imagem.length > WORKER_LUZ_IMAGE_CHARS)
+        )
+          throw new UsageError(
+            `${lugar}: a foto não serve: diga o arquivo, "foto": "midias/<nome>.png"`
+          )
+
         return {
           id: `a${k + 1}`,
           texto: dito,
-          ...(musica ? { musica: true as const } : {})
+          ...(musica ? { musica: true as const } : {}),
+          ...(imagem !== undefined ? { imagem: imagem as string } : {})
         }
       }),
       // (CONTRATO_PEDIDOS 80) tick boxes: any number of the options
@@ -957,7 +1082,7 @@ if (import.meta.main) {
       ? lista.map(item =>
           item && typeof item === 'object' && 'luz' in item
             ? comFotosDaLuz(item, env)
-            : item
+            : comFotosDasOpcoes(item, env)
         )
       : entrada
     const perguntas = lerPerguntas(comFotos)
@@ -1026,6 +1151,11 @@ if (import.meta.main) {
                 .join(
                   ', '
                 )}). A escolha dele vem no próximo turno: "Melhorar grátis" = projeto luz <os trechos dessa gravação> gratis; "Melhorar com IA" = projeto luz <os trechos dessa gravação> ia; "Manter como está" = nada muda.`
+            ]
+          : []),
+        ...(perguntas.some(p => !p.tipo && p.opcoes.some(o => o.imagem))
+          ? [
+              'O cartão mostra a foto de cada opção, com o nome dela. A escolha dele vem no próximo turno pelo nome: guarde os arquivos como estão.'
             ]
           : []),
         ...(perguntas.some(p => p.tipo === 'link')

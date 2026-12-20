@@ -15,6 +15,12 @@
  * (2026-11-24) The customer's photo or art with one thing changed and the
  * rest as it is: it comes back whole, in the photo's own shape, never cut
  * out. `--ref`: other pictures the change needs.
+ * (2026-12-20) `--visual`: the photo is the CLONE's own, with other clothes,
+ * glasses or another place: the station puts the real face back over the
+ * drawing and keeps it, and `rosto --visual <arquivo>` speaks from it.
+ * `--nome` ("Blazer azul"), its name in the clone: the look that speaks
+ * stays there as one more photo.
+ * `--no-rosto`: the change is on the face or the head (glasses, a cap).
  * (2026-12-19) `--cenario`: what happens to the place ({@link CENARIOS}).
  * The agent looks at the photo and says which; what each one means to the
  * generator is written here, word for word, every time: left to the
@@ -27,6 +33,13 @@
  * (2026-12-02) `--de`: a drawn character the `imagem` tool made (in its
  * scene, opaque) moving for 4 s with no sound, from its own picture: no
  * scene is drawn. The gateway checks the picture before anything is paid.
+ *
+ * imagem video "<o que acontece do primeiro ao último quadro>" --quadro <img> --quadro <img> … [--segundos <3 a 6>] --saida <x.mp4>
+ *
+ * (2026-12-20, CONTRATO_PEDIDOS 189) One clip that passes by 2 to 5 pictures
+ * in order, with no cut: how something works or is done. The pictures are
+ * made first with `imagem gerar|editar` and looked at; the clip is the dear
+ * part.
  *
  * (2026-11-21) A support clip MADE for a sentence no bank illustrates: the
  * scene drawn and animated for 4 s, with no sound and no writing. The still
@@ -45,8 +58,14 @@ import { parseArgs } from 'node:util'
 import {
   IMAGEM_MAX_DESCRICAO,
   IMAGEM_MAX_REFS,
+  IMAGEM_PERCURSO_MAX_QUADROS,
+  IMAGEM_PERCURSO_MAX_SEGUNDOS,
+  IMAGEM_PERCURSO_MIN_QUADROS,
+  IMAGEM_PERCURSO_MIN_SEGUNDOS,
   IMAGEM_VIDEO_MAX_DESCRICAO,
   IMAGEM_VIDEO_MAX_MOVIMENTO,
+  NOME_DO_VISUAL,
+  nomeDoVisual,
   OBJETO3D_NOME
 } from '../../../src/gateway/protocol.ts'
 
@@ -65,7 +84,9 @@ export const USAGE = [
   'imagem gerar "<descrição>" [--ref <arquivo>]… --saida <imagem.png> [--fundo transparente|opaco] [--tamanho quadrado|retrato|paisagem] [--nova]',
   'imagem gerar --arquivo <descrição.txt> [--ref <arquivo>]… --saida <imagem.png> [--fundo …] [--tamanho …]',
   'imagem editar "<o que muda na foto>" --foto <imagem> --cenario mesmo|novo-reto|novo-inclinado [--ref <arquivo>]… --saida <imagem.png>',
+  'imagem editar "<a roupa, os óculos ou o lugar>" --foto clone/foto-<n>.<ext> --visual --nome "<Blazer azul>" [--no-rosto] --cenario … [--ref <arquivo>]… --saida midias/<nome>.png',
   'imagem video "<a cena>" [--movimento "<como ela se mexe>"] [--formato paisagem|retrato] --saida <apoio.mp4> [--nova]',
+  'imagem video "<em inglês: o que acontece do primeiro ao último quadro>" --quadro <img> --quadro <img> … [--segundos <3 a 6>] --saida <x.mp4>',
   'imagem video "<em inglês: o que o personagem faz>" --de <a cena do personagem: quadros/personagem-<trecho>.jpg> [--formato retrato|paisagem] --saida <x.mp4>',
   'imagem video "<em inglês: o que acontece no trecho>" --peca <id> --em <segundo da peça> [--cartao <id>] --saida <x.mp4>',
   'imagem 3d --frente <foto> [--tras <foto>] [--esquerda <foto>] [--direita <foto>] --nome <nome>'
@@ -109,10 +130,14 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       direita?: string
       nome?: string
       nova?: boolean
+      visual?: boolean
+      'no-rosto'?: boolean
       de?: string
       peca?: string
       em?: string
       cartao?: string
+      quadro?: string[]
+      segundos?: string
     }
     positionals: string[]
   }
@@ -137,12 +162,18 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
         nome: { type: 'string' },
         // (2026-11-29) generate although the acervo has a close one
         nova: { type: 'boolean' },
+        // (2026-12-20) the clone in other clothes, glasses or place
+        visual: { type: 'boolean' },
+        'no-rosto': { type: 'boolean' },
         // (2026-12-02) a drawn character moving, from its own picture
         de: { type: 'string' },
         // (2026-12-11) a 3D scene's stretch made again from its own frames
         peca: { type: 'string' },
         em: { type: 'string' },
-        cartao: { type: 'string' }
+        cartao: { type: 'string' },
+        // (2026-12-20) the pictures one clip passes by, in order
+        quadro: { type: 'string', multiple: true },
+        segundos: { type: 'string' }
       },
       strict: true,
       allowPositionals: true
@@ -153,6 +184,22 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
 
   const { values, positionals } = parsed
   const [acao, ...words] = positionals
+
+  if (values.visual && acao !== 'editar')
+    throw new UsageError('--visual é do imagem editar, com a foto do clone')
+
+  // (193) the look that speaks stays in the clone, under this name
+  const nome = values.visual ? nomeDoVisual(values.nome) : null
+
+  if (values.visual && nome === null) throw new UsageError(NOME_DO_VISUAL)
+
+  if (values['no-rosto'] && !values.visual)
+    throw new UsageError(
+      '--no-rosto só vale com --visual: diz que a troca fica no rosto ou na cabeça (óculos, boné)'
+    )
+
+  if (acao !== 'video' && (values.quadro || values.segundos !== undefined))
+    throw new UsageError('--quadro e --segundos são do imagem video')
 
   if (acao === '3d') {
     if (
@@ -213,6 +260,82 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
     const cena = words.join(' ').trim()
 
     if (!cena) throw new UsageError('descreva a cena: o que aparece nela')
+
+    // (2026-12-20) one clip through several pictures, in order
+    if (values.quadro) {
+      if (
+        values.de !== undefined ||
+        values.peca !== undefined ||
+        values.em !== undefined ||
+        values.cartao !== undefined ||
+        values.formato ||
+        values.movimento ||
+        values.nova ||
+        values.ref?.length ||
+        values.fundo ||
+        values.tamanho ||
+        values.arquivo ||
+        values.foto
+      )
+        throw new UsageError(
+          'imagem video --quadro leva só o que acontece, os --quadro, --segundos e --saida: a forma do vídeo é a dos quadros'
+        )
+
+      if ([...cena].length > IMAGEM_VIDEO_MAX_DESCRICAO)
+        throw new UsageError(
+          `o que acontece tem ${[...cena].length} caracteres (máximo ${IMAGEM_VIDEO_MAX_DESCRICAO})`
+        )
+
+      if (
+        values.quadro.length < IMAGEM_PERCURSO_MIN_QUADROS ||
+        values.quadro.length > IMAGEM_PERCURSO_MAX_QUADROS
+      )
+        throw new UsageError(
+          `passe de ${IMAGEM_PERCURSO_MIN_QUADROS} a ${IMAGEM_PERCURSO_MAX_QUADROS} --quadro, na ordem em que o vídeo passa por eles`
+        )
+
+      const segundos =
+        values.segundos === undefined
+          ? undefined
+          : Number(values.segundos.replace(',', '.'))
+
+      if (
+        segundos !== undefined &&
+        !(
+          segundos >= IMAGEM_PERCURSO_MIN_SEGUNDOS &&
+          segundos <= IMAGEM_PERCURSO_MAX_SEGUNDOS
+        )
+      )
+        throw new UsageError(
+          `--segundos vai de ${IMAGEM_PERCURSO_MIN_SEGUNDOS} a ${IMAGEM_PERCURSO_MAX_SEGUNDOS}`
+        )
+
+      if (!values.saida) throw new UsageError('passe --saida <clipe.mp4>')
+
+      requireExtension(values.saida, ['.mp4'])
+
+      const quadros = values.quadro.map(quadro => {
+        requireExtension(quadro, ['.png', '.jpg', '.jpeg', '.webp'])
+
+        const rel = toWorkPath(quadro, env, cwd)
+
+        if (!existsSync(absoluteWorkPath(rel, env)))
+          throw new UsageError(`o quadro não existe: ${quadro}`)
+
+        return rel
+      })
+
+      return {
+        acao: 'video' as const,
+        descricao: cena,
+        quadros,
+        ...(segundos === undefined ? {} : { segundos }),
+        saida: toWorkPath(values.saida, env, cwd)
+      }
+    }
+
+    if (values.segundos !== undefined)
+      throw new UsageError('--segundos é do imagem video --quadro')
 
     // (2026-12-11) a 3D scene's stretch: the piece and the second, never a picture
     if (values.peca !== undefined) {
@@ -354,7 +477,8 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
     values.tras ||
     values.esquerda ||
     values.direita ||
-    values.nome
+    // (193) a look of the clone has a name too
+    (values.nome && !values.visual)
   )
     throw new UsageError('as fotos dos lados e --nome são do imagem 3d')
 
@@ -434,7 +558,9 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       descricao: `${descricao}${depois}`,
       foto,
       refs: refPaths,
-      saida: toWorkPath(values.saida, env, cwd)
+      saida: toWorkPath(values.saida, env, cwd),
+      ...(values.visual ? { visual: true, nome: nome! } : {}),
+      ...(values['no-rosto'] ? { noRosto: true } : {})
     }
   }
 
@@ -487,9 +613,29 @@ if (import.meta.main) {
       return
     }
 
+    if ('percurso' in result && result.percurso) {
+      const { percurso } = result
+
+      console.error(
+        `imagem: vídeo de ${result.segundos} s que passa por ${percurso.quadros} quadros, ${result.largura}×${result.altura}, sem som${percurso.doCache ? ' · já tinha sido feito com estes quadros: nada foi cobrado' : ` · ${result.feitos}º do pedido`} · olhe com frame no meio de cada passagem antes de pôr na peça: algo entortou, saiu do lugar ou apareceu do nada? Então mude o que acontece ou refaça o quadro errado, e só gere de novo se valer (é a parte cara)`
+      )
+
+      for (const nota of percurso.notas) console.error(`imagem: ${nota}`)
+
+      return
+    }
+
     if ('quadro' in result) {
       console.error(
         `imagem: vídeo de ${result.segundos} s, ${result.largura}×${result.altura}, sem som · ${result.feitos}º vídeo gerado do pedido · a imagem de onde ele parte: ${absoluteWorkPath(result.quadro, env)} (olhe antes de usar: é o que a frase diz? tem algo escrito ou errado nela? Então gere de novo com a cena descrita de outro jeito)`
+      )
+
+      return
+    }
+
+    if (body.acao === 'editar' && 'visual' in body) {
+      console.error(
+        `imagem: o clone com outro visual, ${result.largura}×${result.altura} · o rosto é o verdadeiro, da foto dele · ${result.feitas}ª imagem do pedido · abra ao lado da foto: a troca é a que ele pediu, inteira, sem corte no pescoço nem no cabelo? Mostre ao cliente antes de gastar o rosto (perguntar, com a foto em cada opção). Para falar: rosto --audio <mídia> --visual ${body.saida} --trecho <id>, com o arquivo como ele saiu`
       )
 
       return

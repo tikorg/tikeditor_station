@@ -11,6 +11,7 @@ import { CorDaGravacao, VideoDaMidia } from "./cor";
 import { enderecoDe, useEnderecoFixo, useLinha } from "./contexto";
 import { Bipes } from "./Som";
 import { PessoaNaGravacao } from "./Pessoa";
+import { BeiraDaCaixa, foraDaCaixa, LinhaDeLuz } from "./varredura";
 import { luzFeitaDo, quadrosDasPartes, type ParteDaLuz } from "./luz_feita";
 import { useFalhaDaMidia } from "./falhas";
 import { cobre, FILTRO, RAMPA_DO_SOM, transformDaJanela, type Camera, type Linha, type TrechoNaLinha } from "./linha";
@@ -121,23 +122,30 @@ const Imagem: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; cam: Camer
   // (2026-12-11, CONTRATO_PEDIDOS 164) a pessoa numa moldura acesa (o visual com brilho, uma caixa solta): em volta o
   // chão escuro com brilho no lugar do próprio desfoque, e a caixa com canto, o fio e o halo da marca (um box-shadow,
   // nunca um filtro: fica fora do `overflow` da caixa). `u` = a escala do halo pela largura do quadro.
-  const moldura = t.moldura ? { canto: Math.round(layout.width * MOLDURA.canto), sombra: sombraComBrilho((layout.width / 1920) * MOLDURA.halo) } : null;
+  const moldura = t.moldura ? { canto: t.raio || Math.round(layout.width * MOLDURA.canto), sombra: sombraComBrilho((layout.width / 1920) * MOLDURA.halo) } : null;
+  // (2026-12-20, CONTRATO_PEDIDOS 191) a varredura que traz ESTE trecho: ele só existe acima da linha de luz (o recorte da
+  // caixa; o chão em volta aparece junto, com um buraco no lugar da caixa), sobre o último quadro do trecho de antes
+  const linha = useLinha()!;
+  const agora = linha.varreEm(seg);
+  const chega = agora?.id === t.id ? agora : null;
+  const doChao = (escala = 1) => (chega ? { opacity: Math.min(1, chega.linha), clipPath: foraDaCaixa(b, t.raio, layout, escala) } : null);
+  const recorte = chega ? { clipPath: `inset(0 0 ${Math.max(0, b.height * (1 - chega.linha)).toFixed(1)}px 0${t.raio ? ` round ${t.raio}px ${t.raio}px 0 0` : ""})` } : null;
   return (
     <>
-      {moldura && <AbsoluteFill data-chao-da-moldura style={{ background: chaoComBrilho(seg - t.f0 / FPS) }} />}
+      {moldura && <AbsoluteFill data-chao-da-moldura style={{ background: chaoComBrilho(seg - t.f0 / FPS), ...doChao() }} />}
       {t.fundoDesfocado &&
         !moldura &&
         (desfocado ? (
           // (2026-11-27) no render o fundo vem pronto do motor: só esticar (o filtro do trecho por cima, como antes)
-          <AbsoluteFill style={filtro ? { filter: filtro } : undefined}>
+          <AbsoluteFill style={{ ...(filtro ? { filter: filtro } : null), ...doChao() }}>
             <VideoDaMidia midia={midia} src={desfocado} muted {...corte} style={{ width: "100%", height: "100%", objectFit: "fill" }} />
           </AbsoluteFill>
         ) : (
-          <AbsoluteFill style={{ filter: `blur(${DESFOQUE.raio}px) brightness(${DESFOQUE.brilho})${filtro ? ` ${filtro}` : ""}`, transform: `scale(${DESFOQUE.escala})` }}>
+          <AbsoluteFill style={{ filter: `blur(${DESFOQUE.raio}px) brightness(${DESFOQUE.brilho})${filtro ? ` ${filtro}` : ""}`, transform: `scale(${DESFOQUE.escala})`, ...doChao(DESFOQUE.escala) }}>
             {parada ? <Img src={src} style={cheio} /> : iluminado ? <VideoDoTrecho t={t} midia={midia} src={src} volume={0} lugar={cheio} /> : <VideoDaMidia midia={midia} src={src} muted {...corte} style={cheio} />}
           </AbsoluteFill>
         ))}
-      <div data-trecho={t.id} data-moldura={moldura ? "" : undefined} style={{ position: "absolute", left: b.left, top: b.top, width: b.width, height: b.height, overflow: "hidden", filter: filtro, ...(mascara ? { WebkitMaskImage: mascara, maskImage: mascara } : null), ...(moldura ? { borderRadius: moldura.canto, boxShadow: moldura.sombra } : null) }}>
+      <div data-trecho={t.id} data-moldura={moldura ? "" : undefined} style={{ position: "absolute", left: b.left, top: b.top, width: b.width, height: b.height, overflow: "hidden", filter: filtro, ...(mascara ? { WebkitMaskImage: mascara, maskImage: mascara } : null), ...(moldura ? { borderRadius: moldura.canto, boxShadow: moldura.sombra } : t.raio ? { borderRadius: t.raio } : null), ...recorte }}>
         {/* (2026-12-11, CONTRATO_PEDIDOS 163) o túnel: os riscos atrás da imagem que chega de longe */}
         {cam.tunel ? <Tunel w={b.width} h={b.height} tunel={cam.tunel} /> : null}
         {/* (2026-11-25) o borrão de um soco forte fica dentro da caixa: o zoom do soco é maior que ele, a beira nunca aparece */}
@@ -149,6 +157,8 @@ const Imagem: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; cam: Camer
         {/* (2026-11-21) o escuro fica FORA da câmera: preso à caixa do trecho, o zoom anda por baixo dele */}
         {t.escuro && !erroDoEscuro(t.escuro) && <Escurecido escuro={t.escuro} />}
       </div>
+      {/* (191) a beira de uma caixa de canto redondo. Numa varredura a sombra chega com o chão dela, que cobre a de antes */}
+      {t.raio > 0 && !moldura && <BeiraDaCaixa b={b} raio={t.raio} sombra={chega ? Math.min(1, chega.linha) : 1} />}
     </>
   );
 };
@@ -225,8 +235,10 @@ const UmTrecho: React.FC<{ t: TrechoNaLinha; volume: number }> = ({ t, volume })
   if (!midia) return null;
   if (!src) return null;
   // a câmera é a do instante (o trecho lê o próprio quadro: dentro de um borrão de movimento cada amostra tem a sua)
-  const cam = linha.camera((t.f0 + frame) / FPS);
-  const imagem = (vol: number) => <Imagem t={t} midia={midia} src={src} cam={cam} dims={linha.dims} volume={vol} seg={(t.f0 + frame) / FPS} />;
+  // (2026-12-20, CONTRATO_PEDIDOS 191) parado por baixo de uma varredura, a câmera também é a do último quadro dele
+  const seg = (t.f0 + (linha.varreduras.some(v => v.de === t.id) ? Math.min(frame, t.n - 1) : frame)) / FPS;
+  const cam = linha.camera(seg);
+  const imagem = (vol: number) => <Imagem t={t} midia={midia} src={src} cam={cam} dims={linha.dims} volume={vol} seg={seg} />;
   return (
     <Freeze frame={t.n - 1} active={frame > t.n - 1}>
       {imagem(volume)}
@@ -308,13 +320,16 @@ const Trechos: React.FC<{ som: boolean }> = ({ som }) => {
         // rosto de 0 a 5,48 s acaba no quadro 163, um cartão em 5,48 s só aparece no 165, e o quadro 164 era o fundo
         // da peça entre os dois (o pedido da insulina na Clínica Exemplo, edt_000000000000000000000002)
         const proximo = linha.trechos[i + 1];
-        const segura = proximo && !proximo.figura ? 1 : 0;
+        // (2026-12-20, CONTRATO_PEDIDOS 191) e embaixo de uma varredura, enquanto a linha de luz desce
+        const segura = linha.varreduras.find(v => v.de === t.id)?.n ?? (proximo && !proximo.figura ? 1 : 0);
         return (
           <Sequence key={t.id} from={t.f0} durationInFrames={ultimo ? Math.max(t.n, linha.total - t.f0) : t.n + segura} premountFor={premontar} name={`trecho · ${t.id}`}>
             <UmTrecho t={t} volume={som && noVideo ? t.volume / 100 : 0} />
           </Sequence>
         );
       })}
+      {/* (191) sempre montada (a árvore do player não muda): só desenha nos quadros de uma varredura */}
+      <LinhaDeLuz />
     </AbsoluteFill>
   );
 };
@@ -387,7 +402,15 @@ const EscuroDoTrecho: React.FC = () => {
   );
 };
 
-/** `semImagem` (o caminho rápido do render: peca/tipos.ts, `soCartoes`): só o som e o escuro do trecho; nem o fundo nem a imagem. */
+/** (2026-12-20, CONTRATO_PEDIDOS 191) No caminho rápido, a sombra e o fio da caixa de canto redondo do trecho do instante:
+    o ffmpeg recorta a gravação (o `raio` do recorte), e a beira vai aqui, na camada dos cartões, parada. */
+const BeiraDoTrecho: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = useLinha()!.trechoEm((frame + 0.5) / FPS);
+  return t?.figura && t.raio > 0 && !t.moldura ? <BeiraDaCaixa b={t.caixa} raio={t.raio} /> : null;
+};
+
+/** `semImagem` (o caminho rápido do render: peca/tipos.ts, `soCartoes`): só o som, o escuro e a beira do trecho; nem o fundo nem a imagem. */
 export const Gravacao: React.FC<{ som: boolean; semImagem?: boolean }> = ({ som, semImagem = false }) => {
   const frame = useCurrentFrame();
   const linha = useLinha()!;
@@ -395,7 +418,7 @@ export const Gravacao: React.FC<{ som: boolean; semImagem?: boolean }> = ({ som,
   // árvore dele não muda no meio do vídeo (um <video> remontado travaria)
   const borrao = !getRemotionEnvironment().isPlayer && (linha.viajando(frame / FPS) || linha.janelaAndando(frame / FPS));
   // (CONTRATO_PEDIDOS 134) o tom do bipe vai com o som da gravação: é o que toca no lugar da fala
-  if (semImagem) return <>{som && <><Sons /><Bipes /></>}<EscuroDoTrecho /></>;
+  if (semImagem) return <>{som && <><Sons /><Bipes /></>}<EscuroDoTrecho /><BeiraDoTrecho /></>;
   return (
     <>
       <CorDaGravacao midias={linha.midias} />

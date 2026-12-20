@@ -581,6 +581,10 @@ por cima s1: pimenta de 0.00s a 1.53s (o quadro inteiro), entra corte, sai empur
   de uma vez: uma chamada por cena, em paralelo (`… & … & wait`). Antes de gerar, a estação procura no acervo:
   uma cena parecida já gerada = nada é gerado nem cobrado, e a resposta lista as opções (`banco pegar <n>`);
   `--nova` gera assim mesmo, só quando nenhuma serve.
+- **Uma coisa acontecendo por dentro, como se fosse filmada** (um procedimento, um mecanismo: entra, acontece, volta):
+  desenhe os momentos com `imagem gerar` e `imagem editar`, olhe cada um, e `imagem video "<em inglês: o que acontece>"
+  --quadro <img> --quadro <img> … --saida midias/<nome>.mp4` faz um clipe só que passa por eles, sem corte. É a parte
+  cara: antes, abra `estilos/video/referencias/por-dentro-filmado.md`.
 - **Um momento de uma cena desenhada que pede vida** (quando a skill Desenho animado está na sua lista: uma reação,
   uma coisa que reage, um gesto curto): `imagem video "<em inglês: o que acontece>" --peca <id> --em <segundo> --saida
   midias/<nome>.mp4` refaz 4 s daquele plano a partir dos quadros da própria cena e põe o clipe no cartão, no
@@ -960,6 +964,22 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   gasto: siga sem ele, com a voz daquela frase sobre imagens do banco (vários `banco buscar`, em palavras
   diferentes; um vídeo deitado de boa resolução vira em pé com `apoio --x`), uma tela ou um cartão em
   tela cheia. Nunca desista e deixe o fundo liso.
+- **Outro visual do clone** (outra roupa, um jaleco, óculos, um boné, outro lugar atrás), quando o pedido quer ou
+  quando o vídeo troca de personagem: é a foto do clone com uma coisa trocada, e o rosto continua o verdadeiro.
+  1. `imagem editar "<só o que muda, em inglês>" --foto clone/foto-1.jpg --visual --nome "Blazer azul" --cenario mesmo
+     --saida midias/blazer.png`. A troca fica no rosto ou na cabeça (óculos, boné): mais `--no-rosto`. A roupa que o
+     cliente mandou numa foto: `--ref <foto>`. Se a ferramenta recusar, nada foi guardado: ela diz por quê.
+  2. Abra ao lado da foto. O mesmo rosto, a roupa inteira, sem corte no pescoço nem no cabelo?
+  3. **Ele escolhe antes do rosto, que é o mais caro**: faça 2 a 4 opções (a foto de sempre pode ser uma) e termine
+     o turno com `perguntar '[{ "pergunta": "Qual roupa?", "opcoes": [{ "texto": "Blazer", "foto":
+     "midias/blazer.png" }, { "texto": "Como está", "foto": "clone/foto-1.jpg" }] }]'`. Se o pedido já disse qual e
+     ela saiu como ele disse, não pergunte: siga.
+  4. `rosto --audio voz-N --visual midias/blazer.png --trecho tN`, em CADA frase dessa roupa (sem `--visual`, ele volta
+     à foto de sempre). Use o arquivo como ele saiu: cortado ou editado de novo, o `rosto` não aceita. O visual que
+     fala fica no clone como mais uma foto, com o `--nome` (no idioma do cliente): diga isso na resposta.
+
+  Só roupa do dia a dia ou de trabalho, que não mostra o corpo, e só em adulto. O corpo, a idade e a pele não mudam, e
+  nada que humilhe a pessoa ou a ponha num lugar famoso. Pedido assim: diga que isso você não faz e siga com a foto.
 - **Um personagem desenhado que fala** (um boneco, um mascote, um personagem em 3D falando no vídeo): monte
   o trecho da frase como sempre (o cenário como imagem do trecho, o cartão `personagem` com a pose no lugar e
   no tamanho certos, a legenda e os cartões fora do rosto dele) e rode `rosto --audio voz-N --imagem <a pose>

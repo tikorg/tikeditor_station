@@ -14,6 +14,9 @@
  * `--trecho <id>` (with --audio): the trecho that plays that sentence now
  * plays the clip, every word on the same second of the piece.
  * `--trecho` (with --de): the clip goes to the end of the video piece.
+ * `--visual <arquivo>` (2026-12-20): speaks from a look of the clone made
+ * with `imagem editar --visual` (other clothes, glasses, another place).
+ * Only this sentence: each one says its look.
  * If it fails, the sentence stays as sound under a card or an image:
  * never a still photo "talking".
  * `--ouvindo <voz-N>` (2026-11-18, with --audio): the clone on camera
@@ -38,7 +41,7 @@ import {
 } from './lib.ts'
 
 export const USAGE =
-  'rosto --audio <mídia de voz> [--ouvindo <frase de outro papel, que o clone escuta antes>] [--trecho <id do trecho>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho] | rosto --audio <mídia de voz> --imagem <a pose do personagem> [--gesto "<em inglês: o que ele faz enquanto fala>"] --trecho <id>   ·   [--peca <id>] [--foto <número da foto do clone>]'
+  'rosto --audio <mídia de voz> [--ouvindo <frase de outro papel, que o clone escuta antes>] [--trecho <id do trecho>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho] | rosto --audio <mídia de voz> --imagem <a pose do personagem> [--gesto "<em inglês: o que ele faz enquanto fala>"] --trecho <id>   ·   [--peca <id>] [--foto <número da foto do clone> | --visual <outro visual do clone, feito com imagem editar --visual>]'
 
 const seconds = (name: string, value: string | undefined) => {
   const number = Number(String(value ?? '').replace(',', '.'))
@@ -74,6 +77,7 @@ export function parseRostoArgs(
     ouvindo?: string
     imagem?: string
     gesto?: string
+    visual?: string
   }
 
   try {
@@ -89,7 +93,8 @@ export function parseRostoArgs(
         foto: { type: 'string' },
         ouvindo: { type: 'string' },
         imagem: { type: 'string' },
-        gesto: { type: 'string' }
+        gesto: { type: 'string' },
+        visual: { type: 'string' }
       },
       strict: true,
       allowPositionals: false
@@ -115,7 +120,27 @@ export function parseRostoArgs(
       `--foto é o número de uma foto do clone (1, 2, 3…: \`clone/foto-<n>\`), não "${values.foto}"`
     )
 
-  const foto = values.foto === undefined ? {} : { foto: Number(values.foto) }
+  // (2026-12-20) a look of the clone: a picture, never with another one
+  if (
+    values.visual !== undefined &&
+    (values.foto !== undefined || values.imagem !== undefined)
+  )
+    throw new UsageError(
+      '--visual já é uma foto do clone: não vale junto com --foto nem com --imagem'
+    )
+
+  let foto: { foto?: number; visual?: string } = {}
+
+  if (values.foto !== undefined) foto = { foto: Number(values.foto) }
+
+  if (values.visual !== undefined) {
+    const visual = toWorkPath(values.visual, env, cwd)
+
+    if (!existsSync(absoluteWorkPath(visual, env)))
+      throw new UsageError(`o visual não existe: ${values.visual}`)
+
+    foto = { visual }
+  }
 
   if (values.ouvindo !== undefined && (values.de || !values.ouvindo.trim()))
     throw new UsageError(

@@ -3,6 +3,7 @@ import { ease, F, ramp, spr } from "../../take";
 import { FPS, fonts, useLayout } from "../../theme";
 import { useArquivo, useBloco, useLinha } from "../../peca/contexto";
 import { Lugar, type TelaBase } from "../base";
+import { CARTOES, Cartaozinho, type CartaoDoAdesivo } from "./cartaozinho";
 import { Adesivo as Desenho, ADESIVOS_NOMES, flutua, salto, type NomeDoAdesivo } from "../videos/adesivos";
 
 /* ADESIVO (dynamic edit, 2026-12-07; medido num vídeo de referência): uma figurinha com
@@ -18,13 +19,15 @@ export type AdesivoProps = TelaBase & {
   imagem?: string;
   /** a etiqueta de preço no lugar do adesivo: o texto dela ("R$ 250") */
   etiqueta?: string;
+  /** um cartãozinho escuro e inclinado com um desenho que se faz sozinho, no lugar do adesivo */
+  cartao?: CartaoDoAdesivo;
   entrada?: "voa" | "estoura";
 };
 
 /** O lado do adesivo em px, por formato (SPEC: 20% da largura no YouTube, 30% no Reels, 26% no Feed). */
 const ladoDo = (id: string, w: number) => w * (id === "youtube" ? 0.2 : id === "reels" ? 0.3 : 0.26);
 
-export const Adesivo: React.FC<AdesivoProps> = ({ em, ate, lado = "esquerda", desenho, imagem, etiqueta, entrada }) => {
+export const Adesivo: React.FC<AdesivoProps> = ({ em, ate, lado = "esquerda", desenho, imagem, etiqueta, cartao, entrada }) => {
   const frame = useCurrentFrame();
   const layout = useLayout();
   const bloco = useBloco();
@@ -33,7 +36,8 @@ export const Adesivo: React.FC<AdesivoProps> = ({ em, ate, lado = "esquerda", de
   const at = F(em);
   const t = frame / FPS;
   const texto = typeof etiqueta === "string" ? etiqueta.trim() : "";
-  const jeito = entrada ?? (texto ? "estoura" : "voa");
+  const mini = cartao && (CARTOES as readonly string[]).includes(cartao) ? cartao : null;
+  const jeito = entrada ?? (texto || mini ? "estoura" : "voa");
   const side = ladoDo(layout.id, layout.width);
   // de que lado vem voando: o do canto em que ele fica
   const daEsquerda = bloco?.x !== undefined ? bloco.x < 50 : lado !== "direita";
@@ -51,6 +55,8 @@ export const Adesivo: React.FC<AdesivoProps> = ({ em, ate, lado = "esquerda", de
   const inclina = texto ? -8 : 0;
   const corpo = texto ? (
     <Etiqueta texto={texto} altura={layout.id === "youtube" ? layout.height * 0.075 : layout.height * 0.042} />
+  ) : mini ? (
+    <Cartaozinho nome={mini} largura={side * 0.76} t={t - em} esquerda={daEsquerda} />
   ) : src ? (
     <Img src={src} style={{ width: side, height: side, objectFit: "contain", display: "block", filter: "drop-shadow(0 18px 24px rgba(0,0,0,.45))" }} />
   ) : (
@@ -60,7 +66,7 @@ export const Adesivo: React.FC<AdesivoProps> = ({ em, ate, lado = "esquerda", de
   return (
     <Lugar em={em} ate={ate} lado={lado} abraca>
       <div
-        data-adesivo={texto ? "etiqueta" : jeito}
+        data-adesivo={texto ? "etiqueta" : mini ? "cartao" : jeito}
         style={{
           display: "inline-block",
           transform: `translate(${voo.x.toFixed(1)}px, ${(f.y * side * calma).toFixed(1)}px) rotate(${(voo.giro + inclina + f.giro * calma).toFixed(2)}deg) scale(${voo.escala.toFixed(4)})`,

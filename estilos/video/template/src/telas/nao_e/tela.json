@@ -1,0 +1,227 @@
+{
+  "id": "nao_e",
+  "nome": "Não é a mesma coisa",
+  "curto": "Não é",
+  "grupo": "frases",
+  "resumo": "Uma palavra, o sinal de diferente em vermelho e a outra palavra, que leva um risco vermelho à mão na hora certa. Solto sobre a gravação ou num cartão. Palavras compridas descem para duas linhas.",
+  "quando": "A fala desfaz uma confusão entre duas coisas: \"botox não é preenchimento\", \"exame não é consulta\", \"barato não é econômico\". `naoEm` no \"não é\", `riscaEm` na segunda palavra. Duas imagens julgadas, `comparar`; um mito respondido com a verdade em frase, `destaque`; itens certos e errados, `lista`.",
+  "campos": {
+    "forma": "\"solto\" (padrão: as palavras sobre a gravação) ou \"cartao\" (na pele do cartão)",
+    "casca": "a pele: \"claro\" (padrão), \"cor\", \"escuro\", \"vidro\" (só sobre imagem ou fundo vivo) (só no `cartao`)",
+    "a": "o que é, 1 a 2 palavras (\"Botox\")",
+    "b": "com o que se confunde, 1 a 2 palavras (\"preenchimento\")",
+    "icone": "o ícone ao lado da segunda, da biblioteca (opcional)",
+    "naoEm": "o segundo em que o sinal de diferente e a segunda palavra entram",
+    "riscaEm": "o segundo em que o risco passa pela segunda",
+    "entrada": "como ele entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como ele sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [
+    "tela",
+    "claro",
+    "cor",
+    "escuro",
+    "vidro",
+    "papel",
+    "palavras"
+  ],
+  "natural": {
+    "largura": 860,
+    "altura": 150
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "previa": {
+    "quadro": 2.2
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "solto",
+        "cartao"
+      ],
+      "rotulo": "Forma"
+    },
+    "casca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "claro",
+        "cor",
+        "escuro",
+        "vidro"
+      ],
+      "rotulo": "Casca"
+    },
+    "a": {
+      "tipo": "texto",
+      "rotulo": "É"
+    },
+    "b": {
+      "tipo": "texto",
+      "rotulo": "Não é"
+    },
+    "icone": {
+      "tipo": "opcao",
+      "opcoes": [
+        "chat",
+        "agenda",
+        "ok",
+        "x",
+        "predio",
+        "pessoa",
+        "dinheiro",
+        "alerta",
+        "relogio",
+        "documento",
+        "estrela",
+        "telefone",
+        "grafico",
+        "coracao",
+        "pacote",
+        "sacola",
+        "xicara",
+        "garrafa",
+        "talheres",
+        "tesoura",
+        "balanca",
+        "livro",
+        "presente",
+        "local",
+        "fogo",
+        "mic",
+        "check",
+        "sparkles",
+        "clock",
+        "arrow-up",
+        "arrow-down",
+        "trending",
+        "pin",
+        "calendar",
+        "link",
+        "file",
+        "pill",
+        "bell",
+        "rotate",
+        "video",
+        "activity",
+        "utensils",
+        "repeat",
+        "chevron-left",
+        "zap",
+        "plus",
+        "shirt",
+        "square",
+        "image",
+        "message",
+        "tag",
+        "star",
+        "wallet",
+        "arrow",
+        "sliders",
+        "spark",
+        "wheat",
+        "sun",
+        "snow",
+        "flame",
+        "bag",
+        "layers",
+        "seta-mao",
+        "circulo-mao"
+      ],
+      "rotulo": "Ícone"
+    },
+    "naoEm": {
+      "tipo": "tempo"
+    },
+    "riscaEm": {
+      "tipo": "tempo"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 3.6,
+    "lado": "centro",
+    "a": "Exame",
+    "b": "consulta",
+    "naoEm": 0.8,
+    "riscaEm": 1.4
+  },
+  "sons": [
+    {
+      "som": "tap",
+      "em": "campo:naoEm",
+      "padrao": 0.5,
+      "ganho": 0.26,
+      "sobre": "o sinal de diferente"
+    },
+    {
+      "som": "swish-out",
+      "em": "campo:riscaEm",
+      "padrao": 0.95,
+      "ganho": 0.22,
+      "sobre": "o risco passa",
+      "pedaco": "b"
+    }
+  ],
+  "tempos": [
+    "naoEm",
+    "riscaEm"
+  ],
+  "pedacos": {
+    "a": {
+      "nome": "É",
+      "tipo": "texto",
+      "campo": "a",
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    },
+    "b": {
+      "nome": "Não é",
+      "tipo": "texto",
+      "campo": "b",
+      "fonte": true,
+      "sombra": true,
+      "cores": [
+        "cor"
+      ]
+    },
+    "icone": {
+      "nome": "Ícone",
+      "tipo": "icone",
+      "campo": "icone",
+      "apagar": {
+        "icone": null
+      },
+      "cores": [
+        "cor"
+      ]
+    }
+  }
+}

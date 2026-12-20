@@ -512,6 +512,13 @@ export type RostoRequest = (
   /** (2026-12-02) With `imagem`: what the character does while it speaks (the face model's motion prompt). */
   gesto?: string
   /**
+   * (2026-12-20, CONTRATO_PEDIDOS 190) Speaks from this look of the clone
+   * (`imagem editar --visual`), found by its bytes; this call only, never with
+   * `foto` nor `imagem`. (193) It becomes one more photo of the clone, and the
+   * usage line names that one; the photo it was made from when it could not.
+   */
+  visual?: WorkPath
+  /**
    * (2026-11-18, CONTRATO_PEDIDOS 78) With `audio`: a ROLE's sentence (`voz
    * --quem`) the clone listens to on camera before he says `audio`. The
    * face model gets it as silence; the clip plays it over that silence.
@@ -909,7 +916,38 @@ export type ImagemEditarRequest = {
   refs: WorkPath[]
   /** `.png`, inside `/work`, not under `entrega/`. */
   saida: WorkPath
+  /**
+   * (2026-12-20, CONTRATO_PEDIDOS 190) `foto` is a photo of the order's clone,
+   * and what changes is what it wears, its glasses or the place: the real face
+   * goes back over the drawing (`midia.py vestir`) and the station keeps the
+   * picture as a look of that photo (`visuais.ts`), for `rosto --visual`. A
+   * drawing the face does not fit is refused: nothing is written. Our station
+   * only (never the account's agent).
+   */
+  visual?: boolean
+  /** With `visual`, always (193): what it is, in the customer's words ("Blazer azul"): the photo's name in the clone. */
+  nome?: string
+  /** With `visual`: the change is on the face or the head (glasses, a cap): kept over the real face. */
+  noRosto?: boolean
 }
+
+/**
+ * (193) The contract's `WORKER_LOOK_NAME_MAX`, written here: this file rides in the order image without the
+ * contract, so it takes only types from it (`tests/imagem_publica.test.ts` holds the two equal).
+ */
+export const NOME_DO_VISUAL_MAX = 40
+
+/**
+ * (193) `--nome` of a look as the API takes it: one line, 1 to
+ * {@link NOME_DO_VISUAL_MAX} letters; null when it is not.
+ */
+export function nomeDoVisual(arg: unknown) {
+  const nome = typeof arg === 'string' ? arg.trim().replace(/\s+/g, ' ') : ''
+
+  return nome && [...nome].length <= NOME_DO_VISUAL_MAX ? nome : null
+}
+
+export const NOME_DO_VISUAL = `--visual leva --nome: o que muda, em até ${NOME_DO_VISUAL_MAX} letras e no idioma do cliente ("Blazer azul", "De óculos"). É o nome da foto no clone dele, se ele falar com esse visual.`
 
 /*
 | `imagem video "<a cena>" [--movimento "<como ela se mexe>"] [--formato
@@ -925,6 +963,32 @@ export const IMAGEM_VIDEO_MAX_PER_JOB = 8
 export const IMAGEM_VIDEO_MAX_DESCRICAO = 1500
 export const IMAGEM_VIDEO_MAX_MOVIMENTO = 500
 export const IMAGEM_VIDEO_SEGUNDOS = 4
+
+/*
+| `imagem video "<o que acontece do primeiro ao último>" --quadro <img>
+| --quadro <img> … [--segundos <n>] --saida <x.mp4>` (2026-12-20,
+| CONTRATO_PEDIDOS 189; `tools/percurso.ts`): ONE clip that passes by the
+| pictures in order, with no cut (the camera goes into the skin, the
+| mechanism happens, it comes back out). The pictures are the agent's own,
+| made and looked at first with `imagem gerar|editar`, so nothing is
+| animated that nobody saw. 1080p, no sound, 30 frames a second with none
+| repeated. At most {@link IMAGEM_PERCURSO_MAX_PER_JOB} per order.
+*/
+export const IMAGEM_PERCURSO_MAX_PER_JOB = 3
+export const IMAGEM_PERCURSO_MIN_QUADROS = 2
+/** The most measured (2026-12-20), and what one remote call may carry up. */
+export const IMAGEM_PERCURSO_MAX_QUADROS = 5
+/** The piece's seconds one clip may be asked for. */
+export const IMAGEM_PERCURSO_MIN_SEGUNDOS = 3
+export const IMAGEM_PERCURSO_MAX_SEGUNDOS = 6
+/** Below this per picture-to-picture stretch, nothing has time to be seen. */
+export const IMAGEM_PERCURSO_SEGUNDOS_POR_TRECHO = 1
+/** With no `--segundos`: this much per stretch, inside the two limits. */
+export const percursoSegundos = (quadros: number) =>
+  Math.min(
+    IMAGEM_PERCURSO_MAX_SEGUNDOS,
+    Math.max(IMAGEM_PERCURSO_MIN_SEGUNDOS, 1.5 * (quadros - 1))
+  )
 
 export type ImagemVideoRequest = {
   acao: 'video'
@@ -953,6 +1017,15 @@ export type ImagemVideoRequest = {
    * what the character does. Never offered to nor kept public in the acervo.
    */
   de?: WorkPath
+  /**
+   * (2026-12-20, CONTRATO_PEDIDOS 189) The pictures one clip passes by, in
+   * order (2 to 5, all standing or all lying): each made by the `imagem`
+   * tool for this account. `descricao` is then what happens from the first
+   * to the last; no `movimento`, `formato` (the pictures' own) nor `nova`.
+   */
+  quadros?: WorkPath[]
+  /** With `quadros`: the clip's seconds in the piece (none = {@link percursoSegundos}). */
+  segundos?: number
 }
 
 export type ImagemVideoResult = {
@@ -977,6 +1050,8 @@ export type ImagemVideoResult = {
     ate: number
     notas: string[]
   }
+  /** (2026-12-20) `imagem video --quadro`: how many pictures it passes by, and what to tell the agent. */
+  percurso?: { quadros: number; doCache: boolean; notas: string[] }
 }
 
 /*

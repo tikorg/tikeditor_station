@@ -154,10 +154,11 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
   efeitos teclas [--midia <id>]              as teclas e os cliques que o \`tela\` leu da gravação
   efeitos digitar <cartão>                   uma tecla por letra de um cartão que digita o texto (busca, digitado)
   tela nova <id> [--de <pasta>]              registra uma tela: a que você escreveu em biblioteca/src/telas/<id>/, ou uma pronta (--de estilos/<skill>/recursos/telas/<id>)
-  passagem: corte | empurrar | esmaecer | soco | clarao | viagem | descida | preto | queimado | luz | dissolver | apagao | forma | vira | quadradinhos | amassar | estouro | holofote | lampejo | particulas | tunel
+  passagem: corte | empurrar | esmaecer | soco | clarao | viagem | descida | preto | queimado | luz | dissolver | apagao | forma | vira | quadradinhos | amassar | estouro | holofote | lampejo | particulas | tunel | varredura
             (cartao por e sobre por: [--entra-de <bloco>[:<peça>] | x,y] de onde nasce o vira ou a íris da forma; [--entra-cor marca2 | #hex] a cor da forma)
             (estouro, holofote, lampejo: luz com desfoque do quadro inteiro, nas cores da marca, no corte; particulas: só num bloco, ele se desfaz em pontinhos no último segundo, ou chega deles no primeiro)
             (tunel: só num trecho, projeto mudar <trecho> entra=tunel: a gravação vem de longe, esticada, sobre riscos que saem do meio, e assenta em 0,5 s; no 1º trecho é a abertura do vídeo)
+            (varredura: só entre dois trechos, projeto mudar <trecho> entra=varredura: uma linha de luz desce em 0,5 s e troca a imagem por onde passa; é a troca de roupa do clone)
 
   IMAGEM (slides). Unidades: x, y, largura, altura em % do slide (o canto de cima à esquerda da caixa); tamanho, raio,
   contorno, borda e sombra em px de um slide de 1080 de largura. Toda resposta traz a CAIXA MEDIDA do que entrou.
@@ -212,7 +213,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
                     · midia= · encaixe=inteiro|cobrir · filtro=pb|noite (filtro=null tira) · escuro=baixo|cima|ambos (a imagem escurece aos poucos a partir da beira; escuro=baixo:70:40 = força e altura; escuro=null tira) · trecho vazio: só ate=0.5 (quanto dura)
                     · trecho de áudio: imagem=<id de uma imagem> (o que se vê enquanto a narração toca; imagem=null tira)
                     · quadro=embaixo (a gravação na metade de baixo, cortada para cobrir: a tela dividida) · embaixo:40 · emcima[:45] · x,y,l,a (% do quadro)
-                      · quadro=null (o quadro inteiro) · foco=50,30 (o ponto da gravação à vista na caixa, % dela; sem ele, a estação mede a pessoa e põe o rosto no meio da largura e o alto da cabeça logo abaixo de onde a imagem de cima some)
+                      · quadro=null (o quadro inteiro) · canto=5 (a caixa com canto redondo, 0 a 50; só com folga dos lados: quadro=50,67,88,60 canto=5; canto=null tira) · foco=50,30 (o ponto da gravação à vista na caixa, % dela; sem ele, a estação mede a pessoa e põe o rosto no meio da largura e o alto da cabeça logo abaixo de onde a imagem de cima some)
                     · entra=soco (a passagem no corte onde ele começa: corte, preto, queimado, apagao, luz, clarao, soco, forma, estouro, holofote, lampejo; o do 1º abre o vídeo) · sai= (onde ele acaba)
                       · queimado, apagao, lampejo, clarao e soco põem o som do corte na faixa Som: um efeito com grupo entra:<trecho> ou sai:<trecho> (troque nome= ou volume=, ou tire, como qualquer efeito; ele segue o corte)
         zoom:       em= ate= · escala=1.4 (vezes: 1 = sem zoom) · x= y= (o ponto da gravação no centro, %) · chegada=0.5 (s) · curva=suave|direta|constante · volta=0.4 (s para voltar; 0 = seca) · nome=
