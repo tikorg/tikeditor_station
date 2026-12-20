@@ -844,17 +844,26 @@ mostra (o produto, a pessoa), e nada além disso; descreva cada coisa pelo que e
 tira o fundo de uma foto, em 5 s, sem custo (`--objeto`: recorta uma coisa, não uma pessoa; `--inteiro`: no
 tamanho da foto, para a tela `isolar`).
 
-**Mudar a foto ou a arte que ele mandou** ("troca os braços de lugar", "tira o poste do fundo", "muda a cor
-da camisa", "me põe num escritório"): `imagem editar "<só o que muda>" --foto entrada/<foto> --saida
-midias/<nome>.png`. A foto volta inteira, no formato dela, com o resto como estava. Custa e demora como uma
-imagem gerada.
+**Mudar uma foto ou uma arte** ("troca os braços de lugar", "tira o poste do fundo", "muda a cor
+da camisa", "me põe num escritório"): `imagem editar "<só o que muda>" --foto <a foto de partida>
+--cenario mesmo|novo-reto|novo-inclinado --saida midias/<nome>.png`. A foto volta inteira, no formato dela, com o resto
+como estava. Custa e demora como uma imagem gerada.
 
+- **A foto de partida é a que o cliente está vendo.** Na primeira mudança, a que ele mandou
+  (`entrada/<foto>`). Se a peça já mostra uma foto mudada, é ESSA (`projeto ver` diz o fundo do slide e o
+  arquivo de cada imagem): o que ele já aceitou está nela, e partir da original outra vez troca o que ele não
+  pediu. Da original só quando ele pede para voltar ou recomeçar.
 - Escreva só a mudança, dizendo de quem é cada lado ("o braço direito DELE segura o guidão e o esquerdo dele
   fica levantado, apontando para cima"). Não descreva o resto da foto.
+- **`--cenario` é o que aparece atrás da pessoa, e só isso**: que ela fique como está não entra nessa escolha.
+  `mesmo`: o lugar da foto de partida continua lá, mesmo que uma coisa dele seja trocada, posta ou tirada (um
+  brilho, a cor da camisa, um quadro na parede). Se atrás dela entra outro lugar (um fundo novo, outra sala),
+  olhe a foto: `novo-inclinado` quando o corpo está tombado no quadro, e o lugar tomba junto; `novo-reto` quando
+  a pessoa já está reta, ou fica melhor endireitada. Um lugar reto atrás de alguém torto parece colagem.
 - Outra imagem que a mudança usa (o boné que ele quer na cabeça, a logo na camisa): `--ref <imagem>`.
-- Abra o resultado ao lado da original. Mudou o pedido e o resto ficou igual (rosto, letras, objetos,
-  fundo)? Se não, edite de novo a ORIGINAL com outras palavras, nunca o resultado. Duas tentativas; se não
-  sair, diga na resposta o que não deu.
+- Abra o resultado ao lado da foto de partida. Mudou o pedido, o resto ficou igual (rosto, letras, objetos,
+  fundo) e parece uma foto só? Se não, edite de novo a MESMA foto de partida com outras palavras, nunca o
+  resultado que saiu errado. Duas tentativas; se não sair, diga na resposta o que não deu.
 - **A peça é a foto, sem nada por cima**: nem texto, nem marca, nem moldura, a não ser que o pedido peça.
   `projeto midia por midias/<nome>.png`, `projeto peca nova --tipo slides --formato livre --tamanho
   <largura>x<altura do resultado> --unica` e `projeto mudar sl1 fundo=<id> --peca <peça>`.

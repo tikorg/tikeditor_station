@@ -888,8 +888,8 @@ export type ImagemRequest = {
 }
 
 /*
-| `imagem editar "<o que muda>" --foto <imagem> [--ref <arquivo>]… --saida
-| <x.png>` (2026-11-24): the customer's photo (or art) with one thing
+| `imagem editar "<o que muda>" --foto <imagem> --cenario <qual> [--ref
+| <arquivo>]… --saida <x.png>` (2026-11-24): the customer's photo (or art) with one thing
 | changed and the rest as it is. The same model, route, cap, usage line and
 | ceiling as `gerar`; the photo goes first among the references, the picture
 | comes whole (opaque, never cropped) in the size nearest to the photo's
@@ -898,7 +898,10 @@ export type ImagemRequest = {
 */
 export type ImagemEditarRequest = {
   acao: 'editar'
-  /** What changes, in the agent's words. */
+  /**
+   * What changes, in the agent's words, then what `--cenario` says of the
+   * place around (2026-12-19, the client's own words: `CENARIOS`).
+   */
   descricao: string
   /** The picture being edited, inside `/work`. */
   foto: WorkPath

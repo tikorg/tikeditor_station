@@ -10,11 +10,16 @@
  * the image comes cropped to the drawing, ready to place over anything.
  * Every call is paid: make what the piece needs, look at it, then decide.
  *
- * imagem editar "<o que muda>" --foto <imagem> [--ref <arquivo>]… --saida <imagem.png>
+ * imagem editar "<o que muda>" --foto <imagem> --cenario mesmo|novo-reto|novo-inclinado [--ref <arquivo>]… --saida <imagem.png>
  *
  * (2026-11-24) The customer's photo or art with one thing changed and the
  * rest as it is: it comes back whole, in the photo's own shape, never cut
  * out. `--ref`: other pictures the change needs.
+ * (2026-12-19) `--cenario`: what happens to the place ({@link CENARIOS}).
+ * The agent looks at the photo and says which; what each one means to the
+ * generator is written here, word for word, every time: left to the
+ * agent's own words, a level office behind someone photographed leaning
+ * came back in 1 of 5 rounds even with the rule read.
  *
  * imagem video "<a cena>" [--movimento "<como se mexe>"] [--formato paisagem|retrato] --saida <apoio.mp4>
  * imagem video "<o que o personagem faz>" --de <a cena do personagem: quadros/personagem-<trecho>.jpg> [--formato retrato|paisagem] --saida <x.mp4>
@@ -59,12 +64,27 @@ import {
 export const USAGE = [
   'imagem gerar "<descrição>" [--ref <arquivo>]… --saida <imagem.png> [--fundo transparente|opaco] [--tamanho quadrado|retrato|paisagem] [--nova]',
   'imagem gerar --arquivo <descrição.txt> [--ref <arquivo>]… --saida <imagem.png> [--fundo …] [--tamanho …]',
-  'imagem editar "<o que muda na foto>" --foto <imagem> [--ref <arquivo>]… --saida <imagem.png>',
+  'imagem editar "<o que muda na foto>" --foto <imagem> --cenario mesmo|novo-reto|novo-inclinado [--ref <arquivo>]… --saida <imagem.png>',
   'imagem video "<a cena>" [--movimento "<como ela se mexe>"] [--formato paisagem|retrato] --saida <apoio.mp4> [--nova]',
   'imagem video "<em inglês: o que o personagem faz>" --de <a cena do personagem: quadros/personagem-<trecho>.jpg> [--formato retrato|paisagem] --saida <x.mp4>',
   'imagem video "<em inglês: o que acontece no trecho>" --peca <id> --em <segundo da peça> [--cartao <id>] --saida <x.mp4>',
   'imagem 3d --frente <foto> [--tras <foto>] [--esquerda <foto>] [--direita <foto>] --nome <nome>'
 ].join('\n     ')
+
+/** What is told to the generator of the place around who is in the photo, after the agent's words. */
+export const CENARIOS = {
+  mesmo:
+    'The place stays the same place: in the background, the furniture and the light, change nothing beyond what was asked above.',
+  'novo-reto':
+    'Straighten the person: this part of the change wins over anything above about keeping their pose. Their torso, shoulders and head become vertical, facing the camera, as if they had been photographed standing straight, with the same face, hair, expression and clothes. Someone already straight stays as they are. The place around them is level.',
+  'novo-inclinado':
+    "The camera of this photo is crooked, so everything placed around the person is crooked with it: shelves, furniture, walls, corners, doors and the table top all lean by the same angle as the person's body, as if the whole picture had been taken with a tilted camera. Nothing around them is level. The person's pose does not change."
+} as const
+
+export type Cenario = keyof typeof CENARIOS
+
+const FALTA_O_CENARIO =
+  'diga --cenario, o que aparece atrás da pessoa (que ela fique como está não entra aqui): mesmo (o lugar da foto de partida continua lá, mesmo que uma coisa dele seja trocada, posta ou tirada: um brilho, a cor da camisa, um quadro na parede), novo-inclinado (entra outro lugar e o corpo da pessoa está tombado no quadro: o lugar tomba com ela) ou novo-reto (entra outro lugar e a pessoa está reta no quadro, ou fica reta com a mudança)'
 
 const FUNDOS = ['transparente', 'opaco'] as const
 const TAMANHOS = ['quadrado', 'retrato', 'paisagem'] as const
@@ -76,6 +96,7 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
     values: {
       ref?: string[]
       foto?: string
+      cenario?: string
       saida?: string
       arquivo?: string
       fundo?: string
@@ -102,6 +123,7 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       options: {
         ref: { type: 'string', multiple: true },
         foto: { type: 'string' },
+        cenario: { type: 'string' },
         saida: { type: 'string' },
         arquivo: { type: 'string' },
         fundo: { type: 'string' },
@@ -309,7 +331,11 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
   if (editing && !values.foto)
     throw new UsageError('passe --foto <imagem>: a foto que vai ser editada')
 
-  if (!editing && values.foto) throw new UsageError('--foto é do imagem editar')
+  if (!editing && (values.foto || values.cenario !== undefined))
+    throw new UsageError('--foto e --cenario são do imagem editar')
+
+  if (editing && !Object.hasOwn(CENARIOS, values.cenario ?? ''))
+    throw new UsageError(FALTA_O_CENARIO)
 
   if (
     values.movimento ||
@@ -353,9 +379,12 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       editing ? 'diga o que muda na foto' : 'descreva a imagem'
     )
 
-  if ([...descricao].length > IMAGEM_MAX_DESCRICAO) {
+  const depois = editing ? `\n\n${CENARIOS[values.cenario as Cenario]}` : ''
+  const maximo = IMAGEM_MAX_DESCRICAO - depois.length
+
+  if ([...descricao].length > maximo) {
     throw new UsageError(
-      `a descrição tem ${[...descricao].length} caracteres (máximo ${IMAGEM_MAX_DESCRICAO})`
+      `a descrição tem ${[...descricao].length} caracteres (máximo ${maximo})`
     )
   }
 
@@ -402,7 +431,7 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
 
     return {
       acao: 'editar' as const,
-      descricao,
+      descricao: `${descricao}${depois}`,
       foto,
       refs: refPaths,
       saida: toWorkPath(values.saida, env, cwd)
@@ -468,7 +497,7 @@ if (import.meta.main) {
 
     if (body.acao === 'editar') {
       console.error(
-        `imagem: a foto editada, ${result.largura}×${result.altura}, inteira · ${result.feitas}ª imagem do pedido · abra ao lado da original: mudou o que foi pedido? O resto ficou igual (rosto, letras, objetos, fundo)? Se não, edite de novo a foto ORIGINAL dizendo só a mudança, com outras palavras`
+        `imagem: a foto editada, ${result.largura}×${result.altura}, inteira · ${result.feitas}ª imagem do pedido · abra ao lado da foto de partida: mudou o que foi pedido? O resto ficou igual (rosto, letras, objetos, fundo)? O que entrou acompanha a câmera e a inclinação dela? Se não, edite de novo a MESMA foto de partida dizendo só a mudança, com outras palavras`
       )
 
       return
