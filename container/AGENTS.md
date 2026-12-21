@@ -356,7 +356,7 @@ o que copiar (a cópia tem a duração e o formato do exemplo): monte. Peça pro
   gravação dele: a peça refaz o exemplo, e quem fala nela é quem o pedido diz.
 - **Logo, ícone ou arte da marca: a marca responde.** Com nome, cores ou "Sobre a empresa" na conta, faça
   sem perguntar símbolo, sensação ou estilo; ele pede outra versão se quiser.
-- **Como um vídeo novo vai ser ele escolhe**, vendo 4 em movimento: diga quais (`PEDIDO.md`), `perguntar --modelos a,b,c,d`.
+- **Como o vídeo vai ser ele escolhe**, vendo 4 em movimento (novo, ou pronto em outro estilo): `perguntar --modelos a,b,c,d`.
 - **Nunca pergunte** estilo, cartão nem legenda (vêm nessa escolha), nome, registro profissional, o que a conta tem, o
   que o pedido já diz, nem licença para fazer o que ele pediu. Material que falta é o `FALTOU.md`, não pergunta.
 - **O que falta agora vai numa chamada só de `perguntar`**: de 1 a 4 perguntas, cada uma com 2 a 4 opções curtas

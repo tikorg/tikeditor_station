@@ -131,6 +131,7 @@ export const USAGE = [
   'o roteiro escrito na resposta, para ele aprovar: { "roteiro": { "titulo": "<até 60>", "peca": "video", "segundos": 30 } } (o cartão diz "Pode montar" e "Outra ideia")',
   'num vídeo novo, quando o pedido ou a memória já dizem tudo o que o cartão perguntaria: perguntar --nada "<onde está cada resposta>"',
   'num vídeo novo, os 4 modelos que o cliente vai ver em movimento, do que mais combina para o que menos (os nomes estão no PEDIDO.md): perguntar --modelos <id>,<id>,<id>,<id>, junto com as perguntas ou com --nada',
+  'num vídeo pronto que ele quer em outro estilo, sem dizer qual: perguntar --modelos (a lista) e depois perguntar --modelos <id>,<id>,<id>,<id>',
   'o modelo, o estilo e a legenda ele escolhe ali: não pergunte; só quando o pedido diz com palavras como o vídeo é, ou que é só cortar ou dublar: perguntar --sem-visual <o modelo, corte, dublagem ou outro> "<as palavras dele, como estão no pedido>"'
 ].join('\n     ')
 
@@ -412,7 +413,17 @@ export const CARTAO_ARQUIVO = 'CARTAO.json'
  * writes it (`src/gateway/modelos_do_video.ts`): this container has no table.
  */
 export type ModelosDoCartao = {
-  podem: Array<{ id: string; nome: string; familia: string; gasta?: true }>
+  podem: Array<{
+    id: string
+    nome: string
+    familia: string
+    gasta?: true
+    /** (198) it is 3D: the ones a 3D script's card offers */
+    tres?: true
+    /** (198) only in a turn of change: what it is for and the skill that makes it */
+    serve?: string
+    skill?: string
+  }>
   fora: NonNullable<WorkerQuestion['fora']>
   ultimo?: string
 }
@@ -432,6 +443,12 @@ export type MarcaDoCartao = {
   aparencia?: true
   /** (192) With `aparencia`: what the card may offer. */
   modelos?: ModelosDoCartao
+  /**
+   * (CONTRATO_PEDIDOS 198) The order has its video and the customer may want it
+   * in another style: the card MAY carry the models, only when the agent says
+   * `--modelos`. It owes nothing and holds nothing.
+   */
+  troca?: ModelosDoCartao
   /** (192) The customer's request, what `--sem-visual` is checked against. */
   pedido?: string
   /** (192) The customer's words that settle the look (`--sem-visual`): no look question in this job. */
@@ -1171,6 +1188,33 @@ const IDEIAS_NUM_VIDEO =
 const DA_LEGENDA =
   /(^| )(legendas?|legendad[oa]s?|subtitul[oa]s?|captions?|subtitles?)( |$)/
 
+/** (198) The scripts that make a video somebody picks the model of. */
+const ROTEIROS_DE_VIDEO = new Set(['video', '3d'])
+
+/**
+ * (owner, 2026-12-21, CONTRATO_PEDIDOS 198: "eu esperava que nosso editor
+ * perguntasse, que tipo de 3D você quer?") The 3D ones: what the four of a 3D
+ * script's card are picked from ("Ver todos" still has every model). A mark
+ * that says none (a station of before) offers all.
+ */
+function soEm3d(modelos: ModelosDoCartao): ModelosDoCartao {
+  const podem = modelos.podem.filter(modelo => modelo.tres)
+
+  return podem.length ? { ...modelos, podem } : modelos
+}
+
+/** (198) What `perguntar --modelos` with no id answers in a turn of change. */
+export const listaDaTroca = ({ podem }: ModelosDoCartao) =>
+  [
+    'Os estilos que este vídeo pode ter:',
+    ...podem.map(
+      ({ id, nome, serve, gasta }) =>
+        `- ${id} (${nome}): ${serve ?? ''}${gasta ? ' (gasta mais créditos)' : ''}`
+    ),
+    'Mande os 4 que mais combinam com o que este vídeo conta e com o que ele disse agora, do que mais combina para o que menos: perguntar --modelos <id>,<id>,<id>,<id>. Ele escolhe vendo cada um em movimento, e o vídeo é refeito no próximo turno.',
+    `Ele já disse com palavras qual destes quer? Não pergunte: refaça o vídeo inteiro numa peça nova (projeto peca nova … --modelo <id>) com a skill dele, aproveitando o texto, a narração e a música, e tire a antiga. As skills: ${podem.map(({ id, skill }) => `${id} = estilos/${skill}/SKILL.md`).join('; ')}.`
+  ].join('\n')
+
 /**
  * (CONTRATO_PEDIDOS 192) The card with the model question, when the station's
  * mark owes it: added here, at the end, whatever the agent asked, with the 4
@@ -1196,7 +1240,7 @@ export function comAparencia(
 
   if (
     perguntas.some(p => p.tipo === 'ideias' || p.tipo === 'aparencia') ||
-    (roteiro && roteiro.peca !== 'video') ||
+    (roteiro && !ROTEIROS_DE_VIDEO.has(roteiro.peca ?? '')) ||
     (marca.semTipo && !roteiro)
   )
     return perguntas
@@ -1212,8 +1256,16 @@ export function comAparencia(
         `Tire a legenda de "${p.texto}": o cliente escolhe a legenda (e se quer uma) vendo os exemplos, na escolha do modelo que a estação já põe neste cartão. Sobrou uma caixinha só? Vire uma pergunta de duas opções: { "pergunta": "Música de fundo?", "opcoes": ["Com música", "Sem música"], "musica": true }.`
       )
 
+  // (198) a question whose every option is the name of a model is this same
+  // question in words: it leaves, the one that shows them moving stays
+  const nomes = new Set(marca.modelos?.podem.map(({ nome }) => fold(nome)))
+  const repetida = (p: WorkerQuestion) =>
+    !p.tipo &&
+    p.opcoes.length > 1 &&
+    p.opcoes.every(({ texto }) => nomes.has(fold(texto)))
+
   return [
-    ...perguntas,
+    ...perguntas.filter(p => !repetida(p)),
     {
       id: `q${perguntas.length + 1}`,
       texto: PERGUNTA_DE_APARENCIA,
@@ -1221,7 +1273,10 @@ export function comAparencia(
       tipo: 'aparencia',
       ...(marca.modelos
         ? {
-            modelos: quatroModelos(modelos, marca.modelos),
+            modelos: quatroModelos(
+              modelos,
+              roteiro?.peca === '3d' ? soEm3d(marca.modelos) : marca.modelos
+            ),
             ...(marca.modelos.fora.length ? { fora: marca.modelos.fora } : {})
           }
         : {})
@@ -1394,7 +1449,33 @@ if (import.meta.main) {
 
     if (turnoDosVisuais(dir)) throw new ToolError('ja_mostrou', JA_MOSTROU)
 
-    const marca = lerMarcaDoCartao(dir)
+    const lida = lerMarcaDoCartao(dir)
+    // (198) in a turn of change the models go only when the agent says so
+    const troca = modelos !== null && lida?.troca
+    const marca: MarcaDoCartao | null = troca
+      ? { ...lida, aparencia: true, modelos: troca }
+      : lida
+
+    if (troca && !modelos.length && !argv.length) {
+      console.log(listaDaTroca(troca))
+
+      return
+    }
+
+    // (198) ids it made up without seeing the list: this turn's PEDIDO.md has none
+    const inventados = troca
+      ? modelos.filter(
+          id =>
+            !troca.podem.some(modelo => modelo.id === id) &&
+            !troca.fora.some(({ modelo }) => modelo === id)
+        )
+      : []
+
+    if (troca && inventados.length)
+      throw new ToolError(
+        'uso',
+        `não há modelo ${inventados.map(id => `"${id}"`).join(', ')}. E não pergunte o estilo com palavras: o cartão dos modelos já é essa pergunta.\n${listaDaTroca(troca)}`
+      )
 
     // (192) the request's own words say how the video looks
     if (argv[0] === SEM_VISUAL) {
