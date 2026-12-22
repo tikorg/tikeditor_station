@@ -41,6 +41,8 @@
 #
 # NDJSON on stdout, one object per line:
 #   {"tipo":"meta","meta":{"autor","titulo","duracaoS","itens","capa"}}   as soon as the post is known
+#   {"tipo":"baixando","baixando":{"baixados","total","item","itens"}}   at most one a second while files come (199):
+#       the post's bytes so far; `total` null when nobody says it and for several items; `item` of `itens`, null for one
 #   {"tipo":"item","item":{"n","arquivo","tipo","mime","bytes","largura","altura","duracaoS"}}   each file kept
 #   {"tipo":"smvd","cota":{"restante","reset","esgotada"}}   what SMVD's headers said of the month's quota
 #   {"tipo":"ok","resultado":{"via","itens","arquivos":[...]}}   (exit 0)
@@ -54,6 +56,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -109,6 +112,49 @@ def curto(texto, n=DETALHE):
     return re.sub(r"https?://\S+", lambda m: (urllib.parse.urlsplit(m.group(0)).hostname or "") + "/…", linhas[-1])[:n]
 
 
+class Andamento:
+    """(2026-12-22, CONTRATO_PEDIDOS 199) How far the post is, for the person's screen: never the post's failure."""
+
+    CADA = float(os.environ.get("TIK_LINK_ANDAMENTO") or 1)
+
+    def __init__(self):
+        self.recomecar(1)
+
+    def recomecar(self, itens):
+        """A tool starts the post, `itens` files in all."""
+        self.itens = itens
+        self.feitos = 0
+        self.antes = 0
+        self.agora = 0
+        self.total = None
+        self.dito = 0.0
+
+    def anotar(self, n, total=None):
+        """The file being downloaded has `n` bytes of `total` (None: nobody says)."""
+        self.agora = n
+        self.total = total
+        if time.monotonic() - self.dito >= self.CADA:
+            self.dizer()
+
+    def fechar(self, n=None):
+        """That file is here: the next one."""
+        self.antes += self.agora if n is None else n
+        self.agora = 0
+        self.feitos += 1
+
+    def dizer(self):
+        self.dito = time.monotonic()
+        varios = self.itens > 1
+        dizer(tipo="baixando", baixando={
+            "baixados": int(self.antes + self.agora),
+            "total": None if varios or not self.total else int(max(self.total, self.agora)),
+            "item": min(self.feitos + 1, self.itens) if varios else None,
+            "itens": self.itens if varios else None})
+
+
+ANDAMENTO = Andamento()
+
+
 class Prazo:
     def __init__(self, segundos):
         self.fim = time.monotonic() + segundos
@@ -140,25 +186,117 @@ def rodar(args, prazo, cwd):
         raise Falha("prazo", f"{os.path.basename(args[0])} passou do tempo")
 
 
-def base_ytdlp(rede=None):
+def inteiro(texto):
+    try:
+        return int(float(texto))
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+# (199) yt-dlp's own lines while it downloads: the size of the video (its picture and its sound together, `before_dl`)
+# and the bytes of the file it is on (the picture's, then the sound's)
+ANDAMENTO_YTDLP = ["--progress", "--newline", "--progress-delta", "1",
+                   "--print", "before_dl:TAMANHO %(filesize,filesize_approx)s",
+                   "--progress-template",
+                   "download:ANDA %(progress.downloaded_bytes)s %(progress.total_bytes,progress.total_bytes_estimate)s"
+                   " %(progress.filename)s"]
+
+
+class LinhasDoYtdlp:
+    """(199) What yt-dlp prints while it downloads, read line by line into ANDAMENTO."""
+
+    def __init__(self):
+        self.tamanho = None
+        self.arquivo = None
+        self.antes = 0
+        self.n = 0
+
+    def ler(self, linha):
+        """True when the line was only the screen's."""
+        m = re.match(r"^TAMANHO (\S+)$", linha)
+        if m:
+            self.tamanho, self.arquivo, self.antes, self.n = inteiro(m.group(1)), None, 0, 0
+            return True
+        m = re.match(r"^ANDA (\S+) (\S+) (.*)$", linha)
+        if m:
+            n, total = inteiro(m.group(1)), inteiro(m.group(2))
+            if n is None:
+                return True
+            if m.group(3) != self.arquivo:
+                self.antes += self.n
+                self.arquivo = m.group(3)
+            self.n = n
+            # a size nobody said for the whole: the file's own, when it is the only one so far
+            todo = self.tamanho or (total if not self.antes else None)
+            ANDAMENTO.anotar(self.antes + n, todo)
+            return True
+        if linha.startswith("ARQUIVO "):
+            ANDAMENTO.fechar()
+        return False
+
+
+def rodar_andando(args, prazo, cwd):
+    """As `rodar`, its lines read as they come (the progress into ANDAMENTO, the others kept)."""
+    p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL,
+                         text=True, errors="replace", cwd=cwd)
+    passou = threading.Event()
+
+    def matar():
+        passou.set()
+        p.kill()
+
+    relogio = threading.Timer(prazo.resta(), matar)
+    relogio.daemon = True
+    relogio.start()
+    leitor = LinhasDoYtdlp()
+    erros = []
+    # (its own thread: a full stderr pipe would stop yt-dlp)
+    outra = threading.Thread(target=lambda: erros.extend(p.stderr), daemon=True)
+    outra.start()
+    ditas = []
+    try:
+        for linha in p.stdout:
+            try:
+                if leitor.ler(linha.strip()):
+                    continue
+            except Exception:  # noqa: BLE001 — the screen's only
+                pass
+            ditas.append(linha)
+        p.wait()
+        outra.join(5)
+    finally:
+        relogio.cancel()
+        if p.poll() is None:
+            p.kill()
+            p.wait()
+    if passou.is_set():
+        raise Falha("prazo", f"{os.path.basename(args[0])} passou do tempo")
+    return subprocess.CompletedProcess(args, p.returncode, "".join(ditas), "".join(erros))
+
+
+def base_ytdlp(rede=None, andando=False):
     args = [ytdlp_cmd(), "--ignore-config", "--no-cache-dir", "--use-extractors", EXTRATORES,
-            "--socket-timeout", "20", "--retries", "2", "--no-progress", "--no-warnings"]
+            "--socket-timeout", "20", "--retries", "2", "--no-warnings"]
+    args += ANDAMENTO_YTDLP if andando else ["--no-progress"]
     # (182, `--local` only: our station never asks YouTube) its JS challenges solved by the image's node
     if rede == "youtube" and shutil.which("node"):
         args += ["--js-runtimes", "node"]
     return args
 
 
-def baixar_url(url, destino, limite, prazo, headers=None, max_json=None):
-    """GET through the proxy of the environment (urllib reads HTTPS_PROXY), at most `limite` bytes."""
+def baixar_url(url, destino, limite, prazo, headers=None, max_json=None, do_post=True):
+    """GET through the proxy of the environment (urllib reads HTTPS_PROXY), at most `limite` bytes.
+    `do_post`: one of the post's files (its bytes are the screen's progress), never its cover."""
     pedido = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
     with urllib.request.urlopen(pedido, timeout=min(60, prazo.resta())) as resposta:
         if max_json is not None:
             return resposta.read(max_json + 1)[:max_json]
         n = 0
+        tamanho = inteiro(resposta.headers.get("Content-Length"))
         with open(destino, "wb") as saida:
             while True:
-                pedaco = resposta.read(1 << 20)
+                # (what is there now: a whole MB of a slow link would hold the progress)
+                pedaco = resposta.read1(1 << 20)
                 if not pedaco:
                     break
                 n += len(pedaco)
@@ -166,6 +304,10 @@ def baixar_url(url, destino, limite, prazo, headers=None, max_json=None):
                     raise Falha("grande", "um arquivo do post passou do tamanho máximo")
                 saida.write(pedaco)
                 prazo.resta()
+                if do_post:
+                    ANDAMENTO.anotar(n, tamanho)
+    if do_post:
+        ANDAMENTO.fechar(n)
     return n
 
 
@@ -288,7 +430,7 @@ def fazer_capa(url, pasta, prazo, headers=None, de_arquivo=None):
         if de_arquivo:
             origem = de_arquivo
         elif url and url.startswith(WEB):
-            baixar_url(url, bruta, CAPA_MAX, prazo, headers=headers)
+            baixar_url(url, bruta, CAPA_MAX, prazo, headers=headers, do_post=False)
             origem = bruta
         else:
             return None
@@ -364,6 +506,7 @@ def por_ytdlp(rede, link, pasta, prazo, maximo, sabido, altura=1080):
             raise Falha("nao_baixou", "um item do post só tem som")
         return meta, por_gallerydl(link, pasta, prazo, maximo), "gallery-dl", total
 
+    ANDAMENTO.recomecar(len(lista))
     baixados = {}
     tmp = os.path.join(pasta, "yt")
     os.makedirs(tmp, exist_ok=True)
@@ -406,14 +549,14 @@ def por_ytdlp(rede, link, pasta, prazo, maximo, sabido, altura=1080):
         formato, ordem = REGRA["tiktok" if rede == "tiktok" else "padrao"]
         # (182) the agent's 2nd try, after a video that did not come, asks a smaller picture
         ordem = ordem.replace("res:1080", f"res:{altura}")
-        args = base_ytdlp(rede) + ["-f", formato, "-S", ordem, "--max-filesize", "300M",
+        args = base_ytdlp(rede, andando=True) + ["-f", formato, "-S", ordem, "--max-filesize", "300M",
                                "-o", "video-%(playlist_index)s.%(ext)s",
                                "--print", "after_move:ARQUIVO %(playlist_index)s %(filepath)s"]
         if playlist:
             args += ["--yes-playlist", "--playlist-items", ",".join(map(str, videos))]
         else:
             args += ["--no-playlist"]
-        p = rodar(args + [alvo], prazo, tmp)
+        p = rodar_andando(args + [alvo], prazo, tmp)
         for linha in (p.stdout or "").splitlines():
             m = re.match(r"^ARQUIVO (\d+|NA) (.+)$", linha.strip())
             if not m:
@@ -695,6 +838,7 @@ def por_smvd(rede, link, pasta, prazo, maximo, esperados, meta_dita, limite):
             if meta is None and not meta_dita:
                 meta = smvd_meta(rede, dados, 1, pasta, prazo)
             destino = os.path.join(tmp, "s-01")
+            ANDAMENTO.recomecar(1)
             try:
                 if smvd_render(dados, destino, prazo, limite):
                     return meta, [(1, destino)], 1
@@ -740,6 +884,7 @@ def por_smvd(rede, link, pasta, prazo, maximo, esperados, meta_dita, limite):
         raise Falha("nao_baixou", f"smvd: {len(urls)} de {esperados} itens")
     meta = None if meta_dita else smvd_meta(rede, dados, total, pasta, prazo)
     baixados = []
+    ANDAMENTO.recomecar(len(urls))
     for i, url in enumerate(urls, start=1):
         destino = os.path.join(tmp, f"s-{i:02d}")
         baixar_url(url, destino, limite, prazo)
@@ -801,6 +946,7 @@ def por_btch(rede, link, pasta, prazo, maximo, esperados, meta_dita):
         if meta is None and not meta_dita:
             meta = meta_do_btch(dados, total if rede != "youtube" else 1, pasta, prazo)
         baixados = []
+        ANDAMENTO.recomecar(len(urls))
         try:
             for i, url in enumerate(urls, start=1):
                 destino = os.path.join(tmp, f"b-{i:02d}")

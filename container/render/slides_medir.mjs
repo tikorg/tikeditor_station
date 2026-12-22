@@ -843,6 +843,11 @@ async function medir() {
     const tipoDe = Object.fromEntries(
       (slide.elementos ?? []).map(e => [e.id, e.tipo])
     )
+    const apagados = new Set(
+      (slide.elementos ?? [])
+        .filter(e => (e.opacidade ?? 100) < 30)
+        .map(e => e.id)
+    )
     const fora = []
     // a picture that leaves the slide: on purpose in a post (CA15), a pose
     // with its feet cut in a mascot's kit (`projeto conferir` decides)
@@ -878,9 +883,12 @@ async function medir() {
         b > size.altura + 1 ? 'baixo' : null
       ].filter(Boolean)
 
+      // (2026-12-21) nor is a word so faded that nobody reads it (the giant one behind a title): the rule of
+      // espaco.js, which does not count it as something of the slide either
       if (
         lados.length &&
-        (tipo === 'texto' || tipo === 'icone' || tipo === 'marca')
+        (tipo === 'texto' || tipo === 'icone' || tipo === 'marca') &&
+        !apagados.has(caixa.id)
       )
         fora.push({ id: caixa.id, tipo, lados })
     }

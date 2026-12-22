@@ -18,7 +18,7 @@ melhor). Os outros em português.
 | `paleta` | As cores do corpo, parte por parte. | `soft caramel-brown feathers on the head, back and wings, a cream belly, a yellow-orange beak and feet, dark brown eyes` |
 | `tom` | O jeito do personagem, só quando o pedido diz um (debochado, sério, valente). Vazio: simpático e gentil, sorriso calmo. Com `tom`, ajuste a expressão do `pose` de cada pose ao jeito dele. | `cheeky and playful, a confident half smile, one eyebrow slightly raised` |
 | `cores` | De 1 a 4, `#RRGGBB`: as da arte que o cliente mandou seguir, tiradas do pixel; sem arte, as de `conta/marca.json`; a conta não tem cores: escolha. | `["#14a3a0", "#ffb648"]` |
-| `estilo` | `3d` (o padrão). `chapado` só quando o pedido diz desenho plano, 2D, vetor, "desenho simples", ou quando o logo é um desenho plano com contorno. | `3d` |
+| `estilo` | O que o cliente escolheu (`PEDIDO.md`): `3d`, `chapado`, `massinha` ou `pixel`. Sem escolha dele: `3d`; `chapado` quando o pedido diz desenho plano, 2D, vetor, "desenho simples", ou quando o logo é um desenho plano com contorno. | `3d` |
 | `referencia` | O desenho ou a foto do personagem que já existe, a partir de `/work` (`entrada/desenho.png`, `entrada/galeria/mascote.png`), ou `null`. Ver `existente.md`. | `null` |
 | `poses` | As poses depois da base. Ver `poses.md`. | |
 
@@ -32,8 +32,12 @@ melhor). Os outros em português.
 - Cores da marca na roupa e nos acessórios. O corpo nas cores naturais do bicho.
 - Nunca escreva letras, número, logo ou nome no corpo ou na roupa: o gerador escreve errado.
 
-## `3d` ou `chapado`
+## `3d`, `chapado`, `massinha` ou `pixel`
 
 - `3d`: macio, arredondado, luz suave, como um boneco de vinil. Fica bem em post, vídeo e site.
 - `chapado`: cores lisas e um contorno grosso igual em volta de tudo, como um adesivo. Use quando o
   cliente pede, ou quando o logo é um desenho plano e o mascote vai ficar ao lado dele.
+- `massinha`: um boneco de massa de modelar, com marca de dedo e bordas tortas. Descreva peças grossas e
+  poucas: detalhe fino vira risco na massa.
+- `pixel`: um personagem de videogame antigo, em quadradinhos. Descreva formas grandes e poucas cores: uma
+  estampa ou um acessório pequeno some.

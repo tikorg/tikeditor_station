@@ -99,4 +99,5 @@ projeto logo montar --simbolo out/logo/simbolo.svg --nome "Fluxo" --complemento 
 | `--avatar` | `cor1` ou `cor2` (símbolo branco sobre a cor; cor clara demais, o comando troca pelo escuro) ou `branco` (símbolo nas cores sobre o branco) |
 | `--fonte-do-complemento` | outra família só para o complemento (ele sai sempre pequeno, com espaço entre as letras) |
 | `complemento` (em `--cores`) | quem pinta o complemento: `cor1`, `cor2` ou `texto` |
+| `--so-nome` | no lugar de `--simbolo`: a logo é só o nome escrito. A letra carrega tudo, então escolha uma família com desenho próprio e confira o nome a 32 px. O ícone e o avatar levam a 1ª letra |
 | `--grupo` | o nome do conjunto. Só para uma SEGUNDA logo no mesmo projeto: sem ele, montar de novo troca as peças da primeira |

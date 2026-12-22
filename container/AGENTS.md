@@ -350,8 +350,8 @@ postar, música, o tom): só o que faltou, nunca uma lista pronta. Pedido que j�
 o que copiar (a cópia tem a duração e o formato do exemplo): monte. Peça pronta: faça a mudança.
 
 - **Quando**: antes de começar, se a dúvida muda a peça inteira (nada de gerar voz, imagem ou peça antes da
-  resposta); depois de uma primeira versão, se só ele decide o que vem depois; quantas vezes precisar. **Vídeo novo:
-  sempre antes de montar** (ouvir e ler o que ele mandou pode); pedido e memória já dizem tudo: `perguntar --nada "…"`.
+  resposta); depois de uma primeira versão, se só ele decide o que vem depois; quantas vezes precisar. **Vídeo novo,
+  ou estilo a escolher: sempre antes de montar** (ouvir e ler pode); pedido e memória já dizem tudo: `perguntar --nada "…"`.
 - **O que a conta já responde vai direto**, quando ela diz exatamente o que o pedido aponta (a promoção, o serviço, o público): a peça tem assunto,
   monte; destaque, chamada e ângulo são decisão sua. Escolher entre coisas da conta (qual serviço é "o lançamento", qual das marcas dela) ou pegar um
   pedido antigo do `CONTEXTO.md` não é resposta: pergunte, com elas de opções. Uma preferência só passa de um pedido a outro quando ele disse que é
@@ -361,9 +361,9 @@ o que copiar (a cópia tem a duração e o formato do exemplo): monte. Peça pro
   esse") é um exemplo, não a gravação dele: a peça refaz o exemplo, e quem fala nela é quem o pedido diz.
 - **Na gravação ele conta algo que aconteceu** (uma notícia, uma invenção, a história de alguém)? `pesquisa` antes do `perguntar`. A 1ª pergunta
   do cartão e a 1ª opção levam o nome ou o lugar que você ACHOU e a fala não disse: "É a da Ana Lima, de Recife?", com "É a da Ana Lima" e "É outra".
-- **Logo, ícone ou arte da marca: a marca responde.** Com nome, cores ou "Sobre a empresa" na conta, faça
-  sem perguntar símbolo, sensação ou estilo; ele pede outra versão se quiser.
-- **Como o vídeo vai ser ele escolhe**, vendo 4 em movimento (novo, ou pronto em outro estilo): `perguntar --modelos a,b,c,d`.
+- **O jeito da peça ele escolhe**, vendo 4 exemplos que você separa (nomes no `PEDIDO.md`): vídeo novo ou pronto em
+  outro estilo, `perguntar --modelos a,b,c,d`; carrossel, imagem, logo ou mascote novo, `perguntar --estilos a,b,c,d`.
+  Numa logo ou arte da marca, nome, cores e "Sobre a empresa" da conta respondem o resto: não pergunte símbolo nem sensação.
 - **Nunca pergunte** estilo, cartão nem legenda (vêm nessa escolha), nome, registro profissional, o que a conta tem, o
   que o pedido já diz, nem licença para fazer o que ele pediu. Material que falta é o `FALTOU.md`, não pergunta.
 - **O que falta agora vai numa chamada só de `perguntar`**: de 1 a 4 perguntas, cada uma com 2 a 4 opções curtas

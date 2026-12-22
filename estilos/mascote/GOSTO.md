@@ -28,7 +28,8 @@ As regras pelas quais o kit é julgado, com o porquê. O pedido do cliente vale 
 - O corpo inteiro dentro da imagem: orelha, pé e cauda sem corte.
 - Anatomia certa: conte mãos, dedos, asas, patas e olhos. Um a mais ou um a menos = gerar de novo.
 - O estilo da ficha em tudo: `3d` = macio, arredondado, luz suave; `chapado` = cores lisas e um
-  contorno grosso igual em volta de tudo.
+  contorno grosso igual em volta de tudo; `massinha` = massa de modelar, com marca de dedo; `pixel` =
+  quadradinhos grandes, todos do mesmo tamanho, sem borrão.
 
 ## A base
 

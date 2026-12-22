@@ -3,13 +3,14 @@
 ## Quando usar
 
 Ajuda quando o pedido quer um carrossel do feed: de 6 a 10 imagens na ordem de publicação, um assunto
-contado slide a slide, num dos formatos (tweet, cinematográfico, revista, tipográfico, dual, one shot, o de
-costume) ou copiando a arte que o cliente mandou.
+contado slide a slide, num dos formatos (tweet, cinematográfico, revista, tipográfico, dual, one shot, duas
+letras, bilhete, whatsapp, com desenho, o de costume) ou copiando a arte que o cliente mandou.
 
 ## Como um profissional faz
 
-- **Primeiro o formato** (`referencias/formatos.md`): o pedido, a arte do cliente e o gosto da conta
-  decidem; sem nada disso, escolha o que serve ao assunto e varie. Nenhum formato é o padrão.
+- **Primeiro o formato** (`referencias/formatos.md`): o estilo que o cliente escolheu (`PEDIDO.md`), o
+  pedido, a arte dele e o gosto da conta decidem, nesta ordem; sem nada disso, escolha o que serve ao
+  assunto e varie. Nenhum formato é o padrão. Um só, do primeiro ao último slide.
 - **Um assunto, uma ideia por slide.** O primeiro slide faz a pessoa arrastar: uma pergunta, um erro, um
   número. O último fecha o assunto com a marca.
 - **O texto antes do desenho**: escreva o título de cada slide numa lista e leia em sequência. Conta uma

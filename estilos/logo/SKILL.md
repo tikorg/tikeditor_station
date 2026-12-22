@@ -10,10 +10,12 @@ com a logo, o GIF da logo).
 ## Como um profissional faz
 
 1. **O conceito antes do desenho**: uma linha, "<forma do nome> + <o ponto de partida> = <a figura>"
-   (`referencias/simbolo.md`). Um conceito só.
+   (`referencias/simbolo.md`). Um conceito só. O ponto de partida é o estilo que o cliente escolheu
+   (`PEDIDO.md`): um símbolo, a inicial, uma forma ou só o nome.
 2. **O nome, as cores e a fonte** (`referencias/nome-cores-fontes.md`). O nome como o cliente escreve. As
    cores da conta, quando ela tem.
 3. **O símbolo** é um SVG simples que você escreve (`out/logo/simbolo.svg`): poucas formas, lê em 32 px.
+   Só o nome: sem símbolo, a letra faz a marca (`--so-nome`).
 4. **Montar**: um comando escreve as 4 peças (horizontal, vertical, ícone, avatar) com as versões de cor.
 5. **Olhar** cada peça e a logo pequena. Corrija o símbolo e monte de novo.
 
@@ -56,6 +58,7 @@ projeto logo montar --simbolo out/logo/simbolo.svg --nome "Prado" --complemento 
 frame --peca <id>
 ```
 
+- Só o nome: `--so-nome` no lugar de `--simbolo out/logo/simbolo.svg`. No ícone e no avatar entra a 1ª letra.
 - O comando recusa um SVG que não é simples (texto dentro, imagem embutida, script) e diz o que mudar.
 - O cliente baixa cada peça em PNG ou SVG, ou tudo num arquivo só.
 - **A logo animada** (o pedido pede, ou pede um GIF ou figurinha da logo):

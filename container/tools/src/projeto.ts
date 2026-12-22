@@ -67,7 +67,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
             (--visual brilho: o vídeo inteiro escuro com brilho, folhas e cartões escuros com fio e halo da cor da marca, telas cheias num chão escuro com pontos; --visual normal tira.
             --primeiro: só com --saida gif; o segundo do laço em que o GIF, a figurinha e a capa abrem: o gesto no auge. --efeitos: o nível dos efeitos sonoros da peça, 100 = o da biblioteca)
             (--fundo-do-gif: só com --saida gif e só quando o pedido pede uma cor; sem ele o GIF sai sobre branco; é a cor atrás do GIF e do vídeo do laço de uma peça transparente; a figurinha continua sem fundo)
-  peca nova --tipo slides --formato feed|quadrado|stories|youtube|livre [--tamanho 1000x260] [--nome "…"] [--id <id>] [--unica] [--fundo …]
+  peca nova --tipo slides --formato feed|quadrado|stories|youtube|livre [--tamanho 1000x260] [--nome "…"] [--id <id>] [--unica] [--fundo …] [--estilo <id>]
             [--cores '<json>'] [--papel logo|mascote] [--grupo <nome>] [--pontos "#111,50,95" | "marca,8,93.5,esquerda"]
   peca copiar <id> --formato <formato> [--tamanho LxA] [--nome "…"] [--id <id>] [--grupo <nome>]   (imagem: copia e reescala, NÃO rearruma: abra o quadro da cópia e redistribua; as duas ficam no mesmo grupo)
   peca mudar <id> [--nome "…"] [--formato <formato>]
@@ -165,6 +165,10 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
   IMAGEM (slides). Unidades: x, y, largura, altura em % do slide (o canto de cima à esquerda da caixa); tamanho, raio,
   contorno, borda e sombra em px de um slide de 1080 de largura. Toda resposta traz a CAIXA MEDIDA do que entrou.
   slide por --peca <id> [--fundo "#fff" | transparente | <imagem> | "linear-gradient(…)"] [--foco x,y] [--nome <arquivo>] [--nota "…"] [--cores '<json>']
+  cena --peca <id> [--slide <sl>] (--dados '{"pecas":[…]}' | --dados-de <cenas.json>)
+        (só nas peças de um estilo desenhado, post_papel, post_caneta, post_neon, post_cartaz e post_estudio: a estação DESENHA o fundo do slide com as peças da tela cena,
+         sem tempo nenhum; os textos vão por cima, com elemento por. Vários slides de uma vez, muito mais rápido: um arquivo {"sl1":{"pecas":[…]},"sl2":{"pecas":[…]}};
+         sem --dados: desenha de novo os que a peça já tem, depois de copiar a peça para outro formato ou de trocar o --estilo ou as cores)
   elemento por --peca <id> [--slide <id>] [--x --y --largura] [--abaixo-de <id> [--folga 3]] [--atras-de <id>] [--rotacao -4] [--opacidade 60] e um destes:
       --texto "…" [--partes '<json>'] [--tamanho 96 --peso 800 --cor "#111" --fonte Anton --alinhamento centro --entrelinha 1.05
                    --espacamento 0.02 --caixa-alta --italico --fundo-do-texto "#ffe500" --raio 12 --contorno "#000,10" --sombra "0,6,18,#0005"
@@ -186,7 +190,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
          Os itens desenhados viram o bloco feito pela peça, e daqui em diante bloco <veste> sai assim nesta marca, em qualquer formato)
   bloco marca --peca <id> --slide <id> [--alinhamento esquerda|centro|direita] [--y 91.7] [--tamanho 32] [--cor "#111"] [--dados '{"empilhado":true}']
         (a marca da conta: a logo, ou o disco com as iniciais, e o nome ao lado, no rodapé; empilhado = a logo grande e o nome embaixo, para o fechamento)
-  logo montar --simbolo <simbolo.svg> --nome "…" [--complemento "…"] --cores '{"cor1":"…","cor2":"…","texto":"…","escuro":"…"}' --fonte "<família>"
+  logo montar --simbolo <simbolo.svg> | --so-nome --nome "…" [--complemento "…"] --cores '{"cor1":"…","cor2":"…","texto":"…","escuro":"…"}' --fonte "<família>"
         (escreve as 4 peças da logo: horizontal, vertical, ícone, avatar; 13 slides com o nome do arquivo)
   mascote folha --peca <id> [--titulo "…" [--destaque "<pedaço do título na cor da marca>"]] [--cores "#14a3a0,#ffb648"]
         (a folha do kit de um mascote: um slide a mais, o 1º, com a base grande, cada pose com o nome e as cores)
@@ -236,6 +240,7 @@ export function parse(argv: string[]): Args {
   const SIM_NAO = new Set([
     'sem-som',
     'unica',
+    'so-nome',
     'tira',
     'folha',
     'solta',
@@ -984,6 +989,27 @@ export function pedidoDe(argv: string[], env: Env): ProjetoRequest {
 
       return op('bloco.por', { bloco: verbo })
     }
+    case 'cena': {
+      // (CONTRATO_PEDIDOS 197) the drawing under a slide's texts
+      const dadosDe = texto(flags, 'dados-de')
+
+      return {
+        comando: 'cena',
+        peca: texto(flags, 'peca') ?? null,
+        slide: texto(flags, 'slide') ?? null,
+        ...(dadosDe
+          ? { dadosDe: toWorkPath(dadosDe, env) }
+          : flags.dados !== undefined
+            ? {
+                dados: json(String(flags.dados), '--dados') as Record<
+                  string,
+                  unknown
+                >
+              }
+            : {}),
+        passo
+      }
+    }
     case 'mascote':
       return op(
         pedirVerbo('mascote', verbo, ['folha', 'ficha']) === 'ficha'
@@ -996,9 +1022,12 @@ export function pedidoDe(argv: string[], env: Env): ProjetoRequest {
 
       if (v === 'animar') return op('logo.animar')
 
+      // (CONTRATO_PEDIDOS 197) a logo of letters alone
+      if (flags['so-nome']) return op('logo.montar')
+
       if (!texto(flags, 'simbolo'))
         throw new UsageError(
-          'logo montar --simbolo <simbolo.svg> --nome "…" [--complemento "…"] --cores \'{"cor1":"#2f5d9e","cor2":"#e88a3c","texto":"#1a2433","escuro":"#111a27"}\' --fonte "<família>"'
+          'logo montar --simbolo <simbolo.svg> (ou --so-nome, uma logo só de letras) --nome "…" [--complemento "…"] --cores \'{"cor1":"#2f5d9e","cor2":"#e88a3c","texto":"#1a2433","escuro":"#111a27"}\' --fonte "<família>"'
         )
 
       return op('logo.montar', {

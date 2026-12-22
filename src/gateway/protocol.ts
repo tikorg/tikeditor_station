@@ -746,6 +746,19 @@ export type ProjetoRequest =
       passo?: string | null
     }
   /**
+   * (2026-12-21, CONTRATO_PEDIDOS 197) The drawing under the texts of a drawn
+   * style's slides (`projeto cena`, `cena_do_slide.ts`): `{ pecas }` of the
+   * slide named, or `{ "<slide>": { pecas } }`.
+   */
+  | {
+      comando: 'cena'
+      peca?: string | null
+      slide?: string | null
+      dados?: Record<string, unknown> | null
+      dadosDe?: WorkPath | null
+      passo?: string | null
+    }
+  /**
    * (2026-11-24, CONTRATO_PEDIDOS 105) The product's style of this order
    * (`projeto estilo`): read with no `valores`; set field by field
    * (`{ "cartao.canto": 24, "moldura": "celular" }`, null removes one) only

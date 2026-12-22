@@ -5,11 +5,13 @@ um deles.
 
 Quem escolhe, nesta ordem:
 
-1. **O pedido.** Ele pode dar o nome ("estilo tweet", "tipo revista") ou descrever o visual ("só texto",
+1. **O cliente, no cartão.** O `PEDIDO.md` traz "O estilo que o cliente escolheu": é esse, e a receita dele
+   está aqui embaixo com o nome que o `PEDIDO.md` diz. Sem essa seção, siga a lista.
+2. **O pedido.** Ele pode dar o nome ("estilo tweet", "tipo revista") ou descrever o visual ("só texto",
    "foto grande com o título em cima", "duas fotos comparando").
-2. **A arte do cliente**, quando ele manda uma para copiar, seguir ou continuar (`AGENTS.md`).
-3. **O gosto da conta.** O que a `conta/MEMORIA.md` diz que ele gostou ou não quer.
-4. **Você.** Escolha o formato que serve ao assunto e ao negócio, e varie de um pedido para outro: o
+3. **A arte do cliente**, quando ele manda uma para copiar, seguir ou continuar (`AGENTS.md`).
+4. **O gosto da conta.** O que a `conta/MEMORIA.md` diz que ele gostou ou não quer.
+5. **Você.** Escolha o formato que serve ao assunto e ao negócio, e varie de um pedido para outro: o
    mesmo assunto pode sair em formatos diferentes. Quando a `MEMORIA.md` ou os pedidos de antes no
    `CONTEXTO.md` mostram o que a conta já recebeu, prefira um formato que ela ainda não viu, desde que sirva
    ao assunto.
@@ -25,6 +27,10 @@ Um carrossel tem UM formato do primeiro ao último slide. Escreva no `HISTORICO.
 | Tipográfico | uma ideia forte, um número, um alerta, um prazo; ou quando não há foto boa | nenhuma |
 | Dual | comparar duas coisas: isto × aquilo, dois tipos, dois jeitos | 2 por slide |
 | One Shot | um fato só, numa imagem só (a explicação vai na legenda do post) | 2, lado a lado |
+| Duas letras | uma ideia, uma opinião, uma frase que marca | nenhuma |
+| Bilhete | o que levar, um lembrete, uma lista para guardar | nenhuma |
+| WhatsApp | a pergunta que o cliente faz e a resposta | nenhuma |
+| Com desenho | figuras desenhadas: papel recortado, caneta, neon, cartaz ou luz de estúdio | nenhuma |
 
 ## As fotos
 
@@ -162,3 +168,129 @@ Uma imagem só (`peca nova … --unica`). O post inteiro cabe nela; a explicaç�
 - Duas fotos lado a lado, do mesmo tamanho, com canto redondo: `--x 8` e `--x 50.8`, `--largura 41.2`,
   `--altura 40`, `--raio 28`. Fotos em pé.
 - Embaixo, pequeno e cinza: "Contexto completo na legenda" (Inter 500, 30 px, `#536471`).
+
+## Duas letras
+
+Só texto. Uma letra reta e pesada conta a frase, e a palavra que importa sai enorme, inclinada e na cor da marca.
+
+```
+projeto mudar <sl> --peca <id> fundo="linear-gradient(160deg, #0b1322 0%, #0d2b33 100%)"
+projeto elemento por --peca <id> --slide <sl> --texto "levar" --x -8 --y 38 --largura 150 --tamanho 760 --peso 400 --cor "#ffffff" --opacidade 6 --fonte "DM Serif Display" --italico --entrelinha 1
+projeto elemento por --peca <id> --slide <sl> --forma retangulo --x 8 --y 25 --largura 1.9 --altura 1.5 --raio 5 --fundo "<marca clara>"
+projeto elemento por --peca <id> --slide <sl> --texto "Primeira consulta" --x 11.5 --y 24 --largura 80 --tamanho 36 --peso 700 --cor "#ffffffb0" --fonte Inter
+projeto elemento por --peca <id> --slide <sl> --texto "O que" --x 8 --abaixo-de el3 --folga 2 --largura 84 --tamanho 104 --peso 800 --cor "#ffffffb0" --fonte Manrope --espacamento -0.05 --entrelinha 1
+projeto elemento por --peca <id> --slide <sl> --texto "levar" --x 8 --abaixo-de el4 --folga 0 --largura 90 --tamanho 300 --peso 400 --cor "<marca clara>" --fonte "DM Serif Display" --italico --espacamento -0.02 --entrelinha 1
+projeto elemento por --peca <id> --slide <sl> --texto "na consulta" --x 8 --abaixo-de el5 --folga 1 --largura 90 --tamanho 160 --peso 800 --cor "#ffffff" --fonte Manrope --espacamento -0.05 --entrelinha 1
+projeto bloco marca --peca <id> --slide <sl> --x 8 --y 5.5 --largura 60 --cor "#ffffff" --dados '{"logo":false}'
+```
+
+- `<marca clara>` é a cor da marca misturada com branco até saltar do fundo escuro (`#0f766e` vira `#4ba79c`).
+  Escreva o código da cor. Marca que já é clara: use `marca`.
+- Cada linha é um texto. 3 ou 4 linhas por slide, de 1 a 3 palavras cada. Uma só inclinada: a que a pessoa
+  leva embora. O bloco inteiro fica no meio do slide.
+- A inclinada é a maior: 240 a 300 px quando tem até 7 letras, 180 a 220 com 8 a 10. Se quebrar em duas linhas,
+  diminua.
+- Atrás de tudo, a mesma palavra, gigante e quase apagada (`--opacidade 6`). Só ela pode sair pela beira do slide.
+- O fundo é um degradê escuro puxado para a cor da marca, ou a própria cor da marca (aí a inclinada é branca).
+  Alterne os dois ao longo do carrossel.
+- "Não é isto, é aquilo": a palavra que cai fica apagada (`--opacidade 50`), com um risco por cima
+  (`--forma retangulo --altura 1.1 --raio 99 --fundo "#ffffff" --rotacao -3`), e a que fica é a inclinada. O
+  risco passa no meio das letras baixas: `--y` = o topo da caixa medida da palavra + metade da altura − 0,5, e
+  a largura um pouco menor que a da palavra.
+- Nada de foto nem cartão branco. O nome da marca, pequeno, no alto.
+- Um slide do meio pode fechar, embaixo do bloco, com o que a frase promete, nas cores do slide: três degraus que
+  sobem (`--forma retangulo --raio 4`, alturas 12, 20 e 28 terminando no y 94, o primeiro em `<marca clara>`, os
+  outros `#ffffff1a`, o nome de cada um em cima dele, em 32 px: dentro, o degrau vira um cartão vazio), ou até
+  três linhas numeradas (`--forma
+  retangulo --altura 7 --raio 3`, a primeira branca com o texto na cor do fundo, as outras `#ffffff14` com o
+  texto em `--opacidade 45`: o que vem depois). Nunca no primeiro slide.
+
+## Bilhete
+
+Um papel rasgado, preso com um clipe, com a lista marcada. Uma lista por slide.
+
+```
+projeto mudar <sl> --peca <id> fundo=marca
+projeto elemento por --peca <id> --slide <sl> --tipo vetor --de estilos/carrossel/recursos/papel.svg --x 8 --y 14 --largura 84
+projeto elemento por --peca <id> --slide <sl> --tipo vetor --de estilos/carrossel/recursos/clipe.svg --x 13 --y 10.5 --largura 5.6 --rotacao 9
+projeto elemento por --peca <id> --slide <sl> --texto "Primeira consulta" --x 14 --y 20.5 --largura 72 --tamanho 74 --peso 800 --cor "#16130f" --fonte Sora --espacamento -0.02
+projeto elemento por --peca <id> --slide <sl> --texto "o que levar" --x 14 --abaixo-de el3 --folga 0.8 --largura 72 --tamanho 40 --peso 500 --cor "#6b7280" --fonte Inter
+projeto bloco lista --peca <id> --slide <sl> --x 14 --abaixo-de el4 --folga 3 --largura 72 --tamanho 40 --borda "#d6cfbf" --cor "#1c1917" --dados '{"cartao":false,"fonte":"Space Mono","iconeADireita":true,"itens":[{"titulo":"Exames do último ano","icone":"check"},{"titulo":"Lista de remédios","icone":"check"},{"titulo":"Dúvidas escritas","icone":"check"},{"titulo":"Documento com foto","icone":"check"}]}'
+projeto elemento por --peca <id> --slide <sl> --forma retangulo --x 60 --y 70.4 --largura 26 --altura 6 --borda "marca,6" --raio 10 --rotacao -6
+projeto elemento por --peca <id> --slide <sl> --texto "PRONTO" --x 60 --y 71.4 --largura 26 --tamanho 50 --peso 900 --cor marca --fonte Archivo --alinhamento centro --rotacao -6
+```
+
+- A lista vai direto no papel (`"cartao":false`): um cartão dentro do papel esconde o bilhete.
+- O papel vai antes de tudo. O que está escrito nele fica entre x 14 e x 86 e entre y 20 e y 76.
+- 3 a 5 itens, cada um numa linha. Mais do que isso vira outro slide, com outro bilhete.
+- O carimbo (a moldura e a palavra, com a mesma `--rotacao`) entra só num slide, inteiro dentro do papel (na
+  cor da marca, fora dele some no fundo). Com 5 itens não cabe: fique sem. Uma palavra curta que o pedido
+  sustente (PRONTO, FEITO, ANOTE).
+- No primeiro slide o bilhete pode ter só o título, grande (120 px), e uma frase.
+- O fundo é a cor da marca. Marca muito clara: escureça, para o papel aparecer.
+- O rodapé fica fora do papel, embaixo, em branco.
+- Para o carrossel não repetir a lista, outros bilhetes no mesmo papel: quatro ícones em 2 × 2 (`--icone`,
+  `--largura 12`), cada um com o nome embaixo escrito à mão (`--fonte Caveat`, 54 px, centrado), um deles dentro
+  de um círculo na cor da marca (`--forma elipse --largura 20 --altura 16 --fundo marca`, o ícone em branco, o
+  nome embaixo do círculo), e o
+  título também à mão (Caveat, 100 px); ou uma frase só, centrada (Sora 800, 78 px), com uma linha pequena em
+  cima e o carimbo embaixo.
+
+## WhatsApp
+
+Uma conversa no celular, um pedaço dela em cada slide. O bloco desenha o celular inteiro, com a barra dele.
+
+```
+projeto mudar <sl> --peca <id> fundo="#d9ebe8"
+projeto bloco conversa --peca <id> --slide <sl> --x 8 --y 3 --largura 84 --dados '{"celular":true,"dia":"Hoje","titulo":"Vida Plena","cores":{"fundo":"#f1f2f5","eu":"#d9ebe8"},"mensagens":[{"de":"pessoa","texto":"Oi! Amanhã é minha primeira consulta. O que eu levo?","hora":"18:02"},{"de":"marca","texto":"Oi, Ana! Três coisas: exames, remédios e dúvidas.","hora":"18:02"},{"de":"pessoa","texto":"Exame de quanto tempo?","hora":"18:03"},{"de":"marca","texto":"Do último ano. Se for de imagem, traga o laudo também.","hora":"18:03"}]}'
+```
+
+- 3 a 5 mensagens por slide, curtas, como se escreve no celular. O slide seguinte continua a conversa: a hora
+  anda, o nome é o mesmo.
+- O primeiro slide começa com a pergunta que a pessoa faria, do jeito dela. O último termina com a resposta que
+  resolve.
+- Quem pergunta tem um nome inventado comum. Nunca o nome, a foto ou a mensagem de um cliente de verdade.
+- O fundo do slide e o balão da direita são a mesma cor: a da marca bem clara. O celular sai pelo pé do slide:
+  nada de rodapé. O último slide pode ser só a marca, sem o celular.
+- Outro formato: na cópia, tire o bloco (`projeto tirar b1`) e ponha de novo. Ele se arruma na altura nova.
+
+## Com desenho
+
+Os cinco estilos desenhados: Papel recortado (`post_papel`), Caneta (`post_caneta`), Neon (`post_neon`), Cartaz
+(`post_cartaz`) e Luz de estúdio (`post_estudio`). A estação desenha o fundo do slide no estilo da peça, com as
+figuras que você diz. O título e a frase vão por cima, como texto, e o cliente mexe neles.
+
+```
+projeto cena --peca <id> --slide <sl> --dados '{"pecas":[{"tipo":"fachada","x":330,"y":600,"escala":0.9,"placa":"CLÍNICA"},{"tipo":"calendario","x":790,"y":640,"escala":1.7,"paginas":[{"texto":"SEG"}],"rotulo":"às 9h"}]}'
+projeto elemento por --peca <id> --slide <sl> --texto "Primeira consulta" --x 6 --y 5 --largura 88 --alinhamento centro --entrelinha 1.04 <letra do título>
+projeto elemento por --peca <id> --slide <sl> --texto "o que levar" --x 6 --abaixo-de el1 --folga 1 --largura 88 --alinhamento centro --tamanho 50 --peso 700 --fonte Inter <cor da frase>
+```
+
+| Estilo | Letra do título | Cor da frase |
+| --- | --- | --- |
+| `post_papel` | `--fonte Montserrat --peso 800 --tamanho 92 --cor "#2a2118" --contorno "#fffaf0,8" --sombra "5,9,9,#1a120861"` | `--cor marca` |
+| `post_caneta` | `--fonte "Archivo Black" --peso 400 --tamanho 90 --cor "#fffaf0" --contorno "#16130f,4" --sombra "8,9,0,marca"` | `--cor "#fffaf0"` |
+| `post_neon` | `--fonte "Bebas Neue" --peso 400 --tamanho 132 --caixa-alta --cor "#ffffff" --sombra "0,0,26,marca"` | `--cor "#e6edff"` |
+| `post_cartaz` | `--fonte Anton --peso 400 --tamanho 132 --cor "#111118" --sombra "8,8,0,#00000033"` | `--cor "#111118"` |
+| `post_estudio` | `--fonte Sora --peso 800 --tamanho 104 --espacamento -0.02 --cor "#1c1917"` | `--cor marca` |
+
+- **Todos os slides numa chamada só.** Escreva `cenas.json`, `{"sl1":{"pecas":[…]},"sl2":{"pecas":[…]}}`, e rode
+  `projeto cena --peca <id> --dados-de cenas.json`. Um de cada vez demora muito mais. Só depois ponha os textos.
+- **As figuras**: `fachada`, `calendario`, `receita` (um documento), `celular`, `mensagem`, `painel`, `relogio`,
+  `numero`, `barras`, `funil`, `caixa`, `cartao` (`"check":true` sai marcado), `pessoa`, `carimbo`, `chip`, `seta`,
+  `medalha`, `etiqueta`. Os campos de cada uma, com um exemplo: `/work/biblioteca/src/telas/cena/tela.json`, em `pecas`. Lá também
+  estão o nome de cada uma (o que ela mostra) e o tamanho dela. Aqui não há tempo: nada de `em`. O que a figura
+  faz num momento vai com 0, já feito: `"assinaEm":0` assina a receita, `"destaqueEm":0` acende o cartão.
+- **O lugar**: `x` e `y` são o meio da figura num palco de 1000 × 1000. As figuras ficam entre y 200 e y 950,
+  embaixo do título. 1 a 3 por slide: uma grande no meio, as outras em volta, sem cobrir o texto dela.
+- **A ideia de cada slide é o objeto.** "O que levar" = o documento com a lista; "chegue antes" = o relógio;
+  "tire a dúvida" = o celular. Nunca a mesma montagem em dois slides seguidos.
+- Título de 1 ou 2 linhas. A resposta do `projeto cena` diz de que altura a que altura as figuras vão: o título e a
+  frase terminam antes. Não coube: letra menor, ou as figuras mais embaixo.
+- Outro formato: `projeto peca copiar`, depois `projeto cena --peca <a cópia>` sem dados: desenha todas de novo.
+  Confira o quadro: num formato mais alto sobra espaço, e a letra pode crescer.
+- **Um slide escuro**, só no Cartaz e na Luz de estúdio: `"tom":"escuro"` na cena dele
+  (`{"sl3":{"tom":"escuro","pecas":[…]}}`) põe o fundo da noite no mesmo jeito, e o título vai em `--cor "#fffaf0"`.
+  Bom no slide do meio que muda de assunto; nunca dois seguidos. Papel recortado não tem (o contorno claro do título
+  some), e Caneta e Neon já são escuros.
+- Rodapé só com o @ ou a marca, pequeno, no y 94.

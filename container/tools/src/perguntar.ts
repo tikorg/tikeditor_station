@@ -132,7 +132,8 @@ export const USAGE = [
   'num vídeo novo, quando o pedido ou a memória já dizem tudo o que o cartão perguntaria: perguntar --nada "<onde está cada resposta>"',
   'num vídeo novo, os 4 modelos que o cliente vai ver em movimento, do que mais combina para o que menos (os nomes estão no PEDIDO.md): perguntar --modelos <id>,<id>,<id>,<id>, junto com as perguntas ou com --nada',
   'num vídeo pronto que ele quer em outro estilo, sem dizer qual: perguntar --modelos (a lista) e depois perguntar --modelos <id>,<id>,<id>,<id>',
-  'o modelo, o estilo e a legenda ele escolhe ali: não pergunte; só quando o pedido diz com palavras como o vídeo é, ou que é só cortar ou dublar: perguntar --sem-visual <o modelo, corte, dublagem ou outro> "<as palavras dele, como estão no pedido>"'
+  'o modelo, o estilo e a legenda ele escolhe ali: não pergunte; só quando o pedido diz o nome de um modelo ou descreve o visual (de que traço, material ou cores o vídeo é feito; não que imagens entram, onde ficam, nem o corte), ou que é só cortar ou dublar: perguntar --sem-visual <o modelo, corte, dublagem ou outro> "<só as palavras do pedido que dizem isso, até 10>"',
+  'num carrossel, imagem, logo ou mascote novo, os 4 estilos de cada um que o cliente vai ver, do que mais combina para o que menos (os nomes estão no PEDIDO.md): perguntar --estilos <id>,<id>,<id>,<id>, junto com as perguntas ou sozinho; o pedido já diz com palavras qual é: perguntar --sem-visual <o estilo, foto, existe ou outro> "<as palavras dele>"'
 ].join('\n     ')
 
 /** The card the runner reads at the end of the turn (root of the work folder). */
@@ -145,6 +146,9 @@ export const PERGUNTOU_ARQUIVO = 'dados/perguntou.json'
 
 /** (CONTRATO_PEDIDOS 192) The note of the order's model: the card's answer. */
 export const VISUAL_ARQUIVO = 'dados/visual.json'
+
+/** (CONTRATO_PEDIDOS 197) The note of the order's styles, by kind of piece: the card's answers. */
+export const ESTILOS_ARQUIVO = 'dados/estilos.json'
 
 /** The contract's limits (`WorkerQuestion`). */
 export const PERGUNTA_LIMITES = {
@@ -383,6 +387,26 @@ const pedeAparencia = (item: unknown) =>
   typeof item === 'object' &&
   (item as { tipo?: unknown }).tipo === 'aparencia'
 
+/**
+ * (CONTRATO_PEDIDOS 197) The style questions' titles, by kind of piece: fixed,
+ * the API writes the customer's.
+ */
+export const PERGUNTAS_DE_ESTILO: Record<string, string> = {
+  post: 'Qual o estilo?',
+  animado: 'Qual o estilo da animação?',
+  logo: 'Como vai ser a logo?',
+  mascote: 'Como vai ser o mascote?'
+}
+
+/** (197) A style item: only the station's ({@link comEstilos}) or as the card keeps it. */
+const pedeEstilo = (item: unknown) =>
+  Boolean(item) &&
+  typeof item === 'object' &&
+  (item as { tipo?: unknown }).tipo === 'estilo'
+
+/** (192, 197) What the station adds by itself, past the agent's 4. */
+const daEstacao = (item: unknown) => pedeAparencia(item) || pedeEstilo(item)
+
 /** (CONTRATO_PEDIDOS 80) The duration question's title: fixed, never the agent's words. */
 export const PERGUNTA_DE_DURACAO = 'Quanto tempo, mais ou menos?'
 
@@ -428,6 +452,20 @@ export type ModelosDoCartao = {
   ultimo?: string
 }
 
+/**
+ * (CONTRATO_PEDIDOS 197) The styles one kind of piece may have, in the order
+ * of the house, and the account's last one of that kind
+ * (`src/gateway/estilos_de_imagem.ts` writes it).
+ */
+export type EstilosDoCartao = {
+  de: string
+  /** `como` = how it is made: read by the agent when the request's own words ask for it */
+  podem: Array<{ id: string; nome: string; familia: string; como: string }>
+  ultimo?: string
+  /** `post`: the order makes only a carousel, or only a single image */
+  monta?: 'carrossel' | 'imagem'
+}
+
 /** The station's mark as `perguntar` and the gateway read it. */
 export type MarcaDoCartao = {
   duracao?: true
@@ -449,8 +487,17 @@ export type MarcaDoCartao = {
    * `--modelos`. It owes nothing and holds nothing.
    */
   troca?: ModelosDoCartao
+  /**
+   * (197) The kinds of piece whose style nobody picked yet, each a question of
+   * the card. With `semTipo`, only the script's card of an image has them.
+   */
+  estilos?: EstilosDoCartao[]
+  /** (197) The customer's words that settle a kind's style (`--sem-visual`), by kind: no question about it in this job. */
+  estilosDitos?: Record<string, string>
   /** (192) The customer's request, what `--sem-visual` is checked against. */
   pedido?: string
+  /** (200) The agent already read what `outro` is, beside its own words. */
+  outroLido?: true
   /** (192) The customer's words that settle the look (`--sem-visual`): no look question in this job. */
   visualDito?: string
   dispensado?: { texto: string; em: string }
@@ -477,6 +524,9 @@ export const SEM_VISUAL = '--sem-visual'
 
 /** (192) The way to say which models the card shows, best first (`perguntar --modelos a,b,c,d`). */
 export const MODELOS = '--modelos'
+
+/** (197) The way to say which styles the card shows, best first, the kinds in one list (`perguntar --estilos a,b,c,d`). */
+export const ESTILOS = '--estilos'
 
 /** The shortest reason `--nada` takes (where each answer is, in words). */
 const DISPENSA_MIN = 12
@@ -588,7 +638,7 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
   if (!Array.isArray(lista)) throw new UsageError(SEM_LISTA)
 
   // (192) the look is the station's, past the agent's 4
-  const dele = lista.filter(item => !pedeAparencia(item)).length
+  const dele = lista.filter(item => !daEstacao(item)).length
 
   if (lista.length < 1 || dele > L.perguntas)
     throw new UsageError(
@@ -605,6 +655,7 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
   let fotos = false
   let antes = false
   let aparencia = false
+  const estilos = new Set<string>()
 
   const lidas = lista.map((item, i): WorkerQuestion => {
     const onde = `pergunta ${i + 1}`
@@ -774,6 +825,41 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
 
     // (CONTRATO_PEDIDOS 192) the look, chosen seeing it: no word of the
     // agent's, the panel shows the examples
+    // (197) a style, chosen seeing it: the station's words, the names as options
+    if (pedeEstilo(item)) {
+      const campos = item as Pick<
+        WorkerQuestion,
+        'de' | 'estilos' | 'opcoes' | 'monta'
+      >
+      const de = campos.de ?? ''
+
+      if (!Object.hasOwn(PERGUNTAS_DE_ESTILO, de) || estilos.has(de))
+        throw new UsageError(
+          `${onde}: a escolha do estilo é da estação, uma por tipo de peça`
+        )
+
+      estilos.add(de)
+
+      return {
+        id: `q${i + 1}`,
+        texto: PERGUNTAS_DE_ESTILO[de]!,
+        opcoes: (Array.isArray(campos.opcoes) ? campos.opcoes : [])
+          .slice(0, MODELOS_NO_CARTAO)
+          .map(opcao => ({
+            id: String(opcao?.id),
+            texto: String(opcao?.texto)
+          })),
+        tipo: 'estilo',
+        de,
+        estilos: (Array.isArray(campos.estilos) ? campos.estilos : [])
+          .filter(id => typeof id === 'string')
+          .slice(0, MODELOS_NO_CARTAO),
+        ...(campos.monta === 'carrossel' || campos.monta === 'imagem'
+          ? { monta: campos.monta }
+          : {})
+      }
+    }
+
     if (pedeAparencia(item)) {
       if (aparencia)
         throw new UsageError(
@@ -1117,10 +1203,12 @@ export const MODELOS_NO_CARTAO = 4
  * - they are never all of one family (there has to be something to compare);
  * - one that spends more is never the first ("Escolhe você" makes the first).
  * Whatever comes in, 4 go out (or all, when the order can have fewer).
+ * (197) The styles of one kind of piece go by the same rule; a kind with one
+ * family (a logo, a mascot) has no other to bring in.
  */
 export function quatroModelos(
   pedidos: readonly string[],
-  { podem, ultimo }: ModelosDoCartao
+  { podem, ultimo }: Pick<ModelosDoCartao, 'podem' | 'ultimo'>
 ): string[] {
   const de = new Map(podem.map(modelo => [modelo.id, modelo]))
   const familia = (id: string | undefined) => de.get(id ?? '')?.familia
@@ -1153,8 +1241,8 @@ export function quatroModelos(
   return quatro
 }
 
-/** (192) `--modelos a,b,c,d` (or `--modelos=a,b,c,d`) out of the arguments, wherever it came. */
-export function tirarModelos(argv: readonly string[]) {
+/** (192) `--modelos a,b,c,d` (or `--modelos=a,b,c,d`; 197, `--estilos`) out of the arguments, wherever it came. */
+export function tirarModelos(argv: readonly string[], chave: string = MODELOS) {
   const resto: string[] = []
   const modelos: string[] = []
   let disse = false
@@ -1164,8 +1252,8 @@ export function tirarModelos(argv: readonly string[]) {
   for (let i = 0; i < argv.length; i++) {
     const parte = argv[i]!
 
-    if (parte.startsWith(`${MODELOS}=`)) ler(parte.slice(MODELOS.length + 1))
-    else if (parte === MODELOS) {
+    if (parte.startsWith(`${chave}=`)) ler(parte.slice(chave.length + 1))
+    else if (parte === chave) {
       // ("a, b, c" with no quotes comes in pieces)
       do ler(argv[++i] ?? '')
       while (/^[\w,]+$/.test(argv[i + 1] ?? ''))
@@ -1180,9 +1268,9 @@ export function tirarModelos(argv: readonly string[]) {
   return { argv: resto, modelos: disse ? modelos : null }
 }
 
-/** (192) What a card of ideas reads in an order that already is a video. */
+/** (192, 197) What a card of ideas reads in an order that already says what it makes. */
 const IDEIAS_NUM_VIDEO =
-  'Este pedido já é um vídeo: as ideias vão como as opções de uma pergunta comum, no mesmo cartão com o que mais falta: { "pergunta": "Qual ideia você quer?", "opcoes": ["<até 40>", "<até 40>"] }. O item { "ideias": … } é só do pedido que não diz o que criar.'
+  'Este pedido já diz o que fazer: as ideias vão como as opções de uma pergunta comum, no mesmo cartão com o que mais falta: { "pergunta": "Qual ideia você quer?", "opcoes": ["<até 40>", "<até 40>"] }. O item { "ideias": … } é só do pedido que não diz o que criar.'
 
 /** (192) A question or a box about the caption: the look question has it, with its examples. */
 const DA_LEGENDA =
@@ -1284,6 +1372,73 @@ export function comAparencia(
   ]
 }
 
+/** (197) A question of the agent's about the look: the style question is it, with its examples. */
+const DO_ESTILO = /(^| )(estilos?|visual|style|look|simbolo|symbol)( |$)/
+
+/**
+ * (CONTRATO_PEDIDOS 197) The card with one style question for each kind of
+ * piece the station's mark owes, at the end, whatever the agent asked: up to
+ * 4 of its `estilos` of that kind ({@link quatroModelos}), completed by the
+ * house's. In an order that does not know what it makes, only with the script
+ * of an image. A question of the agent's about the style would be asked twice:
+ * refused.
+ */
+export function comEstilos(
+  perguntas: WorkerQuestion[],
+  marca: MarcaDoCartao | null,
+  pedidos: readonly string[] = []
+): WorkerQuestion[] {
+  const deve = marca?.estilos ?? []
+
+  if (!deve.length) return perguntas
+
+  if (!marca?.semTipo && perguntas.some(p => p.tipo === 'ideias'))
+    throw new UsageError(IDEIAS_NUM_VIDEO)
+
+  if (
+    marca?.semTipo &&
+    perguntas.find(p => p.tipo === 'roteiro')?.peca !== 'imagem'
+  )
+    return perguntas
+
+  // (2026-12-22) or in other words, with the styles' own names as its
+  // options (the eval's N9: "Qual logo combina com a clínica?" offering
+  // "Um símbolo", "A inicial", "Só o nome")
+  const nomes = new Set(
+    deve.flatMap(({ podem }) => podem.map(estilo => fold(estilo.nome)))
+  )
+  const comOsNomes = (p: WorkerQuestion) =>
+    p.opcoes.filter(opcao => nomes.has(fold(opcao.texto))).length >= 2
+
+  for (const p of perguntas)
+    if (!p.tipo && (DO_ESTILO.test(fold(p.texto)) || comOsNomes(p)))
+      throw new UsageError(
+        `Tire a pergunta "${p.texto}": o estilo o cliente escolhe vendo os exemplos, na escolha que a estação já põe neste cartão (perguntar --estilos <os 4>).`
+      )
+
+  return [
+    ...perguntas,
+    ...deve
+      .filter(({ de }) => Object.hasOwn(PERGUNTAS_DE_ESTILO, de))
+      .map((dele, k) => {
+        const estilos = quatroModelos(pedidos, dele)
+
+        return {
+          id: `q${perguntas.length + k + 1}`,
+          texto: PERGUNTAS_DE_ESTILO[dele.de]!,
+          opcoes: estilos.map(id => ({
+            id,
+            texto: dele.podem.find(estilo => estilo.id === id)!.nome
+          })),
+          tipo: 'estilo' as const,
+          de: dele.de,
+          estilos,
+          ...(dele.monta ? { monta: dele.monta } : {})
+        }
+      })
+  ]
+}
+
 /** (192) The fewest words of the customer `--sem-visual` takes. */
 const PALAVRAS_DO_CLIENTE = 2
 
@@ -1295,11 +1450,104 @@ const SEM_MODELO = {
   corte:
     'só cortar a gravação, sem nada por cima, nem legenda ("edita esse vídeo" não é só cortar)',
   dublagem: 'só dublar, sem mudar mais nada',
-  outro: 'um jeito que ele descreve ou mostra e não é nenhum dos modelos'
+  // (owner, 2026-12-22, `ped_11b26d71…`: "em formato tela divida" went as
+  // `outro` and the customer saw no example) a layout is not a look
+  outro:
+    'um visual que ele descreve (de que traço, material ou cores tudo é feito) ou mostra num exemplo, e não é nenhum dos modelos; que imagens entram, onde cada coisa fica no quadro, o corte, o zoom e a velocidade não são visual: o modelo entra dentro deles, e quem escolhe é ele'
 } as const
 
 /**
- * (CONTRATO_PEDIDOS 192) `perguntar --sem-visual <o que> "<the customer's
+ * (197) The most words `--sem-visual foto` takes: what changes in his own
+ * file is often the whole request. (2026-12-22, eval of the 0.1.24 batch: "coloca
+ * ele num consultório, com a mesa na frente e uma estante atrás", 13 words, was
+ * refused at 10 in 15 of 15 rounds, and the refusal sent 3 to the styles; "coloca
+ * essas duas logos lado a lado, com um x no meio, pra anunciar a parceria", 15,
+ * in 7 of 12 of the rounds that asked.)
+ */
+const PALAVRAS_DA_FOTO = 20
+
+/**
+ * (197) The same for what is not a video, and the kinds each one is about.
+ * `nota` goes only in the list to pick from, never in a refusal: there it read
+ * as "this has a style" and sent the agent to the styles (the same eval).
+ */
+const SEM_ESTILO: Record<
+  string,
+  { dito: string; nota?: string; tipos?: string[]; palavras?: number }
+> = {
+  foto: {
+    dito: 'só a foto, a arte ou as logos que ele mandou, mudadas ou juntadas do jeito que ele diz (tirar o fundo, trocar uma cor, vetorizar, juntar numa só)',
+    nota: 'uma peça nova com elas dentro tem estilo',
+    palavras: PALAVRAS_DA_FOTO
+  },
+  existe: {
+    dito: 'usar a logo ou o mascote que ele já tem, sem criar outro',
+    tipos: ['logo', 'mascote']
+  },
+  outro: {
+    dito: 'um jeito que ele descreve ou mostra e não é nenhum dos estilos'
+  }
+}
+
+/**
+ * (197) `--sem-visual` about a style: the kinds the words settle, or null when
+ * `oQue` is not about one. With more than one kind owed, `foto`, `existe` and
+ * `outro` say which: `outro:logo`.
+ */
+function tiposDitos(marca: MarcaDoCartao, oQue: string): string[] | null {
+  const deve = marca.estilos ?? []
+  const doEstilo = deve.find(({ podem }) => podem.some(e => e.id === oQue))
+
+  if (doEstilo) return [doEstilo.de]
+
+  const [motivo, qual] = oQue.split(':') as [string, string | undefined]
+  const sem = Object.hasOwn(SEM_ESTILO, motivo) ? SEM_ESTILO[motivo] : undefined
+
+  if (!sem) return null
+
+  const cabem = deve
+    .map(({ de }) => de)
+    .filter(de => !sem.tipos || sem.tipos.includes(de))
+
+  if (qual) return cabem.includes(qual) ? [qual] : null
+
+  // (in an order with a video, `outro` alone is the video's, as before)
+  return cabem.length === 1 && !(motivo === 'outro' && marca.aparencia)
+    ? cabem
+    : null
+}
+
+/** (197) What `--sem-visual` may say of the styles still owed, one per line. */
+const opcoesSemEstilo = (marca: MarcaDoCartao) => {
+  const deve = (marca.estilos ?? []).map(({ de }) => de)
+  const cabem = (tipos?: string[]) =>
+    deve.filter(de => !tipos || tipos.includes(de))
+
+  return Object.entries(SEM_ESTILO).flatMap(([id, { dito, nota, tipos }]) => {
+    const dele = cabem(tipos)
+    const diz = nota ? `${dito}; ${nota}` : dito
+
+    return dele.length === 1 && !(id === 'outro' && marca.aparencia)
+      ? [`- ${id}: ${diz}`]
+      : dele.map(de => `- ${id}:${de}: ${diz}`)
+  })
+}
+
+/** (197) The style named by the words is the order's, as if it was picked on the card. */
+function guardarEstiloDito(dir: string, de: string, id: string) {
+  const arquivo = path.join(dir, ...ESTILOS_ARQUIVO.split('/'))
+  let antes: object = {}
+
+  try {
+    antes = JSON.parse(readFileSync(arquivo, 'utf8')) ?? {}
+  } catch {}
+
+  mkdirSync(path.dirname(arquivo), { recursive: true })
+  writeFileSync(arquivo, JSON.stringify({ ...antes, [de]: id }))
+}
+
+/**
+ * (CONTRATO_PEDIDOS 192, 200) `perguntar --sem-visual <o que> "<the customer's
  * words>"`: the request itself says how the video looks, or asks for
  * something with no look to pick. Two proofs: WHAT the words ask for (one of
  * the order's models, `corte`, `dublagem`, `outro`), and the words, which
@@ -1309,60 +1557,133 @@ const SEM_MODELO = {
  */
 export function semVisual(dir: string, oQue: string, trecho: string): string {
   const marca = lerMarcaDoCartao(dir)
+  const estilos = marca?.estilos ?? []
 
-  if (!marca?.aparencia)
+  if (!marca?.aparencia && !estilos.length)
     return 'Este cartão já não leva a escolha do modelo: siga.'
 
-  const podem = marca.modelos?.podem ?? []
+  // (197) the words are about what is not a video
+  const tipos = tiposDitos(marca!, oQue)
+  const estilo = estilos.flatMap(({ podem }) => podem).find(e => e.id === oQue)
+  const podem = (marca!.aparencia && marca!.modelos?.podem) || []
   const modelo = podem.find(m => m.id === oQue)
-  const fora = marca.modelos?.fora.some(m => m.modelo === oQue)
+  const fora =
+    marca!.aparencia && marca!.modelos?.fora.some(m => m.modelo === oQue)
+  const comoPergunta = tipos
+    ? 'perguntar --estilos <os 4>'
+    : 'perguntar --modelos <os 4>'
 
   if (fora)
     throw new UsageError(
       `o modelo "${oQue}" precisa de alguém falando (uma gravação ou um clone com rosto), e este pedido não tem. Quem escolhe é o cliente, entre os que dão: perguntar --modelos <os 4>.`
     )
 
-  if (!modelo && !Object.hasOwn(SEM_MODELO, oQue))
+  if (
+    !tipos &&
+    !modelo &&
+    !(marca!.aparencia && Object.hasOwn(SEM_MODELO, oQue))
+  )
     throw new UsageError(
       [
         'diga primeiro o que as palavras dele pedem: perguntar --sem-visual <o que> "<as palavras dele>". Um de:',
-        ...Object.entries(SEM_MODELO).map(([id, dito]) => `- ${id}: ${dito}`),
+        ...(marca!.aparencia
+          ? Object.entries(SEM_MODELO).map(([id, dito]) => `- ${id}: ${dito}`)
+          : []),
         ...podem.map(m => `- ${m.id}: ${m.nome}`),
-        'O pedido não diz nenhum deles? Então não dispense: quem escolhe é ele, vendo os exemplos (perguntar --modelos <os 4>).'
+        ...opcoesSemEstilo(marca!),
+        ...estilos.flatMap(({ podem }) =>
+          podem.map(e => `- ${e.id}: ${e.nome}`)
+        ),
+        `O pedido não diz nenhum deles? Então não dispense: quem escolhe é ele, vendo os exemplos (${marca!.aparencia ? 'perguntar --modelos <os 4>' : 'perguntar --estilos <os 4>'}).`
       ].join('\n')
     )
 
   const dito = fold(trecho)
   const palavras = dito.split(' ').length
+  const motivo = oQue.split(':')[0]!
+  const teto =
+    (tipos &&
+      !estilo &&
+      Object.hasOwn(SEM_ESTILO, motivo) &&
+      SEM_ESTILO[motivo]!.palavras) ||
+    PALAVRAS_DO_VISUAL
 
   if (
     palavras < PALAVRAS_DO_CLIENTE ||
-    !` ${fold(marca.pedido ?? '')} `.includes(` ${dito} `)
+    !` ${fold(marca!.pedido ?? '')} `.includes(` ${dito} `)
   )
     throw new UsageError(
-      `"${trecho.slice(0, 120)}" não está no pedido. Copie daqui as palavras dele que dizem como o vídeo é ("no estilo documentário", "só corta os silêncios"). Se ele não disse, não dispense: quem escolhe é ele, vendo os exemplos.`
+      `"${trecho.slice(0, 120)}" não está no pedido. Copie daqui as palavras dele que dizem como ${tipos ? 'a peça é ("no estilo neon", "tira o fundo dessa foto")' : 'o vídeo é ("no estilo documentário", "só corta os silêncios")'}. Se ele não disse, não dispense: quem escolhe é ele, vendo os exemplos.`
     )
 
-  if (palavras > PALAVRAS_DO_VISUAL)
+  if (palavras > teto)
     throw new UsageError(
-      `copie só as palavras que pedem isso (até ${PALAVRAS_DO_VISUAL}), não o pedido inteiro. Nenhuma pede ${modelo ? `"${modelo.nome}"` : SEM_MODELO[oQue as keyof typeof SEM_MODELO]}? Então não dispense: quem escolhe é ele, vendo os exemplos (perguntar --modelos <os 4>).`
+      `copie só as palavras que pedem isso (até ${teto}), não o pedido inteiro. Nenhuma pede ${(estilo ?? modelo) ? `"${(estilo ?? modelo)!.nome}"` : tipos ? SEM_ESTILO[motivo]!.dito : SEM_MODELO[oQue as keyof typeof SEM_MODELO]}? Então não dispense: quem escolhe é ele, vendo os exemplos (${comoPergunta}).`
     )
+
+  if (tipos) {
+    const ficam = estilos.filter(({ de }) => !tipos.includes(de))
+    const { estilos: _estilos, ...sem } = marca!
+
+    if (estilo) guardarEstiloDito(dir, tipos[0]!, estilo.id)
+
+    writeFileSync(
+      path.join(dir, CARTAO_ARQUIVO),
+      JSON.stringify({
+        ...sem,
+        ...(ficam.length ? { estilos: ficam } : {}),
+        estilosDitos: {
+          ...marca!.estilosDitos,
+          ...Object.fromEntries(tipos.map(de => [de, trecho.slice(0, 300)]))
+        }
+      })
+    )
+
+    return [
+      `Anotado: o pedido já diz isso ("${trecho.slice(0, 120)}"). O cartão não leva essa escolha.${estilo ? ` O estilo é ${estilo.nome}, do começo ao fim. ${estilo.como}` : ''}`,
+      ficam.length || marca!.aparencia
+        ? 'Ainda falta ele escolher o resto: siga com `perguntar`.'
+        : marca!.elementos || marca!.duracao
+          ? 'Pergunte o que mais faltar com `perguntar`, ou `perguntar --nada "<onde está cada resposta>"`.'
+          : 'Siga.'
+    ].join('\n')
+  }
+
+  // (200) `outro` is the way out with no model to check the words against, and
+  // a layout still went by it ("formato tela divida", 3 in 30): the first time
+  // the agent reads what a look is, beside its own words
+  if (oQue === 'outro' && !marca!.outroLido) {
+    writeFileSync(
+      path.join(dir, CARTAO_ARQUIVO),
+      JSON.stringify({ ...marca!, outroLido: true })
+    )
+
+    throw new UsageError(
+      `confira antes: "outro" é ${SEM_MODELO.outro}. "${trecho}" diz de que traço, material ou cores o vídeo é feito, ou aponta um exemplo que ele mandou? Se diz, repita esta mesma chamada inteira. Se diz só o formato ou o que aparece, quem escolhe é ele: perguntar --modelos <os 4>, com as perguntas que faltam.`
+    )
+  }
 
   const {
     aparencia: _aparencia,
     pedido: _pedido,
     modelos: _modelos,
+    outroLido: _outroLido,
     ...resto
-  } = marca
+  } = marca!
 
   writeFileSync(
     path.join(dir, CARTAO_ARQUIVO),
-    JSON.stringify({ ...resto, visualDito: trecho.slice(0, 300) })
+    JSON.stringify({
+      ...resto,
+      // (197) the styles still owed are checked against it too
+      ...(estilos.length ? { pedido: marca!.pedido } : {}),
+      visualDito: trecho.slice(0, 300)
+    })
   )
 
   return [
     `Anotado: o pedido já diz como o vídeo é ("${trecho.slice(0, 120)}"). O cartão não leva a escolha do modelo.${modelo ? ` Crie a peça com \`--modelo ${modelo.id}\`.` : ''}`,
-    marca.elementos || marca.duracao
+    marca!.elementos || marca!.duracao || estilos.length
       ? 'Pergunte o que mais faltar com `perguntar`, ou `perguntar --nada "<onde está cada resposta>"`.'
       : 'Siga.'
   ].join('\n')
@@ -1422,15 +1743,24 @@ function modelosDitos(
   pedidos: readonly string[] | null
 ): string[] {
   const foram = perguntas.find(p => p.tipo === 'aparencia')?.modelos
+  // (197) the styles, by their names on the card
+  const estilos = perguntas.flatMap(p =>
+    p.tipo === 'estilo'
+      ? [
+          `O cliente vê um exemplo de cada estilo, nesta ordem: ${p.opcoes.map(o => o.texto).join(', ')}${(marca?.estilos?.find(({ de }) => de === p.de)?.podem.length ?? 0) > p.opcoes.length ? ' (e pode abrir todos)' : ''}. O que ele escolher vem no PEDIDO.md do próximo turno.`
+        ]
+      : []
+  )
 
-  if (!foram) return []
+  if (!foram) return estilos
 
   const nome = (id: string) =>
     marca?.modelos?.podem.find(modelo => modelo.id === id)?.nome ?? id
   const mudou = pedidos?.length && pedidos.join() !== foram.join()
 
   return [
-    `O cliente vê em movimento, nesta ordem: ${foram.map(nome).join(', ')} (e pode abrir todos). O que ele escolher vem no PEDIDO.md do próximo turno.${mudou ? ' A lista mudou um pouco da sua: entra o que dá para fazer neste pedido, o último modelo dele e pelo menos um de jeito diferente.' : ''}`
+    `O cliente vê em movimento, nesta ordem: ${foram.map(nome).join(', ')} (e pode abrir todos). O que ele escolher vem no PEDIDO.md do próximo turno.${mudou ? ' A lista mudou um pouco da sua: entra o que dá para fazer neste pedido, o último modelo dele e pelo menos um de jeito diferente.' : ''}`,
+    ...estilos
   ]
 }
 
@@ -1443,7 +1773,11 @@ const FIM_DO_TURNO = [
 if (import.meta.main) {
   await run('perguntar', USAGE, async (args: string[], env: Env) => {
     // (192) before anything reads the arguments: it goes with every way to ask
-    const { argv, modelos } = tirarModelos(args)
+    const semModelos = tirarModelos(args)
+    const { modelos } = semModelos
+    // (197) the styles, the same way
+    const { argv, modelos: estilos } = tirarModelos(semModelos.argv, ESTILOS)
+    const disseQuais = modelos !== null || estilos !== null
     const dir = workDir(env)
     const nota = path.join(dir, ...PERGUNTOU_ARQUIVO.split('/'))
 
@@ -1452,7 +1786,7 @@ if (import.meta.main) {
     const lida = lerMarcaDoCartao(dir)
     // (198) in a turn of change the models go only when the agent says so
     const troca = modelos !== null && lida?.troca
-    const marca: MarcaDoCartao | null = troca
+    let marca: MarcaDoCartao | null = troca
       ? { ...lida, aparencia: true, modelos: troca }
       : lida
 
@@ -1477,11 +1811,20 @@ if (import.meta.main) {
         `não há modelo ${inventados.map(id => `"${id}"`).join(', ')}. E não pergunte o estilo com palavras: o cartão dos modelos já é essa pergunta.\n${listaDaTroca(troca)}`
       )
 
-    // (192) the request's own words say how the video looks
+    // (192) the request's own words say how the video looks; (200) the
+    // questions sent along on stdin are asked in the same call (C1: the voice
+    // was dropped in silence, and the agent said the card had gone)
+    let doVisual = ''
+
     if (argv[0] === SEM_VISUAL) {
       console.log(semVisual(dir, argv[1] ?? '', argv.slice(2).join(' ').trim()))
+      doVisual = (await lerStdin()).trim()
 
-      return
+      // (0.1.24 eval, VI18 #9 and #12) `[]` sent along is nothing sent along:
+      // "vieram 0" right after "Anotado" read as the note refused
+      if (!/^[[{]/.test(doVisual) || /^\[\s*\]$/.test(doVisual)) return
+
+      marca = lerMarcaDoCartao(dir)
     }
 
     // (2026-12-20) `--nada` with questions on stdin too: the questions are
@@ -1494,14 +1837,15 @@ if (import.meta.main) {
     // ask; (192) the look is still the person's: a card with only it
     const lido = comPerguntas
       ? junto
-      : argv.length || !modelos
-        ? argv.join(' ').trim()
-        : (await lerStdin()).trim()
+      : doVisual ||
+        (argv.length || !disseQuais
+          ? argv.join(' ').trim()
+          : (await lerStdin()).trim())
     const soOVisual =
-      (nada || (modelos !== null && !lido)) &&
-      marca?.aparencia === true &&
-      !marca.semTipo &&
-      !marca.duracao
+      (nada || (disseQuais && !lido)) &&
+      (marca?.aparencia === true || Boolean(marca?.estilos?.length)) &&
+      !marca!.semTipo &&
+      !marca!.duracao
 
     if (nada && !soOVisual) {
       console.log(dispensar(dir, argv.slice(1).join(' ').trim()))
@@ -1510,12 +1854,18 @@ if (import.meta.main) {
     }
 
     if (soOVisual) {
-      const so = comAparencia([], marca, modelos ?? [])
+      const so = comEstilos(
+        comAparencia([], marca, modelos ?? []),
+        marca,
+        estilos ?? []
+      )
 
       gravar(dir, nota, so)
       console.log(
         [
-          'Anotado. O cartão vai só com a escolha do modelo do vídeo.',
+          marca!.estilos?.length
+            ? 'Anotado. O cartão vai só com o que ele escolhe vendo os exemplos.'
+            : 'Anotado. O cartão vai só com a escolha do modelo do vídeo.',
           ...modelosDitos(so, marca, modelos),
           ...FIM_DO_TURNO
         ].join('\n')
@@ -1524,13 +1874,13 @@ if (import.meta.main) {
       return
     }
 
-    if (modelos && !lido && !marca?.aparencia)
+    if (disseQuais && !lido && !marca?.aparencia && !marca?.estilos?.length)
       throw new UsageError(
-        'este cartão não leva a escolha do modelo: o cliente já escolheu, ou a peça não é um vídeo novo. Mande só as perguntas, ou siga.'
+        'este cartão não leva a escolha do modelo nem do estilo: o cliente já escolheu, ou não há peça nova para escolher (um vídeo novo, ou um carrossel, imagem, logo ou mascote novos). Mande só as perguntas, ou siga.'
       )
 
     const texto =
-      lido || (argv.length || modelos ? '' : await lerStdin()).trim()
+      lido || (argv.length || disseQuais ? '' : await lerStdin()).trim()
 
     if (!texto) throw new UsageError(SEM_LISTA)
 
@@ -1558,7 +1908,11 @@ if (import.meta.main) {
             : comFotosDasOpcoes(item, env)
         )
       : entrada
-    const perguntas = comAparencia(lerPerguntas(comFotos), marca, modelos ?? [])
+    const perguntas = comEstilos(
+      comAparencia(lerPerguntas(comFotos), marca, modelos ?? []),
+      marca,
+      estilos ?? []
+    )
     const podem = linksQueNaoBaixaram(dir)
 
     for (const p of perguntas)
@@ -1585,7 +1939,7 @@ if (import.meta.main) {
       !antesDoTipo(perguntas)
     )
       throw new UsageError(
-        perguntas.filter(p => p.tipo !== 'aparencia').length >=
+        perguntas.filter(p => !daEstacao(p)).length >=
         PERGUNTA_LIMITES.perguntas
           ? 'Falta a pergunta da duração (o pedido não diz quanto tempo o vídeo tem) e o cartão já tem 4 perguntas: tire a que menos muda a peça e inclua { "duracao": [30, 60, 90] }, com 2 a 4 durações em segundos que façam sentido para este pedido.'
           : 'Falta a pergunta da duração: o pedido não diz quanto tempo o vídeo tem. Inclua { "duracao": [30, 60, 90] } no cartão, com 2 a 4 durações em segundos que façam sentido para este pedido (um Reels: 30, 60, 90; um vídeo para o YouTube: 60, 180, 300).'

@@ -18,7 +18,8 @@ de antes não é a resposta, e só vira `--ref` se o pedido disser para seguir o
 2. Na ficha, `referencia` = o caminho a partir de `/work` (`entrada/galeria/mascote.png`,
    `entrada/desenho.png`). Descreva em `descricao`, `roupa` e `paleta` EXATAMENTE o que você vê na
    imagem (espécie, formato, cores de cada parte, roupa): a descrição e a imagem têm de dizer o mesmo.
-3. `estilo`: o da imagem (desenho plano com contorno = `chapado`; volume e luz = `3d`).
+3. `estilo`: o da imagem (desenho plano com contorno = `chapado`; volume e luz = `3d`; massa de
+   modelar = `massinha`; quadradinhos = `pixel`).
 4. A imagem já serve de base? Serve quando é o personagem inteiro, de frente, sem fundo e nítido.
    - Serve: copie para `midias/mascote/base.png` e pule a geração da base.
    - Não serve (de lado, cortado, com fundo, foto de um boneco): gere a base com a imagem dele como

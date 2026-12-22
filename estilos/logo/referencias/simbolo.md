@@ -4,7 +4,8 @@
 
 Uma linha no `HISTORICO.md`: "<forma do nome> + <o ponto de partida> = <a figura>". Um conceito só.
 
-Três pontos de partida; escolha UM:
+Três pontos de partida. O estilo que o cliente escolheu (`PEDIDO.md`) já diz qual: Um símbolo = o objeto, A
+inicial = a inicial, Uma forma = a forma geométrica. Sem escolha dele, escolha UM:
 
 - **um objeto da área** (a tabela abaixo);
 - **a inicial**: um monograma (`<letra>`) com um detalhe ao lado;

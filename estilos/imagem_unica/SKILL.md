@@ -9,14 +9,15 @@ perguntas, um story só de letra.
 
 ## Como um profissional faz
 
-- **O formato primeiro.** Um post de uma imagem também pode sair como Tweet, Cinematográfico, Revista,
-  Tipográfico ou One Shot (esse é feito para uma imagem só): cada um está no `formatos.md` das referências
-  do Carrossel (`/work/estilos/carrossel/`). O pedido escolhe; sem pedido, escolha pelo assunto e varie. O
-  visual de costume, abaixo, é um deles, nunca o padrão.
+- **O formato primeiro.** O estilo que o cliente escolheu está no `PEDIDO.md`, com o nome da receita. Um post
+  de uma imagem pode sair em qualquer formato do Carrossel (`/work/estilos/carrossel/`, `formatos.md` das
+  referências), e o One Shot é feito para uma imagem só. Sem escolha dele, o pedido decide; sem pedido,
+  escolha pelo assunto e varie. O visual de costume, abaixo, é um deles, nunca o padrão.
 - **Stories têm os formatos deles** (`referencias/formatos.md`): Narrativa (3 a 8 frames numa peça só),
   Dica rápida, Lista, Caixinha de perguntas e Tipográfico. Abra antes de montar qualquer pedido de Stories.
   O que este arquivo diz do feed (y 7 a 86, a marca abaixo de 88, os tamanhos de costume) NÃO vale num
-  Stories: lá o conteúdo vai de y 14 a 82 e a letra é maior.
+  Stories: lá o conteúdo vai de y 14 a 82 e a letra é maior. Com um estilo escolhido, o story tem a cara
+  dele (as letras, as cores, o fundo) dentro dessas medidas.
 - **Uma mensagem só.** Quem passa o dedo lê em 2 segundos: o que é, quando, o que fazer.
 - **Hierarquia**: uma coisa grande (a data, o preço, a frase), uma média (o que é), uma pequena (o detalhe).
 - **Os fatos são os do pedido**: data, horário, preço e nome exatamente como ele escreveu.

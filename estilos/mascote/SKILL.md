@@ -19,7 +19,7 @@ A qualidade mora em três coisas: a ficha inteira, o molde do texto copiado inte
    `imagem gerar`, na ordem. Sem ficha inteira, não gere nada:
    - o corpo do personagem em 40 a 80 palavras; a roupa; a paleta;
    - de 1 a 4 cores da marca, escritas `#RRGGBB` (a conta não tem cores: escolha e anote);
-   - o estilo (3D ou chapado) e o jeito dele;
+   - o estilo (o que o cliente escolheu no `PEDIDO.md`: `3d`, `chapado`, `massinha` ou `pixel`) e o jeito dele;
    - no máximo 8 poses; o nome de cada pose em minúsculas, sem acento (`acenando`); `base` e `folha`
      são nomes reservados.
 3. **A base primeiro**, pelo molde de `referencias/pedidos.md`, copiado INTEIRO. Abra a imagem e confira
