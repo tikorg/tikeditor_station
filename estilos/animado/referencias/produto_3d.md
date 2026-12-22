@@ -9,7 +9,7 @@ nome e as cores, mas não uma foto boa. Com uma foto boa, a foto ganha: `referen
    escrevem um rótulo com as cores dele. Um rótulo escrito por você é parecido, não é o dele: diga isso ao cliente.
 2. **A forma e as cores:** a `forma` mais parecida, a cor do corpo e a da tampa tiradas de uma foto dele, se houver.
 3. **As cenas**, 6 ou 7 para 15 s. A frase é curta; no `perto`, sem frase: o rótulo é que se lê.
-4. **A batida:** `node estilos/animado/recursos/batida.mjs <a música>`; cada `em` num tempo forte.
+4. **A batida:** `batida <a música>`; cada `em` num tempo forte.
 5. `projeto tela nova produto_3d --de estilos/animado/recursos/telas/produto_3d --passo "<…>"`, com os seus campos. O mel e
    as frases do exemplo são de uma marca inventada.
 

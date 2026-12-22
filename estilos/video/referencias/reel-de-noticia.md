@@ -1,6 +1,6 @@
 # O reel de notícia: a pessoa conta um fato e cada parte dele vira uma cena
 
-Abra quando o modelo escolhido é "Notícia", e quando a fala conta algo que aconteceu: alguém criou, lançou,
+Abra quando o jeito escolhido é "Notícia", e quando a fala conta algo que aconteceu: alguém criou, lançou,
 descobriu, uma empresa anunciou, um lugar mudou. Vale para qualquer assunto e qualquer negócio.
 **O pedido manda**: o que ele diz do ritmo, da legenda, da música ou das imagens vale mais que tudo aqui.
 
@@ -52,6 +52,10 @@ Antes de montar, com a transcrição lida:
 | um número sozinho | `numero` |
 | uma conversa, uma mensagem | `conversa` |
 
+**As trocas são corte seco** (`--entra corte --sai corte`): com `esmaecer`, a cena some por cima do rosto da pessoa.
+A cena começa já com a 1ª coisa na tela, nunca com o fundo vazio à espera da palavra: se a palavra demora, a pessoa
+fica até ela.
+
 As que faltam: as telas da biblioteca (`/work/biblioteca/src/telas/CATALOGO.md`), pela frase. Uma cena por ideia; a mesma tela no máximo
 duas vezes, com o conteúdo diferente. Um logo ou uma foto que não veio nunca se inventa.
 
@@ -60,7 +64,7 @@ duas vezes, com o conteúdo diferente. Um logo ou uma foto que não veio nunca s
 - **A faixa**: `projeto cartao por --tela faixa --campos '{"forma":"recorte","texto":"Criou óculos *para quem não
   enxerga*"}'` na emenda, do começo ao fim do trecho dividido. Até 8 palavras que dizem a notícia; as mais fortes
   entre *asteriscos*. Ela fica abaixo da imagem e ACIMA do cabelo: olhe o quadro.
-- **A legenda deste modelo**: `estilo: "marcada"`, `porVez: 3`, em `destaques` a palavra que carrega cada
+- **A legenda deste jeito**: `estilo: "marcada"`, `porVez: 3`, em `destaques` a palavra que carrega cada
   frase (o nome, o número, o lugar), `y=70` (o peito de quem fala). Na tela dividida ela vai sozinha para
   cima da faixa do título, e nas cenas claras desce e escurece: confira que nunca passa pelo rosto. O pedido diz sem legenda: não ponha.
 
@@ -78,6 +82,7 @@ duas vezes, com o conteúdo diferente. Um logo ou uma foto que não veio nunca s
 ## 6. Confira
 
 - A folha inteira: a cabeça da pessoa inteira em TODO trecho dividido, sem imagem, faixa ou legenda por cima.
+- O quadro logo depois de cada cena: só a pessoa, sem resto do cartão no rosto.
 - Cada cena entra na palavra dela, e o que ela mostra é o que a frase diz.
 - As fotos são da notícia certa. Nenhuma pessoa do banco no lugar de quem a notícia cita.
 - O pedestal, a rota e a detecção são desenhos: nada neles se passa por dado de verdade.

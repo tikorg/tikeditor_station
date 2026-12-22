@@ -48,7 +48,7 @@ Seis modelos são um filme inteiro numa tela, que você reescreve com o pedido. 
 "O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim. As
 cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, a música e o "Antes de responder" valem.
 
-| Modelo | Tela e referência (`referencias/<tela>.md`) |
+| Filme | Tela e referência (`referencias/<tela>.md`) |
 | --- | --- |
 | Letras na batida | `letras_na_batida` |
 | Produto em destaque | `produto_em_destaque` |

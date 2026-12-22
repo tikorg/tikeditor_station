@@ -11,7 +11,7 @@ não sai de cena: é a palavra atrás dele e o chão que mudam, e cada mudança 
 2. **As cores saem da foto.** A `marca` é a da conta. O chão que faz o produto saltar é o oposto da cor dele: um lanche
    dourado some no amarelo e salta no vermelho e no escuro. Olhe cada cena.
 3. **As cenas**, 6 a 9 para 15 s, uma ideia por cena. A palavra é curta porque é enorme; o detalhe vai na `linha`.
-4. **A batida:** `node estilos/animado/recursos/batida.mjs <a música>`; cada `em` num tempo forte.
+4. **A batida:** `batida <a música>`; cada `em` num tempo forte.
 5. `projeto tela nova produto_em_destaque --de estilos/animado/recursos/telas/produto_em_destaque --passo "<…>"`, com o seu
    `produto` e as suas `cenas`. As palavras e a ordem do exemplo são de uma lanchonete inventada.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* A BATIDA DE UMA MÚSICA: em que segundo ela bate, para cada frase, corte ou pancada cair junto.
 
-   node estilos/animado/recursos/batida.mjs <musica> [--de <s>] [--ate <s>]
+   batida <musica> [--de <s>] [--ate <s>]
 
    Só ffmpeg e contas: a energia que NASCE a cada 1/100 s (o grave vale mais, é o bumbo), a distância entre batidas que
    melhor a explica (72 a 176 por minuto) e onde a primeira cai. Escreve as batidas do trecho, os tempos fortes (um a cada
@@ -131,7 +131,7 @@ if (import.meta.main) {
   const de = Number(values.de ?? 0);
   const ate = Number(values.ate ?? de + 60);
   if (!positionals[0] || !(ate > de)) {
-    console.error("uso: node batida.mjs <musica> [--de <s>] [--ate <s>]");
+    console.error("uso: batida <musica> [--de <s>] [--ate <s>]");
     process.exit(2);
   }
   try {

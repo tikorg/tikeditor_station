@@ -11,7 +11,7 @@ só do começo ao fim: o notebook abre, a página rola, ela vira o quadro inteir
 2. **O filme**, 5 a 7 cenas em 15 s: `abre` → `rola` ou `lado` → `mergulha` → `anel` → `logo`. O `anel` vem logo depois do
    `mergulha`, com a mesma `pagina` e o mesmo `rola`: é o que faz a passagem não ter corte.
 3. **Onde a página para:** `rola` diz até onde ela desce (0 a 1). Pare num pedaço bom de se ver, nunca no meio de um título.
-4. **A batida:** `node estilos/animado/recursos/batida.mjs <a música>`; cada `em` num tempo forte.
+4. **A batida:** `batida <a música>`; cada `em` num tempo forte.
 5. `projeto tela nova site_no_notebook --de estilos/animado/recursos/telas/site_no_notebook --passo "<…>"`, com as suas
    `paginas` e `cenas`. As páginas e as frases do exemplo são de um escritório inventado.
 

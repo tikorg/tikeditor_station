@@ -1,0 +1,3 @@
+#!/bin/sh
+# batida <musica> [--de <s>] [--ate <s>]: the beats of a music, its strong beats and where it grows (on this machine)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../batida.mjs" "$@"

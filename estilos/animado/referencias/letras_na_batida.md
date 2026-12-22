@@ -11,7 +11,7 @@ instante em que a música bate.
 2. **A música depois, a batida dela por último.** Escolha com `banco` uma de ritmo marcado e tire os segundos:
 
    ```bash
-   node estilos/animado/recursos/batida.mjs <a música> --ate 40
+   batida <a música> --ate 40
    ```
 
    Cada `em` da lista cai num **tempo forte** ou numa batida, nunca entre duas. A frase maior, a que vira o vídeo,

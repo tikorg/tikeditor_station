@@ -20,7 +20,7 @@ algo: a mensagem que vira o horário marcado explica o produto; uma estrela que 
 
 1. `projeto tela nova filme_continuo --de estilos/animado/recursos/telas/filme_continuo --passo "<…>"` traz um
    filme inteiro que funciona. Leia o `index.tsx` dele e `biblioteca/src/telas/transforma.tsx` (as peças).
-2. Escreva o SEU: troque a lista `cenas`, os textos, os campos e os `sons` do `tela.json`. O que fica do modelo é a
+2. Escreva o SEU: troque a lista `cenas`, os textos, os campos e os `sons` do `tela.json`. O que fica do exemplo é a
    estrutura; se a sequência dele aparecer no filme do cliente, está errado.
 3. Uma tela para o filme todo até uns 15 s. Mais longo: duas ou três telas, com `--entra corte --sai corte`, e o
    último quadro de uma é IGUAL ao primeiro da outra (a mesma forma, no mesmo lugar, da mesma cor).

@@ -17,7 +17,7 @@ cena seguinte. Daí em diante é o filme contínuo (`filme_continuo.md`).
 4. **O resto do filme** é outra tela, feita como `filme_continuo.md` diz, com `--entra corte --sai corte`. Ela começa no
    segundo em que a abertura acaba, no MESMO chão claro (`papel`, #f5f5f6), e a primeira forma nasce no meio do quadro.
 5. **A música** entra no segundo 0 e cresce quando a luz sai do vidro, aos 6,2 s: é ali que bate o tempo mais forte
-   (`node estilos/animado/recursos/batida.mjs <a música>`).
+   (`batida <a música>`).
 
 ## O que não muda
 

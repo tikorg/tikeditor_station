@@ -260,7 +260,7 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/transicoes.md` | sempre que uma seção muda: o respiro (`voz --pausa`), os três tempos (imagem, voz, cartão), as passagens (corte, dissolver, viagem, queimado, luz, preto…) e quando um efeito quer dizer algo |
 | `referencias/enquadramento.md` | uma tela disputa o quadro com a pessoa; aproximar, abrir espaço; o chão embaixo do cartão e o cartão que vai ao lado; a pessoa separada do fundo; numa gravação de tela, mirar o campo ou o botão |
 | `referencias/explicacao-ao-vivo.md` | o jeito "Você explicando": a pessoa num cartão de canto arredondado e, em cima dela, o que ela diz se montando (o prédio, a planta, o mapa, o rosto); ela muda de roupa e vira um personagem |
-| `referencias/reel-de-noticia.md` | o modelo "Notícia", ou a fala conta algo que aconteceu (alguém criou, lançou, descobriu): achar a notícia, confirmar com o cliente, as cenas de cada frase, o ritmo rápido, o sopro antes do corte |
+| `referencias/reel-de-noticia.md` | o jeito "Notícia", ou a fala conta algo que aconteceu (alguém criou, lançou, descobriu): achar a notícia, confirmar com o cliente, as cenas de cada frase, o ritmo rápido, o sopro antes do corte |
 | `referencias/chamadas.md` | o pedido pede o @, os botões, um QR |
 | `referencias/som.md` | música (pedida ou não), os efeitos, o que não pode ser ouvido (o bipe), o silêncio |
 | `referencias/legenda.md` | só quando o pedido pede legenda |
