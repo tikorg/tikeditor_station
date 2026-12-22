@@ -3,13 +3,14 @@
   "nome": "Faixa do título",
   "curto": "Faixa",
   "grupo": "frases",
-  "resumo": "O assunto do vídeo, de cara. \"faixa\": uma faixa de cor de lado a lado do quadro com o título em caixa alta, na letra mais pesada. \"etiqueta\": um cartãozinho branco de cantos redondos com o título em até duas linhas, que salta torto e endireita.",
-  "quando": "Os primeiros segundos de um corte ou de um vídeo curto (uns 3 s): o título que faz a pessoa ficar. Nunca em cima do rosto: a altura é a do cartão (`y`), abaixo do rosto e acima dos botões da rede. Enquanto ela está na tela, a legenda não está no mesmo lugar. A \"etiqueta\" é o nome do assunto em duas a quatro palavras (\"Botox em 1 minuto\"), acima da cabeça de quem fala (`y` perto de 14).",
+  "resumo": "O assunto do vídeo, de cara. \"faixa\": uma faixa de cor de lado a lado do quadro com o título em caixa alta, na letra mais pesada. \"etiqueta\": um cartãozinho branco de cantos redondos com o título em até duas linhas, que salta torto e endireita. \"recorte\": um papel da cor da marca cortado à mão, com as palavras fortes em amarelo.",
+  "quando": "Os primeiros segundos de um corte ou de um vídeo curto (uns 3 s): o título que faz a pessoa ficar. Nunca em cima do rosto: a altura é a do cartão (`y`), abaixo do rosto e acima dos botões da rede. Enquanto ela está na tela, a legenda não está no mesmo lugar. A \"etiqueta\" é o nome do assunto em duas a quatro palavras (\"Botox em 1 minuto\"), acima da cabeça de quem fala (`y` perto de 14). O \"recorte\" é o título do reel de notícia: nos primeiros segundos de uma tela dividida, com o `y` na emenda (perto de 50), nunca em cima da cabeça.",
   "campos": {
-    "forma": "\"faixa\" (padrão: de lado a lado, em caixa alta) ou \"etiqueta\" (um cartãozinho no meio, como a fala diz)",
+    "forma": "\"faixa\" (padrão: de lado a lado, em caixa alta) ou \"etiqueta\" (um cartãozinho no meio, como a fala diz) ou \"recorte\" (um papel da cor da marca cortado à mão, com o título inclinado e as palavras entre *asteriscos* em amarelo: o título na emenda de uma tela dividida)",
     "texto": "o título, curto (na faixa até umas 45 letras, em caixa alta; na etiqueta até umas 28)",
-    "cor": "a cor da faixa (opcional, padrão vermelho #E8130F) ou da etiqueta (padrão branca)",
-    "corTexto": "a cor do texto (opcional, padrão branco na faixa; na etiqueta, preto ou branco pela cor dela)"
+    "cor": "a cor da faixa (opcional, padrão vermelho #E8130F) ou da etiqueta (padrão branca); no recorte, padrão a cor da marca",
+    "corTexto": "a cor do texto (opcional, padrão branco na faixa; na etiqueta, preto ou branco pela cor dela)",
+    "corForte": "no \"recorte\": a cor das palavras entre *asteriscos* (opcional, padrão amarelo)"
   },
   "origem": "geral",
   "lugar": {
@@ -29,7 +30,8 @@
       "tipo": "opcao",
       "opcoes": [
         "faixa",
-        "etiqueta"
+        "etiqueta",
+        "recorte"
       ],
       "rotulo": "Forma"
     },
@@ -44,6 +46,10 @@
     "corTexto": {
       "tipo": "cor",
       "rotulo": "Cor texto"
+    },
+    "corForte": {
+      "tipo": "cor",
+      "rotulo": "Palavras fortes"
     }
   },
   "exemplo": {

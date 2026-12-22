@@ -1,0 +1,131 @@
+{
+  "id": "cartoes_foto",
+  "nome": "Cartões de foto",
+  "curto": "Cartões",
+  "grupo": "explicar",
+  "resumo": "Numa mesa branca, cada coisa que a fala cita chega num cartão branco com foto ou vídeo, e as que já estavam se rearrumam para dar lugar (1 grande, 2 empilhados, 2 em cima e 1 embaixo, 4 em grade). O nome ou o logo da empresa abre no pé do cartão. Com `dinheiroEm`, os cartões sobem e maços de dinheiro caem e empilham embaixo (ou poucas notas soltas, para um preço baixo).",
+  "quando": "A fala CITA coisas do mundo: empresas (\"as gigantes da tecnologia\": o cartão com a foto do produto e o logo de cada uma), as partes de um aparelho (\"câmera, sensores e GPS\"), um componente, lugares. Cada cartão entra na palavra dele. `dinheiroEm` na palavra do dinheiro (\"bilhões\", \"caro\": maços; \"barato\", \"simples\": `dinheiro: \"notas\"`). As fotos são de verdade e do assunto (`banco`, `acervo`, a internet), nunca o degradê. Tela cheia de 3 a 6 s. Um logo que não veio não se inventa: vai o nome em `texto`.",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "campos": {
+    "itens": "de 1 a 4 cartões, na ordem da fala: { midia, texto, logo, em, nomeEm, inicio, troca, trocaEm }. `midia`: a foto ou o vídeo; `texto`: o nome no pé (até umas 24 letras); `logo`: o logo da empresa no lugar do nome (uma imagem do projeto); `em`: quando chega; `nomeEm`: quando o pé abre; `inicio`: o segundo do arquivo em que o vídeo começa; `troca` e `trocaEm`: outra foto no mesmo cartão",
+    "dinheiro": "\"macos\" (padrão: maços empilham até virar um bloco) ou \"notas\" (três notas soltas: um preço baixo)",
+    "dinheiroEm": "o segundo em que o dinheiro cai (fala:\"bilhões\"); sem ele, não há dinheiro (opcional)"
+  },
+  "origem": "geral",
+  "visuais": [],
+  "previa": {
+    "quadro": 3.6
+  },
+  "tipos": {
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Cartões",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Mídia"
+        },
+        "inicio": {
+          "tipo": "numero",
+          "rotulo": "Começa em"
+        },
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "logo": {
+          "tipo": "midia",
+          "rotulo": "Logo"
+        },
+        "em": {
+          "tipo": "tempo"
+        },
+        "nomeEm": {
+          "tipo": "tempo"
+        },
+        "troca": {
+          "tipo": "midia",
+          "rotulo": "Outra foto"
+        },
+        "trocaEm": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "dinheiro": {
+      "tipo": "opcao",
+      "opcoes": [
+        "macos",
+        "notas"
+      ],
+      "rotulo": "Dinheiro"
+    },
+    "dinheiroEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.2,
+    "itens": [
+      {
+        "midia": "telas/foto/paisagem.jpg",
+        "texto": "Turismo",
+        "em": 0.2,
+        "nomeEm": 0.7
+      },
+      {
+        "midia": "telas/isolar/foto.jpg",
+        "texto": "Tecnologia",
+        "em": 1.0,
+        "nomeEm": 1.3
+      }
+    ],
+    "dinheiroEm": 2.0
+  },
+  "sons": [
+    {
+      "som": "swell",
+      "em": "entrada",
+      "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+      "som": "swoosh",
+      "em": "cada:itens",
+      "ganho": 0.2,
+      "minimo": 0.3,
+      "sobre": "um cartão chega e os outros abrem espaço"
+    },
+    {
+      "som": "pop",
+      "em": "cada:itens",
+      "no": "nomeEm",
+      "ganho": 0.2,
+      "sobre": "o nome ou o logo abre no pé"
+    },
+    {
+      "som": "coins",
+      "em": "campo:dinheiroEm",
+      "ganho": 0.4,
+      "sobre": "o dinheiro cai"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "itens[].nomeEm",
+    "itens[].trocaEm",
+    "dinheiroEm"
+  ],
+  "textos": [
+    "itens[].texto"
+  ],
+  "pedacos": {
+    "itens[]": {
+      "nome": "Nome",
+      "tipo": "texto",
+      "campo": "itens[].texto",
+      "apagar": "item"
+    }
+  }
+}

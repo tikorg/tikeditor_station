@@ -1,0 +1,117 @@
+{
+  "id": "quem",
+  "nome": "Quem é a pessoa",
+  "curto": "Quem é",
+  "grupo": "explicar",
+  "resumo": "A pessoa de quem a fala fala: a foto dela num cartão branco, o nome numa faixa da cor da marca com alças de seleção, e até três fatos curtos que pousam em volta na palavra de cada um.",
+  "quando": "A fala apresenta ALGUÉM que não é quem está falando: um inventor, um pesquisador, um paciente que autorizou (\"um jovem de 20 anos criou\"). A foto é a dela, de verdade, de uma fonte que se possa dizer; sem a foto da pessoa certa, não use esta tela (nunca o rosto de um banco no lugar). O nome e os fatos são os da fala ou de uma fonte conferida. Tela cheia de 2,5 a 5 s.",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "campos": {
+    "midia": "a foto ou o vídeo da pessoa",
+    "inicio": "o segundo do arquivo em que o vídeo começa (opcional)",
+    "nome": "o nome da pessoa",
+    "nomeEm": "o segundo em que o nome entra (fala:\"o nome\")",
+    "fatos": "até 3 fatos curtos: { texto, em } (\"20 anos\", \"autodidata\"), cada um na palavra dele (opcional)"
+  },
+  "origem": "geral",
+  "visuais": [],
+  "previa": {
+    "quadro": 2.8
+  },
+  "tipos": {
+    "midia": {
+      "tipo": "midia",
+      "rotulo": "Mídia"
+    },
+    "inicio": {
+      "tipo": "numero",
+      "rotulo": "Começa em"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "nomeEm": {
+      "tipo": "tempo"
+    },
+    "fatos": {
+      "tipo": "lista",
+      "rotulo": "Fatos",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Fato"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4,
+    "midia": "telas/isolar/foto.jpg",
+    "nome": "Maçã Gala",
+    "nomeEm": 0.7,
+    "fatos": [
+      {
+        "texto": "crocante",
+        "em": 1.3
+      },
+      {
+        "texto": "colhida hoje",
+        "em": 1.9
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "swell",
+      "em": "entrada",
+      "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+      "som": "swoosh",
+      "em": "campo:nomeEm",
+      "ganho": 0.22,
+      "sobre": "o nome entra"
+    },
+    {
+      "som": "pop",
+      "em": "cada:fatos",
+      "ganho": 0.26,
+      "sobre": "um fato pousa"
+    }
+  ],
+  "tempos": [
+    "nomeEm",
+    "fatos[].em"
+  ],
+  "textos": [
+    "nome",
+    "fatos[].texto"
+  ],
+  "pedacos": {
+    "nome": {
+      "nome": "Nome",
+      "tipo": "texto",
+      "campo": "nome",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "nome": ""
+      }
+    },
+    "fatos[]": {
+      "nome": "Fato",
+      "tipo": "texto",
+      "campo": "fatos[].texto",
+      "apagar": "item"
+    }
+  }
+}

@@ -388,6 +388,28 @@ De 2 a 6 cartas de verso para cima numa cena escura, que viram uma a uma com a f
 projeto cartao por --tela cartas --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"itens":[{"icone":"sun","rotulo":"A luz","viraEm":"fala:\"...\""},{"icone":"mic","rotulo":"O som","viraEm":"fala:\"...\""},{"icone":"video","rotulo":"O quadro","viraEm":"fala:\"...\""}]}'
 ```
 
+## `cartoes_foto`: Cartões de foto
+
+Numa mesa branca, cada coisa que a fala cita chega num cartão branco com foto ou vídeo, e as que já estavam se rearrumam para dar lugar (1 grande, 2 empilhados, 2 em cima e 1 embaixo, 4 em grade). O nome ou o logo da empresa abre no pé do cartão. Com `dinheiroEm`, os cartões sobem e maços de dinheiro caem e empilham embaixo (ou poucas notas soltas, para um preço baixo).
+
+**Quando:** A fala CITA coisas do mundo: empresas ("as gigantes da tecnologia": o cartão com a foto do produto e o logo de cada uma), as partes de um aparelho ("câmera, sensores e GPS"), um componente, lugares. Cada cartão entra na palavra dele. `dinheiroEm` na palavra do dinheiro ("bilhões", "caro": maços; "barato", "simples": `dinheiro: "notas"`). As fotos são de verdade e do assunto (`banco`, `acervo`, a internet), nunca o degradê. Tela cheia de 3 a 6 s. Um logo que não veio não se inventa: vai o nome em `texto`.
+
+**Campos:**
+
+- `itens`: de 1 a 4 cartões, na ordem da fala: { midia, texto, logo, em, nomeEm, inicio, troca, trocaEm }. `midia`: a foto ou o vídeo; `texto`: o nome no pé (até umas 24 letras); `logo`: o logo da empresa no lugar do nome (uma imagem do projeto); `em`: quando chega; `nomeEm`: quando o pé abre; `inicio`: o segundo do arquivo em que o vídeo começa; `troca` e `trocaEm`: outra foto no mesmo cartão. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `dinheiro`: "macos" (padrão: maços empilham até virar um bloco) ou "notas" (três notas soltas: um preço baixo)
+- `dinheiroEm`: o segundo em que o dinheiro cai (fala:"bilhões"); sem ele, não há dinheiro (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `itens.<n>` (Nome, campo `itens[].texto`, sai da lista, cor, fonte e sombra)
+
+**Prévia:** `src/telas/cartoes_foto/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela cartoes_foto --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"itens":[{"midia":"telas/foto/paisagem.jpg","texto":"Turismo","em":"fala:\"...\"","nomeEm":"fala:\"...\""},{"midia":"telas/isolar/foto.jpg","texto":"Tecnologia","em":"fala:\"...\"","nomeEm":"fala:\"...\""}],"dinheiroEm":"fala:\"...\""}'
+```
+
 ## `celular`: Celular com vídeo
 
 Um celular em pé com o vídeo do cliente enchendo a tela e a interface de uma rede por cima (o @ embaixo, curtir, comentar e enviar na coluna da direita, sem a marca de nenhuma rede). No segundo de cada item o clipe troca num corte seco e faíscas na cor da marca estouram em volta do aparelho.
@@ -796,6 +818,31 @@ Um cartão com a ideia principal marcada na cor da marca, uma linha pequena ante
 projeto cartao por --tela destaque --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado esquerda --campos '{"rotulo":"Existe um","frase":"limite do corpo","texto":"Mais não é sempre melhor.","fraseEm":"fala:\"...\""}'
 ```
 
+## `deteccao`: Câmera que detecta
+
+Um vídeo ou uma foto enche o quadro como o que um aparelho vê: os cantos do visor entram com a pílula de quem está vendo, uma varredura desce e cada coisa é achada na palavra dela, com cantos amarelos, um véu e o nome. No alerta, os contornos pulsam.
+
+**Quando:** A fala explica algo que ENXERGA ou reconhece: um óculos, um sensor, um exame por imagem, um aplicativo que lê ("os sensores detectam carros, buracos, paredes"). A mídia é a cena vista (a rua do ponto de vista de quem anda, `banco`), e cada alvo fica em cima da coisa: OLHE o quadro no segundo dele e dê o canto e o tamanho em % da tela. `alertaEm` na palavra do aviso. Tela cheia de 3 a 7 s. Para só aproximar de um ponto de uma foto, a `visor`.
+
+**Campos:**
+
+- `midia`: o vídeo ou a foto que enche o quadro
+- `inicio`: o segundo do arquivo em que o vídeo começa (opcional)
+- `rotulo`: a pílula do alto: quem está vendo ("câmera") (opcional)
+- `varreEm`: o segundo em que a varredura desce (sem ele, logo na entrada). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `alvos`: de 1 a 4 coisas achadas: { texto, x, y, w, h, em }: o nome (até umas 18 letras), o canto de cima à esquerda (x, y) e o tamanho (w, h), em % da TELA, e quando é achada. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `alertaEm`: o segundo em que os contornos pulsam (fala:"alertas") (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `rotulo` (Rótulo, campo `rotulo`, cor, fonte e sombra), `alvos.<n>` (Alvo, campo `alvos[].texto`, sai da lista, cor, fonte e sombra)
+
+**Prévia:** `src/telas/deteccao/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela deteccao --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"midia":"telas/foto/paisagem.jpg","rotulo":"câmera","varreEm":"fala:\"...\"","alvos":[{"texto":"balão","x":35,"y":39,"w":11,"h":30,"em":"fala:\"...\""},{"texto":"montanha","x":66,"y":54,"w":30,"h":16,"em":"fala:\"...\""}],"alertaEm":"fala:\"...\""}'
+```
+
 ## `digitado`: Texto digitado num campo
 
 Um texto que se digita, letra por letra, com o cursor de texto piscando, dentro de um campo da gravação de uma tela ou de um print: fica preso ao campo e acompanha o zoom.
@@ -1039,16 +1086,17 @@ projeto cartao por --tela escolha --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado
 
 ## `faixa`: Faixa do título
 
-O assunto do vídeo, de cara. "faixa": uma faixa de cor de lado a lado do quadro com o título em caixa alta, na letra mais pesada. "etiqueta": um cartãozinho branco de cantos redondos com o título em até duas linhas, que salta torto e endireita.
+O assunto do vídeo, de cara. "faixa": uma faixa de cor de lado a lado do quadro com o título em caixa alta, na letra mais pesada. "etiqueta": um cartãozinho branco de cantos redondos com o título em até duas linhas, que salta torto e endireita. "recorte": um papel da cor da marca cortado à mão, com as palavras fortes em amarelo.
 
-**Quando:** Os primeiros segundos de um corte ou de um vídeo curto (uns 3 s): o título que faz a pessoa ficar. Nunca em cima do rosto: a altura é a do cartão (`y`), abaixo do rosto e acima dos botões da rede. Enquanto ela está na tela, a legenda não está no mesmo lugar. A "etiqueta" é o nome do assunto em duas a quatro palavras ("Botox em 1 minuto"), acima da cabeça de quem fala (`y` perto de 14).
+**Quando:** Os primeiros segundos de um corte ou de um vídeo curto (uns 3 s): o título que faz a pessoa ficar. Nunca em cima do rosto: a altura é a do cartão (`y`), abaixo do rosto e acima dos botões da rede. Enquanto ela está na tela, a legenda não está no mesmo lugar. A "etiqueta" é o nome do assunto em duas a quatro palavras ("Botox em 1 minuto"), acima da cabeça de quem fala (`y` perto de 14). O "recorte" é o título do reel de notícia: nos primeiros segundos de uma tela dividida, com o `y` na emenda (perto de 50), nunca em cima da cabeça.
 
 **Campos:**
 
-- `forma`: "faixa" (padrão: de lado a lado, em caixa alta) ou "etiqueta" (um cartãozinho no meio, como a fala diz)
+- `forma`: "faixa" (padrão: de lado a lado, em caixa alta) ou "etiqueta" (um cartãozinho no meio, como a fala diz) ou "recorte" (um papel da cor da marca cortado à mão, com o título inclinado e as palavras entre *asteriscos* em amarelo: o título na emenda de uma tela dividida)
 - `texto`: o título, curto (na faixa até umas 45 letras, em caixa alta; na etiqueta até umas 28)
-- `cor`: a cor da faixa (opcional, padrão vermelho #E8130F) ou da etiqueta (padrão branca)
+- `cor`: a cor da faixa (opcional, padrão vermelho #E8130F) ou da etiqueta (padrão branca); no recorte, padrão a cor da marca
 - `corTexto`: a cor do texto (opcional, padrão branco na faixa; na etiqueta, preto ou branco pela cor dela)
+- `corForte`: no "recorte": a cor das palavras entre *asteriscos* (opcional, padrão amarelo)
 
 **Peças:** `texto` (Título, campo `texto`, cor, fonte e sombra)
 
@@ -1359,7 +1407,7 @@ A fala em grupos de poucas palavras, cada palavra entrando quando é dita, com a
 - `tom`: "escuro": letras escuras sem contorno; "claro": letras claras. Sem ele a legenda escolhe sozinha: letra escura sobre uma tela cheia de chão claro (o papel de uma `cena`, o `fechamento`), clara sobre a gravação e sobre a noite (opcional)
 - `contorno`: a grossura do traço preto em volta de cada letra, em px (opcional, padrão 1.25: um fio); 5.4 é o traço grosso da legenda dos cortes, que se lê sobre qualquer fundo
 - `grupo`: como o grupo de palavras aparece: "inteiro" = o grupo todo de uma vez, parado, só a cor muda (a legenda dos cortes); "fixo" = cada palavra aparece quando é dita, já no lugar final (a linha não anda); sem ele o grupo cresce palavra a palavra e se recentra (opcional)
-- `estilo`: "acompanha": a letra de texto, as palavras já ditas em cinza e a que está sendo dita forte; para uma legenda no alto que se lê como uma frase; "frase": a frase inteira na tela, cada palavra acendendo quando é dita; "degrau": duas palavras por vez, a segunda um degrau abaixo e a forte grande em itálica (opcional)
+- `estilo`: "acompanha": a letra de texto, as palavras já ditas em cinza e a que está sendo dita forte; para uma legenda no alto que se lê como uma frase; "frase": a frase inteira na tela, cada palavra acendendo quando é dita; "degrau": duas palavras por vez, a segunda um degrau abaixo e a forte grande em itálica; "marcada": pesada e inclinada, o anel na cor da marca e as palavras de `destaques` em amarelo; sobre uma tela de chão claro sai escura, sem anel, com o destaque na cor da marca (a do reel de notícia, com `porVez` 3). Uma linha por vez, e o lugar segue a cena: em cima da faixa do título numa tela dividida, abaixo dos cartões numa tela cheia, e onde o `y` diz com a pessoa inteira (opcional)
 - `pintar`: "maior": a palavra mais comprida de cada grupo sai na cor de destaque (opcional)
 - `fonte`: a família da letra, uma da biblioteca ("Montserrat", "Anton", "Bebas Neue"…); padrão a dos títulos (opcional)
 - `sombra`: uma sombra escura e macia em volta de cada letra clara (nunca uma faixa de lado a lado), para ela se ler sobre uma imagem clara ou agitada. Sem dizer, a legenda a põe sozinha sobre uma foto ou um vídeo de apoio (a imagem que enche o quadro, o print sob a narração) e não põe sobre a gravação de quem fala; true: sempre; false: nunca (opcional)
@@ -1616,6 +1664,29 @@ Uma grade de quadros pequenos (as imagens do pedido, repetidas até encher) numa
 projeto cartao por --tela miniaturas --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"imagens":[{"midia":"telas/foto/balao-01.jpg"},{"midia":"telas/foto/balao-02.jpg"},{"midia":"telas/foto/balao-03.jpg"},{"midia":"telas/foto/balao-04.jpg"},{"midia":"telas/foto/balao-05.jpg"},{"midia":"telas/foto/balao-06.jpg"},{"midia":"telas/foto/balao-07.jpg"},{"midia":"telas/foto/balao-08.jpg"},{"midia":"telas/foto/balao-09.jpg"},{"midia":"telas/foto/balao-10.jpg"},{"midia":"telas/foto/balao-11.jpg"},{"midia":"telas/foto/balao-12.jpg"}],"total":30,"rotulo":"fotos","chave":"um segundo de vídeo","contaEm":"fala:\"...\"","lupaEm":"fala:\"...\"","visitas":8,"apagaEm":"fala:\"...\"","recolheEm":"fala:\"...\""}'
 ```
 
+## `mosaico`: Mosaico que se multiplica
+
+Seis cartões brancos com as fotos do pedido; na palavra, a câmera se afasta e eles viram dezenas, até encher a tela. Uma frase curta pode pousar no meio.
+
+**Quando:** A fala fala de ESCALA: "em escala", "milhares de pessoas", "no mundo todo", "todo dia". `abreEm` nessa palavra. Fotos diferentes do mesmo assunto (de 3 a 6; menos se repetem). Tela cheia de 2 a 4 s, uma por vídeo.
+
+**Campos:**
+
+- `itens`: de 1 a 6 fotos ou vídeos: { midia }
+- `abreEm`: o segundo em que a câmera se afasta (fala:"escala"). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `texto`: uma frase curta que pousa no meio depois que abre, até umas 18 letras (opcional)
+- `textoEm`: o segundo da frase (sem ele, 0,5 s depois de abrir). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `texto` (Frase, campo `texto`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/mosaico/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela mosaico --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"itens":[{"midia":"telas/foto/paisagem.jpg"},{"midia":"telas/foto/balao-06.jpg"},{"midia":"telas/isolar/foto.jpg"},{"midia":"telas/isolar/foto.jpg"},{"midia":"telas/foto/balao-06.jpg"},{"midia":"telas/isolar/foto.jpg"}],"abreEm":"fala:\"...\"","texto":"em escala"}'
+```
+
 ## `multidao`: Um na multidão
 
 Uma grade de pessoas apagadas num cartão; na palavra certa uma (ou poucas) acende na cor da conta, com um ícone em cima, e as outras recuam.
@@ -1840,6 +1911,57 @@ Sem cartão em volta: a marca da conta num disco no centro, com um brilho na cor
 
 ```
 projeto cartao por --tela orbita --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"casca":"claro","itens":[{"icone":"message","nome":"WhatsApp","em":"fala:\"...\""},{"icone":"calendar","nome":"Agenda","em":"fala:\"...\""},{"icone":"wallet","nome":"Pix","em":"fala:\"...\""},{"icone":"file","nome":"Receita","em":"fala:\"...\""}],"apertado":2,"apertoEm":"fala:\"...\"","rotulo":"Confirma pelo WhatsApp","feito":"Tudo num lugar","feitoEm":"fala:\"...\""}'
+```
+
+## `pais`: País no mapa
+
+O mapa que mostra de onde é a notícia: começa no continente, a câmera voa até o país, que acende na cor da marca, o pino cai na cidade e a etiqueta diz o lugar. Os contornos são os de verdade, de qualquer país do mundo.
+
+**Quando:** A fala diz um PAÍS ou uma cidade de um país ("na Nigéria", "um hospital de Lyon"): de onde é a pessoa, a pesquisa, a empresa. `pinoEm` na palavra do lugar. `lat` e `lon` são as da cidade de verdade (confira; sem certeza, deixe sem: o pino fica no meio do país). Tela cheia de 2,5 a 4 s. Para uma rua ou o tempo até um endereço, a `mapa`; para alguém sendo guiado, a `rota`.
+
+**Campos:**
+
+- `pais`: o código do país em duas letras (ISO: "NG" Nigéria, "BR" Brasil, "US" Estados Unidos, "FR" França)
+- `nome`: o nome que aparece (sem ele, o nome do país em português) (opcional)
+- `cidade`: a cidade, na etiqueta de cima (opcional)
+- `lat`: a latitude da cidade em graus (sul negativo) (opcional, com `lon`)
+- `lon`: a longitude da cidade em graus (oeste negativo) (opcional, com `lat`)
+- `zoomEm`: o segundo em que a câmera voa até o país (sem ele, logo na entrada). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `pinoEm`: o segundo em que o pino cai (fala:"Nigéria"). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `cidade` (Cidade, campo `cidade`, cor, fonte e sombra), `nome` (País, campo `nome`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/pais/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela pais --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"pais":"FR","cidade":"Lyon","lat":45.76,"lon":4.84,"zoomEm":"fala:\"...\"","pinoEm":"fala:\"...\""}'
+```
+
+## `pedestal`: Pedestal
+
+Uma coisa em cima de um pedestal branco, com o preço numa placa da cor da marca. Na palavra que diz que ela é cara ou para poucos, o pedestal cresce, a câmera se afasta, uma escada curta chega do lado e uma seta pontilhada sobe até onde a escada não alcança.
+
+**Quando:** A fala diz que algo é CARO, inacessível, distante, para poucos: `cresceEm` nessa palavra ("inacessíveis"). Sem `cresceEm` é a vitrine de um objeto com o preço. `imagem` é o objeto SEM fundo (PNG recortado: `imagem` com fundo transparente, ou o recorte de uma foto). O preço só com fonte ou dito na fala; sem ele, `placa` leva o nome curto. Tela cheia de 3 a 6 s, uma por vídeo.
+
+**Campos:**
+
+- `imagem`: o objeto em cima do pedestal: o id de uma imagem do projeto SEM fundo (PNG recortado rente ao objeto: sobra transparente embaixo o faz flutuar)
+- `placa`: a placa do pedestal: o preço ("R$ 799") ou o nome curto (opcional)
+- `detalhe`: a linha pequena da placa: o modelo ou de onde vem o preço (opcional)
+- `placaEm`: o segundo em que a placa aparece (sem ele, logo na entrada). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `cresceEm`: o segundo em que o pedestal cresce e a escada chega (fala:"inacessível") (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `setaEm`: o segundo em que a seta pontilhada sobe (sem ele, 0,9 s depois de crescer). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `@imagem` (Objeto), `placa` (Placa, campo `placa`, cor, fonte e sombra), `detalhe` (Linha pequena, campo `detalhe`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/pedestal/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela pedestal --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"imagem":"telas/colunas/maca.png","placa":"R$ 4.900","detalhe":"por unidade","placaEm":"fala:\"...\"","cresceEm":"fala:\"...\""}'
 ```
 
 ## `perfil`: @ numa pílula
@@ -2097,6 +2219,30 @@ O QR code do cliente num cartão, com o que ele faz em cima e uma linha pequena 
 projeto cartao por --tela qr --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado esquerda --campos '{"titulo":"Agende pelo WhatsApp","imagem":"telas-previa/qr.png","rodape":"Aponte a câmera do celular"}'
 ```
 
+## `quem`: Quem é a pessoa
+
+A pessoa de quem a fala fala: a foto dela num cartão branco, o nome numa faixa da cor da marca com alças de seleção, e até três fatos curtos que pousam em volta na palavra de cada um.
+
+**Quando:** A fala apresenta ALGUÉM que não é quem está falando: um inventor, um pesquisador, um paciente que autorizou ("um jovem de 20 anos criou"). A foto é a dela, de verdade, de uma fonte que se possa dizer; sem a foto da pessoa certa, não use esta tela (nunca o rosto de um banco no lugar). O nome e os fatos são os da fala ou de uma fonte conferida. Tela cheia de 2,5 a 5 s.
+
+**Campos:**
+
+- `midia`: a foto ou o vídeo da pessoa
+- `inicio`: o segundo do arquivo em que o vídeo começa (opcional)
+- `nome`: o nome da pessoa
+- `nomeEm`: o segundo em que o nome entra (fala:"o nome"). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `fatos`: até 3 fatos curtos: { texto, em } ("20 anos", "autodidata"), cada um na palavra dele (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `nome` (Nome, campo `nome`, cor, fonte e sombra), `fatos.<n>` (Fato, campo `fatos[].texto`, sai da lista, cor, fonte e sombra)
+
+**Prévia:** `src/telas/quem/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela quem --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"midia":"telas/isolar/foto.jpg","nome":"Maçã Gala","nomeEm":"fala:\"...\"","fatos":[{"texto":"crocante","em":"fala:\"...\""},{"texto":"colhida hoje","em":"fala:\"...\""}]}'
+```
+
 ## `rabisco`: Folha-resumo desenhada à mão
 
 Uma folha clara onde a caneta escreve o título à mão e o sublinha, e depois desenha cada item traço a traço: um ícone, uma seta curva até um segundo ícone quando o item é uma troca ("foto → vídeo"), e o rótulo à mão embaixo. Tudo em tinta escura; só UM item sai na cor da marca, para o olho ir nele.
@@ -2194,6 +2340,33 @@ projeto cartao por --tela regioes_rosto --em 'fala:"..."' --ate 'fim:"..."+1.5' 
 
 ```
 projeto cartao por --tela riscada --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"rotulo":"O motivo","linhas":[{"texto":"O problema não é o","jeito":"apoio","em":"fala:\"...\""},{"texto":"preço,","jeito":"riscada","em":"fala:\"...\""},{"texto":"é o","jeito":"apoio","em":"fala:\"...\""},{"texto":"silêncio.","jeito":"forte","em":"fala:\"...\""}],"riscaEm":"fala:\"...\""}'
+```
+
+## `rota`: Rota e localização
+
+Um mapa de ruas com o caminho se traçando e o ponto que anda nele até o destino; um desvio em pontilhado vermelho quando alguém se perde; e o celular de quem acompanha, que sobe com a localização ao vivo e o nome de quem recebe.
+
+**Quando:** A fala explica GPS, direção, rastreio ou alguém sendo acompanhado ("o GPS indica direções", "se ela se perder, envia a localização para um cuidador"): `rotaEm` em "direções", `desvioEm` em "se perder", `celularEm` em "celular", `contatoEm` em "cuidador". O mapa é só um desenho: nenhum nome de rua, nenhum endereço de verdade. Tela cheia de 3 a 7 s. Para um lugar e o tempo até ele, a `mapa`; para um país, a `pais`.
+
+**Campos:**
+
+- `rotulo`: a etiqueta do ponto que anda ("GPS") (opcional)
+- `destino`: o nome do destino ("Casa") (opcional)
+- `rotaEm`: o segundo em que o caminho se traça (sem ele, logo na entrada). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `desvioEm`: o segundo em que o desvio vermelho aparece (fala:"se perder") (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `celularEm`: o segundo em que o celular sobe (fala:"celular"); sem ele, não há celular (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `titulo`: a linha na tela do celular (padrão "Localização ao vivo") (opcional)
+- `contato`: quem recebe ("Cuidador") (opcional, com `celularEm`)
+- `contatoEm`: o segundo em que o nome de quem recebe aparece. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `rotulo` (Rótulo, campo `rotulo`, cor, fonte e sombra), `destino` (Destino, campo `destino`, cor, fonte e sombra), `titulo` (Linha pequena, campo `titulo`, cor, fonte e sombra), `contato` (Quem recebe, campo `contato`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/rota/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela rota --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"rotulo":"GPS","destino":"Casa","rotaEm":"fala:\"...\"","desvioEm":"fala:\"...\"","celularEm":"fala:\"...\"","titulo":"Localização ao vivo","contato":"Família","contatoEm":"fala:\"...\""}'
 ```
 
 ## `selo`: Selo de garantia

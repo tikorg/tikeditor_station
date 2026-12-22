@@ -1,0 +1,167 @@
+{
+  "id": "rota",
+  "nome": "Rota e localização",
+  "curto": "Rota",
+  "grupo": "explicar",
+  "resumo": "Um mapa de ruas com o caminho se traçando e o ponto que anda nele até o destino; um desvio em pontilhado vermelho quando alguém se perde; e o celular de quem acompanha, que sobe com a localização ao vivo e o nome de quem recebe.",
+  "quando": "A fala explica GPS, direção, rastreio ou alguém sendo acompanhado (\"o GPS indica direções\", \"se ela se perder, envia a localização para um cuidador\"): `rotaEm` em \"direções\", `desvioEm` em \"se perder\", `celularEm` em \"celular\", `contatoEm` em \"cuidador\". O mapa é só um desenho: nenhum nome de rua, nenhum endereço de verdade. Tela cheia de 3 a 7 s. Para um lugar e o tempo até ele, a `mapa`; para um país, a `pais`.",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "campos": {
+    "rotulo": "a etiqueta do ponto que anda (\"GPS\") (opcional)",
+    "destino": "o nome do destino (\"Casa\") (opcional)",
+    "rotaEm": "o segundo em que o caminho se traça (sem ele, logo na entrada)",
+    "desvioEm": "o segundo em que o desvio vermelho aparece (fala:\"se perder\") (opcional)",
+    "celularEm": "o segundo em que o celular sobe (fala:\"celular\"); sem ele, não há celular (opcional)",
+    "titulo": "a linha na tela do celular (padrão \"Localização ao vivo\") (opcional)",
+    "contato": "quem recebe (\"Cuidador\") (opcional, com `celularEm`)",
+    "contatoEm": "o segundo em que o nome de quem recebe aparece"
+  },
+  "origem": "geral",
+  "visuais": [],
+  "previa": {
+    "quadro": 1.9
+  },
+  "tipos": {
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "destino": {
+      "tipo": "texto",
+      "rotulo": "Destino"
+    },
+    "rotaEm": {
+      "tipo": "tempo"
+    },
+    "desvioEm": {
+      "tipo": "tempo"
+    },
+    "celularEm": {
+      "tipo": "tempo"
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "contato": {
+      "tipo": "texto",
+      "rotulo": "Quem recebe"
+    },
+    "contatoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5.4,
+    "rotulo": "GPS",
+    "destino": "Casa",
+    "rotaEm": 0.4,
+    "desvioEm": 2.0,
+    "celularEm": 3.0,
+    "titulo": "Localização ao vivo",
+    "contato": "Família",
+    "contatoEm": 3.8
+  },
+  "sons": [
+    {
+      "som": "swell-short",
+      "em": "entrada",
+      "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+      "som": "rise",
+      "em": "campo:rotaEm",
+      "padrao": 0.3,
+      "ganho": 0.14,
+      "sobre": "o caminho se traça"
+    },
+    {
+      "som": "wrong",
+      "em": "campo:desvioEm",
+      "sobre": "o desvio errado"
+    },
+    {
+      "som": "swoosh",
+      "em": "campo:celularEm",
+      "atraso": 0.15,
+      "ganho": 0.26,
+      "sobre": "o celular sobe"
+    },
+    {
+      "som": "notify",
+      "em": "campo:contatoEm",
+      "ganho": 0.3,
+      "se": "contato",
+      "pedaco": "contato",
+      "sobre": "quem recebe"
+    }
+  ],
+  "tempos": [
+    "rotaEm",
+    "desvioEm",
+    "celularEm",
+    "contatoEm"
+  ],
+  "textos": [
+    "rotulo",
+    "destino",
+    "titulo",
+    "contato"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "rotulo": null
+      }
+    },
+    "destino": {
+      "nome": "Destino",
+      "tipo": "texto",
+      "campo": "destino",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "destino": null
+      }
+    },
+    "titulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "titulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "titulo": ""
+      }
+    },
+    "contato": {
+      "nome": "Quem recebe",
+      "tipo": "texto",
+      "campo": "contato",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "contato": null
+      }
+    }
+  }
+}

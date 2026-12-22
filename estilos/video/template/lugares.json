@@ -1383,6 +1383,64 @@
     }
    }
   },
+  "cartoes_foto": {
+   "nome": "Cartões de foto",
+   "campos": [
+    "itens",
+    "dinheiro",
+    "dinheiroEm"
+   ],
+   "sons": [
+    {
+     "som": "swell",
+     "em": "entrada",
+     "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+     "som": "swoosh",
+     "em": "cada:itens",
+     "ganho": 0.2,
+     "minimo": 0.3,
+     "sobre": "um cartão chega e os outros abrem espaço"
+    },
+    {
+     "som": "pop",
+     "em": "cada:itens",
+     "no": "nomeEm",
+     "ganho": 0.2,
+     "sobre": "o nome ou o logo abre no pé"
+    },
+    {
+     "som": "coins",
+     "em": "campo:dinheiroEm",
+     "ganho": 0.4,
+     "sobre": "o dinheiro cai"
+    }
+   ],
+   "tempos": [
+    "itens[].em",
+    "itens[].nomeEm",
+    "itens[].trocaEm",
+    "dinheiroEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {
+    "itens[]": {
+     "nome": "Nome",
+     "tipo": "texto",
+     "campo": "itens[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "itens[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "celular": {
    "nome": "Celular com vídeo",
    "campos": [
@@ -3427,6 +3485,87 @@
     }
    }
   },
+  "deteccao": {
+   "nome": "Câmera que detecta",
+   "campos": [
+    "midia",
+    "inicio",
+    "rotulo",
+    "varreEm",
+    "alvos",
+    "alertaEm"
+   ],
+   "sons": [
+    {
+     "som": "swell",
+     "em": "entrada",
+     "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+     "som": "air-long",
+     "em": "campo:varreEm",
+     "padrao": 0.35,
+     "atraso": 0.4,
+     "ganho": 0.05,
+     "sobre": "a varredura desce"
+    },
+    {
+     "som": "blip-2",
+     "alterna": [
+      "blip-2",
+      "blip-1",
+      "blip-3"
+     ],
+     "em": "cada:alvos",
+     "ganho": 0.24,
+     "sobre": "uma coisa é achada"
+    },
+    {
+     "som": "notify",
+     "em": "campo:alertaEm",
+     "ganho": 0.3,
+     "sobre": "o alerta"
+    }
+   ],
+   "tempos": [
+    "varreEm",
+    "alvos[].em",
+    "alertaEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "alvos"
+   ],
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "rotulo": null
+     }
+    },
+    "alvos[]": {
+     "nome": "Alvo",
+     "tipo": "texto",
+     "campo": "alvos[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "alvos[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "digitado": {
    "nome": "Texto digitado num campo",
    "campos": [
@@ -4356,7 +4495,8 @@
     "forma",
     "texto",
     "cor",
-    "corTexto"
+    "corTexto",
+    "corForte"
    ],
    "sons": [],
    "tempos": [],
@@ -6349,6 +6489,65 @@
     }
    }
   },
+  "mosaico": {
+   "nome": "Mosaico que se multiplica",
+   "campos": [
+    "itens",
+    "abreEm",
+    "texto",
+    "textoEm"
+   ],
+   "sons": [
+    {
+     "som": "swell-short",
+     "em": "entrada",
+     "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+     "som": "whoosh",
+     "em": "campo:abreEm",
+     "atraso": 0.35,
+     "ganho": 0.26,
+     "sobre": "a câmera se afasta"
+    },
+    {
+     "som": "pop",
+     "em": "campo:textoEm",
+     "ganho": 0.24,
+     "se": "texto",
+     "pedaco": "texto",
+     "sobre": "a frase pousa"
+    }
+   ],
+   "tempos": [
+    "abreEm",
+    "textoEm"
+   ],
+   "cheia": true,
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {
+    "texto": {
+     "nome": "Frase",
+     "tipo": "texto",
+     "campo": "texto",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "texto": null
+     }
+    }
+   },
+   "tiposDasPecas": {
+    "texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "multidao": {
    "nome": "Um na multidão",
    "campos": [
@@ -7195,6 +7394,168 @@
     }
    }
   },
+  "pais": {
+   "nome": "País no mapa",
+   "campos": [
+    "pais",
+    "nome",
+    "cidade",
+    "lat",
+    "lon",
+    "zoomEm",
+    "pinoEm"
+   ],
+   "sons": [
+    {
+     "som": "swell-short",
+     "em": "entrada",
+     "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+     "som": "whoosh-soft",
+     "em": "campo:zoomEm",
+     "atraso": 0.3,
+     "ganho": 0.24,
+     "sobre": "a câmera voa até o país"
+    },
+    {
+     "som": "stamp",
+     "em": "campo:pinoEm",
+     "atraso": 0.14,
+     "ganho": 0.26,
+     "sobre": "o pino finca"
+    }
+   ],
+   "tempos": [
+    "zoomEm",
+    "pinoEm"
+   ],
+   "cheia": true,
+   "pedacos": {
+    "cidade": {
+     "nome": "Cidade",
+     "tipo": "texto",
+     "campo": "cidade",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "cidade": null
+     }
+    },
+    "nome": {
+     "nome": "País",
+     "tipo": "texto",
+     "campo": "nome",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "nome": ""
+     }
+    }
+   },
+   "tiposDasPecas": {
+    "cidade": {
+     "tipo": "texto"
+    },
+    "nome": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "pedestal": {
+   "nome": "Pedestal",
+   "campos": [
+    "imagem",
+    "placa",
+    "detalhe",
+    "placaEm",
+    "cresceEm",
+    "setaEm"
+   ],
+   "sons": [
+    {
+     "som": "swell",
+     "em": "entrada",
+     "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+     "som": "pop",
+     "em": "campo:placaEm",
+     "ganho": 0.24,
+     "se": "placa",
+     "pedaco": "placa",
+     "sobre": "a placa pousa"
+    },
+    {
+     "som": "rise",
+     "em": "campo:cresceEm",
+     "ganho": 0.24,
+     "sobre": "o pedestal cresce"
+    },
+    {
+     "som": "knock",
+     "em": "campo:cresceEm",
+     "atraso": 0.45,
+     "ganho": 0.26,
+     "sobre": "a escada encosta"
+    }
+   ],
+   "tempos": [
+    "placaEm",
+    "cresceEm",
+    "setaEm"
+   ],
+   "cheia": true,
+   "pedacos": {
+    "@imagem": {
+     "nome": "Objeto",
+     "tipo": "imagem",
+     "apagar": {
+      "imagem": null
+     }
+    },
+    "placa": {
+     "nome": "Placa",
+     "tipo": "texto",
+     "campo": "placa",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "placa": null
+     }
+    },
+    "detalhe": {
+     "nome": "Linha pequena",
+     "tipo": "texto",
+     "campo": "detalhe",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "detalhe": null
+     }
+    }
+   },
+   "tiposDasPecas": {
+    "placa": {
+     "tipo": "texto"
+    },
+    "detalhe": {
+     "tipo": "texto"
+    }
+   }
+  },
   "perfil": {
    "nome": "@ numa pílula",
    "campos": [
@@ -7908,6 +8269,72 @@
     }
    }
   },
+  "quem": {
+   "nome": "Quem é a pessoa",
+   "campos": [
+    "midia",
+    "inicio",
+    "nome",
+    "nomeEm",
+    "fatos"
+   ],
+   "sons": [
+    {
+     "som": "swell",
+     "em": "entrada",
+     "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+     "som": "swoosh",
+     "em": "campo:nomeEm",
+     "ganho": 0.22,
+     "sobre": "o nome entra"
+    },
+    {
+     "som": "pop",
+     "em": "cada:fatos",
+     "ganho": 0.26,
+     "sobre": "um fato pousa"
+    }
+   ],
+   "tempos": [
+    "nomeEm",
+    "fatos[].em"
+   ],
+   "cheia": true,
+   "listas": [
+    "fatos"
+   ],
+   "pedacos": {
+    "nome": {
+     "nome": "Nome",
+     "tipo": "texto",
+     "campo": "nome",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "nome": ""
+     }
+    },
+    "fatos[]": {
+     "nome": "Fato",
+     "tipo": "texto",
+     "campo": "fatos[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "nome": {
+     "tipo": "texto"
+    },
+    "fatos[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "rabisco": {
    "nome": "Folha-resumo desenhada à mão",
    "campos": [
@@ -8162,6 +8589,128 @@
      "tipo": "texto"
     },
     "linhas[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
+  "rota": {
+   "nome": "Rota e localização",
+   "campos": [
+    "rotulo",
+    "destino",
+    "rotaEm",
+    "desvioEm",
+    "celularEm",
+    "titulo",
+    "contato",
+    "contatoEm"
+   ],
+   "sons": [
+    {
+     "som": "swell-short",
+     "em": "entrada",
+     "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+     "som": "rise",
+     "em": "campo:rotaEm",
+     "padrao": 0.3,
+     "ganho": 0.14,
+     "sobre": "o caminho se traça"
+    },
+    {
+     "som": "wrong",
+     "em": "campo:desvioEm",
+     "sobre": "o desvio errado"
+    },
+    {
+     "som": "swoosh",
+     "em": "campo:celularEm",
+     "atraso": 0.15,
+     "ganho": 0.26,
+     "sobre": "o celular sobe"
+    },
+    {
+     "som": "notify",
+     "em": "campo:contatoEm",
+     "ganho": 0.3,
+     "se": "contato",
+     "pedaco": "contato",
+     "sobre": "quem recebe"
+    }
+   ],
+   "tempos": [
+    "rotaEm",
+    "desvioEm",
+    "celularEm",
+    "contatoEm"
+   ],
+   "cheia": true,
+   "pedacos": {
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "rotulo": null
+     }
+    },
+    "destino": {
+     "nome": "Destino",
+     "tipo": "texto",
+     "campo": "destino",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "destino": null
+     }
+    },
+    "titulo": {
+     "nome": "Linha pequena",
+     "tipo": "texto",
+     "campo": "titulo",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "titulo": ""
+     }
+    },
+    "contato": {
+     "nome": "Quem recebe",
+     "tipo": "texto",
+     "campo": "contato",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true,
+     "apagar": {
+      "contato": null
+     }
+    }
+   },
+   "tiposDasPecas": {
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "destino": {
+     "tipo": "texto"
+    },
+    "titulo": {
+     "tipo": "texto"
+    },
+    "contato": {
      "tipo": "texto"
     }
    }

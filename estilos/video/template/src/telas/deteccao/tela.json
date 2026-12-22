@@ -1,0 +1,160 @@
+{
+  "id": "deteccao",
+  "nome": "Câmera que detecta",
+  "curto": "Detecção",
+  "grupo": "explicar",
+  "resumo": "Um vídeo ou uma foto enche o quadro como o que um aparelho vê: os cantos do visor entram com a pílula de quem está vendo, uma varredura desce e cada coisa é achada na palavra dela, com cantos amarelos, um véu e o nome. No alerta, os contornos pulsam.",
+  "quando": "A fala explica algo que ENXERGA ou reconhece: um óculos, um sensor, um exame por imagem, um aplicativo que lê (\"os sensores detectam carros, buracos, paredes\"). A mídia é a cena vista (a rua do ponto de vista de quem anda, `banco`), e cada alvo fica em cima da coisa: OLHE o quadro no segundo dele e dê o canto e o tamanho em % da tela. `alertaEm` na palavra do aviso. Tela cheia de 3 a 7 s. Para só aproximar de um ponto de uma foto, a `visor`.",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "campos": {
+    "midia": "o vídeo ou a foto que enche o quadro",
+    "inicio": "o segundo do arquivo em que o vídeo começa (opcional)",
+    "rotulo": "a pílula do alto: quem está vendo (\"câmera\") (opcional)",
+    "varreEm": "o segundo em que a varredura desce (sem ele, logo na entrada)",
+    "alvos": "de 1 a 4 coisas achadas: { texto, x, y, w, h, em }: o nome (até umas 18 letras), o canto de cima à esquerda (x, y) e o tamanho (w, h), em % da TELA, e quando é achada",
+    "alertaEm": "o segundo em que os contornos pulsam (fala:\"alertas\") (opcional)"
+  },
+  "origem": "geral",
+  "visuais": [],
+  "previa": {
+    "quadro": 3.2
+  },
+  "tipos": {
+    "midia": {
+      "tipo": "midia",
+      "rotulo": "Mídia"
+    },
+    "inicio": {
+      "tipo": "numero",
+      "rotulo": "Começa em"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "varreEm": {
+      "tipo": "tempo"
+    },
+    "alvos": {
+      "tipo": "lista",
+      "rotulo": "Alvos",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "x": {
+          "tipo": "numero",
+          "rotulo": "X"
+        },
+        "y": {
+          "tipo": "numero",
+          "rotulo": "Y"
+        },
+        "w": {
+          "tipo": "numero",
+          "rotulo": "Largura"
+        },
+        "h": {
+          "tipo": "numero",
+          "rotulo": "Altura"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "alertaEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5,
+    "midia": "telas/foto/paisagem.jpg",
+    "rotulo": "câmera",
+    "varreEm": 0.5,
+    "alvos": [
+      {
+        "texto": "balão",
+        "x": 35,
+        "y": 39,
+        "w": 11,
+        "h": 30,
+        "em": 1.4
+      },
+      {
+        "texto": "montanha",
+        "x": 66,
+        "y": 54,
+        "w": 30,
+        "h": 16,
+        "em": 2.2
+      }
+    ],
+    "alertaEm": 3.4
+  },
+  "sons": [
+    {
+      "som": "swell",
+      "em": "entrada",
+      "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+      "som": "air-long",
+      "em": "campo:varreEm",
+      "padrao": 0.35,
+      "atraso": 0.4,
+      "ganho": 0.05,
+      "sobre": "a varredura desce"
+    },
+    {
+      "som": "blip-2",
+      "alterna": [
+        "blip-2",
+        "blip-1",
+        "blip-3"
+      ],
+      "em": "cada:alvos",
+      "ganho": 0.24,
+      "sobre": "uma coisa é achada"
+    },
+    {
+      "som": "notify",
+      "em": "campo:alertaEm",
+      "ganho": 0.3,
+      "sobre": "o alerta"
+    }
+  ],
+  "tempos": [
+    "varreEm",
+    "alvos[].em",
+    "alertaEm"
+  ],
+  "textos": [
+    "rotulo",
+    "alvos[].texto"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "rotulo": null
+      }
+    },
+    "alvos[]": {
+      "nome": "Alvo",
+      "tipo": "texto",
+      "campo": "alvos[].texto",
+      "apagar": "item"
+    }
+  }
+}

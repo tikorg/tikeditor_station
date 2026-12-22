@@ -1,10 +1,11 @@
 import { fonteDaMarca } from "../../fonts";
 import { useCurrentFrame } from "remotion";
-import { FPS, fonts, useLayout } from "../../theme";
+import { c, FPS, fonts, useLayout } from "../../theme";
 import { Pedaco, type TelaBase } from "../base";
 import { pousa } from "../escuro";
 import { emLinhas } from "../linhas";
 import { Atravessa, Coluna, useFolha } from "../numero/folha";
+import { ENTRELINHA_DO_RECORTE, LETRA_DO_RECORTE, linhasDoRecorte, RESPIRO_DO_RECORTE } from "./recorte";
 
 /* A faixa do título de um corte: de lado a lado do quadro, lisa, com o título em caixa alta na letra
    mais pesada da biblioteca (Montserrat, no peso 900). As medidas são as do motor de cortes sobre um
@@ -16,13 +17,16 @@ const EM = 1000 / 1562;
 const LADO = 60;
 
 export type FaixaProps = TelaBase & {
-  /** "faixa" (padrão: de lado a lado) ou "etiqueta" (um cartãozinho de cor no meio, que salta torto e endireita) */
-  forma?: "faixa" | "etiqueta";
+  /** "faixa" (padrão: de lado a lado), "etiqueta" (um cartãozinho de cor no meio, que salta torto e endireita) ou
+      "recorte" (2026-12-22: um papel recortado à mão na cor da marca, na emenda de uma tela dividida) */
+  forma?: "faixa" | "etiqueta" | "recorte";
   /** o título, curto: sai em caixa alta, em até duas linhas */
   texto: string;
   /** a cor da faixa (padrão o vermelho dos cortes) e a do texto (padrão branco) */
   cor?: string;
   corTexto?: string;
+  /** no "recorte": a cor das palavras entre *asteriscos* (padrão amarelo) */
+  corForte?: string;
 };
 
 /** Uma cor #rgb / #rrggbb é clara? (qualquer outra forma de cor conta como clara) */
@@ -65,8 +69,44 @@ const Etiqueta: React.FC<FaixaProps> = ({ em, ate, lado, texto, cor = "#FFFFFF",
   );
 };
 
+/* (2026-12-22) O recorte: um papel da cor da marca cortado à mão, de beiras tortas, um pouco mais estreito que o quadro,
+   com o título inclinado em até três linhas e as palavras fortes (*assim*) em amarelo. Mora na emenda de uma tela
+   dividida (`y` na emenda): cobre a costura das duas imagens, nunca a cabeça de quem fala. Abre do meio para os lados. */
+const BEIRA: [number, number][] = [[0.6, 9], [17, 2.5], [38, 7], [61, 0], [83, 5], [99.6, 1.5], [98.6, 34], [100, 66], [98.9, 96], [78, 92.5], [55, 100], [31, 94], [12, 98.5], [0, 92], [1.3, 60], [0.2, 33]];
+const Recorte: React.FC<FaixaProps> = ({ em, ate, texto, cor = c.accent, corTexto = c.onAccent, corForte = "#ffd21f" }) => {
+  const t = useCurrentFrame() / FPS;
+  const layout = useLayout();
+  const u = Math.min(layout.width, layout.height) / 1080;
+  const limpo = texto.replace(/\*/g, "").trim();
+  const linhas = linhasDoRecorte(limpo);
+  const maior = Math.max(...limpo.split(/\s+/).map(p => p.length));
+  const corpo = Math.min(LETRA_DO_RECORTE, (900 * linhas * 0.86) / (0.56 * Math.max(1, limpo.length)), 900 / (0.62 * maior)) * u;
+  const k = pousa(t, em, 0.42);
+  const abre = Math.min(1, k * 1.02);
+  let forte = false;
+  return (
+    <Atravessa em={em} ate={ate} yPadrao={50} capa>
+      <div style={{ display: "flex", justifyContent: "center", filter: `drop-shadow(0 ${10 * u}px ${18 * u}px rgba(6,10,30,.35))` }}>
+        <div style={{ width: 1010 * u, padding: `${RESPIRO_DO_RECORTE.cima * u}px ${48 * u}px ${RESPIRO_DO_RECORTE.baixo * u}px`, background: cor, clipPath: `polygon(${BEIRA.map(([x, y]) => `${(50 + (x - 50) * abre).toFixed(2)}% ${y}%`).join(",")})`, transform: `rotate(-1.2deg) scale(${(0.94 + 0.06 * k).toFixed(4)})`, textAlign: "center" }}>
+          <Pedaco id="texto">
+            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontStyle: "italic", fontSize: corpo, lineHeight: ENTRELINHA_DO_RECORTE, letterSpacing: "-.025em", textWrap: "balance", color: corTexto }}>
+              {texto.split(/(\*)/).map((parte, i) => {
+                if (parte === "*") {
+                  forte = !forte;
+                  return null;
+                }
+                return parte ? <span key={i} style={forte ? { color: corForte } : undefined}>{parte}</span> : null;
+              })}
+            </div>
+          </Pedaco>
+        </div>
+      </div>
+    </Atravessa>
+  );
+};
+
 /** Uma faixa de cor de lado a lado com um título em caixa alta: o assunto do vídeo nos primeiros segundos. */
-export const Faixa: React.FC<FaixaProps> = props => (props.forma === "etiqueta" ? <Etiqueta {...props} /> : <DeLadoALado {...props} />);
+export const Faixa: React.FC<FaixaProps> = props => (props.forma === "etiqueta" ? <Etiqueta {...props} /> : props.forma === "recorte" ? <Recorte {...props} /> : <DeLadoALado {...props} />);
 
 const DeLadoALado: React.FC<FaixaProps> = ({ em, ate, texto, cor = "#E8130F", corTexto = "#FFFFFF" }) => {
   const layout = useLayout();

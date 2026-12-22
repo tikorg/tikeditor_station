@@ -176,6 +176,8 @@
             "crackle",
             "snap",
             "air-hit",
+            "swell",
+            "swell-short",
             "nenhum"
           ],
           "rotulo": "Som"

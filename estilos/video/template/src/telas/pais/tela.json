@@ -1,0 +1,119 @@
+{
+  "id": "pais",
+  "nome": "País no mapa",
+  "curto": "País",
+  "grupo": "explicar",
+  "resumo": "O mapa que mostra de onde é a notícia: começa no continente, a câmera voa até o país, que acende na cor da marca, o pino cai na cidade e a etiqueta diz o lugar. Os contornos são os de verdade, de qualquer país do mundo.",
+  "quando": "A fala diz um PAÍS ou uma cidade de um país (\"na Nigéria\", \"um hospital de Lyon\"): de onde é a pessoa, a pesquisa, a empresa. `pinoEm` na palavra do lugar. `lat` e `lon` são as da cidade de verdade (confira; sem certeza, deixe sem: o pino fica no meio do país). Tela cheia de 2,5 a 4 s. Para uma rua ou o tempo até um endereço, a `mapa`; para alguém sendo guiado, a `rota`.",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "campos": {
+    "pais": "o código do país em duas letras (ISO: \"NG\" Nigéria, \"BR\" Brasil, \"US\" Estados Unidos, \"FR\" França)",
+    "nome": "o nome que aparece (sem ele, o nome do país em português) (opcional)",
+    "cidade": "a cidade, na etiqueta de cima (opcional)",
+    "lat": "a latitude da cidade em graus (sul negativo) (opcional, com `lon`)",
+    "lon": "a longitude da cidade em graus (oeste negativo) (opcional, com `lat`)",
+    "zoomEm": "o segundo em que a câmera voa até o país (sem ele, logo na entrada)",
+    "pinoEm": "o segundo em que o pino cai (fala:\"Nigéria\")"
+  },
+  "origem": "geral",
+  "visuais": [],
+  "previa": {
+    "quadro": 2.6
+  },
+  "tipos": {
+    "pais": {
+      "tipo": "texto",
+      "rotulo": "País"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Nome"
+    },
+    "cidade": {
+      "tipo": "texto",
+      "rotulo": "Cidade"
+    },
+    "lat": {
+      "tipo": "numero",
+      "rotulo": "Latitude"
+    },
+    "lon": {
+      "tipo": "numero",
+      "rotulo": "Longitude"
+    },
+    "zoomEm": {
+      "tipo": "tempo"
+    },
+    "pinoEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 3.8,
+    "pais": "FR",
+    "cidade": "Lyon",
+    "lat": 45.76,
+    "lon": 4.84,
+    "zoomEm": 0.6,
+    "pinoEm": 1.3
+  },
+  "sons": [
+    {
+      "som": "swell-short",
+      "em": "entrada",
+      "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "campo:zoomEm",
+      "atraso": 0.3,
+      "ganho": 0.24,
+      "sobre": "a câmera voa até o país"
+    },
+    {
+      "som": "stamp",
+      "em": "campo:pinoEm",
+      "atraso": 0.14,
+      "ganho": 0.26,
+      "sobre": "o pino finca"
+    }
+  ],
+  "tempos": [
+    "zoomEm",
+    "pinoEm"
+  ],
+  "textos": [
+    "nome",
+    "cidade"
+  ],
+  "pedacos": {
+    "cidade": {
+      "nome": "Cidade",
+      "tipo": "texto",
+      "campo": "cidade",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "cidade": null
+      }
+    },
+    "nome": {
+      "nome": "País",
+      "tipo": "texto",
+      "campo": "nome",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "nome": ""
+      }
+    }
+  }
+}

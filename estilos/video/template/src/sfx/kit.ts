@@ -85,6 +85,12 @@ export const KIT = {
   crackle: { file: "sfx/crackle.wav", gain: 0.39, lead: 0.17 },
   snap: { file: "sfx/snap.wav", gain: 0.45, lead: 0.05 },
   "air-hit": { file: "sfx/air-hit.wav", gain: 0.6, lead: 0.09 },
+  /* (2026-12-22, owner: "esse barulho que rola quando ta próximo de fazer um corte … vejo muita gente usando em vídeos
+     de reels de alta conversão") the breath that comes BEFORE a cut: air that opens and grows for half a second (a
+     quarter, `swell-short`) and bursts on the cut with a low touch. Synthesised here (scripts/sfx_sopro.py), no
+     sample. `t` is the cut: the file starts `lead` before it. */
+  swell: { file: "sfx/swell.wav", gain: 0.24, lead: 0.466 },
+  "swell-short": { file: "sfx/swell-short.wav", gain: 0.2, lead: 0.262 },
 } as const;
 
 export type SfxKind = keyof typeof KIT;

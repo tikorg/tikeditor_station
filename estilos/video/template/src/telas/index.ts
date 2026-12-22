@@ -108,6 +108,20 @@ import { Miniaturas } from "./miniaturas";
 import miniaturasJson from "./miniaturas/tela.json";
 import { Filme } from "./filme";
 import filmeJson from "./filme/tela.json";
+import { CartoesFoto } from "./cartoes_foto";
+import cartoesFotoJson from "./cartoes_foto/tela.json";
+import { Pedestal } from "./pedestal";
+import pedestalJson from "./pedestal/tela.json";
+import { Pais } from "./pais";
+import paisJson from "./pais/tela.json";
+import { Deteccao } from "./deteccao";
+import deteccaoJson from "./deteccao/tela.json";
+import { Rota } from "./rota";
+import rotaJson from "./rota/tela.json";
+import { Mosaico } from "./mosaico";
+import mosaicoJson from "./mosaico/tela.json";
+import { Quem } from "./quem";
+import quemJson from "./quem/tela.json";
 import { Cartas } from "./cartas";
 import cartasJson from "./cartas/tela.json";
 import { Prancha } from "./prancha";
@@ -267,6 +281,13 @@ export const TELAS = {
   enquadre: tela(Enquadre, enquadreJson),
   miniaturas: tela(Miniaturas, miniaturasJson),
   filme: tela(Filme, filmeJson),
+  cartoes_foto: tela(CartoesFoto, cartoesFotoJson),
+  pedestal: tela(Pedestal, pedestalJson),
+  pais: tela(Pais, paisJson),
+  deteccao: tela(Deteccao, deteccaoJson),
+  rota: tela(Rota, rotaJson),
+  mosaico: tela(Mosaico, mosaicoJson),
+  quem: tela(Quem, quemJson),
   cartas: tela(Cartas, cartasJson),
   prancha: tela(Prancha, pranchaJson),
   camera: tela(Camera, cameraJson),

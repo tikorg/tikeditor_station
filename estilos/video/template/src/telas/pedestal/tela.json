@@ -1,0 +1,127 @@
+{
+  "id": "pedestal",
+  "nome": "Pedestal",
+  "curto": "Pedestal",
+  "grupo": "explicar",
+  "resumo": "Uma coisa em cima de um pedestal branco, com o preço numa placa da cor da marca. Na palavra que diz que ela é cara ou para poucos, o pedestal cresce, a câmera se afasta, uma escada curta chega do lado e uma seta pontilhada sobe até onde a escada não alcança.",
+  "quando": "A fala diz que algo é CARO, inacessível, distante, para poucos: `cresceEm` nessa palavra (\"inacessíveis\"). Sem `cresceEm` é a vitrine de um objeto com o preço. `imagem` é o objeto SEM fundo (PNG recortado: `imagem` com fundo transparente, ou o recorte de uma foto). O preço só com fonte ou dito na fala; sem ele, `placa` leva o nome curto. Tela cheia de 3 a 6 s, uma por vídeo.",
+  "cheia": true,
+  "tomDoChao": "claro",
+  "campos": {
+    "imagem": "o objeto em cima do pedestal: o id de uma imagem do projeto SEM fundo (PNG recortado rente ao objeto: sobra transparente embaixo o faz flutuar)",
+    "placa": "a placa do pedestal: o preço (\"R$ 799\") ou o nome curto (opcional)",
+    "detalhe": "a linha pequena da placa: o modelo ou de onde vem o preço (opcional)",
+    "placaEm": "o segundo em que a placa aparece (sem ele, logo na entrada)",
+    "cresceEm": "o segundo em que o pedestal cresce e a escada chega (fala:\"inacessível\") (opcional)",
+    "setaEm": "o segundo em que a seta pontilhada sobe (sem ele, 0,9 s depois de crescer)"
+  },
+  "origem": "geral",
+  "visuais": [],
+  "previa": {
+    "quadro": 3.8
+  },
+  "tipos": {
+    "imagem": {
+      "tipo": "midia",
+      "rotulo": "Objeto"
+    },
+    "placa": {
+      "tipo": "texto",
+      "rotulo": "Placa"
+    },
+    "detalhe": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "placaEm": {
+      "tipo": "tempo"
+    },
+    "cresceEm": {
+      "tipo": "tempo"
+    },
+    "setaEm": {
+      "tipo": "tempo"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 5,
+    "imagem": "telas/colunas/maca.png",
+    "placa": "R$ 4.900",
+    "detalhe": "por unidade",
+    "placaEm": 0.7,
+    "cresceEm": 2.0
+  },
+  "sons": [
+    {
+      "som": "swell",
+      "em": "entrada",
+      "sobre": "o sopro que chega antes do corte e estoura nele"
+    },
+    {
+      "som": "pop",
+      "em": "campo:placaEm",
+      "ganho": 0.24,
+      "se": "placa",
+      "pedaco": "placa",
+      "sobre": "a placa pousa"
+    },
+    {
+      "som": "rise",
+      "em": "campo:cresceEm",
+      "ganho": 0.24,
+      "sobre": "o pedestal cresce"
+    },
+    {
+      "som": "knock",
+      "em": "campo:cresceEm",
+      "atraso": 0.45,
+      "ganho": 0.26,
+      "sobre": "a escada encosta"
+    }
+  ],
+  "tempos": [
+    "placaEm",
+    "cresceEm",
+    "setaEm"
+  ],
+  "textos": [
+    "placa",
+    "detalhe"
+  ],
+  "pedacos": {
+    "@imagem": {
+      "nome": "Objeto",
+      "tipo": "imagem",
+      "apagar": {
+        "imagem": null
+      }
+    },
+    "placa": {
+      "nome": "Placa",
+      "tipo": "texto",
+      "campo": "placa",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "placa": null
+      }
+    },
+    "detalhe": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "detalhe",
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true,
+      "apagar": {
+        "detalhe": null
+      }
+    }
+  }
+}

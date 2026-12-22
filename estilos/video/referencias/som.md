@@ -33,6 +33,9 @@ animada", "a música que mandei" valem mais que tudo aqui.
   contador, um a cada passo) e `sparkle-click` (o brilho de um clique que decide: um tique e um cintilar agudo
   curto, quando partículas saem do que foi clicado; o `--em` é o clique). Para um clique, um corte, algo que chega
   ou acende, use estes antes dos outros.
+- **O sopro antes do corte** (`swell`, e `swell-short` nas trocas leves): um ar que cresce por meio segundo e bate
+  no quadro do corte. O `--em` é o segundo do CORTE; o som começa antes sozinho. É dos reels rápidos, de muitos
+  cortes (`reel-de-noticia.md`): nas trocas de assunto, nunca em todas, nem dois a menos de 2 s.
 - Um efeito do banco no lugar do som do kit (`banco buscar "<termos em inglês>" --tipo efeito`, `banco pegar`,
   `projeto midia por`): `projeto efeito por --midia <id> --nome <o som do kit mais parecido> --em …`. O mesmo
   critério dos outros: um por coisa que acontece, baixo num vídeo falado.

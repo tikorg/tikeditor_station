@@ -164,6 +164,25 @@ export const palavrasDaLegenda = (em: number, ate: number, texto?: string, palav
   return palavras.filter(p => p && typeof p.w === "string" && p.s >= em - 0.05 && p.s < ate);
 };
 
+/** (2026-12-22) Cada grupo cabe numa linha só: o que passa de `letras` se parte na palavra em que passaria. */
+export const emUmaLinha = (grupos: Grupo[], letras = 21): Grupo[] =>
+  grupos.flatMap(g => {
+    if (g.forte) return [g];
+    const partes: Palavra[][] = [];
+    let conta = 0;
+    for (const p of g.palavras) {
+      const n = p.w.length + 1;
+      if (!partes.length || conta + n > letras + 1) {
+        partes.push([p]);
+        conta = n;
+      } else {
+        partes[partes.length - 1]!.push(p);
+        conta += n;
+      }
+    }
+    return partes.map((palavras, i) => ({ ...g, palavras, de: i ? palavras[0]!.s : g.de, ate: partes[i + 1]?.[0]!.s ?? g.ate }));
+  });
+
 /** Uma faixa na altura do quadro (px): de `top` a `bottom`. */
 export type Faixa = { top: number; bottom: number };
 

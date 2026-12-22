@@ -4,13 +4,14 @@ import { continueRender, delayRender, Freeze, useCurrentFrame } from "remotion";
 import { TELAS } from "..";
 import { F, SPRINGS, spr } from "../../take";
 import { fonteDaMarca, PLAYFAIR_ITALICA, type FonteDaMarca } from "../../fonts";
-import { c, fonts, FPS, useLayout } from "../../theme";
+import { c, fonts, FPS, luminance, mix, useLayout } from "../../theme";
+import { alturaDoRecorte } from "../faixa/recorte";
 import { BlocoCtx, marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto";
 import { camposNoTempo, cheiaDe, longaDe, SAIDA_DO_CARTAO } from "../../peca/linha";
 import type { Cartao } from "../../peca/tipos";
 import { useEscala, type TelaBase } from "../base";
 import { faixaDaLegenda } from "../estacao";
-import { agrupar, agruparComFortes, desviar, palavrasDaLegenda, presenca, type Faixa, type Palavra } from "./regras";
+import { agrupar, agruparComFortes, desviar, emUmaLinha, palavrasDaLegenda, presenca, type Faixa, type Palavra } from "./regras";
 
 export { agrupar, palavrasDaLegenda };
 export type { Palavra };
@@ -77,7 +78,9 @@ export type LegendaProps = TelaBase & {
       (2026-12-20, CONTRATO_PEDIDOS 192, as legendas que a pessoa escolhe vendo o exemplo) "frase": a frase inteira na
       tela, cada palavra acendendo quando é dita (com `porVez` 8 a 10 e `quebra` "pausa"); "degrau": duas palavras por
       vez, a segunda um degrau abaixo, a mais forte das duas grande numa serifada itálica (com `porVez` 2) */
-  estilo?: "acompanha" | "frase" | "degrau";
+  /** (2026-12-22) "marcada": pesada e inclinada, o anel na cor da marca e o destaque amarelo; sobre uma tela de chão
+      claro, escura sem anel e o destaque na cor da marca */
+  estilo?: "acompanha" | "frase" | "degrau" | "marcada";
   /** (2026-11-20) a legenda de vozes escolhidas (`projeto cartao legenda --vozes`): cada letra da transcrição
       (`f` de cada palavra) com quem ela é e a cor dela; a palavra sai na cor da voz que a diz */
   vozes?: Record<string, { quem: string; cor: string }>;
@@ -98,6 +101,10 @@ export const FANTASMA = "~legenda:";
     peito, abaixo do queixo de uma selfie (no reel de autoridade medido, a legenda da tela cheia fica em ~82% e o
     rosto vai até 63%). */
 export const NO_PEITO = 80;
+/** (2026-12-22) A faixa cortada à mão na emenda: a legenda "marcada" se põe em cima dela sozinha, sem o desvio. */
+const noRecorte = (o: { tela: string; campos?: unknown }) => o.tela === "faixa" && (o.campos as { forma?: unknown } | undefined)?.forma === "recorte";
+/** Onde a "marcada" fica sobre uma tela cheia, em % da altura: abaixo da área dos cartões da mesa (`PE_DA_AREA`). */
+const NA_MESA = 79;
 /** Quantas vezes a letra da legenda a frase forte tem (no reel medido, "NÃO RESOLVEM." tem ~1,8× a legenda). */
 export const FORTE_VEZES = 1.75;
 /** O vermelho da palavra de impacto do reel medido (o pixel de "INFLAMADA,"). */
@@ -127,7 +134,7 @@ const cortesDeCena = (linha: NonNullable<ReturnType<typeof useLinha>>): number[]
 ];
 
 /** A legenda palavra por palavra, só quando o pedido pede legenda: no estilo da referência, quando há uma. */
-export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], fortes = [], corForte, impacto = [], corImpacto = COR_IMPACTO, cor = "#ffffff", corDestaque = c.accent, porVez = 3, acende = false, caixaAlta = false, tamanho = 54, texto, palavras, altura, fixa, quebra, tom, contorno, grupo: modo, estilo, pintar, fonte, sombra: sombraDita, vozes }) => {
+export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], fortes = [], corForte, impacto = [], corImpacto = COR_IMPACTO, cor = "#ffffff", corDestaque: corDestaqueDita, porVez = 3, acende = false, caixaAlta = false, tamanho = 54, texto, palavras, altura, fixa, quebra, tom, contorno: contornoDito, grupo: modo, estilo, pintar, fonte, sombra: sombraDita, vozes }) => {
   const frame = useCurrentFrame();
   const s = useEscala();
   const layout = useLayout();
@@ -144,9 +151,10 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
       const tr = trechos.find(x => f >= x.f0 && f < x.f0 + x.n);
       return !!tr && tr.volume === 0 && (tr.tipo === "video" || tr.tipo === "audio");
     };
-    return agruparComFortes(texto ? ditas : ditas.filter(p => !mudo(p.s)), Math.max(1, porVez), quebra, fortes, impacto);
+    const todos = agruparComFortes(texto ? ditas : ditas.filter(p => !mudo(p.s)), Math.max(1, porVez), quebra, fortes, impacto);
+    return estilo === "marcada" ? emUmaLinha(todos) : todos;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [em, ate, texto, palavras, porVez, quebra, linha, fortes.join("|"), impacto.join("|")]);
+  }, [em, ate, texto, palavras, porVez, quebra, linha, estilo, fortes.join("|"), impacto.join("|")]);
   const chaves = useMemo(() => new Set(destaques.flatMap(d => [d, ...d.split(/\s+/)]).map(plain)), [destaques]);
   const t = frame / FPS;
   const visivel = t >= em && t < ate + 0.2;
@@ -175,7 +183,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
     () =>
       de === undefined || fim === undefined || !linha || fixa === true
         ? []
-        : linha.cartoes.filter(o => o.id !== bloco?.id && o.tela !== "legenda" && o.segue !== "imagem" && !cheiaDe(o, telas) && !longaDe(o, telas) && o.em < Math.min(fim, de + 30) && o.ate + SAIDA_DO_CARTAO > de),
+        : linha.cartoes.filter(o => o.id !== bloco?.id && o.tela !== "legenda" && !(estilo === "marcada" && noRecorte(o)) && o.segue !== "imagem" && !cheiaDe(o, telas) && !longaDe(o, telas) && o.em < Math.min(fim, de + 30) && o.ate + SAIDA_DO_CARTAO > de),
     // (`telas` é o registro: não muda)
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [linha, bloco?.id, de, fim, fixa],
@@ -286,7 +294,9 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   // quem fala (e por cima da gravação a letra é clara, seja qual for o chão do painel).
   // (2026-12-09) a legenda fixa (a mão a pôs ali) fica onde o x e o y dela dizem: nem a pessoa, nem a emenda, nem o
   // peito, nem a faixa da conversa a tiram dali (o editor mostra a alça onde o documento diz)
-  const naPessoa = !fixa && !!layout.painel && (!posto || Math.abs(bloco.x! - 50) < 1);
+  // (2026-12-22) a "marcada" segue a cena: com uma tela cheia ou o quadro dividido, o meio dela é o do quadro
+  const cenaInteira = estilo === "marcada" && (!!linha?.trechoEm(t)?.quadro || !!linha?.cheias.some(o => t >= o.em && t < o.ate));
+  const naPessoa = !fixa && !!layout.painel && !cenaInteira && (!posto || Math.abs(bloco.x! - 50) < 1);
   const meioDaPessoa = ((layout.pessoa.left + layout.pessoa.width / 2) / layout.width) * 100;
   // (2026-11-21, o reel de autoridade) numa peça de tela dividida, a legenda posta na emenda (o `y` dela na beira de
   // uma caixa de trecho, em %) desce para o peito nos trechos em tela cheia, como o editor humano medido fez: na
@@ -312,7 +322,13 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   const letras = grupo.palavras.reduce((n, p) => n + p.w.length + 1, 0);
   const aperto = naFamilia ? Math.min(1, Math.max(54 * u, Math.min(70 * u, (layout.width - 2 * s(46)) / (0.56 * letras))) / s(tamanho * 1.1)) : 1;
   const noPe = layout.height - layout.margem.bottom - 65 * u;
-  const pos: React.CSSProperties = naFamilia
+  // (2026-12-22, o reel de notícia medido) a "marcada" segue a cena: na tela dividida, em cima da faixa do título (ou na
+  // emenda, sem faixa), nunca no rosto de quem fala; numa tela cheia, abaixo dos cartões; no resto, onde a puseram
+  const recorte = estilo === "marcada" && emenda !== null ? linha?.cartoes.find(o => !o.off && noRecorte(o) && t >= o.em && t < o.ate) : undefined;
+  const naCena = fixa || youtube || estilo !== "marcada" || naFamilia || naConversa ? null : emenda !== null ? (recorte?.y !== undefined ? recorte.y - (alturaDoRecorte(String((recorte.campos as { texto?: unknown }).texto ?? "")) / 2 + 52) * u * (100 / layout.height) : (emenda / layout.height) * 100) : cheiaDeCima ? NA_MESA : null;
+  const pos: React.CSSProperties = naCena !== null
+    ? { top: `${naCena}%`, transform: "translateY(-50%)" }
+    : naFamilia
     ? { top: noPe, transform: "translateY(-50%)" }
     : naConversa
     ? { top: layout.height - layout.margem.bottom - faixaDaLegenda(layout.height) / 2 + desvio, transform: "translateY(-50%)" }
@@ -332,9 +348,13 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   // (2026-11-23, o reels do Cliente A: com `contorno` 3 a legenda ficou de letra ESCURA dentro do anel PRETO
   // sobre a `conversa` clara, "nem dá pra ler") uma letra com anel já lê em qualquer chão: ela fica com a cor
   // dela; só a letra sem anel escurece sozinha no chão claro. Pedida escura com anel, o anel fica claro.
-  const comAnel = contorno !== undefined && Number.isFinite(contorno) && contorno >= 1;
+  const comAnel = contornoDito !== undefined && Number.isFinite(contornoDito) && contornoDito >= 1;
   const escuro = (tom ?? (!comAnel && !naPessoa && linha?.tomEm(t) === "claro" ? "escuro" : "claro")) === "escuro";
-  const corDoAnel = escuro ? "#ffffff" : "#000000";
+  // (2026-12-22) "marcada": o anel grosso é da cor da marca (escurecida quando ela é clara: a letra branca tem que ler)
+  const marcada = estilo === "marcada";
+  const contorno = contornoDito ?? (marcada && !escuro ? 5 : undefined);
+  const corDestaque = corDestaqueDita ?? (marcada && !escuro ? "#ffd21f" : c.accent);
+  const corDoAnel = escuro ? "#ffffff" : marcada ? (luminance(c.accent) > 0.25 ? mix(c.accent, "#0b0d18", 0.6) : c.accent) : "#000000";
   const acompanha = estilo === "acompanha";
   const naFrase = estilo === "frase";
   const degrau = estilo === "degrau";
@@ -379,7 +399,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
       <div style={{ position: "absolute", ...(naPessoa ? { left: layout.pessoa.left, right: layout.width - layout.pessoa.left - layout.pessoa.width } : { left: 0, right: 0 }), ...pos, zIndex: 2, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
         {/* (2026-11-17, o dono: "a legenda ficou com uma sombra bem estranha") a sombra é da LETRA clara
             (`emVolta`, abaixo), nunca mais uma faixa escura de lado a lado do quadro */}
-        <div ref={caixa} data-desvio={desvio} {...(posto && naFamilia ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round((noPe / layout.height) * 1000) / 10 }) : posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: Math.round((bloco.y! + (desvio / layout.height) * 100) * 10) / 10 }) : marcaDaCaixa(bloco?.id))} style={{ display: "block", textAlign: "center", textWrap: "balance", margin: `0 ${-s(8)}px`, maxWidth: naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(inteiro || grupo.forte || degrau || naFamilia ? 46 : naFrase ? 90 : 140) }}>
+        <div ref={caixa} data-desvio={desvio} {...(posto && naCena !== null ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round(naCena * 10) / 10 }) : posto && naFamilia ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round((noPe / layout.height) * 1000) / 10 }) : posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: Math.round((bloco.y! + (desvio / layout.height) * 100) * 10) / 10 }) : marcaDaCaixa(bloco?.id))} style={{ display: "block", textAlign: "center", ...(estilo === "marcada" && !grupo.forte ? { whiteSpace: "nowrap" as const } : { textWrap: "balance" as const }), margin: `0 ${-s(8)}px`, maxWidth: naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(inteiro || grupo.forte || degrau || naFamilia || estilo === "marcada" ? 46 : naFrase ? 90 : 140) }}>
           {grupo.palavras.map((p, i) => {
             if (t < p.s - 0.03 && !guarda) return null;
             // "inteiro": o grupo já está lá, parado, do primeiro ao último quadro dele (a legenda dos cortes: nada
@@ -407,7 +427,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
                   position: "relative",
                   fontFamily: serifada ? `${PLAYFAIR_ITALICA}, serif` : familia,
                   fontWeight: serifada ? 500 : naFrase ? 700 : acompanha && !destaque && i !== agora ? 600 : 800,
-                  fontStyle: serifada ? "italic" : undefined,
+                  fontStyle: serifada || marcada ? "italic" : undefined,
                   fontSize: s((youtube ? tamanho : tamanho * 1.1) * (forte ? FORTE_VEZES : serifada ? 1.5 : 1) * aperto),
                   lineHeight: forte ? 1.02 : serifada ? 0.85 : degrau ? 1 : 1.18,
                   letterSpacing: serifada ? "-0.035em" : degrau ? "-0.05em" : undefined,
