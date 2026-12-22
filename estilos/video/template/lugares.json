@@ -8529,7 +8529,8 @@
    "campos": [
     "rotulo",
     "linhas",
-    "riscaEm"
+    "riscaEm",
+    "cor"
    ],
    "sons": [
     {

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { continueRender, delayRender, Freeze, useCurrentFrame } from "remotion";
+import { continueRender, delayRender, Freeze, getRemotionEnvironment, Sequence, useCurrentFrame } from "remotion";
 import { TELAS } from "..";
 import { F, SPRINGS, spr } from "../../take";
 import { fonteDaMarca, PLAYFAIR_ITALICA, type FonteDaMarca } from "../../fonts";
@@ -11,7 +11,7 @@ import { camposNoTempo, cheiaDe, longaDe, SAIDA_DO_CARTAO } from "../../peca/lin
 import type { Cartao } from "../../peca/tipos";
 import { useEscala, type TelaBase } from "../base";
 import { faixaDaLegenda } from "../estacao";
-import { agrupar, agruparComFortes, desviar, emUmaLinha, palavrasDaLegenda, presenca, type Faixa, type Palavra } from "./regras";
+import { agrupar, agruparComFortes, desviar, emUmaLinha, jaEscrita, palavrasDaLegenda, presenca, type Faixa, type Palavra } from "./regras";
 
 export { agrupar, palavrasDaLegenda };
 export type { Palavra };
@@ -109,6 +109,16 @@ const NA_MESA = 79;
 export const FORTE_VEZES = 1.75;
 /** O vermelho da palavra de impacto do reel medido (o pixel de "INFLAMADA,"). */
 export const COR_IMPACTO = "#EC1018";
+/** (2026-12-22) O que está dentro, parado no quadro `quadro`. No render o relógio anda com uma <Sequence>: o <Freeze>
+    prende o quadro ao tamanho da composição, que no caminho rápido (peca/Peca.tsx, `quadros`) é só a lista das fotos, e
+    o cartão medido fora do tempo dele não desenhava nada (no arquivo a legenda ficava em cima do cartão de que ela
+    saía no editor). No player, o <Freeze> de sempre: uma <Sequence> que anda mexe na linha do tempo dele a cada quadro. */
+const Parado: React.FC<{ quadro: number; children: React.ReactNode }> = ({ quadro, children }) => {
+  const agora = useCurrentFrame();
+  if (!getRemotionEnvironment().isRendering) return <Freeze frame={quadro}>{children}</Freeze>;
+  return <Sequence from={agora - quadro} layout="none">{children}</Sequence>;
+};
+
 const Fantasma: React.FC<{ c: Cartao; aoMontar: (id: string, no: HTMLDivElement | null) => void }> = ({ c: cartao, aoMontar }) => {
   const Tela = (TELAS as unknown as Record<string, { Tela: React.FC<Record<string, unknown>> } | undefined>)[cartao.tela]?.Tela;
   const campos = useMemo(() => camposNoTempo(cartao.campos, cartao.em), [cartao.campos, cartao.em]);
@@ -116,11 +126,11 @@ const Fantasma: React.FC<{ c: Cartao; aoMontar: (id: string, no: HTMLDivElement 
   if (!Tela) return null;
   return (
     <div ref={no => aoMontar(cartao.id, no)} style={{ position: "absolute", inset: 0 }}>
-      <Freeze frame={Math.max(F(cartao.em), F(cartao.ate) - 1)}>
+      <Parado quadro={Math.max(F(cartao.em), F(cartao.ate) - 1)}>
         <BlocoCtx.Provider value={bloco}>
           <Tela {...campos} em={cartao.em} ate={cartao.ate} />
         </BlocoCtx.Provider>
-      </Freeze>
+      </Parado>
     </div>
   );
 };
@@ -272,7 +282,10 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   // (2026-11-21, CONTRATO_PEDIDOS 96; o reel de um editor humano: a palavra gigante TOMA o lugar da legenda) com uma
   // `titulo` grande no quadro, a legenda sai daqueles segundos
   const gigante = !!linha?.cartoes.some(o => o.tela === "titulo" && !(o.campos as { forma?: unknown } | undefined)?.forma && !o.off && t >= o.em && t < o.ate);
-  if (!visivel || !grupo || gigante) return null;
+  // (2026-12-22, CONTRATO_PEDIDOS 208) o cartão "Comenta a palavra" já escreve o que a fala diz ("Comenta GALERIA que a
+  // equipe te ensina"): a página que está inteira nele não se escreve de novo ao lado (saía do cartão para a boca)
+  const noCartao = !fixa && !!grupo && vizinhos.some(o => o.tela === "comentar" && jaEscrita(grupo.palavras.map(p => p.w), [o.campos?.rotulo, o.campos?.palavra, o.campos?.nota].filter(x => typeof x === "string").join(" ")));
+  if (!visivel || !grupo || gigante || noCartao) return null;
 
   const youtube = layout.id === "youtube";
   // (CONTRATO_PEDIDOS 96, a tela dividida) a gravação numa caixa do quadro: a legenda que não diz a altura fica na

@@ -153,7 +153,9 @@ export const TOOL_TIMEOUT_SECONDS = {
   transcrever: 20 * 60,
   // (2026-12-18, CONTRATO_PEDIDOS 188) a piece dubbed: the original brought (up to 30 min for a phone's 4K),
   // the takes, the check, and the lipsync window after window (37 s of video took ~8 min on 12-17)
-  dublar: 90 * 60
+  dublar: 90 * 60,
+  // (2026-12-22, CONTRATO_PEDIDOS 205) 4 to 8 min a scene, three at a time
+  trocar: 90 * 60
 } as const
 
 export const GATEWAY_ROUTES = {
@@ -172,7 +174,9 @@ export const GATEWAY_ROUTES = {
   // (2026-11-18) the words of a recording, who says each one, heard in the cloud
   transcrever: '/ferramentas/transcrever',
   // (2026-12-18, CONTRATO_PEDIDOS 188) a piece of video spoken in another language, the mouth following
-  dublar: '/ferramentas/dublar'
+  dublar: '/ferramentas/dublar',
+  // (2026-12-22, CONTRATO_PEDIDOS 205) other clothes and another place at each snap of the fingers
+  trocar: '/ferramentas/trocar'
 } as const
 
 export type ToolName = Exclude<keyof typeof GATEWAY_ROUTES, 'health'>
@@ -315,6 +319,8 @@ export const GATEWAY_ERRORS = {
    * skipped), each named. Nothing of the lipsync was paid.
    */
   dubbingRedo: 'E_DUBLAGEM_REFAZER',
+  /** (2026-12-22, CONTRATO_PEDIDOS 205) `trocar`: a scene was not made. What was paid stays in the cache. */
+  sceneSwapFailed: 'E_TROCA_FALHOU',
   /** In an `erro` line: anything else that broke on the station. */
   internal: 'E_ESTACAO'
 } as const
@@ -605,6 +611,36 @@ export type DublarResult = {
   midias?: Record<string, string>
   /** `fazer`: seconds of video lipsynced in this call (the cache's not counted). */
   segundosLipsync?: number
+}
+
+/*
+|--------------------------------------------------------------------------
+| trocar
+|--------------------------------------------------------------------------
+|
+| (2026-12-22, CONTRATO_PEDIDOS 205) One take where, at each snap of the
+| fingers, the person is in other clothes and another place while the speech
+| goes on (`src/gateway/tools/trocar.ts`). `trocar cortes --peca <id>` (free)
+| writes the scenes between the snaps to `dados/cenas/<peça>.json`; the agent
+| writes what each one is; `trocar --peca <id>` makes them and swaps the
+| recording of the piece's trechos for the new one (same clock). Usage line:
+| `imagem` with the window's seconds (the model's name).
+|
+*/
+
+export type TrocarRequest =
+  | { acao: 'cortes'; peca: string }
+  | { acao: 'fazer'; peca: string }
+
+export type TrocarResult = {
+  linhas: string[]
+  /** `cortes`: the file to fill. */
+  arquivo?: WorkPath
+  cenas?: number
+  /** `fazer`: the new recordings (old media id → new). */
+  midias?: Record<string, string>
+  /** `fazer`: seconds paid in this call (the cache's not counted). */
+  segundosPagos?: number
 }
 
 export type TranscreverResult = {
@@ -1545,6 +1581,7 @@ export type GatewayTools = {
   projeto: ToolCall<ProjetoRequest, ProjetoResult>
   transcrever: ToolCall<TranscreverRequest, TranscreverResult>
   dublar: ToolCall<DublarRequest, DublarResult>
+  trocar: ToolCall<TrocarRequest, TrocarResult>
 }
 
 /**

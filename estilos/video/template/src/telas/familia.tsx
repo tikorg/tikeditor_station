@@ -113,7 +113,7 @@ export const Rotulo: React.FC<{ texto?: string; em: number; m: Medidas }> = ({ t
 
 /** Uma linha de texto da família: as palavras sobem de trás da linha; a forte é escrita da esquerda para a direita; a riscada
     chega grande e fora de foco, e o risco passa em `riscaEm`. */
-const Linha: React.FC<{ l: LinhaPronta; m: Medidas; riscaEm: number }> = ({ l, m, riscaEm }) => {
+const Linha: React.FC<{ l: LinhaPronta; m: Medidas; riscaEm: number; cor?: string }> = ({ l, m, riscaEm, cor }) => {
   const frame = useCurrentFrame();
   const ficha = useIdentidade();
   const k = useTons();
@@ -129,7 +129,7 @@ const Linha: React.FC<{ l: LinhaPronta; m: Medidas; riscaEm: number }> = ({ l, m
     const risca = ramp(frame, F(l.em + dura), F(l.em + dura) + 12, ease.out);
     const passa = ramp(frame, F(l.em), F(l.em) + 12, ease.out);
     return (
-      <div style={{ ...base, ...letra, fontSize: l.corpo, position: "relative", ...(naCaixa?.jeito === "chip" ? { backgroundImage: `linear-gradient(${naCaixa.risco}, ${naCaixa.risco})`, backgroundRepeat: "no-repeat", backgroundSize: `${(passa * 100).toFixed(1)}% 100%`, borderRadius: 16 * m.u, padding: "0 0.14em 0.04em", margin: "0.06em 0" } : {}) }}>
+      <div style={{ ...base, ...letra, ...(cor ? { color: cor, textShadow: undefined } : {}), fontSize: l.corpo, position: "relative", ...(naCaixa?.jeito === "chip" ? { backgroundImage: `linear-gradient(${naCaixa.risco}, ${naCaixa.risco})`, backgroundRepeat: "no-repeat", backgroundSize: `${(passa * 100).toFixed(1)}% 100%`, borderRadius: 16 * m.u, padding: "0 0.14em 0.04em", margin: "0.06em 0" } : {}) }}>
         {naCaixa?.jeito === "risco" && <Risco cor={naCaixa.risco} p={risca} />}
         {/* a máscara tem folga em volta: a cauda da itálica nunca sai cortada */}
         <span style={{ display: "inline-block", opacity: x > 0 ? 1 : 0, padding: "0.2em 0.16em 0.3em", margin: "-0.2em -0.16em -0.3em", transform: `translateX(${((x / 118 - 1) * 22 * m.u).toFixed(2)}px)`, ...(mascara ? { WebkitMaskImage: mascara, maskImage: mascara } : {}) }}>{l.texto}</span>
@@ -141,8 +141,8 @@ const Linha: React.FC<{ l: LinhaPronta; m: Medidas; riscaEm: number }> = ({ l, m
     const z = ramp(frame, F(riscaEm), F(riscaEm) + 9, ease.inOut);
     return (
       <div style={{ ...base, position: "relative" }}>
-        <span style={{ display: "inline-block", transformOrigin: "20% 60%", opacity: Math.min(1, x * 2) * (1 - z * 0.55), transform: `scale(${(1.55 - 0.55 * x).toFixed(4)})`, filter: x > 0 && x < 1 ? `blur(${((1 - x) * 30 * m.u).toFixed(1)}px)` : undefined }}>{l.texto}</span>
-        <span aria-hidden data-risco="" style={{ position: "absolute", left: "-2%", right: "-3%", top: "52%", height: Math.max(6, l.corpo * 0.09), marginTop: -l.corpo * 0.045, borderRadius: 99, background: naCaixa?.jeito === "chip" || naCaixa?.jeito === "risco" ? naCaixa.risco : naCaixa ? c.accent : (forte?.color as string) ?? c.accent, transformOrigin: "0% 50%", opacity: z > 0 ? 1 : 0, transform: `rotate(-3.2deg) scaleX(${z.toFixed(4)})` }} />
+        <span style={{ display: "inline-block", color: cor, transformOrigin: "20% 60%", opacity: Math.min(1, x * 2) * (1 - z * (cor ? 0 : 0.55)), transform: `scale(${(1.55 - 0.55 * x).toFixed(4)})`, filter: x > 0 && x < 1 ? `blur(${((1 - x) * 30 * m.u).toFixed(1)}px)` : undefined }}>{l.texto}</span>
+        <span aria-hidden data-risco="" style={{ position: "absolute", left: "-2%", right: "-3%", top: "52%", height: Math.max(6, l.corpo * 0.09), marginTop: -l.corpo * 0.045, borderRadius: 99, background: cor ? "currentColor" : naCaixa?.jeito === "chip" || naCaixa?.jeito === "risco" ? naCaixa.risco : naCaixa ? c.accent : (forte?.color as string) ?? c.accent, transformOrigin: "0% 50%", opacity: z > 0 ? 1 : 0, transform: `rotate(-3.2deg) scaleX(${z.toFixed(4)})` }} />
       </div>
     );
   }
@@ -160,14 +160,14 @@ const Linha: React.FC<{ l: LinhaPronta; m: Medidas; riscaEm: number }> = ({ l, m
   );
 };
 
-export const Linhas: React.FC<{ prontas: LinhaPronta[]; m: Medidas; riscaEm?: number }> = ({ prontas, m, riscaEm }) => {
+export const Linhas: React.FC<{ prontas: LinhaPronta[]; m: Medidas; riscaEm?: number; /** a cor da palavra errada e da certa (a riscada); sem ela, a do visual */ cor?: string }> = ({ prontas, m, riscaEm, cor }) => {
   const ficha = useIdentidade();
   const riscada = prontas.find(l => l.jeito === "riscada");
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", flex: "none", ...sombraDaLetraNua(m.cheia ? null : ficha, m.u) }}>
       {prontas.map(l => (
         <Pedaco key={l.i} id={`linhas.${l.i}`} em={l.em}>
-          <Linha l={l} m={m} riscaEm={riscaEm ?? (riscada ? riscada.em + 0.5 : 0)} />
+          <Linha l={l} m={m} riscaEm={riscaEm ?? (riscada ? riscada.em + 0.5 : 0)} cor={cor} />
         </Pedaco>
       ))}
     </div>

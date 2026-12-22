@@ -257,6 +257,7 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/texto-na-tela.md` | ao escrever o texto de uma tela: encurtar, o tempo de ler, o que a tela pode afirmar |
 | `referencias/apoio.md` | as imagens de apoio: o que mostrar, onde não, achar no banco |
 | `referencias/por-dentro-filmado.md` | a fala ou o pedido explica algo que acontece onde câmera não entra (um procedimento, um mecanismo) e pede ver acontecer, realista: o clipe que entra, mostra e volta, sem corte |
+| `referencias/troca-de-cena.md` | a roupa e o lugar da pessoa trocam no meio da fala, no estalo de dedo: achar os cortes, pesquisar, mostrar o valor, escrever cada cena e conferir |
 | `referencias/transicoes.md` | sempre que uma seção muda: o respiro (`voz --pausa`), os três tempos (imagem, voz, cartão), as passagens (corte, dissolver, viagem, queimado, luz, preto…) e quando um efeito quer dizer algo |
 | `referencias/enquadramento.md` | uma tela disputa o quadro com a pessoa; aproximar, abrir espaço; o chão embaixo do cartão e o cartão que vai ao lado; a pessoa separada do fundo; numa gravação de tela, mirar o campo ou o botão |
 | `referencias/explicacao-ao-vivo.md` | o jeito "Você explicando": a pessoa num cartão de canto arredondado e, em cima dela, o que ela diz se montando (o prédio, a planta, o mapa, o rosto); ela muda de roupa e vira um personagem |

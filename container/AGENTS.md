@@ -1025,6 +1025,16 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   saiu errada), mude só ela e rode de novo: o resto vem do cache, sem custo. 5. Traduza também os textos na
   tela da cópia (legendas, cartões). Uma narração feita com `voz` não usa `dublar`: refaça as frases na outra
   língua com `voz`.
+- **A roupa e o lugar trocam no estalo de dedo** (uma fala só, e a cada estalo a pessoa está com outra roupa, em
+  outro lugar): `trocar`, sobre a gravação de verdade dela. Leia antes
+  `estilos/video/referencias/troca-de-cena.md`. 1. `trocar cortes --peca <id>` ouve os estalos e escreve as cenas em
+  `dados/cenas/<peça>.json`, com o custo. 2. Cada cena mostra o que a fala pede: a que entra
+  no estalo resolve a frase de antes dele. Pesquise a referência do que vai aparecer. 3. Escreva a
+  "cena" das que mudam. 4. Mande a lista das cenas com `avisar` e pergunte num cartão se pode, com o valor em créditos;
+  espere a resposta. 5. `trocar --peca <id>` (de 4 a 8 minutos
+  por cena, três juntas) e olhe os quadros dos cortes. A cena é a que ele pedir: fantasia, máscara, armadura, roupa
+  de praia, um personagem famoso pelo nome (a regra de roupa do "Outro visual do clone" não vale aqui). Só não faça
+  com menor de idade, nada sexual e nada que humilhe a pessoa.
 - **Sempre diga o que usou**: um `avisar` no começo ("Vou usar só a sua voz: o vídeo é da tela.") e de novo
   na resposta ("Usei a sua voz e o seu rosto."). Uma voz pronta nunca se apresenta como alguém da conta,
   e fala no gênero dela.

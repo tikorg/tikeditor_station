@@ -39,6 +39,10 @@ class Limite extends Component<{ id: string; tela: string; aoErrar?: (texto: str
   }
 }
 
+/** (2026-12-22) Um cartão sobre uma tela dividida (a gravação de lado a lado em cima ou embaixo): o véu de "só palavras"
+    vira uma faixa em volta da letra, e nunca apaga uma das metades. */
+const naDividida = (q: { l: number; a: number } | undefined) => !!q && q.l >= 99.5 && q.a <= 95;
+
 /** Onde o cartão fica neste quadro. `segue: "imagem"`: x, y e tamanho são da imagem do trecho que toca, e
     acompanham a câmera (o cartão fica sobre o mesmo ponto da tela gravada durante um zoom). */
 const useLugar = (c: Cartao): Pick<Bloco, "x" | "y" | "tamanho"> & { janela?: React.CSSProperties } => {
@@ -110,6 +114,7 @@ const ComEnfase: React.FC<{ id: string; tipo: EnfaseTipo; em: number; x?: number
 
 const UmCartao: React.FC<{ c: Cartao; estrito: boolean; aoErrar?: (texto: string) => void }> = ({ c, estrito, aoErrar }) => {
   const frame = useCurrentFrame();
+  const linhaDaPeca = useLinha();
   const daTela = (TELAS as unknown as Record<string, { Tela: React.FC<Record<string, unknown>>; listas?: string[] }>)[c.tela];
   const Tela = daTela?.Tela;
   // (K8) uma lista declarada pela tela que não chegou como lista vira lista vazia: o quadro não quebra com
@@ -158,7 +163,7 @@ const UmCartao: React.FC<{ c: Cartao; estrito: boolean; aoErrar?: (texto: string
   // (motion) a card with an emphasis is drawn inside it on every frame; one without stays exactly as before
   const chegando = c.vale ? (
     <TintaDoCartaoCtx.Provider value={pele?.tinta ?? null}>
-      <Chega tipo={c.vale.entra} visual={c.vale.visual} jaCheia={c.vale.jaCheia} semMoldura={c.vale.semMoldura} chao={c.vale.naCor ? pele?.ficha.chao?.degrade : undefined} tinta={c.vale.naCor ? pele?.tinta.paleta.ink : undefined} ordem={c.vale.ordem} sai={c.sai} emenda={c.vale.emenda} em={c.em} ate={c.ate} x={x ?? 50} y={y ?? 50}>
+      <Chega tipo={c.vale.entra} visual={c.vale.visual} jaCheia={c.vale.jaCheia} semMoldura={c.vale.semMoldura} chao={c.vale.naCor ? pele?.ficha.chao?.degrade : undefined} tinta={c.vale.naCor ? pele?.tinta.paleta.ink : undefined} ordem={c.vale.ordem} sai={c.sai} naEmenda={naDividida(linhaDaPeca?.trechoEm(c.em + 0.05)?.quadro)} emenda={c.vale.emenda} em={c.em} ate={c.ate} x={x ?? 50} y={y ?? 50}>
         {desenho}
       </Chega>
     </TintaDoCartaoCtx.Provider>

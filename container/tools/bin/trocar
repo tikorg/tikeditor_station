@@ -1,0 +1,4 @@
+#!/bin/sh
+# trocar cortes --peca <id> | trocar --peca <id>: at each snap of the fingers the person of the recording is in other
+# clothes and another place, the speech going on (through the station gateway)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/trocar.ts" "$@"

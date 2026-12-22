@@ -8,7 +8,8 @@
   "campos": {
     "rotulo": "a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece (\"No WhatsApp\", \"23:04\") (opcional)",
     "linhas": "[{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: \"grande\" (a letra da marca, pesada; o padrão), \"apoio\" (menor e apagada: as palavras que só ligam), \"forte\" (a palavra que fica, na letra que se destaca: uma por cartão), \"riscada\" (a palavra errada, por onde o risco passa: uma por cartão). `em`: quando a linha é dita (fala:\"…\"); as palavras dela entram uma a uma. Na ordem: o que abre (\"apoio\"), a errada (\"riscada\"), o que liga (\"apoio\"), a certa (\"forte\")",
-    "riscaEm": "o segundo em que o risco passa (fala:\"…\"): logo depois de a palavra errada ser dita. Sempre: sem ele o risco passa 0,5 s depois de ela chegar, sem som"
+    "riscaEm": "o segundo em que o risco passa (fala:\"…\"): logo depois de a palavra errada ser dita. Sempre: sem ele o risco passa 0,5 s depois de ela chegar, sem som",
+    "cor": "a cor da palavra errada e da certa (\"marca\" ou \"#rrggbb\"; opcional): as duas acesas e o risco branco por cima, para uma tela dividida; sem ela, a cor do visual"
   },
   "origem": "geral",
   "visuais": [
@@ -55,6 +56,10 @@
     },
     "riscaEm": {
       "tipo": "tempo"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
     }
   },
   "exemplo": {

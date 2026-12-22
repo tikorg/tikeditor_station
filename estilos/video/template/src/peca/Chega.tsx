@@ -20,7 +20,7 @@ const expo = (x: number) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x));
 const mola = (x: number) => (x >= 1 ? 1 : x <= 0 ? 0 : 1 - Math.exp(-6.5 * x) * Math.cos(9 * x) * (1 - x ** 6));
 const lim = (x: number) => Math.min(1, Math.max(0, x));
 
-export const Chega: React.FC<{ tipo?: ChegadaDoCartao; visual?: VisualDoCartao; jaCheia?: boolean; semMoldura?: boolean; /** o chão e a tinta de uma tela cheia que não é a da noite (a da cor da marca) */ chao?: string; tinta?: string; ordem?: { i: number; de: number }; /** a saída do cartão */ sai?: string; /** outra tela cheia entra logo que esta acaba: esta espera até este segundo */ emenda?: number; em: number; ate: number; x: number; y: number; children: React.ReactNode }> = ({ tipo = "seco", visual, jaCheia = false, semMoldura = false, chao, tinta = "#ffffff", ordem, sai, emenda, em, ate, x, y, children }) => {
+export const Chega: React.FC<{ tipo?: ChegadaDoCartao; visual?: VisualDoCartao; jaCheia?: boolean; semMoldura?: boolean; /** o chão e a tinta de uma tela cheia que não é a da noite (a da cor da marca) */ chao?: string; tinta?: string; ordem?: { i: number; de: number }; /** a saída do cartão */ sai?: string; /** (2026-12-22) o cartão está sobre uma tela dividida */ naEmenda?: boolean; /** outra tela cheia entra logo que esta acaba: esta espera até este segundo */ emenda?: number; em: number; ate: number; x: number; y: number; children: React.ReactNode }> = ({ tipo = "seco", visual, jaCheia = false, semMoldura = false, chao, tinta = "#ffffff", ordem, sai, naEmenda = false, emenda, em, ate, x, y, children }) => {
   const frame = useCurrentFrame();
   const { width, height } = useLayout();
   const cheia = visual === "tela" || jaCheia;
@@ -49,7 +49,7 @@ export const Chega: React.FC<{ tipo?: ChegadaDoCartao; visual?: VisualDoCartao; 
     <div data-chega={tipo} style={{ position: "absolute", inset: 0, transformOrigin: `${cheia ? 50 : x}% ${cheia ? 50 : y}%`, transform, opacity: opacity * (1 - some), willChange: "transform" }}>
       {cheia && !jaCheia && (chao ? <AbsoluteFill style={{ background: chao }} /> : <ChaoDoVisual />)}
       {cheia && !jaCheia && !semMoldura && <Moldura em={em} ate={ate} ordem={ordem} tinta={tinta} />}
-      {visual === "palavras" && <Veu y={y} em={em} ate={ate} />}
+      {visual === "palavras" && <Veu y={y} em={em} ate={ate} seco={sai === "corte"} faixa={naEmenda} />}
       {children}
     </div>
   );
@@ -91,11 +91,14 @@ const Moldura: React.FC<{ em: number; ate: number; ordem?: { i: number; de: numb
   );
 };
 
-/** "Só palavras": a imagem escurece aos poucos em volta da altura do cartão, para a letra se ler sobre uma parede clara. */
-const Veu: React.FC<{ y: number; em: number; ate: number }> = ({ y, em, ate }) => {
+/** "Só palavras": a imagem escurece aos poucos em volta da altura do cartão, para a letra se ler sobre uma parede clara.
+    (2026-12-22, CONTRATO_PEDIDOS 207) `faixa`: sobre uma tela dividida, só uma faixa em volta da letra (as duas
+    imagens continuam vivas); `seco`: um cartão que sai em corte leva o véu junto, nada sobra na cena seguinte. */
+const Veu: React.FC<{ y: number; em: number; ate: number; seco: boolean; faixa: boolean }> = ({ y, em, ate, seco, faixa }) => {
   const frame = useCurrentFrame();
   const noite = noiteDaMarca();
-  const v = lim((frame - F(em)) / 5) * (1 - lim((frame - F(ate)) / F(0.35)));
+  const v = lim((frame - F(em)) / 5) * (seco ? (frame < F(ate) ? 1 : 0) : 1 - lim((frame - F(ate)) / F(0.35)));
+  if (faixa) return <AbsoluteFill style={{ opacity: v, background: `linear-gradient(to bottom, transparent ${Math.max(0, y - 17)}%, ${alpha(noite, 0.7)} ${Math.max(0, y - 2)}%, ${alpha(noite, 0.7)} ${Math.min(100, y + 5)}%, transparent ${Math.min(100, y + 20)}%)` }} />;
   const baixo = y >= 50;
   return <AbsoluteFill style={{ opacity: v, background: `linear-gradient(to ${baixo ? "bottom" : "top"}, transparent ${baixo ? Math.max(0, y - 30) : Math.max(0, 70 - y)}%, ${alpha(noite, 0.74)} ${baixo ? Math.max(20, y - 4) : Math.max(20, 96 - y)}%, ${alpha(noite, 0.78)})` }} />;
 };

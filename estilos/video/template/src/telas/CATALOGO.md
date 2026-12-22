@@ -2331,6 +2331,7 @@ projeto cartao por --tela regioes_rosto --em 'fala:"..."' --ate 'fim:"..."+1.5' 
 - `rotulo`: a linha pequena no alto, 1 a 3 palavras: onde ou quando isso acontece ("No WhatsApp", "23:04") (opcional)
 - `linhas`: [{ texto, jeito, em }]: as linhas da frase, de cima para baixo, até 5. Cada uma fica numa linha só e encolhe até caber: curtas, de 1 a 4 palavras. `jeito`: "grande" (a letra da marca, pesada; o padrão), "apoio" (menor e apagada: as palavras que só ligam), "forte" (a palavra que fica, na letra que se destaca: uma por cartão), "riscada" (a palavra errada, por onde o risco passa: uma por cartão). `em`: quando a linha é dita (fala:"…"); as palavras dela entram uma a uma. Na ordem: o que abre ("apoio"), a errada ("riscada"), o que liga ("apoio"), a certa ("forte"). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `riscaEm`: o segundo em que o risco passa (fala:"…"): logo depois de a palavra errada ser dita. Sempre: sem ele o risco passa 0,5 s depois de ela chegar, sem som. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `cor`: a cor da palavra errada e da certa ("marca" ou "#rrggbb"; opcional): as duas acesas e o risco branco por cima, para uma tela dividida; sem ela, a cor do visual
 
 **Peças:** `rotulo` (Rótulo, campo `rotulo`, cor, fonte e sombra), `linhas.<n>` (Linha, campo `linhas[].texto`, sai da lista)
 
