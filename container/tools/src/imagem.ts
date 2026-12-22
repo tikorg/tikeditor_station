@@ -45,6 +45,13 @@
  * scene drawn and animated for 4 s, with no sound and no writing. The still
  * it starts from lands beside it (`<apoio>.jpg` or `.png`): look at it before using.
  *
+ * imagem gesto acenar|comemorar|"<em inglês: o gesto>" --peca <id> --cartao <id> --personagem "<em inglês: como ele é>" [--asas]
+ *
+ * (2026-12-22, CONTRATO_PEDIDOS 201) The `personagem` card's drawing doing the
+ * gesture for 3 s, made from the drawing itself and back to it: the station
+ * checks it and puts it in the card as poses (one every 1/12 s). At most two
+ * tries; both wrong = the card stays as it was and the answer says so.
+ *
  * imagem 3d --frente <foto> [--tras <foto>] [--esquerda <foto>] [--direita <foto>] --nome <nome>
  *
  * (2026-11-23) A real object as a 3D file for the `cena3d` screen, made from
@@ -56,6 +63,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 
 import {
+  GESTO_MAX_TEXTO,
   IMAGEM_MAX_DESCRICAO,
   IMAGEM_MAX_REFS,
   IMAGEM_PERCURSO_MAX_QUADROS,
@@ -89,6 +97,7 @@ export const USAGE = [
   'imagem video "<em inglês: o que acontece do primeiro ao último quadro>" --quadro <img> --quadro <img> … [--segundos <3 a 6>] --saida <x.mp4>',
   'imagem video "<em inglês: o que o personagem faz>" --de <a cena do personagem: quadros/personagem-<trecho>.jpg> [--formato retrato|paisagem] --saida <x.mp4>',
   'imagem video "<em inglês: o que acontece no trecho>" --peca <id> --em <segundo da peça> [--cartao <id>] --saida <x.mp4>',
+  'imagem gesto acenar|comemorar|"<em inglês: o gesto>" --peca <id> --cartao <id> --personagem "<em inglês: como ele é>" [--asas]',
   'imagem 3d --frente <foto> [--tras <foto>] [--esquerda <foto>] [--direita <foto>] --nome <nome>'
 ].join('\n     ')
 
@@ -138,6 +147,8 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
       cartao?: string
       quadro?: string[]
       segundos?: string
+      personagem?: string
+      asas?: boolean
     }
     positionals: string[]
   }
@@ -173,7 +184,10 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
         cartao: { type: 'string' },
         // (2026-12-20) the pictures one clip passes by, in order
         quadro: { type: 'string', multiple: true },
-        segundos: { type: 'string' }
+        segundos: { type: 'string' },
+        // (2026-12-22, 201) the character's gesture
+        personagem: { type: 'string' },
+        asas: { type: 'boolean' }
       },
       strict: true,
       allowPositionals: true
@@ -200,6 +214,50 @@ export function parseImagemArgs(argv: string[], env: Env, cwd = process.cwd()) {
 
   if (acao !== 'video' && (values.quadro || values.segundos !== undefined))
     throw new UsageError('--quadro e --segundos são do imagem video')
+
+  if (acao !== 'gesto' && (values.personagem !== undefined || values.asas))
+    throw new UsageError('--personagem e --asas são do imagem gesto')
+
+  if (acao === 'gesto') {
+    const gesto = words.join(' ').trim()
+    const personagem = values.personagem?.trim() ?? ''
+
+    if (!gesto || !personagem || !values.peca || !values.cartao)
+      throw new UsageError(
+        'imagem gesto acenar|comemorar|"<em inglês: o gesto>" --peca <id> --cartao <id> --personagem "<em inglês: como ele é>" [--asas]'
+      )
+
+    if (
+      values.saida ||
+      values.ref?.length ||
+      values.de !== undefined ||
+      values.em !== undefined ||
+      values.movimento ||
+      values.formato ||
+      values.fundo ||
+      values.tamanho
+    )
+      throw new UsageError(
+        'imagem gesto leva só o gesto, --peca, --cartao, --personagem e --asas: as poses entram no cartão sozinhas'
+      )
+
+    if (
+      [...gesto].length > GESTO_MAX_TEXTO ||
+      [...personagem].length > GESTO_MAX_TEXTO
+    )
+      throw new UsageError(
+        `o gesto e o --personagem têm até ${GESTO_MAX_TEXTO} caracteres cada`
+      )
+
+    return {
+      acao: 'gesto' as const,
+      gesto,
+      personagem,
+      peca: values.peca,
+      cartao: values.cartao,
+      ...(values.asas ? { asas: true } : {})
+    }
+  }
 
   if (acao === '3d') {
     if (
@@ -583,6 +641,18 @@ if (import.meta.main) {
     const result = await callTool('imagem', body, env, line => {
       if (line.detalhe) print(line)
     })
+
+    // (201) the gesture is in the card: no file to name
+    if ('acao' in result && result.acao === 'gesto') {
+      console.log(`cartão ${result.cartao}: ${result.poses} poses do gesto`)
+      console.error(
+        `imagem: o gesto ${result.tentativas > 1 ? `na ${result.tentativas}ª tentativa` : result.tentativas ? 'na 1ª tentativa' : 'do cache'} · ${result.feitos}º vídeo gerado do pedido`
+      )
+
+      for (const nota of result.notas) console.error(`imagem: ${nota}`)
+
+      return
+    }
 
     console.log(absoluteWorkPath(result.saida, env))
 

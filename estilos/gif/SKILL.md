@@ -20,6 +20,10 @@ comemorando. Inclusive como figurinha do WhatsApp.
   de desenho parece uma sequência de fotos. Movimento só sai por causa do tamanho quando `frame
   --figurinha` disser que não cabe (`GOSTO.md`, "Caber na figurinha"). O `projeto conferir` avisa quando
   o corpo fica parado; o pedido manda (um "parado, só piscando" fica parado).
+- **Um gesto do corpo inteiro** (acenar, comemorar, pular, dançar) **é feito por vídeo**: o cartão com a
+  base e `imagem gesto <gesto> --peca <id> --cartao <id> --personagem "<em inglês: como ele é>"`. A estação
+  anima o desenho, confere e põe as poses no cartão (`referencias/gesto_em_video.md`). Piscar, um detalhe, ou
+  quando ele disser que não saiu: as poses, abaixo.
 - **Cada posição que a base não tem é uma pose** (o olho fechado, a pata para fora): faça só as que o
   gesto pede (`referencias/poses.md`: gerar, depois UM comando que alinha, mede e cola: `alinhar <base>
   <gerada> <alinhada> --muda auto --gesto --colar midias/poses/<nome>.png`).
@@ -40,7 +44,8 @@ comemorando. Inclusive como figurinha do WhatsApp.
   cartão só com a base (uma troca no 0). Num laço, a peça e o cartão logo depois desse `avisar`. Cada pose
   nova entra no cartão assim que fica pronta. A coreografia vai em partes, um `projeto mudar` para cada: as
   trocas, depois os movimentos, depois os efeitos. Nunca a dança inteira num `mudar` só no fim.
-- **Quanto custa**: um gesto pede de 1 a 3 poses novas. No máximo 2 refações por pose. A estação para na
+- **Quanto custa**: um gesto por vídeo é um vídeo cobrado (a tentativa que sai errada não é). Com poses, um
+  gesto pede de 1 a 3 poses novas. No máximo 2 refações por pose. A estação para na
   30ª imagem do pedido. Nunca gere variações para escolher.
 - **Olhe a folha pelo `GOSTO.md`**, de cima para baixo, uma vez por volta de ajuste (junte as mudanças da
   volta e olhe o conjunto, não uma por uma). No máximo 5 voltas de ajuste: depois disso, o gesto mais
@@ -64,6 +69,8 @@ frame --peca acenando --figurinha
   `personagem`. Todo tempo em segundos; o cartão inteiro é UMA volta.
 - `referencias/gestos.md`: abra ao escrever o cartão. Cada campo, os movimentos, os efeitos e as receitas
   com os tempos (piscar, acenar, pular, quicar, trocar de pose).
+- `referencias/gesto_em_video.md`: abra antes de um gesto do corpo inteiro (`imagem gesto`): o caminho, o
+  que ele põe no cartão, a figurinha, quando não sai e o que custa.
 - `referencias/laco.md`: abra quando o GIF não tem personagem (uma frase, um selo, um número): o cartão que dá
   a volta, a ênfase de cada um, o tamanho na figurinha.
 - `referencias/entrega.md`: abra antes de responder e numa edição. O que cada linha medida quer dizer, o

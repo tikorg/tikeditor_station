@@ -911,7 +911,9 @@ Primeiro procure de novo no catálogo: quase tudo é uma tela que já existe com
 Uma peça de vídeo curta que repete: `projeto peca nova --formato quadrado --fundo transparente --saida gif`,
 um trecho vazio de 2 a 4 s e um cartão do segundo 0 ao fim, com `--entra corte --sai corte`. O personagem:
 tela `personagem`. A logo: `projeto logo animar --movimento pulo --logo <peça da logo> --em 0 --ate 2.4 --x
-50 --y 50`. As skills de GIF, mascote e logo ensinam as poses e os gestos.
+50 --y 50`. As skills de GIF, mascote e logo ensinam as poses e os gestos. Um gesto do corpo inteiro do
+personagem (acenar, comemorar, pular): `imagem gesto <gesto> --peca <id> --cartao <id> --personagem "<em
+inglês: como ele é>"` anima o desenho e põe as poses no cartão (a skill de GIF, `referencias/gesto_em_video.md`).
 
 ## O clone e a voz
 

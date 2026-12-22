@@ -1097,6 +1097,58 @@ export type ImagemLuzResult = {
 }
 
 /*
+| `imagem gesto acenar|comemorar|"<em inglês: o gesto>" --peca <id> --cartao <id> --personagem "<em inglês: como ele
+| é>" [--asas]` (2026-12-22, CONTRATO_PEDIDOS 201; owner: "sim, com certeza" to the gesture made by the image-to-video
+| model, and "no meu ponto de vista todas ficaram legais" to the 10 animations of the test): the `personagem` card's
+| drawing moving for 3 s, made from the drawing itself and back to it, cut out of its flat ground and checked
+| (`container/render/gesto.py`), and kept as the card's poses, one every 1/12 s ({@link GESTO_POSES}), in ONE save.
+| At most {@link GESTO_TENTATIVAS} tries per call: a try the check fails goes again once, with the correction its
+| failure names; both failing = a refusal that names what failed (the card is left as it was). Paid by the customer
+| only for the try that passed: one `imagem` usage line; a failed try is our cost (the owner, 2026-12-22: "pode
+| ser"). Each try counts in the job's videos ({@link IMAGEM_VIDEO_MAX_PER_JOB}). The same drawing and words again
+| come from the account's cache, unpaid. Our station only: the account's agent is refused in words (the poses).
+*/
+export const GESTO_TENTATIVAS = 2
+/**
+ * A 2nd try starts only this long after the call began: the client gives `imagem` {@link TOOL_TIMEOUT_SECONDS} (10 min),
+ * and one try took 3 min 37 s on 2026-12-22 (the model ~3 min of it). Later than this, the gesture goes back to the poses.
+ */
+export const GESTO_SEGUNDA_ATE_S = 4.5 * 60
+/** What the account's agent reads (`ferramentas_pagas.ts`, and the tool itself): no such call leaves its machine. */
+export const GESTO_NO_AGENTE =
+  'o gesto feito por vídeo: ainda não funciona quando o pedido roda no seu agente (é uma ferramenta paga do tikeditor). Nada foi feito nem cobrado: faça o gesto com as poses (estilos/gif/referencias/poses.md)'
+/** What the 3 s become: one pose every 2 frames of the model's 24 a second. */
+export const GESTO_POSES = 36
+export const GESTO_MAX_TEXTO = 600
+/** The two gestures of the owner's test, word for word (`teste_movimento/receita.py`); anything else is the agent's words. */
+export const GESTOS_PRONTOS = ['acenar', 'comemorar'] as const
+
+export type ImagemGestoRequest = {
+  acao: 'gesto'
+  /** `acenar`, `comemorar`, or the gesture in the agent's own English words. */
+  gesto: string
+  /** The character as it looks, in English (its body, clothes, the drawing's style). */
+  personagem: string
+  peca: string
+  cartao: string
+  /** It has wings where the gesture says arms. */
+  asas?: boolean
+}
+
+export type ImagemGestoResult = {
+  acao: 'gesto'
+  cartao: string
+  poses: number
+  /** The model's tries this call (1 or 2; 0 = the account's cache). */
+  tentativas: number
+  /** The customer paid this call's clip (false: it came from the cache). */
+  pago: boolean
+  /** This job's clips so far (each try counts). */
+  feitos: number
+  notas: string[]
+}
+
+/*
 | `imagem 3d --frente <foto> [--tras <foto>] [--esquerda <foto>] [--direita
 | <foto>] --nome <nome>` (2026-11-23): a real object as a 3D file, made from
 | its photos, for the `cena3d` screen (`kit.modelo`). The front and at least
@@ -1476,8 +1528,13 @@ export type GatewayTools = {
     | ImagemEditarRequest
     | ImagemVideoRequest
     | Imagem3dRequest
-    | ImagemLuzRequest,
-    ImagemResult | ImagemVideoResult | Imagem3dResult | ImagemLuzResult
+    | ImagemLuzRequest
+    | ImagemGestoRequest,
+    | ImagemResult
+    | ImagemVideoResult
+    | Imagem3dResult
+    | ImagemLuzResult
+    | ImagemGestoResult
   >
   banco: ToolCall<BancoRequest, BancoResult>
   pesquisa: ToolCall<
