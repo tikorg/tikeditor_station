@@ -663,13 +663,17 @@ const colourOf = video => {
       ? 'bt709'
       : dito === 'smpte170m' || dito === 'bt470bg'
         ? 'bt601'
-        : dito === 'unknown' || dito === 'unspecified' || dito === 'gbr'
-          ? dito === 'gbr'
-            ? null
-            : (video.height ?? 0) >= 720
-              ? 'bt709'
-              : 'bt601'
-          : null
+        : dito === 'unknown' || dito === 'unspecified'
+          ? (video.height ?? 0) >= 720
+            ? 'bt709'
+            : 'bt601'
+          : // (2026-12-22) `gbr` on a YUV picture is a wrong label (a bank clip of the Cliente A's reel: ONE of 26 files
+            // sent the whole piece the usual way, 1 h instead of minutes): in HD it is read as the page reads it, BT.601
+            dito === 'gbr' &&
+              /^yuvj?4/.test(String(video.pix_fmt)) &&
+              (video.height ?? 0) >= 720
+            ? 'bt601'
+            : null
   const hdr = ['smpte2084', 'arib-std-b67'].includes(
     String(video.color_transfer)
   )
@@ -1471,6 +1475,8 @@ try {
   // the fast path's own facts, when it ran (the header's "FAST PATH")
   let rapido = null
   let lento = null
+  // (2026-12-22) the fast path given up: its passes still running stop, and say no more progress
+  let largarRapido = () => {}
 
   /**
    * The header's "FAST PATH": writes `raw` (picture + sound, before the loudness pass) and answers its
@@ -1508,7 +1514,13 @@ try {
     })
     const lidos = new Map()
     const { cancelSignal, cancel } = makeCancelSignal()
+    let largado = false
     let fora = null
+
+    largarRapido = () => {
+      largado = true
+      cancel()
+    }
     // the recording's piece of every frame (the first frame's line says all of them: only the timeline's
     // arithmetic), and the sound, started the moment they are known: it is cut, measured and levelled
     // beside the two passes of the picture, never after them
@@ -1984,6 +1996,7 @@ try {
           logLevel: 'error',
           outputDir: pasta,
           muted: true,
+          cancelSignal,
           concurrency: Math.max(
             Number(values.concorrencia),
             // (a band is light: a long run of them gets more tabs than whole frames do)
@@ -2059,6 +2072,8 @@ try {
           while (c.ate < lista.length && c.feito[c.ate]) c.ate++
           acordar(c)
           feitas.set(nome, done)
+
+          if (largado) return
 
           const pct =
             15 +
@@ -3256,7 +3271,18 @@ try {
   } else {
     // (the usual way opens its own browser, as it always did: the shared one was for the selection and
     // the fast path)
+    largarRapido()
+
+    // (said now, not only in the `ok`: a render that dies on the way leaves why it went this way)
+    if (lento) process.stderr.write(`caminho de sempre: ${lento}\n`)
+
     await fecharNavegador()
+
+    // (2026-12-22, the Cliente A's reel: two renders killed at 46%) the fast path had already said up to 45%, and
+    // this way counts from 0: it wrote nothing until it passed that, over 20 min in a long piece, and the station took
+    // it for hung (SILENCIO_DO_MOTOR_MS). It goes on from where the bar stands
+    const partida = Math.max(0, last)
+
     await renderMedia({
       composition,
       serveUrl,
@@ -3316,7 +3342,10 @@ try {
           }
         : {}),
       onProgress: ({ progress }) => {
-        const pct = Math.floor(progress * (values.rascunho ? 100 : 95))
+        const pct =
+          partida +
+          Math.floor(progress * ((values.rascunho ? 100 : 95) - partida))
+
         if (pct > last) {
           last = pct
           emit({ tipo: 'andando', pct, detalhe: `Renderizando ${pct}%` })
