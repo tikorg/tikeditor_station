@@ -1,0 +1,128 @@
+{
+  "id": "produto_em_destaque",
+  "nome": "Produto em destaque",
+  "resumo": "A foto de verdade do produto, sem fundo, no meio do quadro o filme inteiro: atrás dela uma palavra enorme por cena, e o chão novo nasce de trás do produto e cobre tudo. O produto cai, pula, gira, chega perto, vira estampa, espera a escolha, mostra o preço e dá lugar à marca.",
+  "quando": "Quando há UMA coisa que se vende e uma foto boa dela: um lanche, um doce, um tênis, um frasco, um pote, uma peça de roupa. A foto é a do cliente, sem fundo (`recortar <foto> --saida <recorte.png> --objeto`). A lista `cenas` é o filme: escreva a sua (`referencias/produto_em_destaque.md`).",
+  "cheia": true,
+  "campos": {
+    "produto": "a foto do produto SEM FUNDO (o id de uma imagem do projeto, um png do `recortar`). \"exemplo\" é um pote desenhado, só para ver a tela: nunca vai para o cliente",
+    "cenas": "[{ em, gesto, palavra, linha, chao, tinta, etiquetas, produto, som }]: uma por batida forte. `gesto`: cai, pula, gira, perto, estampa, escolhas, preco ou logo. `palavra`: a enorme, atrás do produto, até 10 letras, numa linha só. `linha`: uma frase pequena embaixo. `chao` e `tinta`: \"marca\", \"noite\", \"papel\" ou \"#rrggbb\". `etiquetas` (só em escolhas, até 6): a que começa com \"+\" o cursor liga; `{ texto, produto }` liga e troca a foto no mesmo aperto, e ela fica até a cena do preço, que volta ao `produto` do filme (o `produto` de uma versão nessa cena só quando o pedido diz o preço dela). `produto`: outra foto a partir daqui",
+    "letra": "\"Archivo Black\" (padrão), \"Anton\", \"Bebas Neue\", \"Montserrat\"…",
+    "marca": "\"#rrggbb\": a cor forte; sem ela, a da conta",
+    "noite": "\"#rrggbb\": o chão escuro",
+    "papel": "\"#rrggbb\": o chão claro",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "palavra": {
+          "tipo": "texto",
+          "rotulo": "Palavra"
+        },
+        "linha": {
+          "tipo": "texto",
+          "rotulo": "Linha de baixo"
+        },
+        "em": {
+          "tipo": "tempo",
+          "rotulo": "Entra em"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 1.4
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 16,
+    "produto": "exemplo",
+    "marca": "#e4572e",
+    "noite": "#1d1512",
+    "papel": "#fdf0dc",
+    "cenas": [
+      {
+        "em": 0,
+        "gesto": "cai",
+        "palavra": "Olha",
+        "chao": "marca"
+      },
+      {
+        "em": 2,
+        "gesto": "pula",
+        "palavra": "Isso",
+        "linha": "feito agora, na sua frente",
+        "chao": "papel",
+        "tinta": "marca"
+      },
+      {
+        "em": 4,
+        "gesto": "perto",
+        "linha": "Sem pressa e sem atalho",
+        "chao": "noite"
+      },
+      {
+        "em": 6,
+        "gesto": "gira",
+        "palavra": "Inteiro",
+        "chao": "#f2b134",
+        "tinta": "noite"
+      },
+      {
+        "em": 8,
+        "gesto": "escolhas",
+        "palavra": "Do seu",
+        "chao": "papel",
+        "tinta": "marca",
+        "etiquetas": [
+          {
+            "texto": "em dobro",
+            "produto": "exemplo2"
+          },
+          "sem cebola",
+          "+ bem quente",
+          "pra viagem"
+        ]
+      },
+      {
+        "em": 11,
+        "gesto": "estampa",
+        "linha": "Um só nunca dá",
+        "chao": "marca"
+      },
+      {
+        "em": 12.5,
+        "gesto": "preco",
+        "palavra": "R$ 29",
+        "linha": "só esta semana",
+        "chao": "noite",
+        "tinta": "#f2b134"
+      },
+      {
+        "em": 14,
+        "gesto": "logo",
+        "palavra": "Brasa",
+        "linha": "aberto até meia-noite",
+        "chao": "marca"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "stamp",
+      "em": "cada:cenas",
+      "doItem": "som",
+      "ganho": 0.24,
+      "sobre": "cada cena bate"
+    }
+  ]
+}

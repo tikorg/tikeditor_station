@@ -1,0 +1,65 @@
+{
+  "id": "letras_na_batida",
+  "nome": "Letras na batida",
+  "resumo": "Um filme só de texto, enorme, em que cada frase chega de um jeito na batida da música: cai e treme, se estica até encher a tela, corre em fileiras, gira com volume, acende no escuro, passa uma palavra por vez, se corta ao meio, ou deixa a câmera entrar por dentro de uma letra.",
+  "quando": "Quando a força do vídeo é o que se DIZ e não uma tela a mostrar: provocação, campanha, inauguração, convite, uma verdade em poucas palavras, anúncio sem imagem. A lista `batidas` é o filme: escreva a sua, com a ordem e os jeitos que a frase pede (`referencias/letras_na_batida.md`).",
+  "cheia": true,
+  "campos": {
+    "batidas": "[{ em, texto, jeito, chao, tinta, som }]: uma por frase. `em`: o segundo da batida. `texto`: 1 a 5 palavras; `|` quebra a linha, *asteriscos* acendem a palavra que manda. `jeito`: bate, estica, parede, volume, acende, uma, corta, atravessa, sobe ou logo. `chao` e `tinta`: \"marca\", \"noite\", \"papel\" ou \"#rrggbb\"",
+    "letra": "\"Anton\" (padrão), \"Archivo Black\", \"Bebas Neue\", \"Montserrat\", \"Sora\", \"Space Mono\"…: a letra do filme inteiro",
+    "marca": "\"#rrggbb\": a cor forte; sem ela, a da conta",
+    "noite": "\"#rrggbb\": o chão escuro",
+    "papel": "\"#rrggbb\": o chão claro",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "tipos": {
+    "batidas": {
+      "tipo": "lista",
+      "rotulo": "Frases",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Frase"
+        },
+        "em": {
+          "tipo": "tempo",
+          "rotulo": "Entra em"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 9
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 15,
+    "marca": "#ff3d2e",
+    "batidas": [
+      { "em": 0, "texto": "Segunda|eu *começo.*", "jeito": "bate", "chao": "papel" },
+      { "em": 1.5, "texto": "Segunda", "jeito": "parede", "chao": "marca" },
+      { "em": 3, "texto": "Terça? Quarta? Sexta? *Segunda.*", "jeito": "uma", "chao": "noite" },
+      { "em": 5, "texto": "Não existe|*segunda*", "jeito": "corta", "chao": "papel", "som": "shutter" },
+      { "em": 6.5, "texto": "Existe|*hoje*", "jeito": "acende", "chao": "noite" },
+      { "em": 8.5, "texto": "Hoje", "jeito": "estica", "chao": "marca" },
+      { "em": 10, "texto": "30 minutos|por dia", "jeito": "atravessa", "chao": "papel" },
+      { "em": 11.5, "texto": "Bora", "jeito": "volume", "chao": "noite", "tinta": "marca" },
+      { "em": 13.5, "texto": "Pulso", "jeito": "logo", "chao": "papel" }
+    ]
+  },
+  "sons": [
+    {
+      "som": "stamp",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "ganho": 0.24,
+      "sobre": "cada frase chega"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// What draws the 3D of a video (`cena3d`): the computer's graphics card when there is one, the processor when not.
+// What draws the 3D of a video (`cena3d`, and any screen of a card that draws with WebGL): the computer's graphics card when there is one, the processor when not.
 //
 // The card changes ONLY the speed (2026-12-17, the same scene with the whole finish, 1080×1920): 3,5 s a frame by
 // software (SwiftShader, 4 CPUs) against 0,05 to 0,15 s on an RTX 4060, the same picture. It is used only on the
@@ -10,7 +10,13 @@
 // was on the card fails (a driver that resets in the middle included: the screen says the drawing was lost).
 
 import { execFile, spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync
+} from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -24,6 +30,45 @@ const PERGUNTA_MS = 15_000
  * may be relative) and point the system's temporary folder at one of their own (`pacote.mjs`), gone by then.
  */
 const INICIO = { cwd: process.cwd(), env: { ...process.env } }
+
+/** What a screen's own file imports when it draws with WebGL: the library, or the template's 3D stage and its parts. */
+const DE_3D =
+  /from\s*['"](?:three(?:\/[^'"]*)?|(?:\.\.?\/)+(?:palco|pecas)_3d)['"]/
+
+/** The screens a document's cards name (`tela`), wherever they are in it. */
+function telasDitas(valor, achadas = new Set()) {
+  if (Array.isArray(valor)) for (const v of valor) telasDitas(v, achadas)
+  else if (valor && typeof valor === 'object')
+    for (const [k, v] of Object.entries(valor))
+      if (k === 'tela' && typeof v === 'string') achadas.add(v)
+      else telasDitas(v, achadas)
+
+  return achadas
+}
+
+/**
+ * (2026-12-21) True when this document draws in 3D: the project has the `cena3d` screen (as since 2026-11-21), or a
+ * card of the document names a screen whose own files draw with WebGL. The template's 3D parts are in every project,
+ * so their being there says nothing.
+ */
+export function desenhaEm3d(project, documento) {
+  const telas = path.join(project, 'src', 'telas')
+
+  if (existsSync(path.join(telas, 'cena3d', 'index.tsx'))) return true
+
+  return [...telasDitas(documento?.peca)].some(nome => {
+    if (!/^[\w-]+$/.test(nome)) return false
+    try {
+      return readdirSync(path.join(telas, nome))
+        .filter(arquivo => /\.(?:tsx?|m?js)$/.test(arquivo))
+        .some(arquivo =>
+          DE_3D.test(readFileSync(path.join(telas, nome, arquivo), 'utf8'))
+        )
+    } catch {
+      return false
+    }
+  })
+}
 
 /** The software drivers a browser may answer with: Chrome's own, Windows' and Mesa's. */
 const E_SOFTWARE = /swiftshader|basic render|llvmpipe|softpipe|software/i

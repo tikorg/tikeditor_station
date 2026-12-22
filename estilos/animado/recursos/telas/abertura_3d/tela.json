@@ -1,0 +1,139 @@
+{
+  "id": "abertura_3d",
+  "nome": "Abertura 3D",
+  "resumo": "A abertura de comercial num plano só, em 3D: a frase enche o quadro, a câmera recua e ela estava na tela de um celular, que vira de costas; a câmera entra na lente dele, a lente se abre em peças e se fecha com a logo dentro; a luz sai do vidro e é o chão claro da próxima cena.",
+  "quando": "Os primeiros 7 s de um filme de lançamento, anúncio ou vídeo da marca que pede impacto. Registre com `projeto tela nova abertura_3d --de estilos/animado/recursos/telas/abertura_3d`.",
+  "cheia": true,
+  "campos": {
+    "falas": "[{ fina, forte }]: quatro, na ordem: a que abre o vídeo, na tela; a que fica com o celular de costas; o nome debaixo da logo; a que fica no chão claro",
+    "logo": "\"midia\": a logo que se forma na lente (sem ela, a da conta)",
+    "logoBranca": "true = a logo toda branca (para uma logo escura)",
+    "corpo": "\"#rrggbb\": a cor do celular",
+    "noite": "\"#rrggbb\": o chão escuro da abertura",
+    "papel": "\"#rrggbb\": a cor da tela acesa e da luz do fim, que vira o chão da próxima cena"
+  },
+  "tipos": {
+    "falas": {
+      "tipo": "lista",
+      "rotulo": "Falas",
+      "itens": {
+        "fina": {
+          "tipo": "texto",
+          "rotulo": "Linha fina"
+        },
+        "forte": {
+          "tipo": "texto",
+          "rotulo": "Palavra forte"
+        }
+      }
+    },
+    "logoBranca": {
+      "tipo": "simnao",
+      "rotulo": "Logo branca"
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 5.3
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 7.6,
+    "falas": [
+      {
+        "fina": "Isso cabe",
+        "forte": "aqui?"
+      },
+      {
+        "fina": "Cabe",
+        "forte": "tudo."
+      },
+      {
+        "fina": "",
+        "forte": "tikeditor"
+      },
+      {
+        "fina": "Agora",
+        "forte": "olha."
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "air-long",
+      "em": "entrada",
+      "atraso": 0.4,
+      "ganho": 0.18,
+      "sobre": "a câmera recua: a frase estava num celular"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 1.75,
+      "ganho": 0.26,
+      "sobre": "o celular vira de costas"
+    },
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "atraso": 2.0,
+      "ganho": 0.1,
+      "sobre": "a frase sobe"
+    },
+    {
+      "som": "whoosh",
+      "em": "entrada",
+      "atraso": 2.93,
+      "ganho": 0.32,
+      "sobre": "a câmera entra na lente"
+    },
+    {
+      "som": "impact",
+      "em": "entrada",
+      "atraso": 2.95,
+      "ganho": 0.34,
+      "sobre": "o vidro cobre o quadro"
+    },
+    {
+      "som": "air-long",
+      "em": "entrada",
+      "atraso": 3.2,
+      "ganho": 0.18,
+      "sobre": "a lente se abre em peças"
+    },
+    {
+      "som": "shutter",
+      "em": "entrada",
+      "atraso": 4.55,
+      "ganho": 0.4,
+      "sobre": "ela se fecha e a logo se forma"
+    },
+    {
+      "som": "sparkle",
+      "em": "entrada",
+      "atraso": 4.85,
+      "ganho": 0.15,
+      "sobre": "o brilho corre pela logo"
+    },
+    {
+      "som": "whoosh",
+      "em": "entrada",
+      "atraso": 5.72,
+      "ganho": 0.26,
+      "sobre": "a luz sai do vidro"
+    },
+    {
+      "som": "stamp",
+      "em": "entrada",
+      "atraso": 6.2,
+      "ganho": 0.26,
+      "sobre": "o chão claro assenta"
+    }
+  ],
+  "pedacos": {}
+}

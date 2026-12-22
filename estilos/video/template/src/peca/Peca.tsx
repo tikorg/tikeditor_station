@@ -163,12 +163,20 @@ const Medidor: React.FC<{ marco: React.RefObject<HTMLDivElement | null>; width: 
         .catch(() => undefined)
         .then(() => {
           if (!vivo) return;
-          id = requestAnimationFrame(() => {
+          // (2026-12-21) a letra (ou a foto) chegou, mas quem mede com ela (`data-medindo`: telas/letreiro.tsx) ainda se refaz:
+          // medido antes disso, "DO SEU" saía coberto e cortado num quadro em que estava inteiro
+          let voltas = 0;
+          const assentar = () => {
+            if (palco.querySelector("[data-medindo]") && voltas++ < 120) {
+              id = requestAnimationFrame(assentar);
+              return;
+            }
             id = requestAnimationFrame(() => {
               sondar();
               solta();
             });
-          });
+          };
+          id = requestAnimationFrame(assentar);
         });
     };
     id = requestAnimationFrame(olhar);

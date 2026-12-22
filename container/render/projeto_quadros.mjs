@@ -56,7 +56,7 @@ import { facesEmDados } from './faces_do_catalogo.mjs'
 import { ligarRecortes } from './pessoa_recortada.mjs'
 import { ligarLuzes } from './luz_feita.mjs'
 import { pacoteEm, pastaDaChamada } from './pacote.mjs'
-import { desenhoDo3d, semPlacaDeNovo } from './placa.mjs'
+import { desenhaEm3d, desenhoDo3d, semPlacaDeNovo } from './placa.mjs'
 
 const run = promisify(execFile)
 // How long one frame may wait for what it draws (Remotion's `delayRender`, 28 s by default here): the first
@@ -273,10 +273,9 @@ try {
   }
 
   // (2026-11-21, estilo Por dentro) a tela 3D desenha com WebGL: na placa de vídeo quando há uma (`placa.mjs`)
-  const com3d = existsSync(
-    path.join(project, 'src', 'telas', 'cena3d', 'index.tsx')
-  )
-  const desenho3d = com3d ? await desenhoDo3d(project) : null
+  const desenho3d = desenhaEm3d(project, doc)
+    ? await desenhoDo3d(project)
+    : null
 
   naPlaca = desenho3d?.placa ?? null
   browser = await openBrowser('chrome', {

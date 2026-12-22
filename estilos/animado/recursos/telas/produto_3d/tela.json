@@ -1,0 +1,133 @@
+{
+  "id": "produto_3d",
+  "nome": "Produto em 3D",
+  "resumo": "A embalagem do cliente em 3D (pote, frasco, garrafa, lata ou caixa), com a arte do rótulo dele enrolada nela: chega girando, mostra o rótulo de perto, abre a tampa, ganha a medida, se divide nas versões e dá lugar à marca.",
+  "quando": "Quando se vende algo que vem numa embalagem simples (pote, frasco, garrafa, lata, caixa) e há a arte do rótulo, ou o nome e as cores dele, mas não uma foto boa. Com foto boa do produto, `produto_em_destaque`. A lista `cenas` é o filme: escreva a sua (`referencias/produto_3d.md`).",
+  "cheia": true,
+  "campos": {
+    "forma": "\"pote\", \"frasco\", \"garrafa\", \"lata\" ou \"caixa\": a mais parecida com a dele",
+    "rotulo": "a imagem da arte do rótulo, plana e aberta (o id de uma imagem do projeto). Sem ela, a tela escreve `nome`, `linha` e `detalhe`",
+    "nome": "o nome no rótulo escrito (`|` quebra a linha)",
+    "linha": "a linha embaixo do nome, no rótulo escrito",
+    "detalhe": "o texto da faixa de baixo do rótulo escrito (peso, volume)",
+    "corpo": "\"#rrggbb\": a cor da embalagem",
+    "tampa": "\"#rrggbb\": a cor da tampa",
+    "corDoRotulo": "\"#rrggbb\": o fundo do rótulo escrito",
+    "versoes": "[{ nome, linha, cor, corpo, tampa, rotulo }]: até 4 outras (sabores, cores), que saem de trás dela no gesto \"versoes\"",
+    "cenas": "[{ em, gesto, titulo, medida, chao, som }]: uma por batida forte. `gesto`: chega, gira, perto, abre (a tampa; não na lata nem na caixa), medida, versoes ou logo. `titulo`: até 4 palavras; a que estiver entre *asteriscos* sai na cor da marca. `medida`: o que a régua diz. `chao`: \"papel\", \"noite\", \"marca\" ou \"#rrggbb\"",
+    "letra": "\"Sora\" (padrão), \"Manrope\", \"Montserrat\", \"Archivo Black\"…",
+    "marca": "\"#rrggbb\": a cor forte; sem ela, a da conta",
+    "noite": "\"#rrggbb\": o chão escuro",
+    "papel": "\"#rrggbb\": o chão claro",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "titulo": {
+          "tipo": "texto",
+          "rotulo": "Frase"
+        },
+        "em": {
+          "tipo": "tempo",
+          "rotulo": "Entra em"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 1.6
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 16,
+    "forma": "pote",
+    "nome": "mel|bravo",
+    "linha": "flor de laranjeira",
+    "detalhe": "250 g",
+    "corpo": "#c98a1e",
+    "tampa": "#1d1a16",
+    "corDoRotulo": "#f7efdc",
+    "marca": "#d9822b",
+    "noite": "#1d1a16",
+    "papel": "#f1e7d3",
+    "versoes": [
+      {
+        "nome": "mel|manso",
+        "linha": "flor de café",
+        "cor": "#3f5a45",
+        "corpo": "#7a4a1c",
+        "tampa": "#1d1a16"
+      },
+      {
+        "nome": "mel|doce",
+        "linha": "flor silvestre",
+        "cor": "#d9822b",
+        "corpo": "#e0b04a",
+        "tampa": "#1d1a16"
+      }
+    ],
+    "cenas": [
+      {
+        "em": 0,
+        "gesto": "chega",
+        "titulo": "Da colmeia pro *pote*",
+        "chao": "papel"
+      },
+      {
+        "em": 2.5,
+        "gesto": "perto",
+        "chao": "noite"
+      },
+      {
+        "em": 4.5,
+        "gesto": "abre",
+        "titulo": "Abre. *Cheira.*",
+        "chao": "noite"
+      },
+      {
+        "em": 7,
+        "gesto": "medida",
+        "titulo": "Cabe na *mochila*",
+        "medida": "9 cm",
+        "chao": "papel"
+      },
+      {
+        "em": 9.5,
+        "gesto": "gira",
+        "titulo": "Colhido *uma vez* por ano",
+        "chao": "marca"
+      },
+      {
+        "em": 11.5,
+        "gesto": "versoes",
+        "titulo": "Três *floradas*",
+        "chao": "papel"
+      },
+      {
+        "em": 14,
+        "gesto": "logo",
+        "titulo": "direto do produtor",
+        "chao": "noite"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas",
+      "doItem": "som",
+      "ganho": 0.22,
+      "atraso": -0.12,
+      "sobre": "cada movimento"
+    }
+  ]
+}

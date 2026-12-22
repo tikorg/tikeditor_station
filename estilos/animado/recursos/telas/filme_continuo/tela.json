@@ -1,0 +1,286 @@
+{
+  "id": "filme_continuo",
+  "nome": "Filme que se transforma",
+  "resumo": "Um filme inteiro numa tela só, sem corte: uma forma atravessa todas as cenas e vira a próxima (o aviso de mensagem vira a janela da roleta, a bolha, o chão, um horário, a agenda, o traço e de novo o aviso), com 2 a 5 palavras por cena.",
+  "quando": "O modelo para escrever um filme animado (abertura, lançamento, anúncio, explicação curta) em que cada cena nasce da anterior. Registre com `projeto tela nova filme_continuo --de estilos/animado/recursos/telas/filme_continuo`, leia o `index.tsx` e troque as cenas, as formas e os textos pelos do pedido: a sequência daqui é a deste exemplo, nunca a do cliente.",
+  "cheia": true,
+  "campos": {
+    "falas": "[{ fina, forte }]: os textos do filme, um por cena, na ordem: `fina` é a linha pequena, `forte` a palavra que manda",
+    "opcoes": "[\"...\"]: as respostas que giram na roleta; ela para na última",
+    "horarios": "[\"9h\", …]: o que vai escrito nas células da agenda",
+    "chao": "\"#rrggbb\": a cor do chão em que a tela anterior acabou (a `abertura_3d` acaba no `papel` dela): o aviso nasce desse chão"
+  },
+  "tipos": {
+    "falas": {
+      "tipo": "lista",
+      "rotulo": "Falas",
+      "itens": {
+        "fina": {
+          "tipo": "texto",
+          "rotulo": "Linha fina"
+        },
+        "forte": {
+          "tipo": "texto",
+          "rotulo": "Palavra forte"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 3.6
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 13.4,
+    "falas": [
+      {
+        "fina": "Sexta,",
+        "forte": "22h."
+      },
+      {
+        "fina": "Chegou mensagem.",
+        "forte": "Quem responde?"
+      },
+      {
+        "fina": "Agora,",
+        "forte": "alguém responde."
+      },
+      {
+        "fina": "na mesma",
+        "forte": "hora."
+      },
+      {
+        "fina": "e já marca",
+        "forte": "o horário."
+      },
+      {
+        "fina": "Agenda",
+        "forte": "cheia."
+      },
+      {
+        "fina": "",
+        "forte": "Atende"
+      }
+    ],
+    "opcoes": ["Você?", "A recepção?", "O sócio?", "Ninguém."],
+    "horarios": [
+      "8h",
+      "9h",
+      "10h",
+      "11h",
+      "13h",
+      "14h",
+      "15h",
+      "16h",
+      "17h",
+      "18h",
+      "19h",
+      "20h"
+    ]
+  },
+  "sons": [
+    {
+      "som": "notify",
+      "em": "entrada",
+      "atraso": 0.76,
+      "ganho": 0.26,
+      "sobre": "o aviso aparece"
+    },
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "atraso": 1.69,
+      "ganho": 0.14,
+      "sobre": "o aviso abre na janela"
+    },
+    {
+      "som": "detent-1",
+      "em": "entrada",
+      "atraso": 2.05,
+      "ganho": 0.24,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "detent-2",
+      "em": "entrada",
+      "atraso": 2.15,
+      "ganho": 0.26,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "detent-3",
+      "em": "entrada",
+      "atraso": 2.27,
+      "ganho": 0.28,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "detent-1",
+      "em": "entrada",
+      "atraso": 2.37,
+      "ganho": 0.3,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "detent-2",
+      "em": "entrada",
+      "atraso": 2.49,
+      "ganho": 0.32,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "detent-3",
+      "em": "entrada",
+      "atraso": 2.67,
+      "ganho": 0.34,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "detent-1",
+      "em": "entrada",
+      "atraso": 2.81,
+      "ganho": 0.36,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "detent-2",
+      "em": "entrada",
+      "atraso": 3.04,
+      "ganho": 0.38,
+      "sobre": "a roleta passa por uma resposta"
+    },
+    {
+      "som": "knock",
+      "em": "entrada",
+      "atraso": 3.41,
+      "ganho": 0.28,
+      "sobre": "a roleta para na escolhida"
+    },
+    {
+      "som": "swish-out",
+      "em": "entrada",
+      "atraso": 4.45,
+      "ganho": 0.13,
+      "sobre": "a janela encolhe na bolha"
+    },
+    {
+      "som": "impact",
+      "em": "entrada",
+      "atraso": 4.56,
+      "ganho": 0.38,
+      "sobre": "a resposta chega"
+    },
+    {
+      "som": "bubble",
+      "em": "entrada",
+      "atraso": 4.77,
+      "ganho": 0.14,
+      "sobre": "os três pontinhos"
+    },
+    {
+      "som": "whoosh",
+      "em": "entrada",
+      "atraso": 6.2,
+      "ganho": 0.26,
+      "sobre": "o ponto cobre o quadro"
+    },
+    {
+      "som": "stamp",
+      "em": "entrada",
+      "atraso": 6.61,
+      "ganho": 0.28,
+      "sobre": "o chão novo assenta"
+    },
+    {
+      "som": "swoosh",
+      "em": "entrada",
+      "atraso": 7.93,
+      "ganho": 0.2,
+      "sobre": "o chão fecha num horário"
+    },
+    {
+      "som": "bubble",
+      "em": "entrada",
+      "atraso": 8.27,
+      "ganho": 0.12,
+      "sobre": "a agenda sai do horário"
+    },
+    {
+      "som": "detent-1",
+      "em": "entrada",
+      "atraso": 8.56,
+      "ganho": 0.2,
+      "sobre": "um horário enche"
+    },
+    {
+      "som": "detent-2",
+      "em": "entrada",
+      "atraso": 8.76,
+      "ganho": 0.22,
+      "sobre": "um horário enche"
+    },
+    {
+      "som": "detent-3",
+      "em": "entrada",
+      "atraso": 8.96,
+      "ganho": 0.24,
+      "sobre": "um horário enche"
+    },
+    {
+      "som": "detent-1",
+      "em": "entrada",
+      "atraso": 9.16,
+      "ganho": 0.26,
+      "sobre": "um horário enche"
+    },
+    {
+      "som": "detent-2",
+      "em": "entrada",
+      "atraso": 9.36,
+      "ganho": 0.28,
+      "sobre": "um horário enche"
+    },
+    {
+      "som": "detent-3",
+      "em": "entrada",
+      "atraso": 9.56,
+      "ganho": 0.3,
+      "sobre": "um horário enche"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 10.22,
+      "ganho": 0.26,
+      "sobre": "a agenda vira o traço"
+    },
+    {
+      "som": "sparkle",
+      "em": "entrada",
+      "atraso": 10.53,
+      "ganho": 0.12,
+      "sobre": "a frase que fecha"
+    },
+    {
+      "som": "impact",
+      "em": "entrada",
+      "atraso": 11.65,
+      "ganho": 0.3,
+      "sobre": "o nome chega"
+    },
+    {
+      "som": "notify",
+      "em": "entrada",
+      "atraso": 12.36,
+      "ganho": 0.2,
+      "sobre": "o aviso volta"
+    }
+  ],
+  "pedacos": {}
+}

@@ -1,0 +1,106 @@
+{
+  "id": "site_no_notebook",
+  "nome": "Site no notebook",
+  "resumo": "A imagem de verdade do site na tela de um notebook 3D sem marca: ele se abre, a página rola, a câmera dá a volta, mergulha na tela até a página ser o quadro inteiro e, quando se afasta, ela é uma placa entre muitas num anel de páginas que gira. Uma câmera só, sem corte.",
+  "quando": "Quando o que se mostra é um site, uma loja virtual, um sistema ou um portfólio que roda no computador, e há imagens das páginas dele (`pesquisa site <endereço>`, ou as que o cliente mandou). A lista `cenas` é o filme: escreva a sua (`referencias/site_no_notebook.md`).",
+  "cheia": true,
+  "campos": {
+    "paginas": "[\"<imagem>\"]: 1 a 6 imagens das páginas, com 1.600 px ou mais de largura e compridas (é o que deixa rolar). \"exemplo1\" a \"exemplo3\" são páginas desenhadas, só para ver a tela: nunca vão para o cliente",
+    "cenas": "[{ em, gesto, titulo, pagina, rola, chao, som }]: uma por batida forte. `gesto`: abre, rola, lado, mergulha, anel ou logo (o anel logo depois do mergulha). `titulo`: até 4 palavras; a que estiver entre *asteriscos* sai na cor da marca. `pagina`: 1 = a primeira. `rola`: até onde a página desce, de 0 a 1. `chao`: \"papel\", \"noite\", \"marca\" ou \"#rrggbb\"",
+    "letra": "\"Manrope\" (padrão), \"Sora\", \"Montserrat\", \"Archivo Black\"…",
+    "marca": "\"#rrggbb\": a cor forte; sem ela, a da conta",
+    "noite": "\"#rrggbb\": o chão escuro",
+    "papel": "\"#rrggbb\": o chão claro",
+    "corpo": "\"#rrggbb\": a cor do notebook (prata por padrão)",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "titulo": {
+          "tipo": "texto",
+          "rotulo": "Frase"
+        },
+        "em": {
+          "tipo": "tempo",
+          "rotulo": "Entra em"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 1.8
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 15,
+    "paginas": [
+      "exemplo1",
+      "exemplo2",
+      "exemplo3"
+    ],
+    "marca": "#c8562f",
+    "noite": "#1b1916",
+    "papel": "#efe8dc",
+    "cenas": [
+      {
+        "em": 0,
+        "gesto": "abre",
+        "titulo": "Um site com *luz*",
+        "pagina": 1,
+        "rola": 0,
+        "chao": "papel"
+      },
+      {
+        "em": 2.5,
+        "gesto": "rola",
+        "titulo": "Que conta a *história*",
+        "rola": 0.42
+      },
+      {
+        "em": 5,
+        "gesto": "lado",
+        "titulo": "Cada *detalhe* no lugar",
+        "pagina": 2,
+        "rola": 0.5,
+        "chao": "noite"
+      },
+      {
+        "em": 7.5,
+        "gesto": "mergulha",
+        "pagina": 2,
+        "rola": 0.5
+      },
+      {
+        "em": 9,
+        "gesto": "anel",
+        "titulo": "Todas as páginas, *um estúdio*",
+        "chao": "noite"
+      },
+      {
+        "em": 12.5,
+        "gesto": "logo",
+        "titulo": "vaolivre.com",
+        "chao": "marca"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas",
+      "doItem": "som",
+      "ganho": 0.22,
+      "atraso": -0.12,
+      "sobre": "cada movimento da câmera"
+    }
+  ]
+}

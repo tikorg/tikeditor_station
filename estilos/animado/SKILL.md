@@ -42,6 +42,23 @@ uma gravação da pessoa: aqui o material é a coisa de verdade.
 - **O som é metade do vídeo** (`referencias/som.md`): música sempre, e cada coisa que acontece na tela tem o
   seu som. Aqui o som é cheio, ao contrário do vídeo falado.
 
+## Os filmes prontos
+
+Seis modelos são um filme inteiro numa tela, que você reescreve com o pedido. Quando o `PEDIDO.md` diz um deles em
+"O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim. As
+cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, a música e o "Antes de responder" valem.
+
+| Modelo | Tela e referência (`referencias/<tela>.md`) |
+| --- | --- |
+| Letras na batida | `letras_na_batida` |
+| Produto em destaque | `produto_em_destaque` |
+| Embalagem em 3D | `produto_3d` |
+| Site no notebook | `site_no_notebook` |
+| Tudo se transforma | `filme_continuo` |
+| Abertura em 3D | `abertura_3d`, e o resto do filme em `filme_continuo` |
+
+Sem escolha no `PEDIDO.md`, um deles só entra quando as palavras do cliente descrevem aquele filme.
+
 ## As cenas (um vídeo de 30 s; ajuste ao pedido)
 
 | Cena | Segundos | O que mostra | O que se mexe |
@@ -127,7 +144,8 @@ diz como foi montado.
 
 | Arquivo | Quando abrir |
 | --- | --- |
-| `referencias/lancamento.md` | sempre: a estrutura de um filme de lançamento, cena a cena, o ritmo e o que um bloco tem |
+| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
+| `referencias/lancamento.md` | sempre, menos num filme pronto: a estrutura de um filme de lançamento, cena a cena, o ritmo e o que um bloco tem |
 | `referencias/som.md` | sempre: a música, um som por ação, o grave que entra no primeiro resultado |
 | `referencias/tomada.md` | um filme de lançamento de sistema, app ou site: a tomada (motion design em código), a tela `tomada` pronta, como escrever a sua e como VER o movimento |
 | `referencias/palco.md` | só para o plano curto em que o print do cliente aparece como é: a janela, a câmera, o cartão preso, os comandos |

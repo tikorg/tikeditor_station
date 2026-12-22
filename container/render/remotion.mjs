@@ -133,7 +133,7 @@ import {
   segundosDe
 } from './pessoa_recortada.mjs'
 import { pacoteEm, pastaDaChamada } from './pacote.mjs'
-import { desenhoDo3d, semPlacaDeNovo } from './placa.mjs'
+import { desenhaEm3d, desenhoDo3d, semPlacaDeNovo } from './placa.mjs'
 import {
   iluminarPedacos,
   ligarLuzes,
@@ -385,14 +385,6 @@ if (!values.projeto || !values.dados || !values.saida) {
 const previa = Boolean(values.previa)
 if (previa) values.rascunho = true
 const project = path.resolve(values.projeto)
-// (2026-11-21, estilo Por dentro) um projeto com a tela 3D (`src/telas/cena3d`) desenha com WebGL: na placa de vídeo do
-// computador quando há uma, senão por software (`placa.mjs`). Os outros abrem o Chrome exatamente como antes.
-const com3d = existsSync(
-  path.join(project, 'src', 'telas', 'cena3d', 'index.tsx')
-)
-const desenho3d = com3d ? await desenhoDo3d(project) : null
-const gl3d = desenho3d?.opcoes ?? {}
-naPlaca = desenho3d?.placa ?? null
 const output = path.resolve(values.saida)
 // the editor's piece: the document is the composition's input props
 let document = null
@@ -407,6 +399,13 @@ if (!document || typeof document !== 'object' || Array.isArray(document)) {
 if (!document.peca || typeof document.peca !== 'object') {
   fail(`${values.dados}: o documento não tem a peça (peca)`)
 }
+// (2026-11-21, estilo Por dentro) um vídeo com uma tela 3D desenha com WebGL: na placa de vídeo do computador quando há
+// uma, senão por software (`placa.mjs`). Os outros abrem o Chrome exatamente como antes.
+const desenho3d = desenhaEm3d(project, document)
+  ? await desenhoDo3d(project)
+  : null
+const gl3d = desenho3d?.opcoes ?? {}
+naPlaca = desenho3d?.placa ?? null
 const compositionId = 'Peca'
 // what the file asked is (the header's "A LOOP"): a gif, a sticker, a loop's mp4; null = a video
 const extensao = path.extname(output).toLowerCase()
