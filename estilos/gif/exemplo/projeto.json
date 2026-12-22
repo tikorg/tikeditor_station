@@ -10,21 +10,21 @@
       "altura": 1024,
       "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-base.png"
     },
-    "asa-fora": {
-      "id": "asa-fora",
+    "braco-fora": {
+      "id": "braco-fora",
       "tipo": "imagem",
-      "nome": "asa-fora.png",
+      "nome": "braco-fora.png",
       "largura": 1024,
       "altura": 1024,
-      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-asa-fora.png"
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-braco-fora.png"
     },
-    "asa-dentro": {
-      "id": "asa-dentro",
+    "braco-dentro": {
+      "id": "braco-dentro",
       "tipo": "imagem",
-      "nome": "asa-dentro.png",
+      "nome": "braco-dentro.png",
       "largura": 1024,
       "altura": 1024,
-      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-asa-dentro.png"
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-braco-dentro.png"
     },
     "olhos-fechados": {
       "id": "olhos-fechados",
@@ -66,11 +66,11 @@
               "base": {
                 "midia": "base"
               },
-              "asa-fora": {
-                "midia": "asa-fora"
+              "braco-fora": {
+                "midia": "braco-fora"
               },
-              "asa-dentro": {
-                "midia": "asa-dentro"
+              "braco-dentro": {
+                "midia": "braco-dentro"
               },
               "olhos-fechados": {
                 "midia": "olhos-fechados"
@@ -91,19 +91,19 @@
               },
               {
                 "em": 1,
-                "pose": "asa-fora"
+                "pose": "braco-fora"
               },
               {
                 "em": 1.267,
-                "pose": "asa-dentro"
+                "pose": "braco-dentro"
               },
               {
                 "em": 1.533,
-                "pose": "asa-fora"
+                "pose": "braco-fora"
               },
               {
                 "em": 1.8,
-                "pose": "asa-dentro"
+                "pose": "braco-dentro"
               },
               {
                 "em": 2.067,

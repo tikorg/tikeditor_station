@@ -90,33 +90,32 @@
       "base": {
         "midia": "telas/personagem/base.png",
         "caixa": [
-          282,
-          400,
-          743,
-          961
+          284,
+          197,
+          741,
+          962
         ],
-        "olhos": 188
+        "olhos": 247
       },
       "agachada": {
         "midia": "telas/personagem/agachada.png",
         "caixa": [
-          217,
-          408,
-          807,
-          961
+          274,
+          308,
+          760,
+          970
         ],
-        "olhos": 241
+        "olhos": 262
       },
       "comemorando": {
         "midia": "telas/personagem/comemorando.png",
         "caixa": [
-          158,
-          394,
-          867,
-          961
+          228,
+          225,
+          812,
+          965
         ],
-        "olhos": 190,
-        "escala": 0.95
+        "olhos": 245
       }
     },
     "trocas": [

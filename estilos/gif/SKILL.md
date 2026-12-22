@@ -102,4 +102,4 @@ frame --peca acenando --figurinha
 
 ## Exemplo
 
-`exemplo/projeto.json`: uma coruja que pisca e acena numa volta de 3,2 s. `exemplo/LEIA.md` diz como foi montado.
+`exemplo/projeto.json`: uma tartaruga que pisca e acena numa volta de 3,2 s. `exemplo/LEIA.md` diz como foi montado.

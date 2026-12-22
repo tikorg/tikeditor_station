@@ -23,6 +23,6 @@ frame --peca mascote
 projeto conferir
 ```
 
-As imagens estão em `midias/` (cores lisas ou desenhos de teste, no lugar das fotos de um pedido).
+As imagens estão em `midias/`: uma tartaruga de lenço laranja, a mesma nas três poses, no acabamento que o cliente recebe.
 
 O `projeto conferir` deste projeto termina sem erros.
