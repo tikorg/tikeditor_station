@@ -124,7 +124,7 @@ export const Globo: React.FC<GloboProps> = ({ em, ate, titulo = "", origem, dest
     };
     // a etiqueta entra quando a linha pousa (ou, se elas chegam, quando sai de lá)
     const entra = [saiEm - 0.55, ...viagens.map(v => (sentido === "chega" ? v.sai - 0.1 : v.pousa - 0.08))];
-    const textos = todos.map(l => (l.valor === undefined ? "" : `${conta?.prefixo ?? ""}${escrito(l.valor)}${conta?.sufixo ?? ""}`));
+    const textos = todos.map(l => (l.valor == null ? "" : `${conta?.prefixo ?? ""}${escrito(l.valor)}${conta?.sufixo ?? ""}`));
     const larguras = todos.map((l, i) => (comBandeira && l.iso && bandeiras[l.iso] ? DISCO + 21 : 24) + larguraDe(l.nome, CORPO, pilha, 700) * 1.02 + (textos[i] ? 12 + larguraDe(textos[i]!, CORPO, pilha, 800) * 1.02 : 0) + 24);
     const acaba = assinaEm ?? ate;
     const quantos = Math.max(2, Math.ceil((acaba - saiEm) / 0.4));
@@ -205,7 +205,7 @@ export const Globo: React.FC<GloboProps> = ({ em, ate, titulo = "", origem, dest
   const pousos = viagens.map(v => v.pousa);
   const soma = somaEm(t, todos.slice(1).map(l => l.valor), pousos);
   const total = somaEm(1e9, todos.slice(1).map(l => l.valor), pousos);
-  const inteiros = todos.every(l => l.valor === undefined || Number.isInteger(l.valor));
+  const inteiros = todos.every(l => l.valor == null || Number.isInteger(l.valor));
   const numero = escrito(inteiros ? Math.round(soma) : soma);
   const afixos = `${conta?.prefixo ?? ""}${conta?.sufixo ?? ""}`;
   const corpoN = Math.min(deitado ? 210 : 168, (col * (deitado ? 1 : 0.62)) / Math.max(1, larguraDe(escrito(total).replace(/\d/g, "0"), 1, pilha) + larguraDe(afixos, 0.5, pilha)));
@@ -214,7 +214,7 @@ export const Globo: React.FC<GloboProps> = ({ em, ate, titulo = "", origem, dest
   const rotulo = conta?.rotulo && caber(conta.rotulo, pilha, deitado ? col : col - 28 - larguraN, 2, deitado ? 52 : 46, 28, 700);
   const pe = fonte ? caber(/^(fonte|conta):/i.test(fonte) ? fonte : `Fonte: ${fonte}`, pilha, col, deitado ? 3 : 2, 26, 22, 500) : null;
 
-  const assina = assinaEm === undefined ? 0 : passa(t, assinaEm, 0.8, "expo");
+  const assina = assinaEm == null ? 0 : passa(t, assinaEm, 0.8, "expo");
   const logo_ = logo ? arquivo(logo) : (logoDaMarca() ?? undefined);
   const chaoFim = logo_ ? "#ffffff" : acento;
   const id = `g${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`;
@@ -316,7 +316,7 @@ export const Globo: React.FC<GloboProps> = ({ em, ate, titulo = "", origem, dest
         </div>
         {pe && <div style={{ position: "absolute", left: x0, bottom: deitado ? 56 : margem.bottom - 90, width: x1 - x0, fontSize: pe.corpo, fontWeight: 500, lineHeight: 1.3, opacity: 0.7 }}><Linhas bloco={pe} tinta={tinta} forte={tinta} /></div>}
         {assina > 0 && <div style={{ position: "absolute", left: W / 2, top: H / 2, width: Math.hypot(W, H) * 1.05, height: Math.hypot(W, H) * 1.05, borderRadius: "50%", background: chaoFim, transform: `translate(-50%, -50%) scale(${assina.toFixed(4)})` }} />}
-        {assinaEm !== undefined && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
+        {assinaEm != null && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
       </div>
     </TelaCheia>
   );

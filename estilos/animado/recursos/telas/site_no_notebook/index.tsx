@@ -44,7 +44,7 @@ const preparar = (cenas: CenaDoSite[], quantas: number, ate: number, cores: { ma
     const nova = x.pagina ? Math.min(quantas, Math.max(1, Math.round(x.pagina))) - 1 : pagina;
     if (nova !== pagina) rola = 0;
     pagina = nova;
-    rola = x.rola === undefined ? rola : clamp01(x.rola);
+    rola = x.rola == null ? rola : clamp01(x.rola);
     chao = x.chao === "marca" || x.chao === "noite" || x.chao === "papel" ? cores[x.chao] : hex(x.chao) ? x.chao : chao;
     return { i, em: x.em, fim: l[i + 1]?.em ?? ate, gesto: x.gesto ?? (i ? "rola" : "abre"), titulo: String(x.titulo ?? ""), pagina, rola, chao, tinta: claro(chao) ? cores.noite : cores.papel };
   });

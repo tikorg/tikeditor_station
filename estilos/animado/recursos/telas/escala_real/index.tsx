@@ -85,7 +85,7 @@ export const EscalaReal: React.FC<EscalaRealProps> = ({ em, ate, titulo = "", se
   const horizonte = chao - H * 0.055;
 
   const fechou = fecho ? passa(t, fecho.em, 0.6, "saida") : 0;
-  const assina = assinaEm === undefined ? 0 : passa(t, assinaEm, 0.8, "expo");
+  const assina = assinaEm == null ? 0 : passa(t, assinaEm, 0.8, "expo");
   const lido = (v: number) => {
     const casas = v < 10 ? 1 : 0;
     return `${v.toLocaleString(lingua, { maximumFractionDigits: casas })} ${unidade}`;
@@ -241,7 +241,7 @@ export const EscalaReal: React.FC<EscalaRealProps> = ({ em, ate, titulo = "", se
         {pe && <div style={{ position: "absolute", left: x0, top: chao + (deitado ? 84 : 40), fontSize: pe.corpo, fontWeight: 500, lineHeight: 1.3, color: mix(ar.chao[2]!, "#ffffff", 0.92) }}><Linhas bloco={pe} tinta="inherit" forte="inherit" /></div>}
         {/* o chão sobe e vira o fundo da assinatura */}
         {assina > 0 && <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: H * assina, background: chaoFim }} />}
-        {assinaEm !== undefined && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={tintaFim} />}
+        {assinaEm != null && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={tintaFim} />}
       </div>
     </TelaCheia>
   );

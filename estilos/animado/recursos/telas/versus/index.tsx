@@ -159,7 +159,7 @@ export const Versus: React.FC<VersusProps> = ({ em, ate, titulo = "", relogio, c
     );
   };
 
-  const assina = assinaEm === undefined ? 0 : passa(t, assinaEm, 0.8, "expo");
+  const assina = assinaEm == null ? 0 : passa(t, assinaEm, 0.8, "expo");
   const texto = (s: string, max: number) => caber(s, pilha, deitado ? faixa - 80 : x1 - x0, max, deitado ? 76 : 88, 40);
   const [tit, fim] = [texto(titulo, deitado ? 5 : 3), fecho && texto(fecho.texto, deitado ? 5 : 3)];
   const dito = fechou > 0 ? fim : tit;
@@ -188,7 +188,7 @@ export const Versus: React.FC<VersusProps> = ({ em, ate, titulo = "", relogio, c
         {pe && <div style={{ position: "absolute", left: x0, top: y1 + (deitado ? 42 : 34), fontSize: pe.corpo, fontWeight: 500, lineHeight: 1.3, opacity: 0.68 }}><Linhas bloco={pe} tinta={tinta} forte={tinta} /></div>}
         {/* o círculo da marca cresce do meio e vira o fundo da assinatura */}
         {assina > 0 && <div style={{ position: "absolute", left: W / 2, top: H / 2, width: Math.hypot(W, H) * 1.05, height: Math.hypot(W, H) * 1.05, borderRadius: "50%", background: chaoFim, transform: `translate(-50%, -50%) scale(${assina.toFixed(4)})` }} />}
-        {assinaEm !== undefined && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
+        {assinaEm != null && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
       </div>
     </TelaCheia>
   );

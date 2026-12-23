@@ -1,0 +1,69 @@
+{
+  "id": "e_se",
+  "nome": "E se…?",
+  "resumo": "Uma pergunta, um personagem 3D com a dúvida na cara, e a câmera mergulha dentro dele para mostrar o que acontece: as bolinhas com nome saem, voam e se encaixam nos pontos. No fim ela volta e ele está de boca aberta.",
+  "quando": "Quando a graça é ver o que acontece POR DENTRO quando alguém faz uma coisa: o que o café faz no cérebro, o que muda na pele com o sol, para onde vai o açúcar. Um mecanismo só, contado para leigo. Um procedimento realista, como se fosse filmado, é de `imagem video --quadro`; um órgão que gira e se abre em camadas é da skill Por dentro. As imagens e a ordem do filme: `referencias/e_se.md`.",
+  "cheia": true,
+  "campos": {
+    "titulo": "a pergunta, até 45 letras; a palavra entre *asteriscos* sai na cor forte",
+    "curioso": "o personagem com a dúvida (ou o problema) na cara: um recorte em pé, sem fundo, da cintura para cima",
+    "surpreso": "o MESMO personagem, no mesmo enquadramento, espantado: feito com `--ref` do primeiro",
+    "dentro": "a cena de dentro, que enche o quadro: uma por formato (retrato em pé, paisagem deitado)",
+    "mergulho": "{ x, y }: onde a câmera entra no personagem, em % da imagem dele. Leia abrindo a imagem (a testa, a bochecha, a barriga)",
+    "mergulhaEm": "o segundo em que a câmera entra",
+    "voltaEm": "o segundo em que ela sai e o personagem aparece espantado",
+    "alvos": "[{ x, y }]: de 2 a 6 pontos onde as bolinhas se encaixam, em % da imagem `dentro` (a boca de cada receptor), da esquerda para a direita. Leia abrindo a imagem",
+    "saida": "{ x, y }: de onde as bolinhas saem, em % da imagem `dentro`",
+    "grupos": "de 1 a 3: [{ em, nome, cor, cara, quantas, encaixa, de }]. `nome`: a etiqueta (\"Cafeína\"). `cara`: \"feliz\", \"sono\", \"brava\", \"susto\" ou \"nenhuma\". `encaixa: true`: pousam nos `alvos`; o grupo seguinte que encaixa expulsa o anterior. `quantas`: padrão, uma por alvo e três soltas. `de`: outra saída só para ele",
+    "momentos": "[{ em, texto }]: a frase curta de cada passo, lá dentro; até 45 letras, uma palavra entre *asteriscos*",
+    "fecho": "{ fina, forte }: a volta. `forte`: uma ou duas palavras, enormes (\"ACORDA\"); `fina`: a linha pequena de cima",
+    "fonte": "de onde vem o que o filme afirma, curta. Sempre que ele diz algo do corpo, da saúde ou da ciência",
+    "cor": "\"#rrggbb\": o chão atrás do personagem; sem ela, sai da marca. Diferente da roupa dele",
+    "assinaEm": "o segundo em que o círculo da marca cresce e ela assina; sem ele, não há assinatura",
+    "letra": "\"Sora\", \"Manrope\", \"Archivo Black\", \"Playfair Display\"…; sem ela, a da conta",
+    "marca": "\"#rrggbb\": a cor da marca; sem ela, a da conta",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "textos": ["titulo", "fonte"],
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "momentos": { "tipo": "lista", "rotulo": "Frases", "itens": { "texto": { "tipo": "texto", "rotulo": "Frase" } } },
+    "grupos": { "tipo": "lista", "rotulo": "Bolinhas", "itens": { "nome": { "tipo": "texto", "rotulo": "Nome" } } },
+    "fonte": { "tipo": "texto", "rotulo": "Fonte" }
+  },
+  "origem": "Animado",
+  "passagens": { "entra": "corte", "sai": "corte" },
+  "visuais": [],
+  "previa": { "quadro": 8 },
+  "exemplo": {
+    "em": 0,
+    "ate": 18,
+    "titulo": "O que o *café* faz no seu cérebro?",
+    "mergulho": { "x": 50, "y": 24 },
+    "mergulhaEm": 2.8,
+    "voltaEm": 12.2,
+    "alvos": [{ "x": 20, "y": 58 }, { "x": 40, "y": 58 }, { "x": 60, "y": 58 }, { "x": 80, "y": 58 }],
+    "saida": { "x": 50, "y": 28 },
+    "grupos": [
+      { "em": 3.8, "nome": "Adenosina", "cor": "#5b8cff", "cara": "sono", "encaixa": true },
+      { "em": 7.6, "nome": "Cafeína", "cor": "#ff9d2e", "cara": "feliz", "encaixa": true }
+    ],
+    "momentos": [
+      { "em": 4, "texto": "A *adenosina* se encaixa e dá sono" },
+      { "em": 7.8, "texto": "A *cafeína* toma o lugar dela" },
+      { "em": 10.2, "texto": "O aviso de sono *não chega*" }
+    ],
+    "fecho": { "fina": "…e o cérebro", "forte": "Acorda" },
+    "fonte": "exemplo: troque pela de verdade",
+    "assinaEm": 15.8,
+    "marca": "#6c7bff"
+  },
+  "sons": [
+    { "som": "swoosh", "em": "campo:mergulhaEm", "ganho": 0.26, "sobre": "a câmera mergulha" },
+    { "som": "bubble", "em": "cada:grupos", "ganho": 0.24, "sobre": "as bolinhas saem" },
+    { "som": "success", "em": "campo:voltaEm", "ganho": 0.2, "sobre": "a volta: o personagem espantado" },
+    { "som": "whoosh-soft", "em": "campo:assinaEm", "ganho": 0.2, "sobre": "o círculo da marca cresce" }
+  ],
+  "tempos": ["mergulhaEm", "voltaEm", "grupos[].em", "momentos[].em", "assinaEm"],
+  "pedacos": {}
+}

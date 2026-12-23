@@ -192,7 +192,7 @@ export const aVista = ([x, y, z]: Vetor) => z > 0 || x * x + y * y > 1;
 
 /** O número no alto: a soma do que já pousou; sem valores, quantos lugares. O último para na soma exata. */
 export const somaEm = (t: number, valores: (number | undefined)[], pousos: number[]): number => {
-  const tem = valores.some(v => v !== undefined);
+  const tem = valores.some(v => v != null);
   return valores.reduce<number>((s, v, i) => {
     const vale = tem ? (v ?? 0) : 1;
     const f = prende((t - pousos[i]!) / 0.45, 0, 1);

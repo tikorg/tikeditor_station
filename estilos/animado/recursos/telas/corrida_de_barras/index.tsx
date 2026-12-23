@@ -155,7 +155,7 @@ export const CorridaDeBarras: React.FC<CorridaDeBarrasProps> = ({ em, ate, titul
   const fechou = fecho ? passa(t, fecho.em, 0.6, "saida") : 0;
   // o título acaba de sair antes de a frase entrar no lugar dele
   const [saiu, entrou] = [clamp01(fechou / 0.5), clamp01((fechou - 0.5) / 0.5)];
-  const assina = assinaEm === undefined ? 0 : passa(t, assinaEm, 0.75, "expo");
+  const assina = assinaEm == null ? 0 : passa(t, assinaEm, 0.75, "expo");
 
   const ordem = itens.map((_, i) => i).filter(i => valores[i]! > 0 && lugares[i]! < fila + 0.02);
   const antes = lugaresEm(linhas, t - 2 / FPS, FPS);
@@ -169,7 +169,7 @@ export const CorridaDeBarras: React.FC<CorridaDeBarrasProps> = ({ em, ate, titul
   const h = { x: bx, y: topo(lugares[heroi] ?? 0), l: compr(valores[heroi] ?? 0), a: barra };
   const entre = (a: number, b: number) => a + (b - a) * assina;
   // a logo tem as cores dela: o chão do fim volta ao do filme. Sem logo, o nome assina na cor da barra.
-  const chaoFim = itens.length ? mix(corDe(heroi), logo_ ? chao : corDe(heroi), assinaEm === undefined ? 0 : passa(t, assinaEm + 0.3, 0.4, "meio")) : chao;
+  const chaoFim = itens.length ? mix(corDe(heroi), logo_ ? chao : corDe(heroi), assinaEm == null ? 0 : passa(t, assinaEm + 0.3, 0.4, "meio")) : chao;
 
   return (
     <TelaCheia em={em} ate={ate} style={{ background: chao }}>
@@ -246,7 +246,7 @@ export const CorridaDeBarras: React.FC<CorridaDeBarrasProps> = ({ em, ate, titul
         })()}
         {altoPe > 0 && <div style={{ position: "absolute", left: x0, top: y1 - altoPe, fontSize: pe.corpo, fontWeight: 500, lineHeight: 1.3, color: calma }}><Linhas bloco={pe} tinta={calma} forte={calma} /></div>}
         {assina > 0 && <div style={{ position: "absolute", left: entre(h.x, 0), top: entre(h.y, 0), width: entre(h.l, W), height: entre(h.a, H), borderRadius: entre(12, 0), background: chaoFim }} />}
-        {assinaEm !== undefined && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.55} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
+        {assinaEm != null && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.55} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
       </div>
     </TelaCheia>
   );

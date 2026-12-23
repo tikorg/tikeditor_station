@@ -89,7 +89,7 @@ def inicio(a):
     q = Image.new('RGB', (LADO_INICIO, LADO_INICIO), CORES[cor])
     q.paste(p, (round(LADO_INICIO / 2 - w / 2), round(LADO_INICIO * PE - h)), p)
     q.save(a.saida)
-    pathlib.Path(a.info).write_text(json.dumps({'cor': cor, 'folga': folga}))
+    pathlib.Path(a.info).write_text(json.dumps({'cor': cor, 'folga': folga}), encoding='utf-8')
     dizer({'tipo': 'ok', 'resultado': {'cor': cor, 'folga': {k: round(v, 1) for k, v in folga.items()},
                                        'largura': LADO_INICIO, 'altura': LADO_INICIO}})
 
@@ -163,7 +163,7 @@ def medir(video, cor):
 
 
 def recortar(a):
-    info = json.loads(pathlib.Path(a.info).read_text())
+    info = json.loads(pathlib.Path(a.info).read_text(encoding='utf-8'))
     cor = info['cor']
     med, n = medir(a.video, cor)
     if med.get('vazio'):

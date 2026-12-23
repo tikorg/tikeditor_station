@@ -61,7 +61,7 @@ export const Miniatura: React.FC<MiniaturaProps> = ({ em, ate, titulo = "", sala
     return { marca: viva, tecido: mix(viva, "#ece4d6", 0.62), madeira: "#c98f5a", escura: "#7a5236", claro: "#fbf7ef", preto: "#2b2a33", metal: "#b4b9c4", verde: "#4d9a5c", barro: "#d07a52", parede: "#f3e9da", faixa: mix(viva, "#f3e9da", 0.55), piso: "#dcab74" };
   }, [acento]);
 
-  const noite = anoiteceEm === undefined ? 0 : passa(t, anoiteceEm, 1.6, "meio");
+  const noite = anoiteceEm == null ? 0 : passa(t, anoiteceEm, 1.6, "meio");
   const papel = fundo === "cor" ? mix(acento, "#ffffff", 0.78) : CHAO[fundo === "branco" ? "branco" : "papel"][0];
   const chao = mix(papel, NOITE, noite);
   const tinta = mix(CHAO.papel[1], "#f8f5ff", clamp01((noite - 0.35) / 0.3));
@@ -102,7 +102,7 @@ export const Miniatura: React.FC<MiniaturaProps> = ({ em, ate, titulo = "", sala
   const corpoN = 64;
   const larguraN = larguraDe(String(total).replace(/\d/g, "0"), corpoN, pilha);
 
-  const assina = assinaEm === undefined ? 0 : passa(t, assinaEm, 0.8, "expo");
+  const assina = assinaEm == null ? 0 : passa(t, assinaEm, 0.8, "expo");
   const chaoFim = logo_ ? "#ffffff" : acento;
 
   const conta = (
@@ -137,7 +137,7 @@ export const Miniatura: React.FC<MiniaturaProps> = ({ em, ate, titulo = "", sala
         {!deitado && <div style={{ position: "absolute", left: x0, bottom: pe + 40, width: larg }}>{conta}</div>}
         {aFonte && <div style={{ position: "absolute", left: x0, bottom: deitado ? 50 : pe - 36, width: larg, textAlign: deitado ? "left" : "center", fontSize: aFonte.corpo, fontWeight: 500, lineHeight: 1.3, opacity: 0.6 }}><Linhas bloco={aFonte} tinta={tinta} forte={tinta} /></div>}
         {assina > 0 && <div style={{ position: "absolute", left: W / 2, top: H / 2, width: Math.hypot(W, H) * 1.05, height: Math.hypot(W, H) * 1.05, borderRadius: "50%", background: chaoFim, transform: `translate(-50%, -50%) scale(${assina.toFixed(4)})` }} />}
-        {assinaEm !== undefined && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
+        {assinaEm != null && <Assinatura logo={logo_} nome={MARCA.nome} u={t - assinaEm} em={0.5} W={W} H={H} pilha={pilha} tinta={claro(chaoFim) ? "#15151a" : "#ffffff"} />}
       </div>
     </TelaCheia>
   );
