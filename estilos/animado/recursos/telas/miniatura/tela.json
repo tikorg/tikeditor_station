@@ -1,0 +1,110 @@
+{
+  "id": "miniatura",
+  "nome": "Miniatura",
+  "resumo": "O lugar do cliente numa maquete isométrica, montada peça por peça: cada grupo de móveis cai no lugar com a fala, o contador diz quantas já entraram, a noite cai, as luzes acendem e o nome fica na parede.",
+  "quando": "Quando o assunto é um LUGAR e o que tem dentro dele: o consultório novo, o salão, a cafeteria que abriu, o que há numa sala, o que está incluído. A planta de um imóvel vista de cima, com medidas, é de `planta`; um produto girando é de `produto_3d`; tamanhos de verdade lado a lado são de `escala_real`. A ordem do filme: `referencias/miniatura.md`",
+  "cheia": true,
+  "campos": {
+    "titulo": "a frase do começo, curta; a palavra entre *asteriscos* sai na cor da marca. Depois ela fica pequena, em cima do nome de cada grupo",
+    "sala": "o cômodo pronto: \"consultorio\", \"dentista\", \"estudio\", \"salao\", \"cafeteria\", \"floricultura\", \"academia\", \"casa\" ou \"vazia\" (só o que vier em `mais`). As peças de cada um: `referencias/miniatura.md`",
+    "grupos": "os momentos, de 3 a 7: [{ em, nome, pecas }]. `em`: o segundo em que as peças dele caem; `nome`: o que se lê no alto; `pecas`: os nomes das peças. Sem `pecas`, as do grupo de mesma ordem do cômodo pronto. Peça que nenhum grupo cita entra sozinha num deles",
+    "mais": "peças a mais, ou o cômodo inteiro em \"vazia\": [{ peca, x, z, giro, cor }]. `x` e `z` em metros, de 0 a 4.8, a partir do canto do fundo; `giro` em graus. Em cima de um móvel: `sobre`, com o nome dele. Na parede: `y`, a altura",
+    "sem": "as peças do cômodo pronto que ficam de fora: [\"maca\", \"biombo\"]",
+    "contador": "o que o número conta: \"peças\" (padrão), \"itens\"",
+    "anoiteceEm": "o segundo em que a noite cai e as luzes acendem; sem ele, fica de dia",
+    "fecho": "{ em, texto }: a frase do fim",
+    "fonte": "de onde vem um número pesquisado; o que o cliente contou (horário, preço, data) vai sem",
+    "fundo": "\"papel\" (padrão), \"branco\" ou \"cor\" (a da marca, clara)",
+    "assinaEm": "o segundo em que o círculo da marca cresce e ela assina; sem ele, não há assinatura",
+    "letra": "\"Sora\", \"Manrope\", \"Archivo Black\", \"Playfair Display\"…; sem ela, a da conta",
+    "marca": "\"#rrggbb\": a cor da marca, que pinta os estofados e a base; sem ela, a da conta",
+    "logo": "um arquivo do pedido para a placa na parede e a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "textos": ["titulo"],
+  "tipos": {
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "grupos": {
+      "tipo": "lista",
+      "rotulo": "Momentos",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        }
+      }
+    },
+    "fonte": {
+      "tipo": "texto",
+      "rotulo": "Fonte"
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 11
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 17.6,
+    "titulo": "O consultório novo, *peça por peça*",
+    "sala": "consultorio",
+    "grupos": [
+      {
+        "em": 2,
+        "nome": "A mesa de atendimento"
+      },
+      {
+        "em": 4,
+        "nome": "Lugar para quem vem junto"
+      },
+      {
+        "em": 5.8,
+        "nome": "A maca do exame"
+      },
+      {
+        "em": 7.6,
+        "nome": "Tudo no lugar"
+      },
+      {
+        "em": 9.4,
+        "nome": "O nome na parede"
+      }
+    ],
+    "anoiteceEm": 11.2,
+    "fecho": {
+      "em": 13,
+      "texto": "Aberto também *à noite*"
+    },
+    "assinaEm": 15.6,
+    "marca": "#e2552d"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "cada:grupos",
+      "ganho": 0.22,
+      "sobre": "as peças do grupo caem no lugar"
+    },
+    {
+      "som": "switch",
+      "em": "campo:anoiteceEm",
+      "ganho": 0.24,
+      "sobre": "a noite cai e as luzes acendem"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "campo:assinaEm",
+      "ganho": 0.2,
+      "sobre": "o círculo da marca cresce"
+    }
+  ],
+  "tempos": ["grupos[].em", "anoiteceEm", "fecho.em", "assinaEm"],
+  "pedacos": {}
+}

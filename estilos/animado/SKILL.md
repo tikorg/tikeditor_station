@@ -60,6 +60,7 @@ cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, 
 | Escala real | `escala_real` |
 | Versus | `versus` |
 | Globo | `globo` |
+| Miniatura | `miniatura` |
 
 Sem escolha no `PEDIDO.md`, um deles só entra quando as palavras do cliente descrevem aquele filme.
 
@@ -148,7 +149,7 @@ diz como foi montado.
 
 | Arquivo | Quando abrir |
 | --- | --- |
-| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md`, `referencias/corrida_de_barras.md`, `referencias/escala_real.md`, `referencias/versus.md`, `referencias/globo.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
+| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md`, `referencias/corrida_de_barras.md`, `referencias/escala_real.md`, `referencias/versus.md`, `referencias/globo.md`, `referencias/miniatura.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
 | `referencias/lancamento.md` | sempre, menos num filme pronto: a estrutura de um filme de lançamento, cena a cena, o ritmo e o que um bloco tem |
 | `referencias/som.md` | sempre: a música, um som por ação, o grave que entra no primeiro resultado |
 | `referencias/tomada.md` | um filme de lançamento de sistema, app ou site: a tomada (motion design em código), a tela `tomada` pronta, como escrever a sua e como VER o movimento |
