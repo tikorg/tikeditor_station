@@ -1,0 +1,152 @@
+{
+  "id": "globo",
+  "nome": "Globo",
+  "resumo": "A cidade do cliente no mundo: o globo gira até ela, as linhas saem (ou chegam) de lugar em lugar, cada país se acende, a bandeira entra com o nome e o número soma no alto.",
+  "quando": "Quando a graça é a DISTÂNCIA ou o ALCANCE: de onde vêm os pacientes, para onde a marca entrega, em que cidades há alunos, por onde um produto viaja. Uma cidade só e o trajeto dentro dela são de `rota`; um país sozinho, com um dado, é de `pais`; valores mudando com o tempo são de `corrida_de_barras`. A ordem do filme: `referencias/globo.md`",
+  "cheia": true,
+  "campos": {
+    "titulo": "a frase do começo, curta; a palavra entre *asteriscos* sai na cor da marca. Durante as viagens ela fica pequena, em cima do número",
+    "origem": "{ nome, pais, lat, lon }: a cidade do cliente. `nome` é o que se lê; `pais`, o código (\"BR\") ou o nome dele; `lat` e `lon`, em graus decimais (sul e oeste são negativos). Uma coordenada fora do país dito não vale: o ponto vai para o meio do país",
+    "destinos": "os outros lugares, de 1 a 8, na ordem em que entram: [{ nome, pais, lat, lon, valor }]. `valor`: o número dele, que aparece na etiqueta e soma no alto; em todos ou em nenhum. Sem `valor`, o alto conta quantos lugares",
+    "sentido": "\"sai\" (padrão): as linhas saem da origem (entrega, viagem, aula). \"chega\": vêm de cada lugar até ela (pacientes, pedidos)",
+    "saiEm": "o segundo em que a primeira linha sai",
+    "chegaEm": "o segundo em que a última pousa; as outras se repartem entre os dois",
+    "conta": "{ rotulo, prefixo, sufixo }: o que o número do alto conta (\"pacientes de fora\", \"países\")",
+    "fecho": "{ em, texto }: a frase do fim, no lugar do número, quando a câmera se afasta",
+    "fonte": "de onde vêm os números e os lugares. Sempre",
+    "fundo": "\"noite\" (padrão), \"papel\" ou \"branco\"",
+    "assinaEm": "o segundo em que o círculo da marca cresce e ela assina; sem ele, não há assinatura",
+    "letra": "\"Sora\", \"Manrope\", \"Archivo Black\", \"Playfair Display\"…; sem ela, a da conta",
+    "marca": "\"#rrggbb\": a cor da marca; sem ela, a da conta",
+    "lingua": "como os números são escritos: \"pt-BR\" (padrão), \"en-US\", \"es-ES\"",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "textos": [
+    "titulo",
+    "fonte"
+  ],
+  "tipos": {
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "destinos": {
+      "tipo": "lista",
+      "rotulo": "Lugares",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        }
+      }
+    },
+    "fonte": {
+      "tipo": "texto",
+      "rotulo": "Fonte"
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 9
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 17,
+    "titulo": "De onde vêm os alunos *desta escola*?",
+    "origem": {
+      "nome": "Salvador",
+      "pais": "BR",
+      "lat": -12.97,
+      "lon": -38.5
+    },
+    "destinos": [
+      {
+        "nome": "Buenos Aires",
+        "pais": "AR",
+        "lat": -34.6,
+        "lon": -58.38,
+        "valor": 14
+      },
+      {
+        "nome": "Bogotá",
+        "pais": "CO",
+        "lat": 4.71,
+        "lon": -74.07,
+        "valor": 9
+      },
+      {
+        "nome": "Nova York",
+        "pais": "US",
+        "lat": 40.71,
+        "lon": -74.0,
+        "valor": 21
+      },
+      {
+        "nome": "Lisboa",
+        "pais": "PT",
+        "lat": 38.72,
+        "lon": -9.14,
+        "valor": 38
+      },
+      {
+        "nome": "Berlim",
+        "pais": "DE",
+        "lat": 52.52,
+        "lon": 13.4,
+        "valor": 12
+      },
+      {
+        "nome": "Luanda",
+        "pais": "AO",
+        "lat": -8.84,
+        "lon": 13.23,
+        "valor": 17
+      }
+    ],
+    "sentido": "chega",
+    "saiEm": 3,
+    "chegaEm": 10.4,
+    "conta": {
+      "rotulo": "alunos de fora do Brasil"
+    },
+    "fecho": {
+      "em": 12,
+      "texto": "Uma escola em Salvador, alunos de *seis países*"
+    },
+    "fonte": "matrículas da escola em 2026 (exemplo)",
+    "assinaEm": 15,
+    "marca": "#ff4b1f"
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "campo:saiEm",
+      "ganho": 0.2,
+      "sobre": "a primeira linha sai"
+    },
+    {
+      "som": "success",
+      "em": "campo:chegaEm",
+      "ganho": 0.2,
+      "sobre": "a última linha pousa e o número para"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "campo:assinaEm",
+      "ganho": 0.2,
+      "sobre": "o círculo da marca cresce"
+    }
+  ],
+  "tempos": [
+    "saiEm",
+    "chegaEm",
+    "fecho.em",
+    "assinaEm"
+  ],
+  "pedacos": {}
+}
