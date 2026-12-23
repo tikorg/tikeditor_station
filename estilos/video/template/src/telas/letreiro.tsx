@@ -241,6 +241,52 @@ export const Frase: React.FC<{ texto: string; u: number; d: number; W: number; H
   );
 };
 
+/* ---- um texto comum que cabe: o tamanho é escolhido aqui, para o quadro saber quanto ele ocupa ---- */
+type PalavraLida = { w: string; forte: boolean };
+const palavrasLidas = (texto: string): PalavraLida[] => {
+  let forte = false;
+  return texto.split(/\s+/).filter(Boolean).map(w => {
+    if (w.startsWith("*")) forte = true;
+    const p = { w: w.replace(/\*/g, ""), forte };
+    if (/\*[.,!?:]?$/.test(w)) forte = false;
+    return p;
+  });
+};
+/** A largura de um texto de uma linha. */
+export const larguraDe = (texto: string, corpo: number, pilha: string, peso = 800) => [...texto].reduce((s, ch) => s + medir(ch, pilha, peso).avanco * corpo, 0);
+/** O texto no maior corpo em que ele cabe em `max` linhas: quebrado aqui, para o quadro saber quanto ele ocupa. */
+export const caber = (texto: string, pilha: string, larg: number, max: number, de: number, ate: number, peso = 800): { corpo: number; linhas: PalavraLida[][] } => {
+  const ps = palavrasLidas(texto);
+  const quebra = (corpo: number, ate: number): PalavraLida[][] => {
+    const linhas: PalavraLida[][] = [[]];
+    let x = 0;
+    for (const p of ps) {
+      const l = larguraDe(p.w, corpo, pilha, peso);
+      if (x && x + l > ate) { linhas.push([]); x = 0; }
+      linhas.at(-1)!.push(p);
+      x += l + medir(" ", pilha, peso).avanco * corpo;
+    }
+    return linhas;
+  };
+  for (let corpo = de; ; corpo -= 2) {
+    const linhas = quebra(corpo, larg);
+    const coube = linhas.length <= max && ps.every(p => larguraDe(p.w, corpo, pilha, peso) <= larg);
+    if (!coube && corpo > ate) continue;
+    // linhas parecidas: nunca uma palavra sozinha embaixo de uma linha cheia
+    let certas = linhas;
+    for (let l = larg * 0.96; linhas.length > 1 && l > larg * 0.5; l -= larg * 0.04) {
+      const outras = quebra(corpo, l);
+      if (outras.length > linhas.length || ps.some(p => larguraDe(p.w, corpo, pilha, peso) > l)) break;
+      certas = outras;
+    }
+    return { corpo, linhas: certas };
+  }
+};
+/** O que `caber` quebrou, linha por linha; o que estava entre *asteriscos* na cor `forte`. */
+export const Linhas: React.FC<{ bloco: ReturnType<typeof caber>; tinta: string; forte: string }> = ({ bloco, tinta, forte }) => (
+  <>{bloco.linhas.map((l, i) => <div key={i} style={{ whiteSpace: "nowrap" }}>{l.map((p, j) => <span key={j} style={{ color: p.forte ? forte : tinta }}>{j ? " " : ""}{p.w}</span>)}</div>)}</>
+);
+
 /** A marca que assina: a logo (ou o nome dela, escrito) e uma linha embaixo. */
 export const Assinatura: React.FC<{ logo?: string; nome: string; linha?: string; u: number; em?: number; W: number; H: number; pilha: string; tinta: string }> = ({ logo, nome, linha, u, em = 0.4, W, H, pilha, tinta }) => {
   if (u <= em) return null;

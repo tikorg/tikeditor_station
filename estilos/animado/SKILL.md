@@ -44,7 +44,7 @@ uma gravação da pessoa: aqui o material é a coisa de verdade.
 
 ## Os filmes prontos
 
-Seis modelos são um filme inteiro numa tela, que você reescreve com o pedido. Quando o `PEDIDO.md` diz um deles em
+Oito modelos são um filme inteiro numa tela, que você reescreve com o pedido. Quando o `PEDIDO.md` diz um deles em
 "O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim. As
 cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, a música e o "Antes de responder" valem.
 
@@ -56,6 +56,8 @@ cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, 
 | Site no notebook | `site_no_notebook` |
 | Tudo se transforma | `filme_continuo` |
 | Abertura em 3D | `abertura_3d`, e o resto do filme em `filme_continuo` |
+| Corrida de barras | `corrida_de_barras` |
+| Escala real | `escala_real` |
 
 Sem escolha no `PEDIDO.md`, um deles só entra quando as palavras do cliente descrevem aquele filme.
 
@@ -144,7 +146,7 @@ diz como foi montado.
 
 | Arquivo | Quando abrir |
 | --- | --- |
-| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
+| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md`, `referencias/corrida_de_barras.md`, `referencias/escala_real.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
 | `referencias/lancamento.md` | sempre, menos num filme pronto: a estrutura de um filme de lançamento, cena a cena, o ritmo e o que um bloco tem |
 | `referencias/som.md` | sempre: a música, um som por ação, o grave que entra no primeiro resultado |
 | `referencias/tomada.md` | um filme de lançamento de sistema, app ou site: a tomada (motion design em código), a tela `tomada` pronta, como escrever a sua e como VER o movimento |

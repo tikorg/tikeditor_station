@@ -1,0 +1,320 @@
+{
+  "id": "corrida_de_barras",
+  "nome": "Corrida de barras",
+  "resumo": "Uma disputa ao longo do tempo: as barras crescem com os dados, deslizam para o lugar novo quando uma passa a outra, cada nome leva a bandeira, a logo ou o desenho dele, um relógio grande conta os anos, um aviso marca a virada e a fonte fica na tela.",
+  "quando": "Quando a graça é ver QUEM PASSA QUEM com o tempo: cinco ou mais nomes, a mesma medida, vários pontos no tempo e uma fonte (países, marcas, produtos, profissões, causas). Dois a quatro valores ditos na fala são de `barras`; um número só, de `numero`. Os dados e a ordem do filme: `referencias/corrida_de_barras.md`.",
+  "cheia": true,
+  "campos": {
+    "titulo": "o que se disputa, curto; a palavra entre *asteriscos* sai na cor da marca",
+    "medida": "o que as barras medem e em que unidade (\"População, em milhões de pessoas\"); fica acima do título, e a tela escreve o período sozinha",
+    "marcos": "[{ em, rotulo, aviso, avisoDe, som }]: os pontos no tempo, em ordem. `rotulo`: o que o relógio mostra (\"1990\", \"Mar 2024\"); entre dois anos ele conta sozinho. `aviso`: o acontecimento, até 6 palavras, em um ou dois marcos só; `avisoDe`: o nome da barra de quem ele fala",
+    "itens": "[{ nome, valores, selo, imagem, cor, destaque }]: quem corre. `valores`: um número por marco, na mesma ordem; null = sem dado (antes do primeiro, ela ainda não existia). `destaque: true`: a barra de quem a história fala, na cor da marca. `selo`: o desenho redondo ao lado do nome (um país \"br\", uma marca \"tiktok\" ou um emoji de coisa \"🥖\"); nome de país ou de marca conhecida já ganha o dele sozinho. `imagem`: um arquivo do projeto no lugar do selo (a foto do produto, a logo que faltou). `cor` (\"#rrggbb\") é opcional",
+    "mostra": "quantas barras cabem na tela (padrão 8); mais nomes que isso entram e saem por baixo",
+    "prefixo": "o que vem antes de cada valor (\"R$ \")",
+    "sufixo": "o que vem depois de cada valor (\" mi\", \"%\")",
+    "casas": "casas depois da vírgula (padrão 0)",
+    "fonte": "de onde os dados vêm: quem publicou e o ano. Sempre",
+    "nota": "a frase sobre os valores entre um dado e outro; sem ela, a tela escreve uma em português quando há anos sem dado",
+    "fecho": "{ em, texto }: a frase do fim, no lugar do título; as outras barras apagam",
+    "assinaEm": "o segundo em que a barra principal enche o quadro e a marca assina; sem ele, não há assinatura",
+    "letra": "\"Sora\", \"Manrope\", \"Archivo Black\", \"Playfair Display\"…; sem ela, a da conta",
+    "fundo": "\"papel\" (padrão), \"noite\", \"marca\" ou \"#rrggbb\"",
+    "marca": "\"#rrggbb\": a cor forte; sem ela, a da conta",
+    "lingua": "como os números são escritos: \"pt-BR\" (padrão), \"en-US\", \"es-ES\"",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "textos": [
+    "titulo",
+    "medida",
+    "fonte"
+  ],
+  "tipos": {
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "medida": {
+      "tipo": "texto",
+      "rotulo": "Medida"
+    },
+    "marcos": {
+      "tipo": "lista",
+      "rotulo": "Pontos no tempo",
+      "itens": {
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Data"
+        },
+        "aviso": {
+          "tipo": "texto",
+          "rotulo": "Aviso"
+        },
+        "em": {
+          "tipo": "tempo",
+          "rotulo": "Chega em"
+        }
+      }
+    },
+    "fonte": {
+      "tipo": "texto",
+      "rotulo": "Fonte"
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 7
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 17.6,
+    "titulo": "Os países com *mais gente* no mundo",
+    "medida": "População, em milhões de pessoas",
+    "mostra": 8,
+    "marcos": [
+      {
+        "em": 0.8,
+        "rotulo": "1960"
+      },
+      {
+        "em": 2.1,
+        "rotulo": "1970"
+      },
+      {
+        "em": 3.4,
+        "rotulo": "1980"
+      },
+      {
+        "em": 4.7,
+        "rotulo": "1990"
+      },
+      {
+        "em": 6,
+        "rotulo": "2000"
+      },
+      {
+        "em": 7.3,
+        "rotulo": "2010"
+      },
+      {
+        "em": 8.6,
+        "rotulo": "2020"
+      },
+      {
+        "em": 10,
+        "rotulo": "2021",
+        "aviso": "A Índia passa a China",
+        "avisoDe": "Índia",
+        "som": "success"
+      },
+      {
+        "em": 11.2,
+        "rotulo": "2022"
+      },
+      {
+        "em": 12.4,
+        "rotulo": "2024"
+      }
+    ],
+    "itens": [
+      {
+        "nome": "China",
+        "valores": [
+          667.1,
+          818.3,
+          981.2,
+          1135.2,
+          1262.6,
+          1337.7,
+          1411.1,
+          1412.4,
+          1412.2,
+          1409.0
+        ]
+      },
+      {
+        "nome": "Índia",
+        "valores": [
+          436.0,
+          545.9,
+          687.4,
+          865.0,
+          1057.9,
+          1243.5,
+          1402.6,
+          1414.2,
+          1425.4,
+          1450.9
+        ],
+        "destaque": true
+      },
+      {
+        "nome": "EUA",
+        "valores": [
+          180.7,
+          205.1,
+          227.2,
+          249.6,
+          282.2,
+          309.4,
+          331.6,
+          332.1,
+          334.0,
+          340.0
+        ]
+      },
+      {
+        "nome": "Rússia",
+        "valores": [
+          119.9,
+          130.4,
+          139.0,
+          148.0,
+          146.6,
+          142.8,
+          145.2,
+          144.7,
+          144.2,
+          143.7
+        ]
+      },
+      {
+        "nome": "Japão",
+        "valores": [
+          93.2,
+          103.4,
+          116.8,
+          123.5,
+          126.8,
+          128.1,
+          126.3,
+          125.7,
+          125.1,
+          124.0
+        ]
+      },
+      {
+        "nome": "Indonésia",
+        "valores": [
+          88.3,
+          115.7,
+          149.0,
+          183.5,
+          216.1,
+          246.3,
+          274.8,
+          276.8,
+          278.8,
+          283.5
+        ]
+      },
+      {
+        "nome": "Alemanha",
+        "valores": [
+          72.8,
+          78.2,
+          78.3,
+          79.4,
+          82.2,
+          81.8,
+          83.2,
+          83.2,
+          83.2,
+          83.5
+        ]
+      },
+      {
+        "nome": "Brasil",
+        "valores": [
+          72.4,
+          95.4,
+          121.2,
+          149.1,
+          174.0,
+          193.7,
+          208.7,
+          209.6,
+          210.3,
+          212.0
+        ]
+      },
+      {
+        "nome": "Bangladesh",
+        "valores": [
+          51.8,
+          69.1,
+          88.0,
+          111.6,
+          134.5,
+          152.2,
+          166.3,
+          167.7,
+          169.4,
+          173.6
+        ]
+      },
+      {
+        "nome": "Paquistão",
+        "valores": [
+          45.7,
+          60.2,
+          82.3,
+          116.2,
+          154.9,
+          199.2,
+          235.0,
+          239.5,
+          243.7,
+          251.3
+        ]
+      },
+      {
+        "nome": "Nigéria",
+        "valores": [
+          45.1,
+          55.9,
+          73.8,
+          97.1,
+          126.4,
+          166.6,
+          214.0,
+          218.5,
+          223.2,
+          232.7
+        ]
+      }
+    ],
+    "fonte": "Banco Mundial, 2026",
+    "fecho": {
+      "em": 13.4,
+      "texto": "61 anos de corrida, e a Índia *chega ao topo*"
+    },
+    "assinaEm": 15.6,
+    "marca": "#e4572e"
+  },
+  "sons": [
+    {
+      "som": "tick",
+      "em": "cada:marcos",
+      "doItem": "som",
+      "ganho": 0.16,
+      "sobre": "cada ponto no tempo"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "campo:assinaEm",
+      "ganho": 0.2,
+      "sobre": "a barra enche o quadro"
+    }
+  ],
+  "tempos": [
+    "marcos[].em",
+    "fecho.em",
+    "assinaEm"
+  ],
+  "pedacos": {}
+}

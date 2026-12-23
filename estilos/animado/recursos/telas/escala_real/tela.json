@@ -1,0 +1,132 @@
+{
+  "id": "escala_real",
+  "nome": "Escala real",
+  "resumo": "Coisas de tamanhos bem diferentes no mesmo chão: a câmera recua, a que enchia o quadro vira a medida da próxima, uma régua conta quantas vezes e o número grande diz a diferença.",
+  "quando": "Quando a graça é o TAMANHO: quanto uma coisa é maior que a outra (prédios, monumentos, animais, máquinas, um produto ao lado de algo que todo mundo conhece). De duas a cinco coisas, da menor para a maior. Uma construção só, subindo andar por andar, é de `predio`; valores que mudam com o tempo são de `corrida_de_barras`. A ordem do filme: `referencias/escala_real.md`.",
+  "cheia": true,
+  "campos": {
+    "titulo": "a pergunta do começo, curta; a palavra entre *asteriscos* sai na cor clara do céu. Some quando a câmera recua",
+    "selo": "a linha pequena do alto (padrão \"Escala real\")",
+    "medida": "o que a régua mede (padrão \"Alturas na mesma régua\")",
+    "unidade": "a unidade das alturas (padrão \"m\"); a mesma para todas",
+    "coisas": "[{ nome, valor, em, desenho, imagem, proporcao, compara, som }], da menor para a maior. `valor`: a altura de verdade; `em`: o segundo em que a câmera recua para ela (o da primeira é o começo). `desenho`: \"pessoa\", \"casa\", \"arvore\", \"onibus\", \"predio\", \"cristo\", \"piramide\", \"torre_eiffel\", \"torre_de_vidro\", \"burj_khalifa\" ou \"bloco\". `imagem`: uma foto recortada, sem fundo e sem sobra em volta, no lugar do desenho, com `proporcao` (largura ÷ altura dela). `compara`: a frase depois do número, que o completa (\"a altura do Cristo\": lê-se \"9× a altura do Cristo\"); o número a tela calcula",
+    "fecho": "{ em, texto }: a frase do fim, no lugar do número grande",
+    "fonte": "de onde vêm as alturas. Sempre",
+    "ceu": "\"entardecer\" (padrão), \"noite\" ou \"dia\"",
+    "assinaEm": "o segundo em que o chão sobe e a marca assina; sem ele, não há assinatura",
+    "letra": "\"Sora\", \"Manrope\", \"Archivo Black\", \"Playfair Display\"…; sem ela, a da conta",
+    "marca": "\"#rrggbb\": a cor da marca; sem ela, a da conta",
+    "lingua": "como os números são escritos: \"pt-BR\" (padrão), \"en-US\", \"es-ES\"",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "textos": [
+    "titulo",
+    "medida",
+    "fonte"
+  ],
+  "tipos": {
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "medida": {
+      "tipo": "texto",
+      "rotulo": "Medida"
+    },
+    "coisas": {
+      "tipo": "lista",
+      "rotulo": "Coisas",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "compara": {
+          "tipo": "texto",
+          "rotulo": "Comparação"
+        },
+        "em": {
+          "tipo": "tempo",
+          "rotulo": "Chega em"
+        }
+      }
+    },
+    "fonte": {
+      "tipo": "texto",
+      "rotulo": "Fonte"
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 9
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 18.4,
+    "titulo": "Qual é o tamanho *de verdade* do prédio mais alto do mundo?",
+    "coisas": [
+      {
+        "nome": "Você",
+        "valor": 1.7,
+        "em": 0,
+        "desenho": "pessoa"
+      },
+      {
+        "nome": "Cristo Redentor",
+        "valor": 38,
+        "em": 3.2,
+        "desenho": "cristo",
+        "compara": "a sua altura"
+      },
+      {
+        "nome": "Torre Eiffel",
+        "valor": 330,
+        "em": 6.6,
+        "desenho": "torre_eiffel",
+        "compara": "a altura do Cristo"
+      },
+      {
+        "nome": "Burj Khalifa",
+        "valor": 828,
+        "em": 10,
+        "desenho": "burj_khalifa",
+        "compara": "a altura da Torre Eiffel",
+        "som": "success"
+      }
+    ],
+    "fecho": {
+      "em": 13.6,
+      "texto": "São *487 pessoas*, uma em cima da outra"
+    },
+    "fonte": "toureiffel.paris, CTBUH e Santuário Cristo Redentor (38 m com o pedestal)",
+    "assinaEm": 16.4,
+    "marca": "#e4572e",
+    "medida": "Alturas na mesma régua"
+  },
+  "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "cada:coisas",
+      "doItem": "som",
+      "ganho": 0.2,
+      "sobre": "a câmera recua para a próxima"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "campo:assinaEm",
+      "ganho": 0.2,
+      "sobre": "o chão sobe e a marca assina"
+    }
+  ],
+  "tempos": [
+    "coisas[].em",
+    "fecho.em",
+    "assinaEm"
+  ],
+  "pedacos": {}
+}
