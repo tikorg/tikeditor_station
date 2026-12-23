@@ -1,0 +1,61 @@
+{
+  "id": "versus",
+  "nome": "Versus",
+  "resumo": "Duas vidas no mesmo relógio: dois bonecos de palito, cada um fazendo a sua coisa, com o número correndo e a pilha crescendo ao lado; no fim, um risco à mão marca quem ficou na frente.",
+  "quando": "Quando a graça é a diferença que dois jeitos de viver, trabalhar ou gastar fazem com o TEMPO: postar todo dia ou uma vez por semana, guardar R$ 10 por dia ou nada, andar ou ficar sentado. Dois lados, sempre a mesma coisa contada. Duas fotos ou dois vídeos lado a lado são de `dois_lados` e `comparar`; mais de dois valores mudando com o tempo são de `corrida_de_barras`. A ordem do filme: `referencias/versus.md`.",
+  "cheia": true,
+  "campos": {
+    "titulo": "a pergunta do começo, curta; a palavra entre *asteriscos* sai na cor da marca. A folha se fecha sobre ela quando o relógio anda",
+    "relogio": "{ nome, inicio, fim }: o que o relógio conta (padrão \"Dia\"), de onde (padrão 0) até onde: { \"nome\": \"Dia\", \"fim\": 30 }. São números do relógio, não segundos",
+    "correEm": "o segundo em que a folha se fecha e o relógio começa",
+    "paraEm": "o segundo em que o relógio chega ao fim e o risco marca o vencedor",
+    "lados": "os dois, na ordem da tela: [{ nome, total, passo, rotulo, prefixo, sufixo, pose, coisa, imagem, destaque }]. `total`: a conta no fim do relógio; `passo`: quanto entra de cada vez (padrão 1); `rotulo`: o que é contado (\"posts no mês\"); `prefixo` e `sufixo`: \"R$ \", \" km\". `destaque: true` só no lado que o filme defende: ganha a cor da marca, o risco à mão e a festa. `pose`: \"parado\", \"descansa\", \"grava\", \"corre\", \"caminha\", \"treina\", \"trabalha\", \"le\", \"come\", \"bebe\" ou \"dorme\". `coisa`, o que sai da mão dele e se empilha: \"post\", \"moeda\", \"nota\", \"livro\", \"copo\", \"cafe\", \"prato\", \"hamburguer\", \"fruta\", \"tenis\", \"halter\", \"lua\", \"cigarro\", \"pessoa\", \"coracao\", \"hora\" ou \"papel\". `imagem`: um recorte sem fundo no lugar dela",
+    "marcos": "[{ quando, lado, texto }]: uma frase curta em cima do boneco quando o relógio marca `quando`; `lado`: 1 ou 2",
+    "fecho": "{ em, texto }: a frase do fim, quando a folha se abre de novo",
+    "fonte": "de onde vêm os números. Sempre. Quando é só a conta do hábito, comece por \"Conta:\"",
+    "fundo": "\"papel\" (padrão), \"branco\" ou \"escuro\"",
+    "assinaEm": "o segundo em que o círculo da marca cresce e ela assina; sem ele, não há assinatura",
+    "letra": "\"Sora\", \"Manrope\", \"Archivo Black\", \"Playfair Display\"…; sem ela, a da conta",
+    "marca": "\"#rrggbb\": a cor da marca; sem ela, a da conta",
+    "lingua": "como os números são escritos: \"pt-BR\" (padrão), \"en-US\", \"es-ES\"",
+    "logo": "um arquivo do pedido para a assinatura; sem ele, a logo da conta (ou o nome dela)"
+  },
+  "textos": ["titulo", "fonte"],
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "lados": { "tipo": "lista", "rotulo": "Lados", "itens": { "nome": { "tipo": "texto", "rotulo": "Nome" }, "rotulo": { "tipo": "texto", "rotulo": "O que conta" } } },
+    "marcos": { "tipo": "lista", "rotulo": "Avisos", "itens": { "texto": { "tipo": "texto", "rotulo": "Aviso" } } },
+    "fonte": { "tipo": "texto", "rotulo": "Fonte" }
+  },
+  "origem": "Animado",
+  "passagens": { "entra": "corte", "sai": "corte" },
+  "visuais": [],
+  "previa": { "quadro": 9 },
+  "exemplo": {
+    "em": 0,
+    "ate": 17,
+    "titulo": "Postar *todo dia* ou uma vez por semana?",
+    "relogio": { "nome": "Dia", "fim": 30 },
+    "correEm": 2.8,
+    "paraEm": 11,
+    "lados": [
+      { "nome": "Uma vez por semana", "total": 4, "rotulo": "posts no mês", "pose": "descansa", "coisa": "post" },
+      { "nome": "Todo dia", "total": 30, "rotulo": "posts no mês", "pose": "grava", "coisa": "post", "destaque": true }
+    ],
+    "marcos": [
+      { "quando": 7, "lado": 1, "texto": "O primeiro post" },
+      { "quando": 15, "lado": 2, "texto": "Metade do mês" }
+    ],
+    "fecho": { "em": 12.6, "texto": "No fim do mês, *26 chances* a mais de ser visto" },
+    "fonte": "Conta: 1 post por dia e 1 por semana, durante 30 dias",
+    "assinaEm": 15,
+    "marca": "#ff4b1f"
+  },
+  "sons": [
+    { "som": "whoosh-soft", "em": "campo:correEm", "ganho": 0.2, "sobre": "a folha se fecha e o relógio anda" },
+    { "som": "success", "em": "campo:paraEm", "ganho": 0.2, "sobre": "o relógio para e o risco marca o vencedor" },
+    { "som": "whoosh-soft", "em": "campo:assinaEm", "ganho": 0.2, "sobre": "o círculo da marca cresce" }
+  ],
+  "tempos": ["correEm", "paraEm", "fecho.em", "assinaEm"],
+  "pedacos": {}
+}

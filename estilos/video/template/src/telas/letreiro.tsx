@@ -245,7 +245,8 @@ export const Frase: React.FC<{ texto: string; u: number; d: number; W: number; H
 type PalavraLida = { w: string; forte: boolean };
 const palavrasLidas = (texto: string): PalavraLida[] => {
   let forte = false;
-  return texto.split(/\s+/).filter(Boolean).map(w => {
+  // "R$ 10" não se parte no fim da linha
+  return texto.replace(/(R\$|US\$)\s+/g, "$1\u00a0").split(/[^\S\u00a0]+/).filter(Boolean).map(w => {
     if (w.startsWith("*")) forte = true;
     const p = { w: w.replace(/\*/g, ""), forte };
     if (/\*[.,!?:]?$/.test(w)) forte = false;
