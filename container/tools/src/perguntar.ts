@@ -131,6 +131,7 @@ export const USAGE = [
   'o roteiro escrito na resposta, para ele aprovar: { "roteiro": { "titulo": "<até 60>", "peca": "video", "segundos": 30 } } (o cartão diz "Pode montar" e "Outra ideia")',
   'num vídeo novo, quando o pedido ou a memória já dizem tudo o que o cartão perguntaria: perguntar --nada "<onde está cada resposta>"',
   'num vídeo novo, os 4 modelos que o cliente vai ver em movimento, do que mais combina para o que menos (os nomes estão no PEDIDO.md): perguntar --modelos <id>,<id>,<id>,<id>, junto com as perguntas ou com --nada',
+  'ele fala de uma peça que a conta já fez, sem anexar ("igual ao dos óculos"): some --igual <vid_… ou img_…>, e o cartão abre com ela já marcada',
   'num vídeo pronto que ele quer em outro estilo, sem dizer qual: perguntar --modelos (a lista) e depois perguntar --modelos <id>,<id>,<id>,<id>',
   'o modelo, o estilo e a legenda ele escolhe ali: não pergunte; só quando o pedido diz o nome de um modelo ou descreve o visual (de que traço, material ou cores o vídeo é feito; não que imagens entram, onde ficam, nem o corte), ou que é só cortar ou dublar: perguntar --sem-visual <o modelo, corte, dublagem ou outro> "<só as palavras do pedido que dizem isso, até 10>"',
   'num carrossel, imagem, logo ou mascote novo, os 4 estilos de cada um que o cliente vai ver, do que mais combina para o que menos (os nomes estão no PEDIDO.md): perguntar --estilos <id>,<id>,<id>,<id>, junto com as perguntas ou sozinho; o pedido já diz com palavras qual é: perguntar --sem-visual <o estilo, foto, existe ou outro> "<as palavras dele>"'
@@ -829,7 +830,7 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
     if (pedeEstilo(item)) {
       const campos = item as Pick<
         WorkerQuestion,
-        'de' | 'estilos' | 'opcoes' | 'monta'
+        'de' | 'estilos' | 'opcoes' | 'monta' | 'igual'
       >
       const de = campos.de ?? ''
 
@@ -854,6 +855,7 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
         estilos: (Array.isArray(campos.estilos) ? campos.estilos : [])
           .filter(id => typeof id === 'string')
           .slice(0, MODELOS_NO_CARTAO),
+        ...(typeof campos.igual === 'string' ? { igual: campos.igual } : {}),
         ...(campos.monta === 'carrossel' || campos.monta === 'imagem'
           ? { monta: campos.monta }
           : {})
@@ -868,7 +870,7 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
 
       aparencia = true
 
-      const { modelos, fora } = item as WorkerQuestion
+      const { modelos, fora, igual } = item as WorkerQuestion
 
       return {
         id: `q${i + 1}`,
@@ -876,7 +878,8 @@ export function lerPerguntas(entrada: unknown): WorkerQuestion[] {
         opcoes: [],
         tipo: 'aparencia',
         ...(Array.isArray(modelos) ? { modelos } : {}),
-        ...(Array.isArray(fora) ? { fora } : {})
+        ...(Array.isArray(fora) ? { fora } : {}),
+        ...(typeof igual === 'string' ? { igual } : {})
       }
     }
 
@@ -1439,6 +1442,51 @@ export function comEstilos(
   ]
 }
 
+/** (CONTRATO_PEDIDOS 215) The account's piece the request talks about without attaching it. */
+export const IGUAL = '--igual'
+
+/** (215) `--igual <id>` out of the arguments, wherever it came. */
+export function tirarIgual(argv: readonly string[]) {
+  const onde = argv.findIndex(
+    parte => parte === IGUAL || parte.startsWith(`${IGUAL}=`)
+  )
+
+  if (onde < 0) return { argv: [...argv], igual: null }
+
+  const junto = argv[onde]!.slice(IGUAL.length + 1)
+  const igual = (junto || argv[onde + 1] || '').trim()
+
+  if (!/^(vid|img)_[A-Za-z0-9]+$/.test(igual))
+    throw new UsageError(
+      `${IGUAL} é o id de uma peça que a conta já fez (vid_… ou img_…), como está em conta/CONTEXTO.md`
+    )
+
+  return {
+    argv: [...argv.slice(0, onde), ...argv.slice(onde + (junto ? 1 : 2))],
+    igual
+  }
+}
+
+/** (215) The card with that piece marked, on the question a piece of its kind answers. */
+export function comIgual(
+  perguntas: WorkerQuestion[],
+  igual: string | null
+): WorkerQuestion[] {
+  if (!igual) return perguntas
+
+  const leva = (p: WorkerQuestion) =>
+    igual.startsWith('vid_')
+      ? p.tipo === 'aparencia'
+      : p.tipo === 'estilo' && p.de === 'post'
+
+  if (!perguntas.some(leva))
+    throw new UsageError(
+      `este cartão não leva a escolha de ${igual.startsWith('vid_') ? 'um vídeo' : 'um post'}: mande sem ${IGUAL}`
+    )
+
+  return perguntas.map(p => (leva(p) ? { ...p, igual } : p))
+}
+
 /** (192) The fewest words of the customer `--sem-visual` takes. */
 const PALAVRAS_DO_CLIENTE = 2
 
@@ -1773,7 +1821,9 @@ const FIM_DO_TURNO = [
 if (import.meta.main) {
   await run('perguntar', USAGE, async (args: string[], env: Env) => {
     // (192) before anything reads the arguments: it goes with every way to ask
-    const semModelos = tirarModelos(args)
+    // (215) and so does the piece the request talks about
+    const { argv: semIgual, igual } = tirarIgual(args)
+    const semModelos = tirarModelos(semIgual)
     const { modelos } = semModelos
     // (197) the styles, the same way
     const { argv, modelos: estilos } = tirarModelos(semModelos.argv, ESTILOS)
@@ -1854,10 +1904,13 @@ if (import.meta.main) {
     }
 
     if (soOVisual) {
-      const so = comEstilos(
-        comAparencia([], marca, modelos ?? []),
-        marca,
-        estilos ?? []
+      const so = comIgual(
+        comEstilos(
+          comAparencia([], marca, modelos ?? []),
+          marca,
+          estilos ?? []
+        ),
+        igual
       )
 
       gravar(dir, nota, so)
@@ -1908,10 +1961,13 @@ if (import.meta.main) {
             : comFotosDasOpcoes(item, env)
         )
       : entrada
-    const perguntas = comEstilos(
-      comAparencia(lerPerguntas(comFotos), marca, modelos ?? []),
-      marca,
-      estilos ?? []
+    const perguntas = comIgual(
+      comEstilos(
+        comAparencia(lerPerguntas(comFotos), marca, modelos ?? []),
+        marca,
+        estilos ?? []
+      ),
+      igual
     )
     const podem = linksQueNaoBaixaram(dir)
 

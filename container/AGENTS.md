@@ -1182,6 +1182,8 @@ O cliente manda uma arte pronta ou uma referência (imagem ou vídeo) e pede par
 "nesse estilo", ou para continuar o que ela começou.
 
 - **A referência vale mais que qualquer skill e que o visual padrão.** Ele pediu aquela cara.
+- **Foi feita aqui?** Então o `PEDIDO.md` diz onde está o projeto dela e o que ele tem: siga por ele, não pelo que dá
+  para ver no arquivo.
 - **Continuar a arte dele.** O pedido pede para continuar o que a arte começou ("continue", "faz os
   próximos", "termina o carrossel", "o resto dos slides"): a arte não é uma referência, é o começo da peça.
   Ela entra como veio, e você faz o resto dela. Um "nesse estilo" no mesmo pedido não muda isso: o
