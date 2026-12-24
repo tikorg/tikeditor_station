@@ -40,7 +40,10 @@ O vídeo é a pessoa falando; o que entra por cima ajuda a entender o que ela di
   cada vez e cada um na sua frase (`referencias/chamadas.md`).
 - **Os cortes da gravação não saltam na cara**: alterne o enquadramento nos cortes quando são muitos
   (`projeto zoom alternar`).
-- **Num vídeo que explica (uma aula, saúde, um produto, um assunto), quase todo trecho de explicação tem
+- **No vídeo curto em pé (Reels), a pessoa é o vídeo.** O rosto nítido pelo menos metade do tempo, os cartões embaixo
+  dele ou em cima da cabeça, e nenhuma imagem trocando atrás do desfoque. O cartão que toma
+  o quadro fica sobre a gravação desfocada, nunca sobre uma tela vazia.
+- **Num vídeo longo que explica (uma aula, saúde, um produto, um assunto), quase todo trecho de explicação tem
   alguma coisa montando**: a pessoa sozinha no quadro menos da metade do tempo de explicação, uma tela ou
   um cartão no meio a cada 6 a 12 s (um vídeo de 4 minutos tem umas 20 a 35). Só a abertura, uma história pessoal e o
   convite do fim podem ficar só com a pessoa. Cada tela tem um motivo na fala: nada de enfeite para

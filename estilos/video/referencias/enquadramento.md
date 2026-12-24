@@ -68,7 +68,8 @@ muda: a forma 6 e a faixa de baixo.
    tela `titulo` nomeia o que um apoio mostra: em cima da pessoa ela atravessa a testa (o `projeto
    conferir` avisa).
 5b. **O cartão no meio, e ao lado.** O cartão que toma o quadro (`--escurece --lado centro`) tem a gravação
-   escurecida e desfocada embaixo, que chega com ele e sai com ele.
+   escurecida e desfocada embaixo, que chega com ele e sai com ele. Nunca com uma imagem embaixo (atrás do
+   desfoque ninguém a vê), e nunca com a gravação apagada: um cartão sobre um fundo liso deixa a tela vazia.
    - **O chão embaixo**, um só no vídeo: o escuro em todos os cartões, ou o vidro fosco em todos (`projeto mudar
      <cartão> sob=claro`: o vídeo desfoca e clareia até um cinza sem cor). A força (`sob.desfoque`, `sob.luz`, de
      0 a 100, 50 = o de sempre) só muda quando o pedido ou a referência pedem.

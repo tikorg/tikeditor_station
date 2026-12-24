@@ -1066,7 +1066,8 @@ Medido em 3 quadro(s): nenhum texto coberto nem cortado, nenhum cartão fora do 
   com a pessoa desfocada atrás (`escurece=true lado=centro`). Só quando o rosto precisa ser visto ali, e no
   vídeo em pé: mude o lugar (`--y`, o outro lado, em cima da cabeça), o tamanho, abra espaço com `projeto zoom
   por --pessoa`, ponha sobre uma imagem de apoio, ou, em pé, se o cartão é o assunto da frase, deixe-o
-  sozinho no meio com a pessoa desfocada atrás.
+  sozinho no meio com a pessoa desfocada atrás: num vídeo curto em pé o rosto fica nítido pelo menos
+  metade do tempo.
 - **ERROS** você corrige sempre. **AVISOS** você lê e decide pelo pedido (o aviso acima não vale num vídeo
   narrado sem ninguém na câmera).
 - **Avisos que o `projeto conferir` dá e o que fazer com cada um:**

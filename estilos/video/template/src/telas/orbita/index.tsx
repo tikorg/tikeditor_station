@@ -3,6 +3,7 @@ import { ease, F, ramp, SPRINGS, spr } from "../../take";
 import { alpha, c, fonts } from "../../theme";
 import { Pedaco, type TelaBase } from "../base";
 import { Icone, ICONES, type IconeDaBiblioteca } from "../icones";
+import { useIdentidade } from "../identidade";
 import { useFolha } from "../numero/folha";
 import { Caixa, Moldura, useCoresDaCasca, useCasca, useMovimento, type CascaPedida, type Saida } from "../cascas";
 import { CursorDoCartao, DiscoDaMarca } from "../pecas_do_cartao";
@@ -29,6 +30,11 @@ export const Orbita: React.FC<OrbitaProps> = ({ em, ate, lado, casca, saida, ite
   const { p } = useFolha();
   const pele = useCasca(casca);
   const k = useCoresDaCasca(pele);
+  // (2026-12-24) sem caixa ("só palavras", "tela cheia") o disco sumia e o fio parava no vazio, entre o ícone e o nome
+  // (o dono: "quebrou o componente"). Aqui o disco é o próprio desenho: ele fica, no escuro da marca com o anel dela
+  const ficha = useIdentidade();
+  const nua = !!ficha?.cartao?.nu;
+  const disco: React.CSSProperties = nua ? { background: ficha?.chao?.cor ?? c.second, borderRadius: 999 } : {};
   const mov = useMovimento(em - 1, ate, "montar", saida);
   const lista = (Array.isArray(itens) ? itens : []).filter(i => i && Number.isFinite(i.em)).slice(0, 6);
   const n = lista.length;
@@ -55,7 +61,9 @@ export const Orbita: React.FC<OrbitaProps> = ({ em, ate, lado, casca, saida, ite
   };
   return (
     <Moldura em={em} ate={ate} lado={lado} largura={W}>
-      <div style={{ ...mov.style, position: "relative", height: p(H), fontFamily: fonts.text }}>
+      {/* (2026-12-24) sem caixa a letra cresce 6% e a coluna não: os anéis (que seguem a coluna) e a marca (que segue a
+          letra) tinham centros diferentes. O desenho tem a largura dele, centrado na coluna: os dois medem igual */}
+      <div style={{ ...mov.style, position: "relative", width: p(W), marginLeft: `calc(50% - ${p(W) / 2}px)`, height: p(H), fontFamily: fonts.text }}>
         <CursorDoCartao toques={[{ em: alvo < 0 ? undefined : apertoEm, x: ((cx + lugar(Math.max(0, alvo)).x) / W) * 100 + 1, y: ((cy + lugar(Math.max(0, alvo)).y) / H) * 100 + 1 }]} tamanho={p(58)} />
         <svg viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
           {anel(190, 0.25)}
@@ -73,12 +81,12 @@ export const Orbita: React.FC<OrbitaProps> = ({ em, ate, lado, casca, saida, ite
           const aceso = i === alvo ? pulso : 0;
           return (
             <div key={i} style={{ position: "absolute", left: p(cx + d.x * (1 - volta)), top: p(cy + d.y * (1 - volta)), transform: `translate(-50%, -50%) scale(${(0.3 + 0.7 * m) * (1 - 0.7 * volta) * (1 + 0.08 * aceso)})`, opacity: Math.min(1, m * 2.5) * (1 - volta), display: "flex", flexDirection: "column", alignItems: "center", gap: p(10) }}>
-              <Caixa casca={pele} raio={999} style={{ width: p(116), height: p(116), display: "grid", placeItems: "center", boxShadow: `0 0 0 ${p(7) * aceso}px ${c.accent}, ${k.sombra}, ${k.borda}` }}>
+              <Caixa casca={pele} raio={999} style={{ width: p(116), height: p(116), display: "grid", placeItems: "center", ...disco, boxShadow: nua ? `0 0 0 ${p(3 + 5 * aceso)}px ${c.accent}` : `0 0 0 ${p(7) * aceso}px ${c.accent}, ${k.sombra}, ${k.borda}` }}>
                 <Icone nome={nome} tamanho={p(50)} cor={k.texto} traco={2.2} />
               </Caixa>
               {item.nome && (
                 <Pedaco id={`itens.${i}`}>
-                  <Caixa casca={pele} raio={999} style={{ padding: `${p(6)}px ${p(16)}px`, fontWeight: 600, fontSize: p(21), whiteSpace: "nowrap", boxShadow: k.borda }}>{item.nome}</Caixa>
+                  <Caixa casca={pele} raio={999} style={{ padding: `${p(6)}px ${p(16)}px`, fontWeight: 600, fontSize: p(21), whiteSpace: "nowrap", ...disco, boxShadow: nua ? "none" : k.borda }}>{item.nome}</Caixa>
                 </Pedaco>
               )}
             </div>

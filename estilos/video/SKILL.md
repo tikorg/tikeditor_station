@@ -187,14 +187,21 @@ lado da pessoa fica o cartão que só acompanha a fala (um nome, um selo, um lem
 um produto ou um sistema, cada coisa dita que cabe numa dessas linhas ganha o cartão dela: não use um só no
 vídeo inteiro.
 
+**No vídeo curto em pé (Reels, até uns 90 s), a pessoa aparece mais que os cartões.** O rosto fica nítido e à vista
+pelo menos metade do tempo. O cartão padrão entra embaixo do rosto, ou em cima da cabeça, com a pessoa nítida, e sai.
+Tomar o quadro (`--escurece --lado centro`, uma tela cheia, uma imagem) é para o que precisa ser visto, e a
+pessoa volta; quanto dura é do tipo do vídeo e do que a cena mostra. O cartão que toma o quadro fica sobre a gravação
+desfocada (o `escurece` de sempre): nunca apague a gravação (`sob.luz` perto de 100) nem ponha um fundo liso no lugar
+dela, a tela fica vazia e a volta da pessoa sai estranha. Nunca ponha imagem embaixo de um cartão que desfoca: ninguém a vê. Ou a imagem aparece nítida, ou não entra. O `projeto conferir` mede os dois.
+
 As telas de computador, de vitrine e de foto que enchem o quadro (`chat`, `cabos`, `videos`, `canal`, `visor`,
 `cores`…) são cenas: a pessoa sai do quadro enquanto elas ficam. Nelas, a imagem, o vídeo, o logo e o nome do programa
 vêm sempre do pedido (um quadro do vídeo do cliente, uma foto, uma mídia do projeto), nunca desenhados de memória. Sem
 eles a tela cai no degradê da marca ou nas iniciais: prefira outra tela, ou diga na resposta o que faltou. Os textos
 são curtos e saem da fala; os números, os que o cliente disse. Duas seguidas podem continuar a ideia; depois, a pessoa.
 
-**Num vídeo que explica, a tela mostra o que a fala diz.** Quando a pessoa ensina, conta ou dá dados, ela fica
-sozinha no quadro menos da metade do tempo; no resto, a tela ou o cartão do que ela está dizendo. Onde a fala fica
+**Num vídeo que explica, a tela mostra o que a fala diz.** Quando a pessoa ensina, conta ou dá dados num vídeo longo
+(YouTube), ela fica sozinha no quadro menos da metade do tempo (no curto em pé é o contrário, acima); no resto, a tela ou o cartão do que ela está dizendo. Onde a fala fica
 difícil de imaginar (um número, um processo, uma comparação, uma coisa que vira outra), ali entra uma tela. Escolha
 pelo que a fala faz: compara, conta, liga uma coisa à outra, passa por etapas, troca, separa. Uma ideia por tela, no
 máximo três coisas nela, e elas agem uma sobre a outra (uma enche e a outra apaga, uma puxa a outra). Mostre em vez de

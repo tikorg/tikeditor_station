@@ -50,7 +50,9 @@ Nem toda fala tem tudo. Uma fala sem perguntas não ganha `pergunta` inventada; 
   de enquadramento). Um cartão pode ficar enquanto os itens dele acendem; o que cansa é o quadro igual por mais
   de 20 s. O rosto volta depois de uma ou duas telas cheias: rosto, tela, rosto; nunca o vídeo inteiro coberto.
 - **Reels e Feed (15 a 90 s):** uma coisa nova a cada 2 a 4 s: um corte de enquadramento, um apoio curto,
-  um cartão de uma linha. A primeira já no primeiro segundo.
+  um cartão de uma linha. A primeira já no primeiro segundo. **O rosto fica nítido e à vista pelo menos metade do
+  tempo**: a coisa nova quase sempre entra COM a pessoa no quadro (embaixo do rosto, em cima da cabeça, um corte de
+  enquadramento), e depois do que a tira do quadro ela volta.
 - **Uma conversa, um depoimento, uma história:** menos. A pessoa é o assunto: aproximações nas frases
   fortes, um apoio quando ela cita uma coisa que dá para ver, quase nenhum cartão.
 - **A fala, num vídeo curto (Reels, Feed, Shorts):** um pouco mais rápida, de 1,1 a 1,2×, sem pedido de outro jeito. Um

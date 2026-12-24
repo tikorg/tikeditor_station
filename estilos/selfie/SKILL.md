@@ -16,6 +16,8 @@ assunto em tela cheia e a volta para a pessoa.
 - **Nunca só a pessoa por muito tempo.** Num vídeo de até 60 s, uma coisa nova a cada 2 a 4 s e nunca mais
   de uns 8 s só com ela no quadro: a pílula de uma linha, o número que ela diz, os itens que ela enumera,
   o assunto em tela cheia, o chamado. Num Reels de 40 s com um cartão só, falta a montagem.
+- **Mas o vídeo é dela.** O rosto fica nítido e à vista pelo menos metade do tempo: a coisa nova entra embaixo dele
+  ou em cima da cabeça, com ela no quadro. Depois do que a tira do quadro, ou a desfoca, ela volta.
 - **O que é dito aparece na palavra.** Um cartão por ideia, ao lado da pessoa ou embaixo, curto.
 - **O assunto ganha a tela inteira.** Quando ela fala de uma coisa que se pode ver (o produto, o lugar, a
   tela de um sistema, uma conversa), corte seco para isso em tela cheia e volte para ela. A voz continua.
