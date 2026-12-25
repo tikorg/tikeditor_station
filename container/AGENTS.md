@@ -857,7 +857,7 @@ tira o fundo de uma foto, em 5 s, sem custo (`--objeto`: recorta uma coisa, não
 tamanho da foto, para a tela `isolar`).
 
 **Mudar uma foto ou uma arte** ("troca os braços de lugar", "tira o poste do fundo", "muda a cor
-da camisa", "me põe num escritório"): `imagem editar "<só o que muda>" --foto <a foto de partida>
+da camisa", "me põe num escritório", "melhora a luz"): `imagem editar "<só o que muda>" --foto <a foto de partida>
 --cenario mesmo|novo-reto|novo-inclinado --saida midias/<nome>.png`. A foto volta inteira, no formato dela, com o resto
 como estava. Custa e demora como uma imagem gerada.
 
@@ -872,6 +872,9 @@ como estava. Custa e demora como uma imagem gerada.
   brilho, a cor da camisa, um quadro na parede). Se atrás dela entra outro lugar (um fundo novo, outra sala),
   olhe a foto: `novo-inclinado` quando o corpo está tombado no quadro, e o lugar tomba junto; `novo-reto` quando
   a pessoa já está reta, ou fica melhor endireitada. Um lugar reto atrás de alguém torto parece colagem.
+- **A luz de uma foto** é uma mudança como as outras, feita aqui: clarear ou corrigir a cor da foto inteira por um
+  programa não põe luz no rosto, e a foto sai lavada. Diga a luz que falta nesta foto (nos rostos, nos brancos, no
+  contraste), com `--cenario mesmo`. (`luz medir` e `luz previas` são de gravação.)
 - Outra imagem que a mudança usa (o boné que ele quer na cabeça, a logo na camisa): `--ref <imagem>`.
 - Abra o resultado ao lado da foto de partida. Mudou o pedido, o resto ficou igual (rosto, letras, objetos,
   fundo) e parece uma foto só? Se não, edite de novo a MESMA foto de partida com outras palavras, nunca o
