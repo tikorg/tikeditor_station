@@ -26,6 +26,8 @@ que acontece na tela tem o seu som. É o contrário do vídeo falado (lá: baixo
   teclado da biblioteca, no máximo 16 por segundo).
 - **Clique**: o `cursor` já toca um clique em cada ponto dele; o `som` de um ponto troca esse clique
   (`success` no clique que fecha a ação, `nenhum` para calar). Não ponha outro `tap` por cima.
+- **Um filme de marca ou de muito movimento** tem sons próprios (`glass`, `drop`, `note`, `glide`, `climb`, `implode`, `sub`, `thud`,
+  `glitter`, `lock`, `lens`): a tabela de qual serve para quê está no `som.md` da skill `video`.
 - **O que se move**: um `whoosh-soft` quando a câmera viaja ou um bloco empurra outro (`zoom por … --som
   whoosh-soft`; num `sobre por`, `--som whoosh-soft`).
 - **O resultado**: `success` ou `done` no "Agendado!", no "Pago", no número que pousa.

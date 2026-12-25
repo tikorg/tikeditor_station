@@ -1,0 +1,197 @@
+{
+  "id": "motion_de_marca",
+  "nome": "Motion de marca",
+  "resumo": "Um filme inteiro da marca, sem corte: a frase, o ponto que vira o cartão dela, a parede de peças, o celular com as publicações caindo, as fotos disparando, a palavra enorme, os serviços ligados e a assinatura. Cada cena é opcional, e cada coisa que se mexe tem o seu som.",
+  "quando": "O pedido apresenta uma MARCA ou um negócio inteiro (a identidade nova, o que a agência ou a clínica faz, o perfil no Instagram, os serviços), sem ninguém falando para a câmera. Um produto só, enorme: `produto_em_destaque`. Um sistema ou app por dentro: um filme de lançamento com `tomada`. Um assunto contado por formas: `filme_continuo`.",
+  "cheia": true,
+  "campos": {
+    "titulo": "a frase da abertura, de 4 a 9 palavras; a parte entre *asteriscos* sai na cor da marca. Sem ponto no fim: o ponto do filme é que cai ali",
+    "marcaEm": "o segundo em que o ponto vira o cartão com a logo. Sem ele, a parede não existe",
+    "pecas": "a parede, de 4 a 14: [{ em, tipo, texto, linha, imagem, icone }]. `tipo`: \"foto\" (com `imagem`), \"cores\", \"letra\", \"padrao\", \"cartao\", \"simbolo\", \"frase\" (com `texto`), \"numero\" (`texto` curto e `linha`, só com número dado pelo cliente), \"logo\" ou \"logo_escura\". A primeira fica encostada na marca; o que faltar para encher o quadro entra sozinho",
+    "deitaEm": "o segundo em que a câmera recua e deita a parede; no mínimo 1,8 s antes de `perfilEm`",
+    "perfilEm": "o segundo em que o cartão vira o celular",
+    "perfil": "{ arroba, nome, linha, botoes }: o alto do perfil. `nome` e `linha` são os do cliente; `botoes`: dois textos curtos (padrão \"Seguir\" e \"Mensagem\")",
+    "posts": "as publicações que caem no celular, 9 ou 12, com os mesmos campos de `pecas` e um `em` para cada: é o segundo em que ela POUSA, de 0,06 a 0,12 s uma da outra. As fotos do cliente vêm primeiro",
+    "arrumaEm": "o segundo em que as publicações tortas se alinham",
+    "cartoes": "até 4, em volta do celular: [{ em, titulo, texto, itens, itensEm }]. `texto` ou `itens` (até 4, de 1 a 3 palavras); `itensEm`: quando os itens começam a ser marcados, 0,35 depois do `em`",
+    "fotosEm": "o segundo em que a íris da lente abre; 0,4 antes da primeira foto",
+    "fotos": "de 2 a 5 fotos do cliente que enchem o quadro, uma por disparo: [{ em, imagem }]. Boas em pé e deitado; de 0,4 a 0,9 s cada. Sem foto dele, a cena sai",
+    "palavra": "uma ou duas palavras que pousam enormes (\"Movimento\")",
+    "palavraEm": "o segundo em que ela pousa",
+    "redeEm": "o segundo em que a marca aparece no meio da rede; 0,5 a 0,6 antes do primeiro serviço",
+    "rede": "de 3 a 6 serviços que se ligam à marca: [{ em, nome, icone }]. `icone`: um da biblioteca (\"calendar\", \"chat\", \"video\", \"star\", \"image\", \"trending\"…)",
+    "juntaEm": "o segundo em que a rede inteira é sugada para o ponto; 0,4 a 0,8 s antes de `assinaEm`",
+    "frases": "as frases de vidro por cima das cenas: [{ em, ate, texto }], até 40 letras, uma parte entre *asteriscos*. Nunca em cima das `fotos` nem da `palavra`",
+    "assinaEm": "o segundo em que a logo assina",
+    "chamada": "o texto do botão do fim (\"Marque pelo link\"). Só o que o cliente pediu; sem ele, fica o ponto",
+    "botaoEm": "o segundo em que o ponto abre no botão",
+    "icone": "o símbolo que se repete nas peças e faz de logo quando não há uma: um ícone da biblioteca que combine com o negócio",
+    "letra": "\"Sora\", \"Manrope\", \"Archivo Black\", \"Playfair Display\"…; sem ela, a da conta",
+    "marca": "\"#rrggbb\": a cor da marca; sem ela, a da conta",
+    "logo": "um arquivo do pedido; sem ele, a logo da conta (ou o símbolo e o nome dela)"
+  },
+  "textos": ["titulo", "palavra", "chamada"],
+  "tipos": {
+    "titulo": { "tipo": "texto", "rotulo": "Título" },
+    "palavra": { "tipo": "texto", "rotulo": "Palavra" },
+    "chamada": { "tipo": "texto", "rotulo": "Botão" },
+    "frases": {
+      "tipo": "lista",
+      "rotulo": "Frases",
+      "itens": {
+        "texto": { "tipo": "texto", "rotulo": "Frase" }
+      }
+    },
+    "cartoes": {
+      "tipo": "lista",
+      "rotulo": "Cartões",
+      "itens": {
+        "titulo": { "tipo": "texto", "rotulo": "Título" },
+        "texto": { "tipo": "texto", "rotulo": "Texto" }
+      }
+    },
+    "rede": {
+      "tipo": "lista",
+      "rotulo": "Serviços",
+      "itens": {
+        "nome": { "tipo": "texto", "rotulo": "Nome" }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": { "entra": "corte", "sai": "corte" },
+  "visuais": [],
+  "previa": { "quadro": 11.6 },
+  "exemplo": {
+    "em": 0,
+    "ate": 23,
+    "titulo": "Imagine a sua marca *sendo vista assim*",
+    "marcaEm": 3.3,
+    "pecas": [
+      { "em": 4.2, "tipo": "cores" },
+      { "em": 4.34, "tipo": "letra" },
+      { "em": 4.48, "tipo": "padrao" },
+      { "em": 4.62, "tipo": "frase", "texto": "O chá é a *pausa*" },
+      { "em": 4.76, "tipo": "cartao" },
+      { "em": 4.9, "tipo": "simbolo", "icone": "xicara" }
+    ],
+    "deitaEm": 5.5,
+    "perfilEm": 8.3,
+    "perfil": { "arroba": "mata.cha", "nome": "Mata Chá de Origem", "linha": "Chás da serra, secos à sombra" },
+    "posts": [
+      { "em": 9.3, "tipo": "simbolo", "icone": "xicara" },
+      { "em": 9.38, "tipo": "frase", "texto": "Colheita da *manhã*" },
+      { "em": 9.47, "tipo": "padrao" },
+      { "em": 9.55, "tipo": "logo_escura" },
+      { "em": 9.63, "tipo": "simbolo", "icone": "sun" },
+      { "em": 9.72, "tipo": "frase", "texto": "Água a *80 graus*" },
+      { "em": 9.8, "tipo": "cartao" },
+      { "em": 9.89, "tipo": "cores" },
+      { "em": 9.97, "tipo": "simbolo", "icone": "presente" },
+      { "em": 10.06, "tipo": "frase", "texto": "Feito *à mão*" },
+      { "em": 10.14, "tipo": "simbolo", "icone": "coracao" },
+      { "em": 10.23, "tipo": "letra" }
+    ],
+    "arrumaEm": 10.7,
+    "cartoes": [
+      { "em": 11.2, "titulo": "Identidade", "texto": "Uma cara só *em tudo*" },
+      {
+        "em": 11.7,
+        "titulo": "Calendário",
+        "itens": ["Atrair", "Conectar", "Vender"],
+        "itensEm": 12.05
+      }
+    ],
+    "palavra": "Movimento",
+    "palavraEm": 14,
+    "redeEm": 15.55,
+    "rede": [
+      { "em": 16.1, "nome": "Identidade", "icone": "star" },
+      { "em": 16.5, "nome": "Redes sociais", "icone": "image" },
+      { "em": 16.9, "nome": "Vídeo", "icone": "video" },
+      { "em": 17.3, "nome": "Loja on-line", "icone": "bag" }
+    ],
+    "juntaEm": 19.2,
+    "frases": [
+      { "em": 5.9, "ate": 7.9, "texto": "Mais do que *um logotipo*" },
+      { "em": 17.6, "ate": 18.6, "texto": "Tudo *conversa*" }
+    ],
+    "assinaEm": 19.7,
+    "chamada": "Conheça a loja",
+    "botaoEm": 20.9,
+    "icone": "wheat",
+    "marca": "#3f7a48"
+  },
+  "sons": [
+    { "som": "glass-3", "em": "entrada", "atraso": 0.16, "sobre": "o ponto acende" },
+    { "som": "glide-short", "em": "entrada", "atraso": 0.98, "se": "titulo", "ganho": 0.17, "sobre": "a frase entra" },
+    { "som": "drop-2", "em": "campo:marcaEm", "atraso": -1, "se": "titulo", "sobre": "o ponto cai na última palavra" },
+    { "som": "climb", "em": "campo:marcaEm", "atraso": -0.12, "sobre": "o ponto vai crescer" },
+    { "som": "sub", "em": "campo:marcaEm", "atraso": 0.1, "ganho": 0.24, "sobre": "a marca aparece" },
+    { "som": "glass-1", "em": "campo:marcaEm", "atraso": 0.16, "sobre": "a marca aparece" },
+    {
+      "som": "note-2",
+      "em": "cada:pecas",
+      "alterna": ["note-2", "note-3", "note-1"],
+      "sobre": "uma peça sai de trás da marca"
+    },
+    { "som": "glide", "em": "campo:deitaEm", "atraso": 0.38, "sobre": "a câmera recua e deita a parede" },
+    { "som": "glide", "em": "campo:perfilEm", "atraso": -0.5, "ganho": 0.16, "sobre": "a câmera volta e mergulha na marca" },
+    { "som": "climb", "em": "campo:perfilEm", "ganho": 0.06, "sobre": "a marca vai virar o celular" },
+    { "som": "glide-short", "em": "campo:perfilEm", "atraso": 0.26, "sobre": "o cartão vira o celular" },
+    { "som": "lock", "em": "campo:perfilEm", "atraso": 0.56, "ganho": 0.2, "sobre": "o celular assenta" },
+    {
+      "som": "drop-low",
+      "em": "cada:posts",
+      "alterna": ["drop-low", "drop-1", "drop-low", "drop-2"],
+      "ganho": 0.1,
+      "sobre": "uma publicação cai no lugar"
+    },
+    { "som": "lock", "em": "campo:arrumaEm", "se": "posts", "ganho": 0.3, "sobre": "as publicações se alinham" },
+    { "som": "glide-short", "em": "cada:cartoes", "atraso": 0.08, "ganho": 0.16, "sobre": "um cartão entra ao lado do celular" },
+    { "som": "drop-3", "em": "cada:cartoes", "no": "itensEm", "atraso": 0.06, "sobre": "um item do cartão é marcado" },
+    { "som": "climb", "em": "campo:fotosEm", "se": "fotos", "sobre": "a lente vai abrir" },
+    { "som": "glide", "em": "campo:fotosEm", "atraso": 0.24, "se": "fotos", "ganho": 0.2, "sobre": "a íris abre" },
+    { "som": "lens", "em": "cada:fotos", "sobre": "a câmera dispara" },
+    { "som": "glide-short", "em": "campo:palavraEm", "atraso": -0.2, "se": "palavra", "ganho": 0.2, "sobre": "a palavra vem esticada" },
+    { "som": "thud", "em": "campo:palavraEm", "se": "palavra", "ganho": 0.2, "sobre": "a palavra pousa" },
+    { "som": "drop-low", "em": "campo:redeEm", "atraso": 0.16, "se": "rede", "sobre": "a marca salta para o meio da rede" },
+    {
+      "som": "glass-2",
+      "em": "cada:rede",
+      "alterna": ["glass-1", "glass-2", "glass-3"],
+      "sobre": "um serviço se liga à marca"
+    },
+    { "som": "glitter", "em": "campo:redeEm", "atraso": 0.7, "se": "rede", "ganho": 0.16, "sobre": "os fios se ligam" },
+    { "som": "glass-3", "em": "cada:frases", "ganho": 0.04, "sobre": "uma frase aparece" },
+    { "som": "implode", "em": "campo:juntaEm", "sobre": "tudo é sugado para o ponto" },
+    { "som": "glitter", "em": "campo:juntaEm", "atraso": 0.12, "ganho": 0.16, "sobre": "a poeira que sobra" },
+    { "som": "sub", "em": "campo:assinaEm", "atraso": 0.32, "ganho": 0.24, "sobre": "a marca assina" },
+    { "som": "drop-1", "em": "campo:assinaEm", "atraso": 0.4, "sobre": "o ponto pousa" },
+    { "som": "glide-short", "em": "campo:assinaEm", "atraso": 0.5, "ganho": 0.16, "sobre": "a assinatura se escreve" },
+    { "som": "glass-2", "em": "campo:assinaEm", "atraso": 0.48, "sobre": "o acorde final" },
+    { "som": "glide-short", "em": "campo:botaoEm", "atraso": 0.08, "se": "chamada", "ganho": 0.15, "sobre": "o ponto se abre" },
+    { "som": "lock", "em": "campo:botaoEm", "atraso": 0.16, "se": "chamada", "sobre": "o botão abre" }
+  ],
+  "tempos": [
+    "marcaEm",
+    "pecas[].em",
+    "deitaEm",
+    "perfilEm",
+    "posts[].em",
+    "arrumaEm",
+    "cartoes[].em",
+    "cartoes[].itensEm",
+    "fotosEm",
+    "fotos[].em",
+    "palavraEm",
+    "redeEm",
+    "rede[].em",
+    "juntaEm",
+    "frases[].em",
+    "frases[].ate",
+    "assinaEm",
+    "botaoEm"
+  ],
+  "pedacos": {}
+}

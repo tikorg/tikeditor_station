@@ -33,6 +33,24 @@ animada", "a música que mandei" valem mais que tudo aqui.
   contador, um a cada passo) e `sparkle-click` (o brilho de um clique que decide: um tique e um cintilar agudo
   curto, quando partículas saem do que foi clicado; o `--em` é o clique). Para um clique, um corte, algo que chega
   ou acende, use estes antes dos outros.
+- **Os sons do motion de marca** (também principais; dizem o que a imagem faz, para um vídeo de marca, de produto ou um reel
+  de muito movimento). Um para cada coisa que acontece:
+
+  | O que acontece na tela | Som |
+  | --- | --- |
+  | algo acende ou se liga (um ponto, um serviço, um item) | `glass-1` / `glass-2` / `glass-3`, um de cada vez |
+  | uma peça leve cai no lugar (uma publicação, um cartão, uma foto) | `drop-1` / `drop-2` / `drop-3`; a mais pesada, `drop-low`. Várias seguidas: alterne |
+  | uma cascata de peças, um anel que gira | `note-1` / `note-2` / `note-3`, um por peça |
+  | a câmera ou uma forma atravessa o quadro | `glide`; perto, `glide-short`. O `--em` é o ponto mais forte |
+  | a tensão antes de uma troca | `climb`: o `--em` é a TROCA, ele começa 0,45 s antes e para seco nela |
+  | tudo é sugado para um ponto | `implode`: o `--em` é quando fecha |
+  | a revelação: a marca, o produto, o nome | `sub`, um ou dois no vídeo inteiro |
+  | algo grande pousa macio | `thud` |
+  | brilho espalhado, poeira, fios que se ligam | `glitter` |
+  | uma peça trava, uma chave liga, um botão abre | `lock` |
+  | uma foto é tirada | `lens` |
+
+  Vizinhos: para um clique de mouse, `click`; para o ar de um corte comum, `air-*`; para o que chega numa interface, `bloop`.
 - **O sopro antes do corte** (`swell`, e `swell-short` nas trocas leves): um ar que cresce por meio segundo e bate
   no quadro do corte. O `--em` é o segundo do CORTE; o som começa antes sozinho. É dos reels rápidos, de muitos
   cortes (`reel-de-noticia.md`): nas trocas de assunto, nunca em todas, nem dois a menos de 2 s.

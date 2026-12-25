@@ -41,6 +41,31 @@ export const KIT = {
   /** (2026-12-12, CONTRATO_PEDIDOS 169) a click's burst of particles: a tick on `t`, then a high shimmer
       (~0.3 s), the short agenda tutorial's own gain; not the older `sparkle` below */
   "sparkle-click": { file: "sfx/sparkle-click.wav", gain: 0.16, lead: 0.001 },
+  /* (2026-12-25, CONTRATO_PEDIDOS 227, owner: "podem entrar em principais") the brand film's sounds, synthesised by
+     scripts/sfx_motion.py, each as loud as its neighbour above or below. `glass`: something lights; `drop`: a piece
+     falls in its place (`drop-low`, a heavier one); `note`: a tuned tick, a run of pieces; `glide`: the camera or a
+     shape crosses (`t` its loudest point); `climb`: a thin tone rising INTO `t`, where it stops dry; `implode`:
+     everything sucked into a point, closed on `t`; `sub`: the deep hit of a reveal; `thud`: a soft landing;
+     `glitter`: a rain of tiny bells; `lock`: a piece clicks in; `lens`: a camera's two blades. */
+  "glass-1": { file: "sfx/glass-1.wav", gain: 0.064, lead: 0.002 },
+  "glass-2": { file: "sfx/glass-2.wav", gain: 0.066, lead: 0.002 },
+  "glass-3": { file: "sfx/glass-3.wav", gain: 0.065, lead: 0.002 },
+  "drop-1": { file: "sfx/drop-1.wav", gain: 0.147, lead: 0.004 },
+  "drop-2": { file: "sfx/drop-2.wav", gain: 0.144, lead: 0.004 },
+  "drop-3": { file: "sfx/drop-3.wav", gain: 0.138, lead: 0.004 },
+  "drop-low": { file: "sfx/drop-low.wav", gain: 0.156, lead: 0.004 },
+  "note-1": { file: "sfx/note-1.wav", gain: 0.043, lead: 0.001 },
+  "note-2": { file: "sfx/note-2.wav", gain: 0.036, lead: 0.001 },
+  "note-3": { file: "sfx/note-3.wav", gain: 0.037, lead: 0.001 },
+  glide: { file: "sfx/glide.wav", gain: 0.252, lead: 0.592 },
+  "glide-short": { file: "sfx/glide-short.wav", gain: 0.284, lead: 0.281 },
+  climb: { file: "sfx/climb.wav", gain: 0.099, lead: 0.445 },
+  implode: { file: "sfx/implode.wav", gain: 0.349, lead: 0.735 },
+  sub: { file: "sfx/sub.wav", gain: 0.163, lead: 0.03 },
+  thud: { file: "sfx/thud.wav", gain: 0.109, lead: 0.012 },
+  glitter: { file: "sfx/glitter.wav", gain: 0.314, lead: 0.02 },
+  lock: { file: "sfx/lock.wav", gain: 0.471, lead: 0.001 },
+  lens: { file: "sfx/lens.wav", gain: 0.634, lead: 0.001 },
   pop: { file: "sfx/pop.wav", gain: 0.3, lead: 0 },
   bubble: { file: "sfx/bubble.wav", gain: 0.28, lead: 0 },
   chip: { file: "sfx/chip.wav", gain: 0.22, lead: 0 },
