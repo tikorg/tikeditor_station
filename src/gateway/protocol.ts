@@ -790,6 +790,11 @@ export type ProjetoRequest =
       comando: 'cena'
       peca?: string | null
       slide?: string | null
+      /** (224) a screen of the video as the ground (`slide_em_video.ts`) */
+      tela?: string | null
+      /** (224) the slide also moves / is a picture again */
+      emVideo?: boolean
+      parado?: boolean
       dados?: Record<string, unknown> | null
       dadosDe?: WorkPath | null
       passo?: string | null

@@ -283,6 +283,46 @@
       "licenca": "biblioteca/spacegrotesk/OFL.txt"
     },
     {
+      "familia": "Bricolage Grotesque",
+      "pasta": "bricolagegrotesque",
+      "categoria": "sem serifa",
+      "parece": "grotesca de cartaz, pesada e com cortes irregulares, feita à mão",
+      "uso": "títulos grandes em 700 ou 800, palavra em faixa de cor",
+      "substitui": [
+        "Grotesque No. 9",
+        "Cooper Light"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+          "pesos": "200 800",
+          "estilo": "normal",
+          "largura": "75% 100%"
+        }
+      ],
+      "licenca": "biblioteca/bricolagegrotesque/OFL.txt"
+    },
+    {
+      "familia": "Instrument Sans",
+      "pasta": "instrumentsans",
+      "categoria": "sem serifa",
+      "parece": "grotesca limpa e um pouco estreita, de texto corrido",
+      "uso": "texto de apoio, rótulos e botões, ao lado de um título pesado",
+      "substitui": [
+        "Söhne",
+        "Untitled Sans"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/instrumentsans/InstrumentSans[wdth,wght].ttf",
+          "pesos": "400 700",
+          "estilo": "normal",
+          "largura": "75% 100%"
+        }
+      ],
+      "licenca": "biblioteca/instrumentsans/OFL.txt"
+    },
+    {
       "familia": "Outfit",
       "pasta": "outfit",
       "categoria": "sem serifa",

@@ -30,6 +30,7 @@ Um carrossel tem UM formato do primeiro ao último slide. Escreva no `HISTORICO.
 | Duas letras | uma ideia, uma opinião, uma frase que marca | nenhuma |
 | Bilhete | o que levar, um lembrete, uma lista para guardar | nenhuma |
 | WhatsApp | a pergunta que o cliente faz e a resposta | nenhuma |
+| Faixa | um produto, um app ou um serviço com várias partes; o único que também sai em vídeo | as que o desenho pede |
 | Com desenho | figuras desenhadas: papel recortado, caneta, neon, cartaz ou luz de estúdio | nenhuma |
 
 ## As fotos
@@ -253,6 +254,71 @@ projeto bloco conversa --peca <id> --slide <sl> --x 8 --y 3 --largura 84 --dados
 - O fundo do slide e o balão da direita são a mesma cor: a da marca bem clara. O celular sai pelo pé do slide:
   nada de rodapé. O último slide pode ser só a marca, sem o celular.
 - Outro formato: na cópia, tire o bloco (`projeto tirar b1`) e ponha de novo. Ele se arruma na altura nova.
+
+## Faixa
+
+Chão escuro de pontos, um título levemente torto com uma faixa na cor da marca, e um desenho por slide: o fundo
+é uma tela do vídeo (`projeto cena --tela`), e os textos vão por cima, como elementos. **Todo slide tem o desenho
+dele**, que também faz o chão de pontos. O mesmo carrossel sai em imagem ou, com `--em-video`, com slides que se mexem.
+
+As cores são da marca da conta, na peça: `fundo` é a cor da marca quase preta, `destaque` a cor viva dela (clara o
+bastante para letra escura em cima), `janela` a do meio, `tinta` a letra escura da faixa.
+
+```
+projeto peca mudar <id> --cores '{"fundo":"#0c0911","destaque":"#ff8126","janela":"#2b1640","tinta":"#160a02","texto":"#fff7ec","suave":"#d8cfe0"}' --pontos "cor:destaque,7.4,94.6,esquerda"
+```
+
+**A capa** (`leque`): de 3 a 5 cartões, um por parte do assunto.
+
+```
+projeto cena --peca <id> --slide <sl> --tela leque --dados '{"letra":"Bricolage Grotesque","itens":[{"nome":"Agenda","cor":"#ffb27a","icone":"agenda"},{"nome":"Prontuário","cor":"#cdb6ff","icone":"documento"},{"nome":"Receita","cor":"#fff7ec","icone":"livro"},{"nome":"Financeiro","cor":"#8ee0b4","icone":"grafico"},{"nome":"Mensagens","cor":"#ff8a8a","icone":"chat"}],"campo":{"vazio":"Solte aqui","cheio":"Tudo junto","um":"item","varios":"itens"},"dica":"Arraste e veja"}'
+projeto elemento por --peca <id> --slide <sl> --texto "Sua clínica cabe" --x 2 --y 14.5 --largura 96 --tamanho 116 --peso 800 --cor cor:texto --fonte "Bricolage Grotesque" --espacamento -0.03 --entrelinha 1 --alinhamento centro --rotacao -1.6
+projeto elemento por --peca <id> --slide <sl> --partes '[{"texto":"Num lugar só","cor":"cor:tinta","fundo":"cor:destaque"}]' --x 2 --y 24.6 --largura 96 --tamanho 112 --peso 800 --raio 12 --fonte "Bricolage Grotesque" --espacamento -0.015 --entrelinha 1 --alinhamento centro --rotacao -1.6
+projeto elemento por --peca <id> --slide <sl> --forma retangulo --x 38.5 --y 36 --largura 23 --altura 4.6 --borda "cor:destaque,2" --raio 99 --rotacao -1.6
+projeto elemento por --peca <id> --slide <sl> --texto "@vidaplena" --x 38.5 --y 37 --largura 23 --tamanho 29 --peso 600 --cor cor:destaque --fonte "Instrument Sans" --alinhamento centro --rotacao -1.6
+```
+
+**Uma página de dentro** (`janela`): UMA coisa dentro da janela: `mensagens`, `linhas`, `agenda`, `numeros` ou `midia`.
+
+```
+projeto cena --peca <id> --slide <sl> --tela janela --dados '{"letra":"Bricolage Grotesque","barra":"Conversa","mensagens":[{"texto":"Oi! Tem horário essa semana?","hora":"22:41"},{"texto":"Tem sim! Quinta às 14h ou sexta às 9h30.","eu":true,"hora":"22:41"},{"texto":"Quinta às 14h","hora":"22:42"},{"texto":"Marcado. Te lembro na quarta.","eu":true,"hora":"22:42"}]}'
+projeto elemento por --peca <id> --slide <sl> --partes '[{"texto":"Mensagens","cor":"cor:tinta","fundo":"cor:destaque"}]' --x 5 --y 12.4 --largura 90 --tamanho 58 --peso 800 --raio 12 --fonte "Bricolage Grotesque" --espacamento -0.015 --entrelinha 1 --alinhamento centro --rotacao -1.6
+projeto elemento por --peca <id> --slide <sl> --texto "Quem chama de noite não espera até amanhã." --x 22 --y 20 --largura 56 --tamanho 37 --peso 400 --cor cor:suave --fonte "Instrument Sans" --entrelinha 1.3 --alinhamento centro
+```
+
+**O fim** (`convite`): a palavra dentro da seleção é uma informação que a pessoa leva (o @, o horário, o nome). Só peça
+um comentário ("Comente AGENDA") quando o pedido pede.
+
+```
+projeto cena --peca <id> --slide <sl> --tela convite --dados '{"letra":"Bricolage Grotesque","palavra":"Agenda","dica":"A gente te mostra"}'
+projeto elemento por --peca <id> --slide <sl> --texto "Quer ver na sua?" --x 2 --y 26.7 --largura 96 --tamanho 116 --peso 800 --cor cor:texto --fonte "Bricolage Grotesque" --espacamento -0.03 --entrelinha 1 --alinhamento centro --rotacao -1.6
+projeto elemento por --peca <id> --slide <sl> --partes '[{"texto":"Chame a gente","cor":"cor:tinta","fundo":"cor:destaque"}]' --x 2 --y 36.8 --largura 96 --tamanho 112 --peso 800 --raio 12 --fonte "Bricolage Grotesque" --espacamento -0.015 --entrelinha 1 --alinhamento centro --rotacao -1.6
+```
+
+**O cabeçalho**, igual em todos (`--slide sl1,sl2,…`): o nome da conta à esquerda, a área à direita.
+
+```
+projeto elemento por --peca <id> --slide <sl> --texto "<nome da conta>" --x 7.4 --y 4.3 --largura 42 --tamanho 25 --peso 600 --cor cor:texto --fonte "Instrument Sans"
+projeto elemento por --peca <id> --slide <sl> --texto "<a área>" --x 50.6 --y 4.3 --largura 42 --tamanho 25 --peso 500 --cor cor:texto --fonte "Instrument Sans" --alinhamento direita
+```
+
+- O título e a faixa são duas frases curtas, uma linha cada: até 17 letras no título, até 14 na faixa. Passou, diminua
+  as duas letras juntas.
+- **Uma página de dentro** leva a faixa pequena e a frase, como ali em cima. Se ela ficar com o título grande da capa, suba
+  os dois (`--y 8` e `--y 18`) e deixe a janela no lugar dela: sem `altura`. Mais baixa, ela encosta nos pontinhos.
+- **Um rodapé** ("Comente AGENDA") vai na linha dos pontinhos, à direita: `--x 30 --y 93.8 --largura 62.6 --tamanho 25
+  --alinhamento direita`. Nenhum desenho passa de 92% da altura.
+- A etiqueta do @ (a moldura e o texto, na mesma caixa) tem largura 7 + 1.6 × (letras), centrada: `x = 50 − largura / 2`. A
+  conta sem @ conhecido fica sem ela.
+- Os nomes dos cartões são uma palavra (até 11 letras), do assunto do cliente. A figura de um cartão pode ser uma imagem
+  recortada do projeto (`midia`) no lugar do `icone`.
+- O que a janela mostra é um exemplo com nome inventado: nunca o nome, a conversa ou os dados de um cliente de verdade.
+- O último slide pode levar o mascote ou o produto recortado da conta (`figura`, no canto de baixo).
+- **Em vídeo** (só quando o cliente pediu ou escolheu): junte `--em-video` ao `projeto cena` da capa e das páginas em que o
+  movimento mostra alguma coisa (a conversa que chega, o horário que cai na agenda). Uma ficha que se lê fica parada. De 1
+  a 4 slides em vídeo; cada um demora a ser desenhado, então acerte os textos antes. `--parado` devolve a imagem.
+- Mudar o que está dentro do desenho é `projeto cena` de novo no slide. Título, faixa e frase são elementos: `projeto mudar`.
+- Outro formato (feed, quadrado, stories): copie a peça e rode `projeto cena --peca <cópia>`, que desenha tudo de novo.
 
 ## Com desenho
 

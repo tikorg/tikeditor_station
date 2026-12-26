@@ -4,6 +4,7 @@
 #   python3 midia.py audio --entrada <file> --saida <out.mp3> [--inicio s] [--fim s] [--max s] [--voz]
 #   python3 midia.py foto --entrada <file> --saida <out.jpg> [--lado 1024] [--vertical] [--qualidade 85]
 #   python3 midia.py jpeg --entrada <file.png> --saida <out.jpg> --max-bytes <n>
+#   python3 midia.py slide --entrada <clip.mp4> --por-cima <texts.png> --saida <out.mp4> --dura <s>
 #   python3 midia.py fala --entrada <file> --saida <out.mp3>
 #   python3 midia.py capa --entrada <still.png> --saida <out.jpg> [--largura 540] [--fundo #rrggbb] [--fundo-do-objeto]
 #   python3 midia.py fundo-do-objeto --entrada <still.png>
@@ -436,6 +437,36 @@ def video(args):
 IMAGEM_FORMATOS = {"JPEG", "MPO", "PNG", "WEBP", "GIF", "AVIF"}
 
 
+def slide_em_video(args):
+    """(2026-12-25, CONTRATO_PEDIDOS 224) A slide that moves: its clip under the picture of its texts.
+
+    The texts come as a PNG the size of the slide, transparent where the clip shows, drawn by the same engine as the
+    still slide: letter by letter the same. The sound is a silent track (Instagram refuses a carousel's video without one).
+    """
+    if not os.path.isfile(args.por_cima):
+        return fail("ilegivel", "a imagem dos textos não existe")
+    from PIL import Image
+
+    with Image.open(args.por_cima) as textos:
+        w, h = (lado - lado % 2 for lado in textos.size)
+    # the PNG is full-range RGB: turned into the clip's own BT.709, or its brand colour would come out off
+    grafo = (f"[0:v]fps=30,scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},"
+             f"tpad=stop_mode=clone:stop_duration=1,format=yuv444p[v];"
+             f"[1:v]scale={w}:{h}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuva444p[p];"
+             f"[v][p]overlay=format=yuv444,setsar=1,format=yuv420p[o]")
+    done = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", args.entrada, "-loop", "1", "-framerate", "30", "-i", args.por_cima,
+         "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", grafo, "-map", "[o]", "-map", "2:a",
+         "-t", f"{args.dura:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high",
+         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
+         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", args.saida],
+        capture_output=True, text=True,
+    )
+    if done.returncode != 0:
+        return fail("ilegivel", done.stderr[-400:] or "o vídeo do slide não saiu")
+    return answer({"largura": w, "altura": h, "segundos": args.dura, "bytes": os.path.getsize(args.saida)})
+
+
 def imagem(args):
     import warnings
 
@@ -632,6 +663,11 @@ def main():
     v.add_argument("--entrada", required=True)
     v.add_argument("--saida", required=True)
     v.add_argument("--lado", type=int, default=3840)
+    sl = sub.add_parser("slide")
+    sl.add_argument("--entrada", required=True)
+    sl.add_argument("--por-cima", required=True)
+    sl.add_argument("--saida", required=True)
+    sl.add_argument("--dura", type=float, required=True)
     im = sub.add_parser("imagem")
     im.add_argument("--entrada", required=True)
     im.add_argument("--saida", required=True)
@@ -663,7 +699,7 @@ def main():
     if args.acao == "vestir" and not os.path.isfile(args.real):
         return fail("ilegivel", "a foto do clone não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
-            "imagem": imagem, "glb": glb, "cena": cena, "vestir": vestir_clone,
+            "imagem": imagem, "slide": slide_em_video, "glb": glb, "cena": cena, "vestir": vestir_clone,
             "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
 
 

@@ -1,0 +1,136 @@
+{
+  "id": "convite",
+  "nome": "Palavra na seleção",
+  "curto": "Convite",
+  "grupo": "chamada",
+  "resumo": "Uma palavra grande dentro de uma seleção tracejada com quatro alças, que o cursor abre arrastando; ao lado, a etiqueta diz o que a pessoa ganha, e uma figura recortada pode pular no canto. O fim é igual ao começo.",
+  "quando": "O fim que pede uma palavra (\"comenta AGENDA\"), ou que deixa uma informação curta (o horário, o @, o endereço). Só peça comentário quando o pedido do cliente pede. A palavra tem até 12 letras. É também a última página que se mexe de um carrossel do estilo Faixa. De 3 a 5 s. Para digitar a palavra num campo, a `comentar`.",
+  "campos": {
+    "palavra": "a palavra ou a informação dentro da seleção, até 12 letras",
+    "dica": "a etiqueta ao lado do cursor: o que a pessoa ganha (\"A gente te mostra\") (opcional)",
+    "figura": "o id de uma imagem recortada (fundo transparente) do projeto: o mascote, o produto, a pessoa; ganha um contorno claro e pula (opcional)",
+    "chao": "\"pontos\" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; \"nenhum\": só o desenho, como um cartão sobre o vídeo",
+    "altura": "a altura do meio do desenho, em % do quadro, com o chão de pontos (opcional): suba ou desça para caber com um título",
+    "dura": "quanto leva a volta inteira, em segundos (opcional). Acabou a volta, o desenho fica parado e inteiro até sair",
+    "letra": "a família dos títulos: \"Bricolage Grotesque\" (a do estilo Faixa) ou outra da lista; sem ela, a da conta",
+    "cores": "{ fundo, destaque, janela } em #rrggbb, só quando a cor da marca da conta não serve (opcional)"
+  },
+  "origem": "geral",
+  "cheiaSe": {
+    "campo": "chao",
+    "valores": [
+      "pontos"
+    ],
+    "ausente": true
+  },
+  "tomDoChao": "escuro",
+  "natural": {
+    "largura": 929,
+    "altura": 533
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 3.4
+  },
+  "tipos": {
+    "palavra": {
+      "tipo": "texto",
+      "rotulo": "Palavra"
+    },
+    "dica": {
+      "tipo": "texto",
+      "rotulo": "Etiqueta"
+    },
+    "figura": {
+      "tipo": "midia",
+      "rotulo": "Figura"
+    },
+    "chao": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pontos",
+        "nenhum"
+      ],
+      "rotulo": "Fundo"
+    },
+    "altura": {
+      "tipo": "numero",
+      "rotulo": "Altura"
+    },
+    "dura": {
+      "tipo": "numero",
+      "rotulo": "Duração"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "Bricolage Grotesque",
+        "Sora",
+        "Inter",
+        "Manrope",
+        "Playfair Display",
+        "Bebas Neue",
+        "Caveat",
+        "Montserrat",
+        "Space Mono",
+        "Anton",
+        "Archivo Black",
+        "Instrument Sans"
+      ],
+      "rotulo": "Letra"
+    },
+    "cores": {
+      "tipo": "grupo",
+      "rotulo": "Cores",
+      "campos": {
+        "fundo": {
+          "tipo": "cor",
+          "rotulo": "Fundo"
+        },
+        "destaque": {
+          "tipo": "cor",
+          "rotulo": "Destaque"
+        },
+        "janela": {
+          "tipo": "cor",
+          "rotulo": "Janela"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 4.5,
+    "lado": "centro",
+    "altura": 50,
+    "letra": "Bricolage Grotesque",
+    "palavra": "7h e 16h",
+    "dica": "Sai quentinho"
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "atraso": 0.6,
+      "ganho": 0.2,
+      "sobre": "a seleção abre"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 1.7,
+      "ganho": 0.2,
+      "sobre": "a etiqueta chega",
+      "se": "dica"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "palavra": {
+      "nome": "Palavra",
+      "tipo": "texto",
+      "campo": "palavra",
+      "fonte": true
+    }
+  }
+}

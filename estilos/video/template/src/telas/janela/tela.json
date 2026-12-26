@@ -1,0 +1,352 @@
+{
+  "id": "janela",
+  "nome": "Janela com uma coisa dentro",
+  "curto": "Janela",
+  "grupo": "explicar",
+  "resumo": "Uma janela de computador com uma coisa só dentro: a foto ou o vídeo do cliente, uma conversa, uma lista, a semana da agenda (um recado vira horário marcado) ou números grandes. O que está dentro entra pedaço por pedaço, e o fim é igual ao começo.",
+  "quando": "A fala mostra UMA coisa que se vê numa tela: a conversa que chega de noite, o horário que cai na agenda, a ficha, os passos, o resultado. É também a página de dentro que se mexe de um carrossel do estilo Faixa. O conteúdo é do assunto do cliente, com nomes inventados e plausíveis, nunca um paciente ou cliente de verdade. Para várias coisas na mesma tela, a `tela_sistema`. De 4 a 6 s.",
+  "campos": {
+    "barra": "o que a barra de cima diz: o nome da tela, do passo, do dia (\"Quinta-feira\")",
+    "bolinhas": "false tira as três bolinhas (quando não é uma tela de computador: uma receita, um passo) (padrão: true)",
+    "midia": "DENTRO, uma imagem ou um vídeo: o id da mídia do projeto. Preencha UM dos de dentro: `midia`, `mensagens`, `linhas`, `agenda` ou `numeros`",
+    "mensagens": "DENTRO, uma conversa: [{ texto, eu, hora }], até 5; `eu`: true = o negócio, sem ele = o cliente",
+    "linhas": "DENTRO, uma lista: [{ rotulo, texto, selo }], até 5",
+    "titulo": "o alto da lista (o nome da pessoa, do pedido) (opcional)",
+    "detalhe": "a linha embaixo do título da lista (opcional)",
+    "agenda": "DENTRO, a semana: { dias:[…5], horas:[…5], marcados:[{dia, hora, altura, nome}], novo:{dia, hora, nome, quando}, recado:{nome, texto} }: `dia` e `hora` são a posição na lista, a partir de 0 (`hora` aceita 1.5); o `recado` aparece e vira o horário `novo`",
+    "numeros": "DENTRO, números grandes: [{ valor, rotulo }], até 4 (\"500 g\", \"farinha\")",
+    "chao": "\"pontos\" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; \"nenhum\": só o desenho, como um cartão sobre o vídeo",
+    "altura": "a altura do meio do desenho, em % do quadro, com o chão de pontos (opcional): suba ou desça para caber com um título",
+    "dura": "quanto leva a volta inteira, em segundos (opcional). Acabou a volta, o desenho fica parado e inteiro até sair",
+    "letra": "a família dos títulos: \"Bricolage Grotesque\" (a do estilo Faixa) ou outra da lista; sem ela, a da conta",
+    "cores": "{ fundo, destaque, janela } em #rrggbb, só quando a cor da marca da conta não serve (opcional)"
+  },
+  "origem": "geral",
+  "cheiaSe": {
+    "campo": "chao",
+    "valores": [
+      "pontos"
+    ],
+    "ausente": true
+  },
+  "tomDoChao": "escuro",
+  "natural": {
+    "largura": 929,
+    "altura": 693
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 3
+  },
+  "tipos": {
+    "barra": {
+      "tipo": "texto",
+      "rotulo": "Barra"
+    },
+    "bolinhas": {
+      "tipo": "simnao",
+      "rotulo": "Bolinhas"
+    },
+    "midia": {
+      "tipo": "midia",
+      "rotulo": "Mídia"
+    },
+    "mensagens": {
+      "tipo": "lista",
+      "rotulo": "Mensagens",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Mensagem"
+        },
+        "eu": {
+          "tipo": "simnao",
+          "rotulo": "Do negócio"
+        },
+        "hora": {
+          "tipo": "texto",
+          "rotulo": "Hora"
+        }
+      }
+    },
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Título"
+    },
+    "detalhe": {
+      "tipo": "texto",
+      "rotulo": "Detalhe"
+    },
+    "linhas": {
+      "tipo": "lista",
+      "rotulo": "Linhas",
+      "itens": {
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        },
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "selo": {
+          "tipo": "texto",
+          "rotulo": "Selo"
+        }
+      }
+    },
+    "agenda": {
+      "tipo": "grupo",
+      "rotulo": "Agenda",
+      "campos": {
+        "dias": {
+          "tipo": "lista",
+          "rotulo": "Dias",
+          "itens": {
+            "tipo": "texto",
+            "rotulo": "Dia"
+          }
+        },
+        "horas": {
+          "tipo": "lista",
+          "rotulo": "Horas",
+          "itens": {
+            "tipo": "texto",
+            "rotulo": "Hora"
+          }
+        },
+        "marcados": {
+          "tipo": "lista",
+          "rotulo": "Marcados",
+          "itens": {
+            "nome": {
+              "tipo": "texto",
+              "rotulo": "Nome"
+            },
+            "dia": {
+              "tipo": "numero",
+              "rotulo": "Dia"
+            },
+            "hora": {
+              "tipo": "numero",
+              "rotulo": "Hora"
+            },
+            "altura": {
+              "tipo": "numero",
+              "rotulo": "Altura"
+            }
+          }
+        },
+        "novo": {
+          "tipo": "grupo",
+          "rotulo": "Novo",
+          "campos": {
+            "nome": {
+              "tipo": "texto",
+              "rotulo": "Nome"
+            },
+            "quando": {
+              "tipo": "texto",
+              "rotulo": "Quando"
+            },
+            "dia": {
+              "tipo": "numero",
+              "rotulo": "Dia"
+            },
+            "hora": {
+              "tipo": "numero",
+              "rotulo": "Hora"
+            }
+          }
+        },
+        "recado": {
+          "tipo": "grupo",
+          "rotulo": "Recado",
+          "campos": {
+            "nome": {
+              "tipo": "texto",
+              "rotulo": "Nome"
+            },
+            "texto": {
+              "tipo": "texto",
+              "rotulo": "Texto"
+            }
+          }
+        }
+      }
+    },
+    "numeros": {
+      "tipo": "lista",
+      "rotulo": "Números",
+      "itens": {
+        "valor": {
+          "tipo": "texto",
+          "rotulo": "Valor"
+        },
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Rótulo"
+        }
+      }
+    },
+    "chao": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pontos",
+        "nenhum"
+      ],
+      "rotulo": "Fundo"
+    },
+    "altura": {
+      "tipo": "numero",
+      "rotulo": "Altura"
+    },
+    "dura": {
+      "tipo": "numero",
+      "rotulo": "Duração"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "Bricolage Grotesque",
+        "Sora",
+        "Inter",
+        "Manrope",
+        "Playfair Display",
+        "Bebas Neue",
+        "Caveat",
+        "Montserrat",
+        "Space Mono",
+        "Anton",
+        "Archivo Black",
+        "Instrument Sans"
+      ],
+      "rotulo": "Letra"
+    },
+    "cores": {
+      "tipo": "grupo",
+      "rotulo": "Cores",
+      "campos": {
+        "fundo": {
+          "tipo": "cor",
+          "rotulo": "Fundo"
+        },
+        "destaque": {
+          "tipo": "cor",
+          "rotulo": "Destaque"
+        },
+        "janela": {
+          "tipo": "cor",
+          "rotulo": "Janela"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 5.5,
+    "lado": "centro",
+    "altura": 50,
+    "letra": "Bricolage Grotesque",
+    "barra": "Quinta-feira",
+    "agenda": {
+      "dias": [
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex"
+      ],
+      "horas": [
+        "9h",
+        "10h",
+        "11h",
+        "14h",
+        "15h"
+      ],
+      "marcados": [
+        {
+          "dia": 0,
+          "hora": 0,
+          "altura": 1.5,
+          "nome": "Caio M."
+        },
+        {
+          "dia": 1,
+          "hora": 0.6,
+          "altura": 1.2,
+          "nome": "Teresa N."
+        },
+        {
+          "dia": 2,
+          "hora": 1.6,
+          "altura": 1.6,
+          "nome": "Bento A."
+        },
+        {
+          "dia": 4,
+          "hora": 0.8,
+          "altura": 1.4,
+          "nome": "Davi L."
+        }
+      ],
+      "novo": {
+        "dia": 3,
+        "hora": 3,
+        "nome": "Rute S.",
+        "quando": "14h"
+      },
+      "recado": {
+        "nome": "Rute",
+        "texto": "Quinta às 14h está ótimo!"
+      }
+    }
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.65,
+      "ganho": 0.18,
+      "sobre": "o que está dentro chega"
+    },
+    {
+      "som": "done",
+      "em": "entrada",
+      "atraso": 2.1,
+      "ganho": 0.22,
+      "sobre": "o último pedaço pousa"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "barra": {
+      "nome": "Barra",
+      "tipo": "texto",
+      "campo": "barra"
+    },
+    "mensagens[]": {
+      "nome": "Mensagem",
+      "tipo": "texto",
+      "campo": "mensagens[].texto",
+      "apagar": "item"
+    },
+    "titulo": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "titulo"
+    },
+    "linhas[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "linhas[].rotulo",
+      "apagar": "item"
+    },
+    "numeros[]": {
+      "nome": "Número",
+      "tipo": "texto",
+      "campo": "numeros[].valor",
+      "apagar": "item"
+    }
+  }
+}

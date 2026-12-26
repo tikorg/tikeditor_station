@@ -400,7 +400,7 @@ Numa mesa branca, cada coisa que a fala cita chega num cartão branco com foto o
 - `dinheiro`: "macos" (padrão: maços empilham até virar um bloco) ou "notas" (três notas soltas: um preço baixo)
 - `dinheiroEm`: o segundo em que o dinheiro cai (fala:"bilhões"); sem ele, não há dinheiro (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 
-**Peças:** `itens.<n>` (Nome, campo `itens[].texto`, sai da lista, cor, fonte e sombra)
+**Peças:** `itens.<n>` (Nome, campo `itens[].texto`, sai da lista)
 
 **Prévia:** `src/telas/cartoes_foto/previa.jpg`
 
@@ -722,6 +722,33 @@ Uma conversa de mensagens dentro de um celular grande: cada mensagem entra quand
 projeto cartao por --tela conversa --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"app":"neutro","nome":"Loja do Bairro","status":"online","relogio":"21:47","mensagens":[{"dia":"Hoje","em":"fala:\"...\""},{"de":"eu","texto":"Oi! Vocês entregam ainda hoje?","em":"fala:\"...\"","hora":"21:47"},{"digitando":true,"em":"fala:\"...\"","ate":"fala:\"...\""},{"de":"outro","texto":"Entregamos sim! Chega em 40 minutos.","em":"fala:\"...\"","hora":"21:48"}]}'
 ```
 
+## `convite`: Palavra na seleção
+
+Uma palavra grande dentro de uma seleção tracejada com quatro alças, que o cursor abre arrastando; ao lado, a etiqueta diz o que a pessoa ganha, e uma figura recortada pode pular no canto. O fim é igual ao começo.
+
+**Quando:** O fim que pede uma palavra ("comenta AGENDA"), ou que deixa uma informação curta (o horário, o @, o endereço). Só peça comentário quando o pedido do cliente pede. A palavra tem até 12 letras. É também a última página que se mexe de um carrossel do estilo Faixa. De 3 a 5 s. Para digitar a palavra num campo, a `comentar`.
+
+**Campos:**
+
+- `palavra`: a palavra ou a informação dentro da seleção, até 12 letras
+- `dica`: a etiqueta ao lado do cursor: o que a pessoa ganha ("A gente te mostra") (opcional)
+- `figura`: o id de uma imagem recortada (fundo transparente) do projeto: o mascote, o produto, a pessoa; ganha um contorno claro e pula (opcional)
+- `chao`: "pontos" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; "nenhum": só o desenho, como um cartão sobre o vídeo
+- `altura`: a altura do meio do desenho, em % do quadro, com o chão de pontos (opcional): suba ou desça para caber com um título
+- `dura`: quanto leva a volta inteira, em segundos (opcional). Acabou a volta, o desenho fica parado e inteiro até sair
+- `letra`: a família dos títulos: "Bricolage Grotesque" (a do estilo Faixa) ou outra da lista; sem ela, a da conta
+- `cores`: { fundo, destaque, janela } em #rrggbb, só quando a cor da marca da conta não serve (opcional)
+
+**Peças:** `palavra` (Palavra, campo `palavra`, fonte)
+
+**Prévia:** `src/telas/convite/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela convite --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"altura":50,"letra":"Bricolage Grotesque","palavra":"7h e 16h","dica":"Sai quentinho"}'
+```
+
 ## `cores`: Painel de cores
 
 O painel de cores numa cena escura: a prévia com a imagem do pedido; uma linha de varredura atravessa a prévia e cada cor lida acende num anel quando a linha passa; as pílulas de cor entram em fila com o nome; as barras enchem com o número contando, na ordem da fala.
@@ -833,7 +860,7 @@ Um vídeo ou uma foto enche o quadro como o que um aparelho vê: os cantos do vi
 - `alvos`: de 1 a 4 coisas achadas: { texto, x, y, w, h, em }: o nome (até umas 18 letras), o canto de cima à esquerda (x, y) e o tamanho (w, h), em % da TELA, e quando é achada. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `alertaEm`: o segundo em que os contornos pulsam (fala:"alertas") (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 
-**Peças:** `rotulo` (Rótulo, campo `rotulo`, cor, fonte e sombra), `alvos.<n>` (Alvo, campo `alvos[].texto`, sai da lista, cor, fonte e sombra)
+**Peças:** `rotulo` (Rótulo, campo `rotulo`, cor, fonte e sombra), `alvos.<n>` (Alvo, campo `alvos[].texto`, sai da lista)
 
 **Prévia:** `src/telas/deteccao/previa.jpg`
 
@@ -1353,6 +1380,39 @@ Uma foto do cliente toma o quadro numa moldura, e na palavra da coisa ela se sep
 projeto cartao por --tela isolar --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"imagem":"telas/isolar/foto.jpg","recorte":"telas/isolar/recorte.png","isolaEm":"fala:\"...\""}'
 ```
 
+## `janela`: Janela com uma coisa dentro
+
+Uma janela de computador com uma coisa só dentro: a foto ou o vídeo do cliente, uma conversa, uma lista, a semana da agenda (um recado vira horário marcado) ou números grandes. O que está dentro entra pedaço por pedaço, e o fim é igual ao começo.
+
+**Quando:** A fala mostra UMA coisa que se vê numa tela: a conversa que chega de noite, o horário que cai na agenda, a ficha, os passos, o resultado. É também a página de dentro que se mexe de um carrossel do estilo Faixa. O conteúdo é do assunto do cliente, com nomes inventados e plausíveis, nunca um paciente ou cliente de verdade. Para várias coisas na mesma tela, a `tela_sistema`. De 4 a 6 s.
+
+**Campos:**
+
+- `barra`: o que a barra de cima diz: o nome da tela, do passo, do dia ("Quinta-feira")
+- `bolinhas`: false tira as três bolinhas (quando não é uma tela de computador: uma receita, um passo) (padrão: true)
+- `midia`: DENTRO, uma imagem ou um vídeo: o id da mídia do projeto. Preencha UM dos de dentro: `midia`, `mensagens`, `linhas`, `agenda` ou `numeros`
+- `mensagens`: DENTRO, uma conversa: [{ texto, eu, hora }], até 5; `eu`: true = o negócio, sem ele = o cliente
+- `linhas`: DENTRO, uma lista: [{ rotulo, texto, selo }], até 5
+- `titulo`: o alto da lista (o nome da pessoa, do pedido) (opcional)
+- `detalhe`: a linha embaixo do título da lista (opcional)
+- `agenda`: DENTRO, a semana: { dias:[…5], horas:[…5], marcados:[{dia, hora, altura, nome}], novo:{dia, hora, nome, quando}, recado:{nome, texto} }: `dia` e `hora` são a posição na lista, a partir de 0 (`hora` aceita 1.5); o `recado` aparece e vira o horário `novo`
+- `numeros`: DENTRO, números grandes: [{ valor, rotulo }], até 4 ("500 g", "farinha")
+- `chao`: "pontos" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; "nenhum": só o desenho, como um cartão sobre o vídeo
+- `altura`: a altura do meio do desenho, em % do quadro, com o chão de pontos (opcional): suba ou desça para caber com um título
+- `dura`: quanto leva a volta inteira, em segundos (opcional). Acabou a volta, o desenho fica parado e inteiro até sair
+- `letra`: a família dos títulos: "Bricolage Grotesque" (a do estilo Faixa) ou outra da lista; sem ela, a da conta
+- `cores`: { fundo, destaque, janela } em #rrggbb, só quando a cor da marca da conta não serve (opcional)
+
+**Peças:** `barra` (Barra, campo `barra`), `mensagens.<n>` (Mensagem, campo `mensagens[].texto`, sai da lista), `titulo` (Título, campo `titulo`), `linhas.<n>` (Linha, campo `linhas[].rotulo`, sai da lista), `numeros.<n>` (Número, campo `numeros[].valor`, sai da lista)
+
+**Prévia:** `src/telas/janela/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela janela --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"altura":50,"letra":"Bricolage Grotesque","barra":"Quinta-feira","agenda":{"dias":["Seg","Ter","Qua","Qui","Sex"],"horas":["9h","10h","11h","14h","15h"],"marcados":[{"dia":0,"hora":0,"altura":1.5,"nome":"Caio M."},{"dia":1,"hora":0.6,"altura":1.2,"nome":"Teresa N."},{"dia":2,"hora":1.6,"altura":1.6,"nome":"Bento A."},{"dia":4,"hora":0.8,"altura":1.4,"nome":"Davi L."}],"novo":{"dia":3,"hora":3,"nome":"Rute S.","quando":"14h"},"recado":{"nome":"Rute","texto":"Quinta às 14h está ótimo!"}}}'
+```
+
 ## `lamina`: Lâmina de tela cheia
 
 A tela inteira com o fundo claro da marca, em corte seco a partir da pessoa e de volta (a voz continua): a prova (um fato, com um número grande que conta e pousa, o detalhe e a fonte), a oferta (o que a pessoa recebe, um item com check por linha) ou o método (etapas numeradas ligadas por uma linha que se desenha).
@@ -1422,6 +1482,33 @@ A fala em grupos de poucas palavras, cada palavra entrando quando é dita, com a
 
 ```
 projeto cartao por --tela legenda --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"texto":"um novo suplemento para a sua saúde","destaques":["suplemento"],"corDestaque":"#4aa8ff"}'
+```
+
+## `leque`: Cartões que entram num campo
+
+De 3 a 5 cartões coloridos em leque. A mão pega um por um e solta num campo embaixo, que conta quantos já entraram; no fim ela aperta o botão e os cartões voltam ao leque. O começo e o fim são o mesmo desenho: repete sem emenda.
+
+**Quando:** A fala junta coisas numa só ("agenda, prontuário e receita no mesmo lugar", "cinco ingredientes", "tudo numa mala"). É também a capa que se mexe de um carrossel do estilo Faixa. Os nomes são curtos (uma palavra) e do assunto do cliente; cada cartão tem uma figura: uma imagem de fundo transparente do projeto, ou um ícone. De 4 a 6 s, uma vez no vídeo.
+
+**Campos:**
+
+- `itens`: [{ nome, cor, midia, icone }]: de 3 a 5; `nome` até 11 letras; `cor` do papel (#rrggbb, clara; opcional); a figura é `midia` (o id de uma imagem do projeto, de fundo transparente) ou `icone` (um nome da lista de ícones)
+- `campo`: { vazio, cheio, um, varios }: o que o campo diz antes e depois ("Solte aqui", "Tudo junto") e como se conta ("item", "itens")
+- `dica`: a etiqueta torta embaixo do campo ("Arraste e veja") (opcional)
+- `chao`: "pontos" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; "nenhum": só o desenho, como um cartão sobre o vídeo
+- `altura`: a altura do meio do desenho, em % do quadro, com o chão de pontos (opcional): suba ou desça para caber com um título
+- `dura`: quanto leva a volta inteira, em segundos (opcional). Acabou a volta, o desenho fica parado e inteiro até sair
+- `letra`: a família dos títulos: "Bricolage Grotesque" (a do estilo Faixa) ou outra da lista; sem ela, a da conta
+- `cores`: { fundo, destaque, janela } em #rrggbb, só quando a cor da marca da conta não serve (opcional)
+
+**Peças:** `itens.<n>` (Cartão, campo `itens[].nome`, sai da lista)
+
+**Prévia:** `src/telas/leque/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela leque --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"altura":50,"letra":"Bricolage Grotesque","itens":[{"nome":"Farinha","icone":"pacote"},{"nome":"Água","icone":"garrafa"},{"nome":"Tempo","icone":"relogio"},{"nome":"Fogo","icone":"fogo"},{"nome":"Carinho","icone":"coracao"}],"campo":{"vazio":"Ponha na tigela","cheio":"Na tigela","um":"coisa","varios":"coisas"},"dica":"Guarde a receita"}'
 ```
 
 ## `lista`: Lista que acende com a fala
@@ -2233,7 +2320,7 @@ A pessoa de quem a fala fala: a foto dela num cartão branco, o nome numa faixa 
 - `nomeEm`: o segundo em que o nome entra (fala:"o nome"). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 - `fatos`: até 3 fatos curtos: { texto, em } ("20 anos", "autodidata"), cada um na palavra dele (opcional). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
 
-**Peças:** `nome` (Nome, campo `nome`, cor, fonte e sombra), `fatos.<n>` (Fato, campo `fatos[].texto`, sai da lista, cor, fonte e sombra)
+**Peças:** `nome` (Nome, campo `nome`, cor, fonte e sombra), `fatos.<n>` (Fato, campo `fatos[].texto`, sai da lista)
 
 **Prévia:** `src/telas/quem/previa.jpg`
 

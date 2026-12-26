@@ -2,9 +2,9 @@
 
 ## Quando usar
 
-Ajuda quando o pedido quer um carrossel do feed: de 6 a 10 imagens na ordem de publicação, um assunto
-contado slide a slide, num dos formatos (tweet, cinematográfico, revista, tipográfico, dual, one shot, duas
-letras, bilhete, whatsapp, com desenho, o de costume) ou copiando a arte que o cliente mandou.
+Ajuda quando o pedido quer um carrossel do feed: de 6 a 10 páginas na ordem de publicação, em imagem ou com
+algumas em vídeo ("carrossel em vídeo", "slides que se mexem": o formato Faixa), um assunto contado slide a slide, num dos formatos (tweet, cinematográfico, revista, tipográfico, dual, one shot, duas
+letras, bilhete, whatsapp, faixa, com desenho, o de costume) ou copiando a arte que o cliente mandou.
 
 ## Como um profissional faz
 

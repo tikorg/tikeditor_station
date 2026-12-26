@@ -60,7 +60,7 @@
     "grupo": { "tipo": "opcao", "opcoes": ["inteiro", "fixo"], "rotulo": "Grupo" },
     "estilo": { "tipo": "opcao", "opcoes": ["acompanha", "frase", "degrau", "marcada"], "rotulo": "Estilo" },
     "pintar": { "tipo": "opcao", "opcoes": ["maior"], "rotulo": "Pintar" },
-    "fonte": { "tipo": "opcao", "opcoes": ["Sora", "Inter", "Manrope", "Playfair Display", "Bebas Neue", "Caveat", "Montserrat", "Space Mono", "Anton", "Archivo Black"], "rotulo": "Fonte" },
+    "fonte": { "tipo": "opcao", "opcoes": ["Sora", "Inter", "Manrope", "Playfair Display", "Bebas Neue", "Caveat", "Montserrat", "Space Mono", "Anton", "Archivo Black", "Bricolage Grotesque", "Instrument Sans"], "rotulo": "Fonte" },
     "sombra": { "tipo": "simnao", "rotulo": "Sombra" },
     "vozes": { "tipo": "grupo", "rotulo": "Vozes", "campos": { "*": { "tipo": "grupo", "campos": {
         "quem": { "tipo": "texto", "rotulo": "Quem" },

@@ -169,6 +169,9 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
         (só nas peças de um estilo desenhado, post_papel, post_caneta, post_neon, post_cartaz e post_estudio: a estação DESENHA o fundo do slide com as peças da tela cena,
          sem tempo nenhum; os textos vão por cima, com elemento por. Vários slides de uma vez, muito mais rápido: um arquivo {"sl1":{"pecas":[…]},"sl2":{"pecas":[…]}};
          sem --dados: desenha de novo os que a peça já tem, depois de copiar a peça para outro formato ou de trocar o --estilo ou as cores)
+  cena --peca <id> [--slide <sl>] --tela leque|janela|convite (--dados '{…campos…}' | --dados-de <cenas.json>) [--em-video | --parado]
+        (em qualquer estilo: o fundo do slide é uma dessas telas do vídeo, parada; com --em-video o slide também se mexe, e o Instagram aceita imagem e vídeo no mesmo
+         carrossel. Só quando o cliente pediu ou escolheu em vídeo. Vários de uma vez: {"sl1":{"tela":"leque","emVideo":true,…},"sl2":{"tela":"janela",…}}. --parado volta a ser imagem sem perder o vídeo)
   elemento por --peca <id> [--slide <id>] [--x --y --largura] [--abaixo-de <id> [--folga 3]] [--atras-de <id>] [--rotacao -4] [--opacidade 60] e um destes:
       --texto "…" [--partes '<json>'] [--tamanho 96 --peso 800 --cor "#111" --fonte Anton --alinhamento centro --entrelinha 1.05
                    --espacamento 0.02 --caixa-alta --italico --fundo-do-texto "#ffe500" --raio 12 --contorno "#000,10" --sombra "0,6,18,#0005"
@@ -997,6 +1000,10 @@ export function pedidoDe(argv: string[], env: Env): ProjetoRequest {
         comando: 'cena',
         peca: texto(flags, 'peca') ?? null,
         slide: texto(flags, 'slide') ?? null,
+        // (CONTRATO_PEDIDOS 224) a screen of the video under the texts, still or moving
+        ...(texto(flags, 'tela') ? { tela: texto(flags, 'tela') } : {}),
+        ...(flags['em-video'] ? { emVideo: true } : {}),
+        ...(flags.parado ? { parado: true } : {}),
         ...(dadosDe
           ? { dadosDe: toWorkPath(dadosDe, env) }
           : flags.dados !== undefined

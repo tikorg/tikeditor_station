@@ -8,7 +8,8 @@ aparecer", "vídeo animado do meu post", de 15 a 60 s. A ordem é sempre a mesma
 abre, uma virada curta, os slides do carrossel passando um por um DENTRO de um mundo (o elevador, o
 projetor, a revelação), e a marca. O mundo é a metáfora; o conteúdo é o carrossel. Serve também a um
 trecho de outro vídeo (alguém falando e, por 12 s, as 3 dicas passando no projetor): a tela `mundo` entra
-como um cartão na peça que já existe. Não é o Carrossel (as imagens paradas, que este estilo usa), nem o
+como um cartão na peça que já existe. Não é o Carrossel (as páginas do
+feed, em imagem ou em vídeo: "carrossel em vídeo" é ele), nem o
 Animado (o produto do cliente funcionando na tela), nem o Ilustrado (uma narração desenhada).
 
 ## Como um profissional faz

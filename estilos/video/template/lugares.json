@@ -3152,6 +3152,58 @@
     }
    }
   },
+  "convite": {
+   "nome": "Palavra na seleção",
+   "campos": [
+    "palavra",
+    "dica",
+    "figura",
+    "chao",
+    "altura",
+    "dura",
+    "letra",
+    "cores"
+   ],
+   "sons": [
+    {
+     "som": "air-short",
+     "em": "entrada",
+     "atraso": 0.6,
+     "ganho": 0.2,
+     "sobre": "a seleção abre"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 1.7,
+     "ganho": 0.2,
+     "sobre": "a etiqueta chega",
+     "se": "dica"
+    }
+   ],
+   "tempos": [],
+   "lado": "centro",
+   "cheiaSe": {
+    "campo": "chao",
+    "valores": [
+     "pontos"
+    ],
+    "ausente": true
+   },
+   "pedacos": {
+    "palavra": {
+     "nome": "Palavra",
+     "tipo": "texto",
+     "campo": "palavra",
+     "fonte": true
+    }
+   },
+   "tiposDasPecas": {
+    "palavra": {
+     "tipo": "texto"
+    }
+   }
+  },
   "cores": {
    "nome": "Painel de cores",
    "campos": [
@@ -5353,6 +5405,105 @@
    "pedacos": {},
    "tiposDasPecas": {}
   },
+  "janela": {
+   "nome": "Janela com uma coisa dentro",
+   "campos": [
+    "barra",
+    "bolinhas",
+    "midia",
+    "mensagens",
+    "linhas",
+    "titulo",
+    "detalhe",
+    "agenda",
+    "numeros",
+    "chao",
+    "altura",
+    "dura",
+    "letra",
+    "cores"
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.65,
+     "ganho": 0.18,
+     "sobre": "o que está dentro chega"
+    },
+    {
+     "som": "done",
+     "em": "entrada",
+     "atraso": 2.1,
+     "ganho": 0.22,
+     "sobre": "o último pedaço pousa"
+    }
+   ],
+   "tempos": [],
+   "lado": "centro",
+   "cheiaSe": {
+    "campo": "chao",
+    "valores": [
+     "pontos"
+    ],
+    "ausente": true
+   },
+   "listas": [
+    "agenda.dias",
+    "agenda.horas",
+    "agenda.marcados",
+    "linhas",
+    "mensagens",
+    "numeros"
+   ],
+   "pedacos": {
+    "barra": {
+     "nome": "Barra",
+     "tipo": "texto",
+     "campo": "barra"
+    },
+    "mensagens[]": {
+     "nome": "Mensagem",
+     "tipo": "texto",
+     "campo": "mensagens[].texto",
+     "apagar": "item"
+    },
+    "titulo": {
+     "nome": "Título",
+     "tipo": "texto",
+     "campo": "titulo"
+    },
+    "linhas[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "linhas[].rotulo",
+     "apagar": "item"
+    },
+    "numeros[]": {
+     "nome": "Número",
+     "tipo": "texto",
+     "campo": "numeros[].valor",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "barra": {
+     "tipo": "texto"
+    },
+    "mensagens[].texto": {
+     "tipo": "texto"
+    },
+    "titulo": {
+     "tipo": "texto"
+    },
+    "linhas[].rotulo": {
+     "tipo": "texto"
+    },
+    "numeros[].valor": {
+     "tipo": "texto"
+    }
+   }
+  },
   "lamina": {
    "nome": "Lâmina de tela cheia",
    "campos": [
@@ -5533,6 +5684,74 @@
    ],
    "pedacos": {},
    "tiposDasPecas": {}
+  },
+  "leque": {
+   "nome": "Cartões que entram num campo",
+   "campos": [
+    "itens",
+    "campo",
+    "dica",
+    "chao",
+    "altura",
+    "dura",
+    "letra",
+    "cores"
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.9,
+     "ganho": 0.2,
+     "sobre": "o primeiro cartão entra"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 1.5,
+     "ganho": 0.2,
+     "sobre": "outro cartão entra"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 2.1,
+     "ganho": 0.2,
+     "sobre": "outro cartão entra"
+    },
+    {
+     "som": "click",
+     "em": "entrada",
+     "atraso": 3.8,
+     "ganho": 0.24,
+     "sobre": "o botão é apertado"
+    }
+   ],
+   "tempos": [],
+   "lado": "centro",
+   "cheiaSe": {
+    "campo": "chao",
+    "valores": [
+     "pontos"
+    ],
+    "ausente": true
+   },
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {
+    "itens[]": {
+     "nome": "Cartão",
+     "tipo": "texto",
+     "campo": "itens[].nome",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "itens[].nome": {
+     "tipo": "texto"
+    }
+   }
   },
   "lista": {
    "nome": "Lista que acende com a fala",

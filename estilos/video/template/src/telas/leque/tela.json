@@ -1,0 +1,209 @@
+{
+  "id": "leque",
+  "nome": "Cartões que entram num campo",
+  "curto": "Leque",
+  "grupo": "listas",
+  "resumo": "De 3 a 5 cartões coloridos em leque. A mão pega um por um e solta num campo embaixo, que conta quantos já entraram; no fim ela aperta o botão e os cartões voltam ao leque. O começo e o fim são o mesmo desenho: repete sem emenda.",
+  "quando": "A fala junta coisas numa só (\"agenda, prontuário e receita no mesmo lugar\", \"cinco ingredientes\", \"tudo numa mala\"). É também a capa que se mexe de um carrossel do estilo Faixa. Os nomes são curtos (uma palavra) e do assunto do cliente; cada cartão tem uma figura: uma imagem de fundo transparente do projeto, ou um ícone. De 4 a 6 s, uma vez no vídeo.",
+  "campos": {
+    "itens": "[{ nome, cor, midia, icone }]: de 3 a 5; `nome` até 11 letras; `cor` do papel (#rrggbb, clara; opcional); a figura é `midia` (o id de uma imagem do projeto, de fundo transparente) ou `icone` (um nome da lista de ícones)",
+    "campo": "{ vazio, cheio, um, varios }: o que o campo diz antes e depois (\"Solte aqui\", \"Tudo junto\") e como se conta (\"item\", \"itens\")",
+    "dica": "a etiqueta torta embaixo do campo (\"Arraste e veja\") (opcional)",
+    "chao": "\"pontos\" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; \"nenhum\": só o desenho, como um cartão sobre o vídeo",
+    "altura": "a altura do meio do desenho, em % do quadro, com o chão de pontos (opcional): suba ou desça para caber com um título",
+    "dura": "quanto leva a volta inteira, em segundos (opcional). Acabou a volta, o desenho fica parado e inteiro até sair",
+    "letra": "a família dos títulos: \"Bricolage Grotesque\" (a do estilo Faixa) ou outra da lista; sem ela, a da conta",
+    "cores": "{ fundo, destaque, janela } em #rrggbb, só quando a cor da marca da conta não serve (opcional)"
+  },
+  "origem": "geral",
+  "cheiaSe": {
+    "campo": "chao",
+    "valores": [
+      "pontos"
+    ],
+    "ausente": true
+  },
+  "tomDoChao": "escuro",
+  "natural": {
+    "largura": 929,
+    "altura": 602
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 1.9
+  },
+  "tipos": {
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Cartões",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "cor": {
+          "tipo": "cor",
+          "rotulo": "Cor"
+        },
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Figura"
+        },
+        "icone": { "tipo": "opcao", "opcoes": ["chat", "agenda", "ok", "x", "predio", "pessoa", "dinheiro", "alerta", "relogio", "documento", "estrela", "telefone", "grafico", "coracao", "pacote", "sacola", "xicara", "garrafa", "talheres", "tesoura", "balanca", "livro", "presente", "local", "fogo", "mic", "check", "sparkles", "clock", "arrow-up", "arrow-down", "trending", "pin", "calendar", "link", "file", "pill", "bell", "rotate", "video", "activity", "utensils", "repeat", "chevron-left", "zap", "plus", "shirt", "square", "image", "message", "tag", "star", "wallet", "arrow", "sliders", "spark", "wheat", "sun", "snow", "flame", "bag", "layers", "seta-mao", "circulo-mao"], "rotulo": "Ícone" }
+      }
+    },
+    "campo": {
+      "tipo": "grupo",
+      "rotulo": "Campo",
+      "campos": {
+        "vazio": {
+          "tipo": "texto",
+          "rotulo": "Vazio"
+        },
+        "cheio": {
+          "tipo": "texto",
+          "rotulo": "Cheio"
+        },
+        "um": {
+          "tipo": "texto",
+          "rotulo": "Um"
+        },
+        "varios": {
+          "tipo": "texto",
+          "rotulo": "Vários"
+        }
+      }
+    },
+    "dica": {
+      "tipo": "texto",
+      "rotulo": "Etiqueta"
+    },
+    "chao": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pontos",
+        "nenhum"
+      ],
+      "rotulo": "Fundo"
+    },
+    "altura": {
+      "tipo": "numero",
+      "rotulo": "Altura"
+    },
+    "dura": {
+      "tipo": "numero",
+      "rotulo": "Duração"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "Bricolage Grotesque",
+        "Sora",
+        "Inter",
+        "Manrope",
+        "Playfair Display",
+        "Bebas Neue",
+        "Caveat",
+        "Montserrat",
+        "Space Mono",
+        "Anton",
+        "Archivo Black",
+        "Instrument Sans"
+      ],
+      "rotulo": "Letra"
+    },
+    "cores": {
+      "tipo": "grupo",
+      "rotulo": "Cores",
+      "campos": {
+        "fundo": {
+          "tipo": "cor",
+          "rotulo": "Fundo"
+        },
+        "destaque": {
+          "tipo": "cor",
+          "rotulo": "Destaque"
+        },
+        "janela": {
+          "tipo": "cor",
+          "rotulo": "Janela"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 5,
+    "lado": "centro",
+    "altura": 50,
+    "letra": "Bricolage Grotesque",
+    "itens": [
+      {
+        "nome": "Farinha",
+        "icone": "pacote"
+      },
+      {
+        "nome": "Água",
+        "icone": "garrafa"
+      },
+      {
+        "nome": "Tempo",
+        "icone": "relogio"
+      },
+      {
+        "nome": "Fogo",
+        "icone": "fogo"
+      },
+      {
+        "nome": "Carinho",
+        "icone": "coracao"
+      }
+    ],
+    "campo": {
+      "vazio": "Ponha na tigela",
+      "cheio": "Na tigela",
+      "um": "coisa",
+      "varios": "coisas"
+    },
+    "dica": "Guarde a receita"
+  },
+  "sons": [
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.9,
+      "ganho": 0.2,
+      "sobre": "o primeiro cartão entra"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 1.5,
+      "ganho": 0.2,
+      "sobre": "outro cartão entra"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 2.1,
+      "ganho": 0.2,
+      "sobre": "outro cartão entra"
+    },
+    {
+      "som": "click",
+      "em": "entrada",
+      "atraso": 3.8,
+      "ganho": 0.24,
+      "sobre": "o botão é apertado"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "itens[]": {
+      "nome": "Cartão",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    }
+  }
+}

@@ -1416,6 +1416,10 @@ export function desenharSlide(
           trecho.dataset.slideParte = String(indice)
           estilo(trecho, slideParte(parte, contexto, slide, elemento))
 
+          // (224) the text's own corner, on the ground of its parts too
+          if (parte.fundo && elemento.raio !== undefined)
+            trecho.style.borderRadius = slideTamanho(elemento.raio)
+
           if (antes) caixa.appendChild(documento.createTextNode(antes))
 
           caixa.appendChild(trecho)

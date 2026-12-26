@@ -203,6 +203,13 @@ import { NaoE } from "./nao_e";
 import nao_eJson from "./nao_e/tela.json";
 import { Elo } from "./elo";
 import eloJson from "./elo/tela.json";
+// (2026-12-25, CONTRATO_PEDIDOS 224) o estilo Faixa: as três são também o fundo que se mexe de um slide
+import { Leque } from "./leque";
+import lequeJson from "./leque/tela.json";
+import { Janela } from "./janela";
+import janelaJson from "./janela/tela.json";
+import { Convite } from "./convite";
+import conviteJson from "./convite/tela.json";
 
 /* A biblioteca de telas deste projeto: cada uma é uma pasta (index.tsx + tela.json + previa.jpg) e uma
    linha aqui. O catálogo (CATALOGO.md) diz o que cada uma mostra, quando usar e os campos.
@@ -327,6 +334,9 @@ export const TELAS = {
   disco: tela(Disco, discoJson),
   nao_e: tela(NaoE, nao_eJson),
   elo: tela(Elo, eloJson),
+  leque: tela(Leque, lequeJson),
+  janela: tela(Janela, janelaJson),
+  convite: tela(Convite, conviteJson),
 } as const;
 
 export type TelaId = keyof typeof TELAS;
