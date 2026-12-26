@@ -16,7 +16,7 @@ Clone sem voz (só o rosto) e um áudio do cliente: o áudio é a narração, co
    dela, sobre o que o pedido pede.
    - Uma ideia por frase. Cada ideia com um objeto que dá para desenhar, tirado do assunto: o produto,
      o lugar, o documento, a conversa, o tempo passando.
-   - ~2,4 palavras por segundo: 30 s ≈ 70 palavras, 60 s ≈ 140.
+   - ~2,3 palavras por segundo: 30 s ≈ 70 palavras, 60 s ≈ 140.
    - Números por extenso na fala ("sete vezes"). Algarismos na legenda, quando há (`--trocas`).
    - Nenhum número que o pedido ou um documento do cliente não traga, a não ser como exemplo claro
      ("valores ilustrativos", `referencias/numeros.md`).

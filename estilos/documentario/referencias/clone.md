@@ -15,7 +15,7 @@ Clone sem voz (só o rosto) e um áudio do cliente: o áudio é a narração, co
 1. **O texto.** Primeira pessoa: quem fala é a pessoa da conta falando com os clientes (ou colegas) dela.
    - A estrutura de `referencias/gramatica.md`: gancho (uma crença de quem assiste), problema, prova,
      virada, fechamento.
-   - ~2,4 palavras por segundo: 30 s ≈ 70 palavras, 60 s ≈ 140.
+   - ~2,3 palavras por segundo: 30 s ≈ 70 palavras, 60 s ≈ 140.
    - Frases curtas, uma ideia por frase. Cada frase com uma coisa que uma imagem real mostra.
    - Números por extenso na fala ("sete vezes"). Algarismos na legenda, quando há (`--trocas`).
    - Nenhum número que o pedido ou um documento do cliente não traga: **sem fonte, sem número**.

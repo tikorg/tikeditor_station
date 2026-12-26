@@ -957,7 +957,7 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   trecho na resposta: nunca suponha.
 - Depois da `voz`, `fala:"…"` vale como numa gravação. Não transcreva a própria narração.
 - **O texto da fala, quando é você que escreve.** Primeira pessoa: é a pessoa da conta falando com os
-  clientes dela. Uma ideia por frase, frases curtas. Conte ~2,4 palavras por segundo: 30 s ≈ 70 palavras,
+  clientes dela. Uma ideia por frase, frases curtas. Conte ~2,3 palavras por segundo: 30 s ≈ 70 palavras,
   60 s ≈ 140. Respeite a duração do pedido. Números por extenso na fala ("sete vezes"), em algarismos na tela. Sem cara de texto
   pronto: nada de "Não é X, é Y", "Sem X, sem Y", pergunta que rotula a resposta ("O resultado?"),
   travessão, três adjetivos seguidos. Antes da primeira `voz`, abra `estilos/video/referencias/fala.md`: a 1ª frase, os

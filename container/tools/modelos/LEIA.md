@@ -38,6 +38,18 @@ publica (baixado em 2026-11-22), byte a byte. sha256
 al., "YuNet: A Tiny Millisecond-level Face Detector", Machine Intelligence Research, 2023. O UltraFace do
 `recortar --onde` só dá a caixa do rosto, sem pontos: não diz se é um perfil.
 
+# Modelo da foto do clone (`midia.py medir` e `quadros`)
+
+`malha-do-rosto-478.tflite` (478 pontos de UM rosto, com profundidade: o ângulo da cabeça, a boca, os olhos): o
+`face_landmarks_detector.tflite` do Face Landmarker do MediaPipe, tirado de
+`storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task` (baixado em
+2026-12-26), byte a byte. sha256 `c7d54204ce0448474c7f3fa9af494787c0965cbdd6f20fc72867e43046bd43d5`. 2,5 MB: mora no
+git. Licença Apache-2.0 (a do repositório github.com/google-ai-edge/mediapipe e a que a ficha do modelo, "MediaPipe Face
+Mesh V2", aponta). Roda no LiteRT, que já está na imagem do pedido. Os outros modelos do pacote (o detector e as
+expressões) não vêm: quem acha o rosto é o YuNet. Por que um segundo modelo: os cinco pontos do YuNet dão 0,58 tanto
+para a foto de cabeça baixa quanto para uma boa; a malha dá -14° e -10° a -2°. O InsightFace, que só serviu de
+régua na medida, não entra em lugar nenhum: os modelos dele são só para pesquisa.
+
 # Modelo da ferramenta `musica`
 
 `yamnet.tflite` (se a gravação já tem música de fundo: os 521 sons do AudioSet, entre eles "Music", a cada 0,975 s):

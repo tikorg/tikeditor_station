@@ -44,7 +44,7 @@ lados, a entrega é a peça 3D: o objeto girando, que o cliente gira no editor e
 - **O mecanismo, os números e os nomes vêm do pedido**, de um documento do cliente ou do que é sabido e aceito. Um
   número de exemplo é dito como exemplo. Um remédio fecha no cuidado (só com prescrição); outros assuntos fecham
   no resultado e na marca.
-- **A fala em primeira pessoa** de quem é da conta (o clone ou a voz da conta), frases curtas, ~2,6 palavras por
+- **A fala em primeira pessoa** de quem é da conta (o clone ou a voz da conta), frases curtas, ~2,5 palavras por
   segundo. O gancho fala com quem assiste: "Quando você…", "O que acontece quando…", "Por que…".
 - **Personagem só quando o pedido pede** (ou o mascote da conta). O assunto é o mecanismo.
 

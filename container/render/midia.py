@@ -13,6 +13,8 @@
 #   python3 midia.py cena --entrada <pose.png> (--fundo <scene> | --cor <css>) --saida <out.jpg> --largura W --altura H
 #                         --lugar <left,top,w,h> [--sombra <cx,cy,w>]
 #   python3 midia.py vestir --entrada <drawn.png> --real <photo> --saida <out.png> [--no-rosto]
+#   python3 midia.py medir --entrada <photo>
+#   python3 midia.py quadros --entrada <video> --saida <prefix> [--quantos 8] [--lado 1920]
 #
 # `audio`: any audio or video ffmpeg reads (webm/opus, m4a, mp4, mov, mp3, wav…) → mp3 mono 44.1 kHz
 # 192 kbps, bit-exact (the same stretch cut twice gives the same bytes: the face cache keys on them).
@@ -58,6 +60,13 @@
 # person's own face, from the clone's photo, put back over the picture the model drew (`vestir.py` says why and how).
 # A drawing that does not serve (another pose, another light on the face…) is an `erro` with its reason as the code.
 #
+# `medir` (2026-12-26, CONTRATO_PEDIDOS 229): the face of a clone's photo in numbers, with no paid call: how wide it is
+# in the 9:16 the face model gets (`larguraPct`), the head's up-and-down angle (`cabeca`, negative = down) and turn
+# (`giro`). Without the mesh on this machine, or with the face turned too far, `cabeca` is null (not measured).
+# `quadros` (229): the best moments of the video a person records for the clone, as JPEGs `<prefix>-1.jpg`…, best first:
+# one frame each 0,6 s, scored by facing the camera, the head level, the mouth closed, the eyes open and the sharpness,
+# at least 2,5 s apart. The frames are the video's own (at most `--lado` on the longer side), nothing redrawn.
+#
 # `fala`: the speech of a long recording for the cloud transcription (the Cortes style): mp3 mono 16 kHz 48 kbps,
 # ~22 MB per hour, read straight from the file (never copied: it may be tens of GB).
 #
@@ -67,6 +76,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -626,6 +636,208 @@ def vestir_clone(args):
     return answer({"largura": saida.size[0], "altura": saida.size[1], "medida": medida})
 
 
+# `quadros`: one frame this often, never more than QUADROS_MAX of a video, nor past QUADROS_ATE seconds of it
+QUADROS_PASSO = 0.6
+QUADROS_MAX = 150
+QUADROS_ATE = 300
+# never the very first or last instant (a hand reaching the phone)
+QUADROS_BORDA = 0.5
+QUADROS_LONGE = 2.5
+# lips this close are closed (still photos: 0,008 to 0,013; talking: 0,1 to 0,24)
+BOCA_FECHADA = 0.013
+# the lids under this share of the person's own middle: closing (a blink: half)
+PISCADA = 0.85
+# the face under this share of the video's own middle sharpness: moving (seen: 0,6 and 0,71 blurred; 0,87 and up fine)
+TREMIDO = 0.8
+HDR = ("arib-std-b67", "smpte2084")
+
+
+def ferramentas_do_rosto():
+    """`rostos` (YuNet) and the mesh, from the tools' folder."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.dont_write_bytecode = True
+    sys.path[:0] = [here, os.path.join(here, "..", "tools")]
+
+    import malha_do_rosto
+    import rostos
+
+    return rostos, malha_do_rosto
+
+
+def rosto_medido(rostos, session, malha, picture, cuts=None):
+    """The biggest face of a picture: its share of the 9:16 the face model gets, its angles, mouth, eyes; or None."""
+    faces = rostos.faces_of(session, picture)
+    if not faces:
+        return None
+    _, box, points = max(faces, key=lambda f: (f[1][2] - f[1][0]) * (f[1][3] - f[1][1]))
+    width, height = picture.size
+    found = {"larguraPct": round(float(100 * (box[2] - box[0]) / min(width, height * 9 / 16)), 1),
+             "tombo": abs(math.degrees(math.atan2(points[1][1] - points[0][1], points[1][0] - points[0][0]))),
+             "nitidez": rostos.sharpness(picture, box), "frente": float(rostos.facing(points))}
+    if malha:
+        found.update(malha.medir(picture, box, points, cuts) if cuts else malha.medir(picture, box, points))
+
+    return found
+
+
+def do_rosto(found, malha_do_rosto):
+    """What the station reads of a face's measures."""
+    giro = found.get("giro")
+    medida = giro is not None and abs(giro) <= malha_do_rosto.TURNED
+
+    return {
+        "larguraPct": found["larguraPct"],
+        "cabeca": round(found["cabeca"], 1) if medida else None,
+        "giro": None if giro is None else round(giro, 1),
+    }
+
+
+def medir(args):
+    from PIL import Image, ImageOps
+
+    rostos, malha_do_rosto = ferramentas_do_rosto()
+    try:
+        with Image.open(args.entrada) as image:
+            picture = ImageOps.exif_transpose(image).convert("RGB")
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"a foto não abre: {type(error).__name__}")
+    picture.thumbnail((1920, 1920))
+    found = rosto_medido(rostos, rostos.detector(), malha_do_rosto.Malha.abrir(), picture)
+
+    return answer({"rosto": do_rosto(found, malha_do_rosto) if found else None})
+
+
+def meio_do_video(vistos):
+    """The person's own middle of what has no number good for everyone: the eyes, the lips, the sharpness."""
+    import statistics
+
+    return {key: statistics.median(v[key] for v in vistos) for key in ("olho", "labios", "nitidez")
+            if all(key in v for v in vistos)}
+
+
+def nota_do_quadro(m, meio):
+    """0 is perfect, each defect takes from it. `meio`: `meio_do_video`."""
+    def falta(key, de=1.0):
+        # how much of the person's own middle is missing, under `de` of it
+        return max(0.0, de - m[key] / max(1e-6, meio[key]))
+
+    if "cabeca" in m:
+        lado = abs(m["giro"]) / 30
+        # a head a little down is how people hold a phone; up it goes earlier
+        reta = max(0.0, -m["cabeca"] - 6) / 8 + max(0.0, m["cabeca"] - 8) / 10
+        # open, or closed in an "o"
+        boca = 20 * max(0.0, m["boca"] - BOCA_FECHADA) + 2 * falta("labios", 0.95)
+        pisca = 4 * falta("olho", PISCADA)
+    else:
+        # no mesh on this machine: YuNet alone (how much it faces the camera)
+        lado, reta, boca, pisca = 2 * (1 - m["frente"]), 0.0, 0.0, 0.0
+
+    # a little soft is the light; blurred by a movement is the clip's face, whatever else is good
+    tremido = falta("nitidez") + 8 * falta("nitidez", TREMIDO)
+
+    return -(lado + reta + boca + pisca + tremido + m["tombo"] / 40)
+
+
+def escolhidos(vistos, quantos):
+    """The best frames, best first, at least QUADROS_LONGE apart. `vistos`: [{t, …measures}]."""
+    meio = meio_do_video(vistos)
+    ficam = []
+    for v in sorted(vistos, key=lambda v: -nota_do_quadro(v, meio)):
+        if all(abs(v["t"] - o["t"]) >= QUADROS_LONGE for o in ficam):
+            ficam.append({**v, "nota": round(nota_do_quadro(v, meio), 3)})
+        if len(ficam) == quantos:
+            break
+
+    return ficam
+
+
+def ultimo_quadro(path):
+    """The second of a video's last packet: a recording made in the browser (webm) says no duration."""
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time", "-of", "csv=p=0", path],
+        capture_output=True, text=True,
+    )
+    times = [float(t) for t in re.findall(r"^[\d.]+", out.stdout, re.M)]
+
+    return max(times) if times else None
+
+
+def quadros(args):
+    from PIL import Image
+
+    probed = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=color_transfer,color_space:format=duration", "-of", "json", args.entrada],
+        capture_output=True, text=True,
+    )
+    data = json.loads(probed.stdout or "{}") if probed.returncode == 0 else {}
+    if not data.get("streams"):
+        return fail("ilegivel", "o arquivo não tem vídeo")
+    stream = data["streams"][0]
+    try:
+        seconds = float(data.get("format", {}).get("duration"))
+    except (TypeError, ValueError):
+        seconds = ultimo_quadro(args.entrada)
+    until = min(QUADROS_ATE, seconds or QUADROS_ATE)
+    start = QUADROS_BORDA if seconds and seconds > 4 * QUADROS_BORDA else 0.0
+    span = max(0.1, until - 2 * start) if seconds else until
+    step = max(QUADROS_PASSO, span / QUADROS_MAX)
+
+    # an iPhone's HDR brought to common light, else its picture comes out washed. HDR's white is 203 nits (BT.2408),
+    # so it is SDR's; not `cortar`'s hable at 100, which gave a real recording a darker and pinker skin (measured)
+    tone = ""
+    if stream.get("color_transfer") in HDR:
+        matrix = "bt2020c" if stream.get("color_space") == "bt2020c" else "bt2020nc"
+        tone = (f"zscale=tin={stream['color_transfer']}:min={matrix}:pin=bt2020:rin=tv:t=linear:npl=203,"
+                "format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:desat=0,"
+                "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,")
+    side = args.lado
+    # a JPEG is read as bt601 full range: converted to it through RGB (straight from one YUV to the other, swscale
+    # left the skin pinker and a grey wall greener), else the skin changes colour
+    scale = (f"scale='if(gte(iw,ih),min({side},iw),-2)':'if(gte(iw,ih),-2,min({side},ih))'"
+             ":flags=lanczos,format=rgb24,scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p")
+
+    rostos, malha_do_rosto = ferramentas_do_rosto()
+    session, malha = rostos.detector(), malha_do_rosto.Malha.abrir()
+
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(args.saida))) as temp:
+        done = subprocess.run(
+            ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{start:.3f}", "-t", f"{span:.3f}", "-i", args.entrada,
+             "-map", "0:v:0", "-vf", f"fps=1/{step:.4f}:round=near,{tone}{scale}", "-q:v", "2",
+             os.path.join(temp, "%05d.jpg")],
+            capture_output=True, text=True,
+        )
+        names = sorted(os.listdir(temp))
+        # a recording cut in the middle still gives what it has
+        if not names:
+            return fail("ilegivel", done.stderr[-400:] or "o vídeo não abriu")
+        vistos = []
+        for index, name in enumerate(names):
+            try:
+                with Image.open(os.path.join(temp, name)) as shot:
+                    picture = shot.convert("RGB")
+            except Exception:
+                continue
+            found = rosto_medido(rostos, session, malha, picture, cuts=((0, 0),))
+            if found:
+                vistos.append({"t": round(start + index * step, 2), "arquivo": name, "tamanho": picture.size, **found})
+        saem = []
+        for n, best in enumerate(escolhidos(vistos, args.quantos) if vistos else [], 1):
+            target = f"{args.saida}-{n}.jpg"
+            shutil.move(os.path.join(temp, best["arquivo"]), target)
+            with Image.open(target) as shot:
+                # the advice of a frame is read as a photo's is (`medir`), so the same picture never changes its mind
+                found = rosto_medido(rostos, session, malha, shot.convert("RGB")) or best
+            saem.append({
+                "arquivo": os.path.basename(target), "t": best["t"], "nota": best["nota"],
+                "largura": best["tamanho"][0], "altura": best["tamanho"][1],
+                "bytes": os.path.getsize(target), "sha256": sha256(target), "rosto": do_rosto(found, malha_do_rosto),
+            })
+
+    return answer({"segundos": round(seconds, 2) if seconds else None, "olhados": len(names),
+                   "comRosto": len(vistos), "quadros": saem})
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="acao", required=True)
@@ -686,6 +898,13 @@ def main():
     ve.add_argument("--real", required=True)
     ve.add_argument("--saida", required=True)
     ve.add_argument("--no-rosto", action="store_true")
+    me = sub.add_parser("medir")
+    me.add_argument("--entrada", required=True)
+    qu = sub.add_parser("quadros")
+    qu.add_argument("--entrada", required=True)
+    qu.add_argument("--saida", required=True)
+    qu.add_argument("--quantos", type=int, default=8)
+    qu.add_argument("--lado", type=int, default=1920)
     g = sub.add_parser("glb")
     g.add_argument("--entrada", required=True)
     g.add_argument("--saida", required=True)
@@ -700,6 +919,7 @@ def main():
         return fail("ilegivel", "a foto do clone não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
             "imagem": imagem, "slide": slide_em_video, "glb": glb, "cena": cena, "vestir": vestir_clone,
+            "medir": medir, "quadros": quadros,
             "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
 
 

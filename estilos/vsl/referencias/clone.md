@@ -12,7 +12,7 @@ Só neste caso você escreve a venda.
   conta: ela narra, nunca se apresenta como o dono.
 - Na ordem de `referencias/estrutura.md`. Dentro do que `referencias/conselhos.md` deixa.
 - Só fatos, números, ofertas e garantias que o pedido, os anexos ou o `CONTEXTO.md` dão.
-- Umas 2,5 palavras por segundo: 3 minutos são cerca de 450 palavras.
+- Umas 2,4 palavras por segundo: 3 minutos são cerca de 430 palavras.
 - Frases curtas. Uma ideia por frase. Uma frase por chamada da `voz`.
 - Números por extenso na fala ("trezentas garrafas"), em algarismos na tela ("300").
 - Sem cara de texto gerado: nada de "Não é X, é Y", "Sem X, sem Y", pergunta que responde a si mesma,
