@@ -681,6 +681,10 @@ export type PlanoRequest =
       foto: number | null
       /** Shots of `plano` whose clothes, place and light stay. */
       como: string[]
+      /** (2026-12-26, 232) A character's film, in one of the looks: nobody real is in it. */
+      visual?: PlanoVisual | null
+      /** Drawings of the account's characters who are in the shot (`imagem` made them). */
+      personagens?: string[]
       formato: PlanoFormato
       nova: boolean
     }
@@ -710,6 +714,10 @@ export type PlanoRequest =
       assimMesmo: boolean
       /** A near face that could not be measured was compared by eye. */
       comparei: boolean
+      /** (232) What a character says in the shot, and the role whose voice it is: never in a shot of the clone. */
+      fala?: string | null
+      quem?: string | null
+      voz?: string | null
       /** The customer's words that he does not want to see the stills first; null = he sees them. */
       semMostrar: string | null
       nova: boolean
@@ -723,6 +731,17 @@ export const PLANO_FORMATOS = [
   'paisagem'
 ] as const
 export type PlanoFormato = (typeof PLANO_FORMATOS)[number]
+export const PLANO_VISUAIS = [
+  'filme3d',
+  'bicho',
+  'desenho3d',
+  'massinha'
+] as const
+/** (2026-12-26, CONTRATO_PEDIDOS 232) The looks of a character's film. */
+export type PlanoVisual = (typeof PLANO_VISUAIS)[number]
+export const PLANO_MAX_PERSONAGENS = 3
+/** One line of a character in one shot. */
+export const PLANO_MAX_FALA = 90
 export const PLANO_MIN_SEGUNDOS = 3
 export const PLANO_MAX_SEGUNDOS = 10
 export const PLANO_MAX_DESCRICAO = 2500

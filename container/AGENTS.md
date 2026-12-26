@@ -1058,6 +1058,8 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   `plano`. É a única cena em que o rosto real do clone é refeito e ganha movimento, e só o do clone deste pedido. Custa caro: `plano preco` primeiro,
   a lista das cenas com `avisar`, um cartão com o valor em créditos, e o resto só com a resposta dele. Depois ele vê as imagens paradas e aprova, e só então elas ganham movimento.
   Não faça com menor de idade, nada sexual e nada que humilhe a pessoa.
+- **O personagem da marca numa história** (episódio, novelinha, série com o mascote falando): a skill `novelinha`, com `plano foto --visual` e `plano viva --fala`. O mesmo preço antes,
+  e ele também aprova as imagens paradas. Só o desenho da conta entra; gente de verdade, por foto, vídeo ou clone, nunca.
 - **Quem aparece em mais de uma cena feita é o mesmo em todas** (foto gerada, desenho, boneco, clone), em qualquer estilo: rosto, cabelo, roupa,
   o que tem na mão, sujeira ou machucado. Só muda o que a história mostrou mudar. Antes de entregar, ponha as cenas dele lado a lado.
 - **Sempre diga o que usou**: um `avisar` no começo ("Vou usar só a sua voz: o vídeo é da tela.") e de novo

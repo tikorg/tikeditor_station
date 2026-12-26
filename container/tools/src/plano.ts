@@ -13,7 +13,8 @@ import { parseArgs } from 'node:util'
 
 import type {
   PlanoFormato,
-  PlanoRequest
+  PlanoRequest,
+  PlanoVisual
 } from '../../../src/gateway/protocol.ts'
 
 import {
@@ -28,8 +29,10 @@ import {
 
 export const USAGE = `plano preco --quadros <n> --rostos <n> --segundos <n> --fala <n>
 plano foto "<o quadro, em inglês>" <x.png> [--pessoa] [--foto <n do clone>] [--como <quadro.png>]… [--formato retrato|feed|quadrado|paisagem]
+plano foto "<o quadro, em inglês>" <x.png> --visual filme3d|bicho|desenho3d|massinha [--personagem <desenho.png>]… [--como <quadro.png>]…
 plano rosto <quadro.png> --saida <pasta> ["<para onde olha, a expressão>"] [--como <rosto aprovado.png>] [--quantas 3] [--perto 0.4,0.3] [--assim-mesmo]
 plano viva <quadro.png> "<o que acontece, em inglês>" <y.mp4> --segundos <3 a 10> [--comparei] [--assim-mesmo] [--sem-mostrar "<as palavras dele>"]
+plano viva <quadro de personagem.png> "<o que acontece, em inglês>" <y.mp4> --segundos <3 a 10> --fala "<a frase>" --quem "<papel>" [--voz <id>]
 plano boca <y.mp4> <fala.mp3> <z.mp4>
 --nova: o mesmo pedido outra vez, com outro resultado (paga de novo)`
 
@@ -38,6 +41,10 @@ const OPCOES = {
   rostos: { type: 'string' },
   segundos: { type: 'string' },
   fala: { type: 'string' },
+  visual: { type: 'string' },
+  personagem: { type: 'string', multiple: true },
+  quem: { type: 'string' },
+  voz: { type: 'string' },
   pessoa: { type: 'boolean' },
   foto: { type: 'string' },
   como: { type: 'string', multiple: true },
@@ -54,14 +61,34 @@ const OPCOES = {
 /** What each command takes besides its arguments: anything else is said, never ignored. */
 const DELE: Record<string, { args: [number, number]; opcoes: string[] }> = {
   preco: { args: [0, 0], opcoes: ['quadros', 'rostos', 'segundos', 'fala'] },
-  foto: { args: [2, 2], opcoes: ['pessoa', 'foto', 'como', 'formato', 'nova'] },
+  foto: {
+    args: [2, 2],
+    opcoes: [
+      'pessoa',
+      'foto',
+      'como',
+      'visual',
+      'personagem',
+      'formato',
+      'nova'
+    ]
+  },
   rosto: {
     args: [1, 2],
     opcoes: ['saida', 'como', 'quantas', 'perto', 'assim-mesmo', 'nova']
   },
   viva: {
     args: [3, 3],
-    opcoes: ['segundos', 'comparei', 'assim-mesmo', 'sem-mostrar', 'nova']
+    opcoes: [
+      'segundos',
+      'comparei',
+      'assim-mesmo',
+      'sem-mostrar',
+      'fala',
+      'quem',
+      'voz',
+      'nova'
+    ]
   },
   boca: { args: [3, 3], opcoes: [] }
 }
@@ -131,6 +158,12 @@ export function parsePlanoArgs(argv: string[], env: Env): PlanoRequest {
         pessoa: v.pessoa === true || v.foto !== undefined,
         foto: v.foto === undefined ? null : numero(v.foto, '--foto'),
         como: (v.como ?? []).map(png),
+        visual: (v.visual ?? null) as PlanoVisual | null,
+        personagens: (v.personagem ?? []).map(arg => {
+          requireExtension(arg, ['.png', '.jpg', '.jpeg', '.webp'])
+
+          return toWorkPath(arg, env)
+        }),
         formato: (v.formato ?? 'retrato') as PlanoFormato,
         nova
       }
@@ -158,6 +191,9 @@ export function parsePlanoArgs(argv: string[], env: Env): PlanoRequest {
         segundos: numero(v.segundos, '--segundos'),
         assimMesmo: v['assim-mesmo'] === true,
         comparei: v.comparei === true,
+        fala: v.fala ?? null,
+        quem: v.quem ?? null,
+        voz: v.voz ?? null,
         semMostrar: v['sem-mostrar'] ?? null,
         nova
       }

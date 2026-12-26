@@ -1,0 +1,174 @@
+{
+  "v": 1,
+  "rev": 0,
+  "midias": {
+    "p1": {
+      "id": "p1",
+      "tipo": "video",
+      "nome": "Dá sim, às dez",
+      "duracao": 4,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p1.mp4"
+    },
+    "p2": {
+      "id": "p2",
+      "tipo": "video",
+      "nome": "Os três na porta",
+      "duracao": 4,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p2.mp4"
+    },
+    "p3": {
+      "id": "p3",
+      "tipo": "video",
+      "nome": "No porta-malas",
+      "duracao": 4,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p3.mp4"
+    },
+    "p4": {
+      "id": "p4",
+      "tipo": "video",
+      "nome": "O rabo para fora",
+      "duracao": 4,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p4.mp4"
+    },
+    "p5": {
+      "id": "p5",
+      "tipo": "video",
+      "nome": "Falei que dava",
+      "duracao": 4,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p5.mp4"
+    },
+    "narra": {
+      "id": "narra",
+      "tipo": "audio",
+      "nome": "Narrador: eram dez",
+      "duracao": 2.4,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-narra.mp3"
+    },
+    "oficina": {
+      "id": "oficina",
+      "tipo": "audio",
+      "nome": "Oficina ao fundo",
+      "duracao": 20,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-oficina.mp3"
+    },
+    "tampa": {
+      "id": "tampa",
+      "tipo": "audio",
+      "nome": "Tampa do porta-malas",
+      "duracao": 0.8,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-tampa.mp3"
+    },
+    "motor": {
+      "id": "motor",
+      "tipo": "audio",
+      "nome": "Carro saindo",
+      "duracao": 2.2,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-motor.mp3"
+    }
+  },
+  "pecas": [
+    {
+      "id": "filme",
+      "tipo": "video",
+      "nome": "Dá sim",
+      "formato": "reels",
+      "fundo": "#101014",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "p1",
+          "de": 0.2,
+          "ate": 2.8,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t2",
+          "midia": "narra",
+          "de": 0,
+          "ate": 2.4,
+          "velocidade": 1,
+          "volume": 100
+        },
+        {
+          "id": "t3",
+          "midia": "p3",
+          "de": 0.4,
+          "ate": 3,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t4",
+          "midia": "p4",
+          "de": 0.3,
+          "ate": 2.8,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t5",
+          "midia": "p5",
+          "de": 0.3,
+          "ate": 3,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [],
+      "sobre": [
+        {
+          "id": "s1",
+          "em": 2.6,
+          "ate": 5.0,
+          "midia": "p2",
+          "inicio": 0.3,
+          "x": 50,
+          "y": 50,
+          "tamanho": 100,
+          "entra": "corte",
+          "sai": "corte"
+        }
+      ],
+      "musicas": [
+        {
+          "id": "m1",
+          "midia": "oficina",
+          "em": 0,
+          "ate": 12.8,
+          "volume": 20,
+          "inicio": 0
+        }
+      ],
+      "efeitos": [
+        {
+          "id": "e2",
+          "nome": "thud",
+          "midia": "tampa",
+          "em": 7.2,
+          "volume": 85,
+          "grupo": "filme"
+        },
+        {
+          "id": "e3",
+          "nome": "whoosh",
+          "midia": "motor",
+          "em": 8.0,
+          "volume": 70,
+          "grupo": "filme"
+        }
+      ]
+    }
+  ]
+}
