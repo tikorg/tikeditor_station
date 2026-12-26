@@ -1446,7 +1446,7 @@ projeto cartao por --tela lamina --em 'fala:"..."' --ate 'fim:"..."+1.5' --campo
 
 A fala em grupos de poucas palavras, cada palavra entrando quando é dita, com as palavras do assunto na cor de destaque. Embaixo no YouTube (acima dos botões quando eles estão lá), no meio de baixo no celular. Fica sempre por cima dos cartões, e sai inteira de baixo de um cartão que esteja no lugar dela (desce, ou sobe quando embaixo não cabe).
 
-**Quando:** Só quando o pedido pede legenda com palavras (mandar seguir um vídeo que tem legenda não é pedir): aí ela vai do começo ao fim da fala; se o cliente mandou seguir um vídeo com legenda, no estilo dela (a cor do texto e a do destaque tiradas do pixel dela, caixa alta se ela usa, quantas palavras por vez). Sem pedido, nenhum vídeo tem legenda, a não ser no trecho que a skill do estilo manda legendar (no vlog, a fala de quem está difícil de ouvir): aí só ali (`--em`/`--ate`) e só as vozes difíceis (`--vozes`).
+**Quando:** Só quando o pedido pede legenda com palavras (mandar seguir um vídeo que tem legenda não é pedir): aí ela vai do começo ao fim da fala; se o cliente mandou seguir um vídeo com legenda, no estilo dela (a cor do texto e a do destaque tiradas do pixel dela, caixa alta se ela usa, quantas palavras por vez). Sem pedido, nenhum vídeo tem legenda, a não ser no trecho que a skill do estilo manda legendar (no vlog, a fala de quem está difícil de ouvir, com `--vozes`, e as frases ouvidas na abertura na batida): aí só ali (`--em`/`--ate`).
 
 **Campos:**
 
@@ -2613,6 +2613,30 @@ O título grande de abertura em serifada itálica branca, na altura da cabeça: 
 
 ```
 projeto cartao por --tela titulo_brilho --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"texto":"Resposta rápida"}'
+```
+
+## `titulo_capa`: Título de capa
+
+O título enorme da abertura em duas letras: uma palavra na letra da marca, pesada, e outra na itálica com serifa, com uma linha pequena embaixo. Já está inteiro no primeiro quadro, fica atrás da pessoa e pode crescer de uma vez num corte.
+
+**Quando:** Nos primeiros 1 a 3 s de uma abertura cortada na batida (vlog, bastidor, um dia, uma viagem), em pé ou deitado: do que é o vídeo, em 2 a 4 palavras divididas entre `texto` e `italico` ("dia" + "de praia"). Sobre uma pessoa, ele fica ATRÁS dela desde o começo: projeto pessoa por --em <o em dele> --ate <o ate dele> --frente --entra 0 --sai 0. Sobre uma paisagem, basta ele. `cresceEm` no segundo de um corte. Uma vez por vídeo. O título que entra letra por letra com brilho, na frente do rosto de quem fala para a câmera, é o `titulo_brilho`; o cartão de tela cheia no meio do vídeo, a `duas_letras`; o nome de um lugar, a `titulo`.
+
+**Campos:**
+
+- `texto`: a parte na letra da marca, 1 ou 2 palavras
+- `italico`: a parte na itálica, 1 ou 2 palavras: a que dá o tom (opcional)
+- `apoio`: a linha pequena embaixo, até 4 palavras: a série, o lugar, o dia ("Maceió, dia 2") (opcional)
+- `cor`: a cor da parte em itálico ("#rrggbb" ou "marca"; opcional, padrão branca)
+- `cresceEm`: o segundo do corte em que ele passa de pequeno a grande (opcional; sem ele, nasce grande). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+
+**Peças:** `texto` (Título, campo `texto`, cor, fonte e sombra), `italico` (Itálica, campo `italico`, cor, fonte e sombra), `apoio` (Linha pequena, campo `apoio`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/titulo_capa/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela titulo_capa --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"texto":"dia","italico":"de praia","apoio":"Maceió, dia 2","cresceEm":"fala:\"...\""}'
 ```
 
 ## `titulo_cena`: Título da cena

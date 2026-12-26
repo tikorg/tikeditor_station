@@ -141,8 +141,9 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
             dos dois (projeto mudar <o novo> filtro=pb, outro x/y/tamanho); entre os dois, um corte seco
   logo por --em <t> --ate <t> [--x 88 --y 12 --tamanho 30] [--entra esmaecer] [--sai esmaecer]    o logo da conta solto sobre o vídeo
   logo animar --movimento pulo|entrada --em <t> --ate <t> [--logo <peça de logo do projeto>] [--x --y --tamanho]
-  musica por --midia <id> [--em <t>] [--ate <t>] [--volume 20 | --abaixo 18 | --abaixa-na-fala] [--inicio <s>]
+  musica por --midia <id> [--em <t>] [--ate <t>] [--volume 20 | --abaixo 18 | --abaixa-na-fala] [--inicio <s>] [--entra-dur 0] [--sai-dur 0]   (0 = corte seco)
             (numa peça do YouTube, música com direito autoral é recusada: banco buscar … --tipo musica --sem-direito; --com-direito-autoral só quando o cliente pediu essa música)
+  musica calar --em <t> --ate <t>            a música some nesse pedaço e volta, em corte seco, no ponto em que estaria (a batida não se perde): o momento ouvido com o som dele
   bipe por --palavra <palavra> [--depois-de <começo dito>] [--vez N]   o bipe de TV em cada vez que a palavra é dita (só o resto dela com --depois-de)
   bipe por --em <t> --ate <t>                o bipe de TV num pedaço: a fala some, toca o tom de 1 kHz, a imagem segue (nada é cortado)
   pessoa por --em <t> --ate <t> [--escurece 78] [--desfoque 12] [--cor 0] [--frente] [--entra 0.9] [--sai 0.8]
@@ -260,6 +261,9 @@ export function parse(argv: string[]): Args {
     'principal',
     // (154, B7) `zoom por --conjunto` (the blocks by name: --conjunto=s1,s2)
     'conjunto',
+    // (224) `cena --tela … --em-video | --parado`
+    'em-video',
+    'parado',
     // (2026-12-08, CONTRATO_PEDIDOS 151) `pessoa por --frente`
     'frente',
     // (2026-12-11) `cartao por --atras … --sem-zoom`
@@ -935,9 +939,11 @@ export function pedidoDe(argv: string[], env: Env): ProjetoRequest {
 
       return op('sobre.por')
     case 'musica':
-      pedirVerbo('musica', verbo, ['por'])
-
-      return op('musica.por')
+      return op(
+        pedirVerbo('musica', verbo, ['por', 'calar']) === 'calar'
+          ? 'musica.calar'
+          : 'musica.por'
+      )
     case 'efeito':
       pedirVerbo('efeito', verbo, ['por'])
 

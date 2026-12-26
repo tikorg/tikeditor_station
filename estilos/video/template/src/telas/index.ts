@@ -24,6 +24,8 @@ import { Titulo } from "./titulo";
 import tituloJson from "./titulo/tela.json";
 import { TituloBrilho } from "./titulo_brilho";
 import tituloBrilhoJson from "./titulo_brilho/tela.json";
+import { TituloCapa } from "./titulo_capa";
+import tituloCapaJson from "./titulo_capa/tela.json";
 import { Numero } from "./numero";
 import numeroJson from "./numero/tela.json";
 import { Barras } from "./barras";
@@ -245,6 +247,7 @@ export const TELAS = {
   qr: tela(Qr, qrJson),
   titulo: tela(Titulo, tituloJson),
   titulo_brilho: tela(TituloBrilho, tituloBrilhoJson),
+  titulo_capa: tela(TituloCapa, tituloCapaJson),
   numero: tela(Numero, numeroJson),
   barras: tela(Barras, barrasJson),
   conversa: tela(Conversa, conversaJson),

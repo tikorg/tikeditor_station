@@ -9532,6 +9532,87 @@
     }
    }
   },
+  "titulo_capa": {
+   "nome": "Título de capa",
+   "campos": [
+    "texto",
+    "italico",
+    "apoio",
+    "cor",
+    "cresceEm"
+   ],
+   "sons": [
+    {
+     "som": "shutter",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.6,
+     "sobre": "o título aparece"
+    }
+   ],
+   "tempos": [
+    "cresceEm"
+   ],
+   "lado": "centro",
+   "lugar": {
+    "x": 50,
+    "y": 30
+   },
+   "pessoaNaFrente": true,
+   "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+   },
+   "pedacos": {
+    "texto": {
+     "nome": "Título",
+     "tipo": "texto",
+     "campo": "texto",
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "italico": {
+     "nome": "Itálica",
+     "tipo": "texto",
+     "campo": "italico",
+     "apagar": {
+      "italico": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    },
+    "apoio": {
+     "nome": "Linha pequena",
+     "tipo": "texto",
+     "campo": "apoio",
+     "apagar": {
+      "apoio": null
+     },
+     "cores": [
+      "cor"
+     ],
+     "fonte": true,
+     "sombra": true
+    }
+   },
+   "tiposDasPecas": {
+    "texto": {
+     "tipo": "texto"
+    },
+    "italico": {
+     "tipo": "texto"
+    },
+    "apoio": {
+     "tipo": "texto"
+    }
+   }
+  },
   "titulo_cena": {
    "nome": "Título da cena",
    "campos": [

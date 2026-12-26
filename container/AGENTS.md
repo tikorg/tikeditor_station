@@ -105,7 +105,7 @@ Estas regras vieram do dono, depois de trabalhos que saíram errados. Valem semp
    quando a fala precisa e sai depois. Só fica o que o pedido pediu para ficar.
 3. **Legenda só quando o pedido pede com palavras** ("com legenda", "legendado") ou ele escolhe no cartão. Mandar seguir um vídeo que
    tem legenda não é pedir legenda. A exceção é a legenda que a skill do estilo manda pôr num trecho (no vlog,
-   a fala de quem está difícil de ouvir): ela entra sem o pedido pedir, só naquele trecho e só daquelas vozes.
+   a fala de quem está difícil de ouvir e as frases ouvidas na abertura na batida): entra sem o pedido pedir, só ali.
 4. **Movimento tem que dizer alguma coisa.** Um zoom entra para mostrar algo ou para marcar uma virada.
    Zoom só para mexer é ruim.
 5. **Um cartão nunca cobre o rosto.** No vídeo deitado (YouTube), o cartão que mostra o que é dito fica sozinho

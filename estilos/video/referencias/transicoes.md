@@ -137,7 +137,8 @@ Cada uma é `--entra <passagem>` ou `--sai <passagem>` num `projeto sobre por` (
   ou `viagem`. Estilo de vida e energia pedem `queimado`, `luz` ou `viagem`. Um vídeo falado com capítulos
   pode ter o `estouro` em toda troca de capítulo; nos pulos dentro dele, o corte seco de sempre.
 - **O som da passagem** tem o pico no quadro do corte e fica debaixo da voz. Num vídeo calmo, corte, esmaecer,
-  dissolver, preto e luz não têm som. Corte na frase, não na batida da música.
+  dissolver, preto e luz não têm som. Num vídeo falado, corte na frase, não na batida da música; o corte na
+  batida é de um trecho sem fala por cima, levado pela música (a abertura de um vlog, uma rajada).
 - **Num corte da gravação** (`entra`/`sai` do trecho), o som da passagem é um efeito na faixa Som, com o
   `grupo` do corte (`entra:<trecho>` ou `sai:<trecho>`): a resposta do `projeto` diz qual entrou. Ele segue o
   corte quando os trechos mudam. Para outro som, menos volume ou nenhum: `projeto mudar <efeito> nome=… volume=…`

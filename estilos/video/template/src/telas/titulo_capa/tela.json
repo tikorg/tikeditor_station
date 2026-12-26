@@ -1,0 +1,75 @@
+{
+  "id": "titulo_capa",
+  "nome": "Título de capa",
+  "curto": "Título de capa",
+  "grupo": "frases",
+  "resumo": "O título enorme da abertura em duas letras: uma palavra na letra da marca, pesada, e outra na itálica com serifa, com uma linha pequena embaixo. Já está inteiro no primeiro quadro, fica atrás da pessoa e pode crescer de uma vez num corte.",
+  "quando": "Nos primeiros 1 a 3 s de uma abertura cortada na batida (vlog, bastidor, um dia, uma viagem), em pé ou deitado: do que é o vídeo, em 2 a 4 palavras divididas entre `texto` e `italico` (\"dia\" + \"de praia\"). Sobre uma pessoa, ele fica ATRÁS dela desde o começo: projeto pessoa por --em <o em dele> --ate <o ate dele> --frente --entra 0 --sai 0. Sobre uma paisagem, basta ele. `cresceEm` no segundo de um corte. Uma vez por vídeo. O título que entra letra por letra com brilho, na frente do rosto de quem fala para a câmera, é o `titulo_brilho`; o cartão de tela cheia no meio do vídeo, a `duas_letras`; o nome de um lugar, a `titulo`.",
+  "campos": {
+    "texto": "a parte na letra da marca, 1 ou 2 palavras",
+    "italico": "a parte na itálica, 1 ou 2 palavras: a que dá o tom (opcional)",
+    "apoio": "a linha pequena embaixo, até 4 palavras: a série, o lugar, o dia (\"Maceió, dia 2\") (opcional)",
+    "cor": "a cor da parte em itálico (\"#rrggbb\" ou \"marca\"; opcional, padrão branca)",
+    "cresceEm": "o segundo do corte em que ele passa de pequeno a grande (opcional; sem ele, nasce grande)"
+  },
+  "origem": "geral",
+  "pessoaNaFrente": true,
+  "lugar": { "x": 50, "y": 30 },
+  "passagens": { "entra": "corte", "sai": "corte" },
+  "visuais": [],
+  "previa": { "quadro": 1.6 },
+  "tipos": {
+    "texto": { "tipo": "texto", "rotulo": "Título" },
+    "italico": { "tipo": "texto", "rotulo": "Itálica" },
+    "apoio": { "tipo": "texto", "rotulo": "Linha pequena" },
+    "cor": { "tipo": "cor", "rotulo": "Cor" },
+    "cresceEm": { "tipo": "tempo" }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 3,
+    "lado": "centro",
+    "texto": "dia",
+    "italico": "de praia",
+    "apoio": "Maceió, dia 2",
+    "cresceEm": 0.6
+  },
+  "sons": [
+    {
+      "som": "shutter",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.6,
+      "sobre": "o título aparece"
+    }
+  ],
+  "tempos": ["cresceEm"],
+  "pedacos": {
+    "texto": {
+      "nome": "Título",
+      "tipo": "texto",
+      "campo": "texto",
+      "cores": ["cor"],
+      "fonte": true,
+      "sombra": true
+    },
+    "italico": {
+      "nome": "Itálica",
+      "tipo": "texto",
+      "campo": "italico",
+      "apagar": { "italico": null },
+      "cores": ["cor"],
+      "fonte": true,
+      "sombra": true
+    },
+    "apoio": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "apoio",
+      "apagar": { "apoio": null },
+      "cores": ["cor"],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}
