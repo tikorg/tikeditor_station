@@ -1,0 +1,36 @@
+{
+  "id": "linha_viva",
+  "nome": "Linha viva",
+  "resumo": "Desenho em linha fina sobre um fundo quieto: cada peça se risca, foca, anda, vira outra coisa ou voa embora na palavra que a diz, com uma cor só apontando o que importa.",
+  "quando": "Quando a narração explica uma ideia e a força está em mostrar UMA coisa de cada vez, com muito espaço em volta. Um palco cheio de objetos com volume é da tela `cena`.",
+  "cheia": true,
+  "campos": {
+    "pecas": "a lista de tudo o que aparece: [{ id, tipo, em, x, y, … }]. O guia dos tipos e dos movimentos: `referencias/linha_viva.md`",
+    "batidas": "[{ em, som }]: os sons, um por coisa que acontece",
+    "fundo": "\"noite\" (padrão) ou \"papel\"",
+    "letra": "\"Sora\", \"Manrope\", \"Inter\"…; sem ela, a da conta",
+    "marca": "\"#rrggbb\": a única cor do filme; sem ela, a da conta"
+  },
+  "textos": [],
+  "tipos": {
+    "pecas": { "tipo": "lista", "rotulo": "Peças", "itens": { "texto": { "tipo": "texto", "rotulo": "Texto" } } }
+  },
+  "origem": "Ilustrado",
+  "passagens": { "entra": "corte", "sai": "corte" },
+  "visuais": [],
+  "previa": { "quadro": 3 },
+  "exemplo": {
+    "em": 0,
+    "ate": 6,
+    "marca": "#ffb020",
+    "pecas": [
+      { "id": "xicara", "tipo": "traco", "em": 0, "y": -40, "l": 330, "quadro": [100, 100], "empurra": 0.008, "formas": [{ "d": "M18,34H72V62A20,20 0 0 1 52,82H38A20,20 0 0 1 18,62Z" }, { "d": "M72,42H80A11,11 0 0 1 80,66H71" }, { "d": "M12,92H78" }], "passos": [{ "em": 3, "y": 60, "k": 0.7 }] },
+      { "tipo": "texto", "em": 1, "y": 320, "corpo": 92, "texto": "um café *por vez*", "saiEm": 3, "saida": "foca" },
+      { "tipo": "texto", "em": 3.2, "y": -300, "corpo": 110, "texto": "_devagar_" }
+    ],
+    "batidas": [{ "em": 1, "som": "pop" }, { "em": 3, "som": "whoosh-soft" }]
+  },
+  "sons": [{ "som": "pop", "em": "cada:batidas", "doItem": "som", "sobre": "o que acontece na tela" }],
+  "tempos": ["pecas[].em", "pecas[].saiEm", "pecas[].passos[].em", "batidas[].em"],
+  "pedacos": {}
+}

@@ -61,6 +61,14 @@ Como escolher:
 - Diga na resposta, em uma frase e com palavras de quem assiste, como o vídeo foi desenhado ("em papel
   recortado, nas cores da marca"). Nunca o nome do campo.
 
+## Linha viva: o vídeo de uma coisa por vez
+
+Além dos cinco jeitos, há um filme de linha fina: cada desenho se risca na tela, anda, vira outra coisa ou voa embora na
+palavra que o diz, com muito espaço em volta e uma cor só, a da marca. É a tela `linha_viva`, no vídeo INTEIRO, sem nenhuma
+`cena` junto. Serve a quem explica uma ideia, faz um jogo com quem assiste ("qual parece mais caro?") ou quer um visual
+sofisticado e quieto. Leia `referencias/linha_viva.md` antes de montar: "3 a 5 peças por cena" e "Cena cheia" são da tela
+`cena` e não valem nela. A legenda faz parte deste visual: ele sempre leva uma, sem o pedido pedir.
+
 ## Cena cheia (o que mais se erra)
 
 Uma cena com 1 ou 2 peças pequenas no alto do palco parece inacabada: a metade de baixo do quadro fica
@@ -155,7 +163,7 @@ projeto cartao por --tela cena --em 'fala:"toda segunda"-0.12' --ate 'fala:"até
   frase, ANTES de pôr a última cena, e leve essa cena até o `fim`: ela continua viva nesse tempo.
 - O `projeto conferir` mede as cenas: peça fora do palco, peças que se cobrem, palco vazio, cena longa
   sem nada novo, a mesma montagem repetida, número sem o aviso de valores ilustrativos.
-- Legenda, SÓ se o pedido pediu: `projeto cartao legenda --campos '{"estilo":"acompanha","quebra":"pontuacao","porVez":7,"altura":0.12}'` (no alto, fora do palco).
+- Legenda, SÓ se o pedido pediu (a Linha viva sempre leva a dela, `referencias/linha_viva.md`): `projeto cartao legenda --campos '{"estilo":"acompanha","quebra":"pontuacao","porVez":7,"altura":0.12}'` (no alto, fora do palco).
 - O @ ou o nome da conta, só quando o pedido manda: tela `perfil`.
 - Narração: `voz "<frase>" --trecho` numa peça com `--fundo` da cor do palco.
 
