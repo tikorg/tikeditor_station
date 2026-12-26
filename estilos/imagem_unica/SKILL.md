@@ -23,18 +23,22 @@ perguntas, um story só de letra.
 - **Os fatos são os do pedido**: data, horário, preço e nome exatamente como ele escreveu.
 - **A marca da conta** (cores, fonte, logo) dá a cara. A arte que ele mandou vale mais.
 - O tamanho: o que o pedido diz. Sem dizer, o `feed`.
-- **Título e um visual.** O visual de costume, abaixo do título: uma lista em cartão, números grandes, uma
+- **Cheia ou com espaço?** Decida antes de montar (`AGENTS.md`, "Cheia ou com espaço"). A imagem que informa
+  (preços, lista, passos, agenda) é cheia. A que diz uma ideia só (uma frase, um aviso de uma linha, uma data)
+  é uma coisa enorme, uma linha pequena e um vazio inteiro: sem cartão, sem lista, sem ícone para encher.
+- **Na que informa, título e um visual.** O visual de costume, abaixo do título: uma lista em cartão, números grandes, uma
   foto do que se mostra, uma tabela (`projeto bloco lista|numeros|tabela`). Lista e tabela enchem o
   espaço até o pé (`--ate 86`). Três números NÃO: o cartão de um número não estica (um cartão alto com o
   número no meio é um buraco; o bloco para e responde quanto sobrou). Com números, encha com o que o
   pedido tem a dizer: o título maior, uma frase embaixo, etiquetas, a foto; ou centre o conjunto.
-- **A arte ocupa o quadro inteiro**: o primeiro elemento perto de y 7, o último termina perto de y 86 (a
+- **A que informa ocupa o quadro inteiro**: o primeiro elemento perto de y 7, o último termina perto de y 86 (a
   marca assina embaixo). A caixa medida de cada elemento diz onde ele termina; se o último parou em y 55,
   40% da arte está vazia: aumente a coisa grande, ou leve a lista ou a tabela até o pé (`--ate 86`). Nunca um
   conjunto pequeno no alto com o resto em branco.
 - **Tamanhos de costume no feed** (px de um slide de 1080 de largura): a coisa grande 200 a 320 (uma data
   "15", um preço "R$ 350"); o título 96 a 120; a linha média 44 a 56; o detalhe 36 a 44; rótulo e rodapé
-  26 a 32. O preço e a data nunca saem como item miúdo de lista.
+  26 a 32. O preço e a data nunca saem como item miúdo de lista. Numa ideia só, a frase vai de 130 a 220, com até 6 palavras (a que
+  o cliente ditou fica como ele escreveu).
 - **"O contato"** é o WhatsApp ou telefone E o @ da conta (quando ela tem: `CONTEXTO.md`), cada um na sua
   linha com o ícone dele. Não só o telefone.
 - **Símbolo é ícone** (`--icone check`, `--icone x`, `--icone arrow`, ou `"icone"` no item do bloco),
@@ -46,9 +50,11 @@ perguntas, um story só de letra.
 Olhe o quadro (`frame --peca <id>`) e confira, sim ou não:
 
 - o título tem até 3 linhas (a caixa medida diz "em N linhas")?
-- o visual enche o espaço, sem faixa vazia embaixo?
+- a imagem informa? Então o visual enche o espaço, sem faixa vazia embaixo, e o conteúdo vai de perto de y 7 até
+  perto de y 86.
+- ela diz uma ideia só? Então a frase é enorme e o vazio é um só, inteiro, sem nada posto para encher.
+- uma coisa é muito maior que as outras? Dá para tirar um elemento sem fazer falta?
 - nada colado na borda (uns 8% de margem dos lados)?
-- o conteúdo vai de perto de y 7 até perto de y 86, sem um terço da arte vazio?
 - nenhum acento toca a linha de cima?
 - data, horário, preço e nome iguais aos do pedido, letra por letra?
 

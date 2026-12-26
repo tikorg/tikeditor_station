@@ -15,7 +15,11 @@ cliente mandam.
   DM Serif) fica miúdo e fraco: mande-o na fonte de leitura (`--fonte Manrope`).
 - **Símbolos** (certo, errado, estrela, seta): sempre `--icone <nome>` ou o `"icone"` do item, nunca a
   letra no texto. E não repita o mesmo ícone na capa e num slide de dentro.
-- **Um visual por slide**, abaixo do título (`--abaixo-de`): `referencias/componentes.md`.
+- **Um visual por slide que informa**, abaixo do título (`--abaixo-de`): `referencias/componentes.md`.
+- **Slide de uma ideia só** (a capa, a virada, o fechamento): sem visual. O título tem até 6 palavras e cresce para 130 a
+  200 px, em 2 ou 3 linhas; uma linha de apoio de 40 px, se precisar; o resto do slide fica vazio, de um lado só. Exemplo:
+  `projeto elemento por --peca <id> --slide <sl> --partes '[{"texto":"Seu cliente decide em "},{"texto":"2 segundos","cor":"marca"}]'
+  --x 8 --y 9 --largura 84 --tamanho 160 --peso 800 --entrelinha 1.04` e a linha de apoio no pé, em `--y 80`.
 - **Rodapé**: os pontos de página à esquerda, na margem (`--pontos "<cor>,8,93.5,esquerda"` ao criar a
   peça). À direita, no primeiro slide, sempre, uma linha pequena "Arraste para o lado →"
   (`--alinhamento direita --x 8 --largura 84 --y 92.3 --tamanho 26 --fonte Manrope`); ela pode ficar nos

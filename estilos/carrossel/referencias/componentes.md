@@ -19,7 +19,7 @@ Abra para escolher como mostrar cada ideia. O pedido manda: se ele pede outra fo
 | Fechamento com a marca | `projeto bloco marca --dados '{"empilhado":true}' --tamanho 54` (a logo grande e o nome embaixo, centrados); a chamada só quando o pedido pede |
 
 Cada bloco leva `--peca <id> --slide <id> --dados '<json>'` e responde com a caixa medida de cada linha.
-- **Encha o slide**: `--altura <% do slide>` faz o bloco ocupar essa altura: a letra e as linhas crescem
+- **Encha o slide que informa** (o de uma ideia só não leva bloco: `SKILL.md`): `--altura <% do slide>` faz o bloco ocupar essa altura: a letra e as linhas crescem
   juntas (até 1,3×, e só até onde cada linha continua numa linha) e o que ainda sobra vai para o vão
   entre as linhas. Mais simples: `--ate 88` leva o bloco até esse y (o rodapé começa em 90), com o título
   de 2 ou de 3 linhas. Um bloco baixo por natureza (três números, etiquetas) NÃO enche meio slide: o

@@ -46,9 +46,11 @@ qualquer padrão seu. O pedido do cliente vale mais que elas.
 
 ## Um visual por imagem
 
+- Isto vale para a imagem que informa. A que diz uma ideia só (a capa, uma frase de impacto, o fechamento) não
+  tem visual: a frase enorme e o espaço vazio em volta são o desenho (`AGENTS.md`, "Cheia ou com espaço").
 - Abaixo do título, um visual que enche o espaço até o rodapé, escolhido pelo assunto: a foto do que
   se mostra (o bolo, a cerveja, a página de um documento), um cartão de fatos, uma conversa, uma lista,
-  passos, uma comparação, números grandes. Imagem vazia: aumente o visual, não ponha texto.
+  passos, uma comparação, números grandes. Sobrou vazio nela: aumente o visual, não ponha texto.
 - Uma conversa sempre parece uma conversa de verdade (balões, hora, cabeçalho com a marca).
 - Fotos e logos que o cliente anexou entram como estão; nunca edite a foto de uma pessoa.
 

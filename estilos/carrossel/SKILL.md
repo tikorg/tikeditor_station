@@ -19,6 +19,11 @@ letras, bilhete, whatsapp, com desenho, o de costume) ou copiando a arte que o c
 - **O primeiro slide funciona sozinho no feed**: quem vê só ele entende o assunto e quer arrastar.
 - **Pouco texto, grande.** Um título de até 3 linhas e UM visual por slide (no Tweet, o texto corrido é o
   visual).
+- **Cada slide é cheio ou tem espaço, pelo que ele diz** (`AGENTS.md`, "Cheia ou com espaço"). Marque na lista dos
+  textos, ao lado de cada título: `informa` (lista, passos, preços, comparação, agenda: cheio, com o visual até o
+  rodapé) ou `ideia` (a capa, uma frase que vira o assunto, o fechamento: a frase enorme de até 6 palavras, no máximo uma linha
+  pequena, um vazio inteiro e nenhum visual para encher). Um carrossel bom costuma ter dos dois: o vazio dá
+  peso à frase, o cheio entrega. As fontes, as cores e o rodapé são os mesmos nos dois. Um formato que já diz o desenho do slide (Tweet, Revista, Dual, Bilhete…) segue a receita dele.
 - **A arte do cliente vale mais** que qualquer formato (`AGENTS.md`, "Quando o cliente manda uma arte
   para copiar").
 - **Refazendo uma arte** ("refaz igual", "deixa igual"): a ordem dos slides e os textos são os dela. Uma
@@ -47,13 +52,16 @@ não 9 ou 10:
   ajuste em todos (`projeto mudar el4 y=44 altura=40 --peca <id> --slide sl2,sl3,sl4,sl5,sl6`);
 - o visual é UM bloco (`bloco lista`, `passos`, `numeros`…), não uma forma e um número soltos postos
   um a um; o título é UM elemento (o destaque com `--partes`), nunca dois textos empilhados;
-- a faixa vazia embaixo se resolve no próprio bloco (`--ate 88`: ele enche), não empurrando elemento por
+- num slide que informa, a faixa vazia embaixo se resolve no próprio bloco (`--ate 88`: ele enche), não empurrando elemento por
   elemento em cada slide. Um ajuste que não tirou o aviso não se repete nos outros slides.
 
 Olhe a folha (`frame --peca <id>`) e confira, slide por slide, sim ou não:
 
-- o título tem até 3 linhas (a caixa medida diz "em N linhas") e o tamanho dos outros títulos?
-- o visual enche o espaço? Sobrou faixa vazia embaixo?
+- o título tem até 3 linhas (a caixa medida diz "em N linhas") e o tamanho dos outros títulos? (O de uma ideia
+  só é maior e tem até 6 palavras.)
+- o slide informa? Então o visual enche o espaço, sem faixa vazia embaixo.
+- o slide diz uma ideia só? Então a frase é enorme e o vazio é um só, inteiro, sem nada posto para encher.
+- todo fato do pedido está em algum slide?
 - nenhum acento toca a linha de cima? Nenhum texto pequeno com as letras apertadas?
 - lidos em sequência, os slides contam o assunto sem buraco?
 

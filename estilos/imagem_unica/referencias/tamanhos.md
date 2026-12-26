@@ -31,5 +31,6 @@ Abra quando o pedido quer a mesma imagem em mais de um tamanho. O pedido manda.
 - A medida de costume: o texto do `stories` uns 8% maior que o do `feed`; o do `quadrado`, uns 16% menor.
 - O `quadrado` é o mais apertado. Se não couber, diminua o visual nele. Nunca corte texto.
 - O conteúdo é o mesmo nos três: as mesmas palavras, os mesmos números.
-- Abra as três e compare: o título com o mesmo peso nas três, o visual enchendo o espaço, nada colado na
+- Abra as três e compare: o título com o mesmo peso nas três, o visual enchendo o espaço (na imagem de uma
+  ideia só, o vazio inteiro do mesmo lado), nada colado na
   borda, nada importante sob a moldura do `stories` (o `projeto conferir` avisa).

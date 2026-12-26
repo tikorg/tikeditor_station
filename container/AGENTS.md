@@ -823,11 +823,27 @@ caixa medida · el1 (texto): x 8%, y 12%, largura 84%, altura 18.3% (vai de y 12
   <cópia> y=44 tamanho=88`, `projeto mudar el4 --peca <cópia> y=54 altura=22` (a faixa), e a marca perto
   do pé (`y=78`). A cópia só está pronta depois de olhada.
 - Mudar ou tirar: `projeto mudar el2 tamanho=88 --peca <id>`, `projeto tirar el2 --peca <id>`.
-- **A imagem cheia, de cima a baixo.** O conteúdo começa perto de y 7 e o último bloco termina perto de
-  y 86 (a marca assina abaixo de 88). A resposta de cada elemento diz onde ele termina ("vai de y 12% a
-  30.3%"): se o último termina em y 55, a arte está com 40% vazio. Aí AUMENTE o que importa (o título para
-  96 a 120 px, a data ou o preço para 200 a 320 px), ou faça o bloco encher (`--ate 86`); não deixe o
-  conjunto pequeno no alto nem só "centre".
+- **Cheia ou com espaço: o conteúdo da página decide**, página por página. Pergunte o que a pessoa faz com ela:
+  - **Ela informa** (preços, uma lista, passos, uma agenda, uma comparação, endereço e horários): cheia, de cima a
+    baixo. O conteúdo começa perto de y 7 e o último bloco termina perto de y 86 (a marca assina abaixo de 88). A
+    resposta de cada elemento diz onde ele termina ("vai de y 12% a 30.3%"): se o último termina em y 55, a arte está
+    com 40% vazio. Aí AUMENTE o que importa (o título para 96 a 120 px, a data ou o preço para 200 a 320 px), ou faça
+    o bloco encher (`--ate 86`); não deixe o conjunto pequeno no alto nem só "centre". Com 1 ou 2 fatos curtos
+    (uma data de ida e uma de volta) não há lista: sem cartão, os próprios fatos são a coisa grande, um embaixo do
+    outro, cada um com o rótulo pequeno dele.
+  - **Ela diz uma ideia só** (a capa, uma frase de impacto, uma virada, o fechamento; nada a enumerar): o espaço
+    vazio é o desenho, é ele que leva o olho à frase. UMA coisa enorme (a frase, de até 6 palavras em 2 ou 3 linhas,
+    de 130 a 220 px; um número, de 300 para cima), no máximo uma linha pequena de apoio (36 a 44 px) e a marca.
+    Escreva a frase curta ANTES de montar: "O pão de queijo que sai do forno da nossa padaria às sete da manhã" vira
+    "Sai do forno às 7.", e o resto vai para a linha pequena. A frase que o cliente ditou fica como ele escreveu.
+    O vazio é UM só e inteiro, de um terço a metade da página: a frase de um lado (no alto, no pé ou num canto) e o
+    resto quieto. Não preencha com cartão, ícone, etiqueta ou enfeite, e não espalhe pedaços pela página. Frase
+    pequena no meio do nada não é isto: é página inacabada.
+  - **O texto do pedido não some para caber no vazio**: um fato que ele deu (data, preço, horário, condição) está
+    sempre em alguma página. Sem lugar para ele, a página é das que informam.
+- **Em toda página**: uma coisa é muito maior que as outras (3 vezes ou mais); nada é dito duas vezes (o título
+  "Troque a cada 3 meses" e um "3 meses" enorme embaixo: fique com um); o que é do mesmo assunto fica junto e
+  longe do que não é; e, pronta, tire um elemento. Se ninguém sente falta, ele fica de fora.
 - **Tamanhos de costume** (px de um slide de 1080 de largura): a coisa principal (data, preço, número) 200
   a 320; título 96 a 120 (capa do YouTube: 150 a 220); subtítulo 44 a 56; texto corrido e itens de lista 36
   a 44; rótulo, nota e rodapé 26 a 32. Um preço nunca é item de lista miúdo: é a coisa grande da arte.

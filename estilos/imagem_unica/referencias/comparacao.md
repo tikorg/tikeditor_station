@@ -9,6 +9,9 @@ opções, antes e depois. O pedido manda: se ele pede outra forma, siga a dele. 
   viram linhas, uma por opção.
 - **As mesmas linhas na mesma altura em todas as colunas** (o bloco `tabela` já faz):
   quem lê compara na horizontal, linha por linha.
+- **Só o preço de cada opção, sem mais nada a dizer?** A coluna vai sem `itens`; nunca invente uma linha ("Tipo",
+  "Pagamento"). Melhor ainda que a tabela: os preços um embaixo do outro, enormes (o nome em 44 px, o preço de 150 a
+  200), o que o pedido destaca maior que os outros.
 - **Uma informação por célula, curta**: o rótulo pequeno em cima ("Matrícula"), o valor grande
   embaixo ("R$ 99"). No bloco `tabela`, cada item é `{"rotulo":"Matrícula","valor":"R$ 99"}`; um sim ou
   não leva `"tom":"sim"` ou `"tom":"nao"`; um nível, `"nivel":2` (de 3); "Grátis", `"tom":"gratis"`. Nunca uma frase que compara ("reduzida em relação ao plano de R$ 699"): mostre o
