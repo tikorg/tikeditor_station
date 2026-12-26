@@ -1,0 +1,196 @@
+{
+  "v": 1,
+  "rev": 0,
+  "midias": {
+    "p1": {
+      "id": "p1",
+      "tipo": "video",
+      "nome": "Longe, na crista",
+      "duracao": 4,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p1.mp4"
+    },
+    "p2": {
+      "id": "p2",
+      "tipo": "video",
+      "nome": "O gelo na lente",
+      "duracao": 3,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p2.mp4"
+    },
+    "p3": {
+      "id": "p3",
+      "tipo": "video",
+      "nome": "Contra o vento",
+      "duracao": 3,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p3.mp4"
+    },
+    "p4": {
+      "id": "p4",
+      "tipo": "video",
+      "nome": "A neve cede",
+      "duracao": 3,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p4.mp4"
+    },
+    "p5": {
+      "id": "p5",
+      "tipo": "video",
+      "nome": "A mão segura",
+      "duracao": 4,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p5.mp4"
+    },
+    "p6": {
+      "id": "p6",
+      "tipo": "video",
+      "nome": "Os últimos passos",
+      "duracao": 3,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p6.mp4"
+    },
+    "p7": {
+      "id": "p7",
+      "tipo": "video",
+      "nome": "No alto, a fala",
+      "duracao": 6,
+      "largura": 1080,
+      "altura": 1920,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-p7.mp4"
+    },
+    "vento": {
+      "id": "vento",
+      "tipo": "audio",
+      "nome": "Vento forte",
+      "duracao": 24,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-vento.mp3"
+    },
+    "gelo": {
+      "id": "gelo",
+      "tipo": "audio",
+      "nome": "Golpe no gelo",
+      "duracao": 1.2,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-gelo.mp3"
+    },
+    "queda": {
+      "id": "queda",
+      "tipo": "audio",
+      "nome": "Neve cedendo",
+      "duracao": 2.4,
+      "chave": "accounts/conta-a/orders/ped_000000000000000000000001/edt_000000000000000000000001/editor-queda.mp3"
+    }
+  },
+  "pecas": [
+    {
+      "id": "filme",
+      "tipo": "video",
+      "nome": "A subida",
+      "formato": "reels",
+      "fundo": "#05070c",
+      "trechos": [
+        {
+          "id": "t1",
+          "midia": "p1",
+          "de": 0.6,
+          "ate": 3.0,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t2",
+          "midia": "p2",
+          "de": 0.4,
+          "ate": 2.2,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t3",
+          "midia": "p3",
+          "de": 0.5,
+          "ate": 2.6,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t4",
+          "midia": "p4",
+          "de": 0.3,
+          "ate": 2.4,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t5",
+          "midia": "p5",
+          "de": 0.8,
+          "ate": 3.4,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t6",
+          "midia": "p6",
+          "de": 0.4,
+          "ate": 2.5,
+          "velocidade": 1,
+          "volume": 0
+        },
+        {
+          "id": "t7",
+          "midia": "p7",
+          "de": 0.2,
+          "ate": 5.6,
+          "velocidade": 1,
+          "volume": 100
+        }
+      ],
+      "zooms": [],
+      "cartoes": [],
+      "sobre": [],
+      "musicas": [
+        {
+          "id": "m1",
+          "midia": "vento",
+          "em": 0,
+          "ate": 18.5,
+          "volume": 35,
+          "inicio": 0
+        }
+      ],
+      "efeitos": [
+        {
+          "id": "e1",
+          "nome": "thud",
+          "midia": "gelo",
+          "em": 3.1,
+          "volume": 80,
+          "grupo": "filme"
+        },
+        {
+          "id": "e2",
+          "nome": "whoosh",
+          "midia": "queda",
+          "em": 6.5,
+          "volume": 85,
+          "grupo": "filme"
+        },
+        {
+          "id": "e3",
+          "nome": "thud",
+          "midia": "gelo",
+          "em": 9.0,
+          "volume": 100,
+          "grupo": "filme"
+        }
+      ]
+    }
+  ]
+}

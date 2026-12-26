@@ -18,3 +18,4 @@ CONTRATO_PEDIDOS.md
 
 container/tools/modelos/isnet-general-use.onnx
 container/tools/modelos/u2net_human_seg.onnx
+container/tools/modelos/movenet-thunder.onnx

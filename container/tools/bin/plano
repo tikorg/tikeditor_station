@@ -1,0 +1,3 @@
+#!/bin/sh
+# plano preco|foto|rosto|viva|boca: the shots of a filmed scene, the order's clone inside it (through the station gateway)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/plano.ts" "$@"

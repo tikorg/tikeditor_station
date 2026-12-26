@@ -157,6 +157,13 @@ RUN cd /opt/tikeditor/container/tools/modelos \
   && curl -fsSL "https://huggingface.co/Xenova/modnet/resolve/fa2fa546052fba4c08921230a26cc69a333fca12/onnx/model.onnx" -o modnet.onnx \
   && printf '%s\n' "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9  modnet.onnx" | sha256sum -c - \
   && chmod a+r modnet.onnx
+# The shoulders and hips of somebody in a filmed shot (`plano`, container/tools/proporcao.py: is the head too big for
+# the body?): MoveNet Thunder (Apache-2.0, 25 MB), the ONNX of huggingface.co/Xenova/movenet-singlepose-thunder at a
+# fixed revision, checked by its sha256. Offline in a job.
+RUN cd /opt/tikeditor/container/tools/modelos \
+  && curl -fsSL "https://huggingface.co/Xenova/movenet-singlepose-thunder/resolve/38296077a99667cdad67af5096ce7eeb9b327453/onnx/model.onnx" -o movenet-thunder.onnx \
+  && printf '%s\n' "3dca9f6e5f8a64dc9935a5be06fd8bf81bf01e696c9c05c6f2a650e0a401b763  movenet-thunder.onnx" | sha256sum -c - \
+  && chmod a+r movenet-thunder.onnx
 COPY container/render /opt/tikeditor/container/render
 COPY container/fonts /opt/tikeditor/container/fonts
 # The base styles (SKILL, GOSTO, estilo.json, exemplo, template) with their sounds and fonts. The

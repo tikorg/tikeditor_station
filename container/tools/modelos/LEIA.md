@@ -60,3 +60,12 @@ o classificador de áudio em `storage.googleapis.com/mediapipe-models/audio_clas
 LiteRT (`ai-edge-litert`, Apache-2.0), na imagem do pedido. Medido em 2026-11-29 (16 arquivos): a parte das janelas
 com música acima de 0,1 deu 12% na gravação editada do Cliente A, de 32 a 100% em quatro vídeos nossos com música
 do banco, e de 0 a 1% em onze gravações cruas sem música (sala, praia, rua, celular).
+
+# Modelo da ferramenta `plano`
+
+`movenet-thunder.onnx` (os ombros e o quadril de quem está na cena; é por eles que `proporcao.py` sabe se a cabeça é
+grande demais para o corpo): MoveNet SinglePose Thunder, do Google (Apache-2.0), o ONNX que
+huggingface.co/Xenova/movenet-singlepose-thunder publica em `onnx/model.onnx` (revisão
+`38296077a99667cdad67af5096ce7eeb9b327453`, baixado em 2026-12-26), byte a byte. sha256
+`3dca9f6e5f8a64dc9935a5be06fd8bf81bf01e696c9c05c6f2a650e0a401b763`. 25 MB: não mora no git, a imagem do pedido baixa com o
+sha256 fixo (`container/Dockerfile`); para rodar fora dela, baixe para esta pasta. Sem ele, `plano` diz que não mediu.

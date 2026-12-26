@@ -155,7 +155,9 @@ export const TOOL_TIMEOUT_SECONDS = {
   // the takes, the check, and the lipsync window after window (37 s of video took ~8 min on 12-17)
   dublar: 90 * 60,
   // (2026-12-22, CONTRATO_PEDIDOS 205) 4 to 8 min a scene, three at a time
-  trocar: 90 * 60
+  trocar: 90 * 60,
+  // (2026-12-26, CONTRATO_PEDIDOS 230) a still in ~1 min, a clip in 2 to 6
+  plano: 40 * 60
 } as const
 
 export const GATEWAY_ROUTES = {
@@ -176,7 +178,9 @@ export const GATEWAY_ROUTES = {
   // (2026-12-18, CONTRATO_PEDIDOS 188) a piece of video spoken in another language, the mouth following
   dublar: '/ferramentas/dublar',
   // (2026-12-22, CONTRATO_PEDIDOS 205) other clothes and another place at each snap of the fingers
-  trocar: '/ferramentas/trocar'
+  trocar: '/ferramentas/trocar',
+  // (2026-12-26, CONTRATO_PEDIDOS 230) the shots of a filmed scene, the clone in them
+  plano: '/ferramentas/plano'
 } as const
 
 export type ToolName = Exclude<keyof typeof GATEWAY_ROUTES, 'health'>
@@ -321,6 +325,8 @@ export const GATEWAY_ERRORS = {
   dubbingRedo: 'E_DUBLAGEM_REFAZER',
   /** (2026-12-22, CONTRATO_PEDIDOS 205) `trocar`: a scene was not made. What was paid stays in the cache. */
   sceneSwapFailed: 'E_TROCA_FALHOU',
+  /** (2026-12-26, CONTRATO_PEDIDOS 230) `plano`: a still or a clip was not made. What was paid stays in the cache. */
+  shotFailed: 'E_PLANO_FALHOU',
   /** In an `erro` line: anything else that broke on the station. */
   internal: 'E_ESTACAO'
 } as const
@@ -642,6 +648,91 @@ export type TrocarResult = {
   /** `fazer`: seconds paid in this call (the cache's not counted). */
   segundosPagos?: number
 }
+
+/*
+|--------------------------------------------------------------------------
+| plano
+|--------------------------------------------------------------------------
+|
+| (2026-12-26, CONTRATO_PEDIDOS 230) The shots of a FILMED scene
+| (`src/gateway/tools/plano.ts`, the `cinema` style): the whole scene made as
+| a film still, the order's clone in it, then moving. `preco` (free) says
+| what the film costs and writes it down: nothing is paid before a LATER
+| turn (the customer's answer). `foto` makes a still, `rosto` remakes only
+| the head of one with the clone's photos, `viva` moves one, `boca` makes a
+| clip say a sentence of the clone's voice. Usage line: `imagem`.
+|
+*/
+
+export type PlanoRequest =
+  | {
+      acao: 'preco'
+      quadros: number
+      rostos: number
+      segundos: number
+      fala: number
+    }
+  | {
+      acao: 'foto'
+      descricao: string
+      saida: string
+      pessoa: boolean
+      /** The clone's photo of `pessoa`, by number; null = the order's. */
+      foto: number | null
+      /** Shots of `plano` whose clothes, place and light stay. */
+      como: string[]
+      formato: PlanoFormato
+      nova: boolean
+    }
+  | {
+      acao: 'rosto'
+      quadro: string
+      /** Where the person looks and the expression. */
+      descricao: string
+      /** A folder: the tries and `folha.jpg`. */
+      saida: string
+      quantas: number
+      /** `x,y` (0 to 1): which face of the still. */
+      perto: string | null
+      /** One approved shot: the state of the face (dirt, frost, sweat) that stays. */
+      como: string[]
+      /** Pay although no photo of the clone is turned like the still, or its head is big for the body. */
+      assimMesmo: boolean
+      nova: boolean
+    }
+  | {
+      acao: 'viva'
+      quadro: string
+      descricao: string
+      saida: string
+      segundos: number
+      /** Move a still whose head was measured big for the body. */
+      assimMesmo: boolean
+      /** A near face that could not be measured was compared by eye. */
+      comparei: boolean
+      /** The customer's words that he does not want to see the stills first; null = he sees them. */
+      semMostrar: string | null
+      nova: boolean
+    }
+  | { acao: 'boca'; video: string; audio: string; saida: string }
+
+export const PLANO_FORMATOS = [
+  'retrato',
+  'feed',
+  'quadrado',
+  'paisagem'
+] as const
+export type PlanoFormato = (typeof PLANO_FORMATOS)[number]
+export const PLANO_MIN_SEGUNDOS = 3
+export const PLANO_MAX_SEGUNDOS = 10
+export const PLANO_MAX_DESCRICAO = 2500
+export const PLANO_MAX_COMO = 3
+export const PLANO_MAX_TENTATIVAS = 4
+/** Per job: the stills made and the seconds moved. */
+export const PLANO_FOTOS_MAX_PER_JOB = 60
+export const PLANO_SEGUNDOS_MAX_PER_JOB = 90
+
+export type PlanoResult = { linhas: string[]; arquivos: WorkPath[] }
 
 export type TranscreverResult = {
   saida: WorkPath
@@ -1587,6 +1678,7 @@ export type GatewayTools = {
   transcrever: ToolCall<TranscreverRequest, TranscreverResult>
   dublar: ToolCall<DublarRequest, DublarResult>
   trocar: ToolCall<TrocarRequest, TrocarResult>
+  plano: ToolCall<PlanoRequest, PlanoResult>
 }
 
 /**
