@@ -22,6 +22,13 @@
  *           types letter by letter: one sound per letter, the first at the
  *           time kept in `campos.<de>` (or `padrao` seconds after the
  *           card's `em`), the next ones `passo` seconds apart; 12 at most)
+ *           "cada:<lista>.<itens>" (2026-12-26, CONTRATO_PEDIDOS 231): the `em`
+ *           of each item of the list each item of `campos.<lista>` carries
+ *           (the scenes of a film, and what happens inside each)
+ *   quando  (231) only with "cada:": { <field>: [values] | true }: only the
+ *           items of `campos.<lista>` whose field is one of the values (true:
+ *           holds something) sound; with "cada:<lista>.<itens>" it is still
+ *           the OUTER item that is read (a scene of that kind)
  *   padrao  with "campo:" (K8): the field is optional and the screen does
  *           the thing all the same, this many seconds after the card's
  *           `em` (the closing card's name falls 0,25 s in when no `nomeEm`
@@ -110,6 +117,7 @@ export type SomDaTela = {
   doItem?: string
   doVolume?: string
   alterna?: string[]
+  quando?: Record<string, unknown[] | boolean | undefined>
   pedaco?: string
   sobre?: string
 }
@@ -900,11 +908,34 @@ export function sonsDaRegra(
         um(escritas.length ? Math.max(...escritas) + s.apos!.mais : em)
       )
     } else if (s.em.startsWith('cada:')) {
-      const itens = campos[s.em.slice(5)]
+      const [lista, dentro] = s.em.slice(5).split('.') as [string, string?]
+      const deFora = (
+        Array.isArray(campos[lista]) ? (campos[lista] as unknown[]) : []
+      ).filter(
+        item =>
+          !s.quando ||
+          (item &&
+            typeof item === 'object' &&
+            Object.entries(s.quando).every(([campo, vale]) => {
+              const v = (item as Record<string, unknown>)[campo]
+
+              if (vale === true) return cheio(v)
+
+              return Array.isArray(vale) ? vale.includes(v) : true
+            }))
+      )
+      const itens =
+        dentro === undefined
+          ? deFora
+          : deFora.flatMap(item => {
+              const l = (item as Record<string, unknown> | null)?.[dentro]
+
+              return Array.isArray(l) ? (l as unknown[]) : []
+            })
       const vez = (s.alterna ?? []).filter(noKit)
       let soaram = 0
 
-      for (const item of Array.isArray(itens) ? itens : []) {
+      for (const item of itens) {
         if (!item || typeof item !== 'object') continue
 
         const quando = (item as Record<string, unknown>)[s.no ?? 'em']

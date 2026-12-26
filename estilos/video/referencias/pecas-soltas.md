@@ -1,0 +1,52 @@
+# Peças soltas: o que um estilo sabe, em qualquer vídeo
+
+Abra ao escolher como mostrar cada ideia, em QUALQUER estilo. Um estilo é um jeito de contar, não uma lista fechada de efeitos: uma
+técnica boa de um serve no meio do outro. Às vezes seguir um estilo só, do começo ao fim, é o certo (o
+vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quantidade e as peças saem do pedido.
+
+## Como escolher
+
+1. Para cada ideia do vídeo, escreva o VERBO dela em uma palavra: cresce, quebra, compara, chega, junta, some, cabe, custa, demora.
+2. Procure na tabela quem faz esse verbo. Entre duas, a mais simples.
+3. Uma ou duas peças de fora por vídeo, num momento que pede. Elas vestem as cores e a letra DESTE vídeo, e a pessoa volta logo.
+4. Olhe a sequência inteira: se ela servisse para outro cliente trocando só as palavras, mude as peças, não as palavras.
+
+## O que cada uma faz
+
+`projeto tela nova <tela> --de estilos/<skill>/recursos/telas/<tela>`, e depois `projeto cartao por`. Leia o guia dela antes
+(`estilos/<skill>/referencias/<tela>.md`, quando há).
+
+| Quero mostrar | Tela | Skill | Sozinha, num cartão curto? |
+| --- | --- | --- | --- |
+| uma palavra que nasce, quebra, sobe ou ganha volume | `ponto` (`quica`, `corta`, `sobe`, `volume`) | animado | sim |
+| um número que corre, uma lista que desce, passos num caminho | `ponto` (`conta`, `lista`, `caminho`) | animado | sim |
+| um objeto que se desenha num traço | `ponto` (`desenha`), `linha_viva` | animado, ilustrado | sim |
+| uma frase que bate, estica, acende ou atravessa a tela | `letras_na_batida` | animado | sim |
+| o produto do cliente enorme, com a foto dele | `produto_em_destaque` | animado | sim, uma cena dela |
+| uma embalagem em 3D com o rótulo | `produto_3d` | animado | sim, uma cena dela |
+| um site ou sistema num notebook | `site_no_notebook` | animado | sim, uma cena dela |
+| dois jeitos de viver, com o tempo correndo | `versus` | animado | é um trecho inteiro |
+| quanto uma coisa é maior que a outra | `escala_real` | animado | é um trecho inteiro |
+| de onde vem, até onde chega | `globo` | animado | é um trecho inteiro |
+| quem passa quem ao longo dos anos | `corrida_de_barras` | animado | é um trecho inteiro |
+| um lugar montado peça por peça | `miniatura` | animado | é um trecho inteiro |
+| o que acontece por dentro | `e_se`, ou `cena3d` | animado, por_dentro | é um trecho inteiro |
+| personagens vivendo uma situação | `cena3d` | desenho_animado | sim |
+
+As telas do catálogo da biblioteca (`/work/biblioteca/src/telas/CATALOGO.md`) vêm antes destas quando já fazem o mesmo.
+
+## Para escrever a sua
+
+Quando nenhuma faz o verbo, escreva a tela (`referencias/tela-nova.md`) com o que a biblioteca já tem, em
+`biblioteca/src/telas/`: `transforma.tsx` (`Formas`: uma forma vira a outra; `Plano`, `Letras`, `Roleta`, `Risco`, `Corre`),
+`letreiro.tsx` (letra que enche o quadro), `mao.tsx` (escrita, seta e círculo à mão), `motion.tsx` (câmera que viaja por um
+cenário), `palco_3d.tsx` (volume, luz e textura).
+
+## Cuidados
+
+- Com a pessoa falando, uma peça de quadro inteiro fica de 2 a 4 s, na palavra que ela mostra (`--em 'fala:"…"'`), e volta para ela.
+- `ponto` no meio de um vídeo: `volta: false`.
+- O som da peça fica abaixo da voz. Duas músicas, nunca.
+- Num estilo que já enche o quadro (`letras_na_batida`, `ponto`, `filme_continuo`), a peça de fora entra NO LUGAR de um pedaço dele:
+  um cartão até ali, a peça, outro cartão dali em diante, cada um com os seus campos. Nunca uma por cima da outra.
+- O cliente mandou um vídeo e pediu "exatamente igual"? Aí as peças são as daquele vídeo.

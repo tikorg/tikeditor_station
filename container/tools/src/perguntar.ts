@@ -1594,6 +1594,14 @@ function guardarEstiloDito(dir: string, de: string, id: string) {
   writeFileSync(arquivo, JSON.stringify({ ...antes, [de]: id }))
 }
 
+/** (2026-12-26, CONTRATO_PEDIDOS 231) The same for a video's model: the next turn's PEDIDO.md says how it is made. */
+function guardarModeloDito(dir: string, modelo: string) {
+  const arquivo = path.join(dir, ...VISUAL_ARQUIVO.split('/'))
+
+  mkdirSync(path.dirname(arquivo), { recursive: true })
+  writeFileSync(arquivo, JSON.stringify({ modelo, dito: true }))
+}
+
 /**
  * (CONTRATO_PEDIDOS 192, 200) `perguntar --sem-visual <o que> "<the customer's
  * words>"`: the request itself says how the video looks, or asks for
@@ -1728,6 +1736,8 @@ export function semVisual(dir: string, oQue: string, trecho: string): string {
       visualDito: trecho.slice(0, 300)
     })
   )
+
+  if (modelo) guardarModeloDito(dir, modelo.id)
 
   return [
     `Anotado: o pedido já diz como o vídeo é ("${trecho.slice(0, 120)}"). O cartão não leva a escolha do modelo.${modelo ? ` Crie a peça com \`--modelo ${modelo.id}\`.` : ''}`,

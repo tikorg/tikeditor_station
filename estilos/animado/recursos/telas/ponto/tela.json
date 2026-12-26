@@ -1,0 +1,787 @@
+{
+  "id": "ponto",
+  "nome": "O ponto que conduz",
+  "resumo": "Um ponto da cor da marca leva o olho de uma cena à outra, sem corte. As cenas são peças soltas, na ordem que você escrever: a palavra que nasce dele, o objeto que ele desenha, o número que ele conta, a lista que ele desce, o caminho que ele percorre, a palavra cortada, com volume, que sobe.",
+  "quando": "Um vídeo limpo e gráfico, só de palavras, números e traços, em que uma coisa vira a outra; ou UMA cena dessas (de 2 a 4 s) no meio de um vídeo de qualquer estilo. Com fotos, celular e peças da marca: `motion_de_marca`. Frases que gritam, com o chão trocando de cor: `letras_na_batida`.",
+  "cheia": true,
+  "livre": true,
+  "campos": {
+    "cenas": "o filme: [{ em, jeito, … }], de 1 a 16, na ordem que VOCÊ escrever, repetidas ou não. `jeito`: quica, troca, corta, som, volume, sobe, chave, cores, desenha, conta, lista, caminho, assina. O que cada um pede está em `referencias/ponto.md`: `texto`, `linha` (a linha pequena), `itens` [{ em, texto | cor }], `desenho`, `numero`, `partes`, `regua` (só em `corta`, e só quando o assunto é vídeo), `chao` (\"claro\" | \"escuro\" | \"marca\")",
+    "batida": "os segundos entre dois tempos da música, medidos com `batida` (120 por minuto = 0.5; 100 = 0.6). Sem ela, 0.5",
+    "volta": "false quando o vídeo segue depois deste cartão, ou acaba de vez. Sem ele, o último quadro emenda no primeiro (um filme inteiro que roda em volta)",
+    "letra": "a fonte das palavras: a da marca, ou uma de `fontes lista`",
+    "marca": "\"#rrggbb\": a cor do ponto; sem ela, a da conta",
+    "papel": "\"#rrggbb\": o chão claro",
+    "noite": "\"#rrggbb\": o chão escuro"
+  },
+  "textos": [],
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "linha": {
+          "tipo": "texto",
+          "rotulo": "Linha pequena"
+        },
+        "numero": {
+          "tipo": "texto",
+          "rotulo": "Número"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 6.8
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 12,
+    "cenas": [
+      {
+        "em": 0,
+        "jeito": "quica",
+        "texto": "Argila",
+        "linha": "vira o que você quiser"
+      },
+      {
+        "em": 4,
+        "jeito": "caminho",
+        "chao": "escuro",
+        "itens": [
+          {
+            "em": 4.25,
+            "texto": "barro"
+          },
+          {
+            "em": 4.75,
+            "texto": "torno"
+          },
+          {
+            "em": 5.5,
+            "texto": "forno"
+          },
+          {
+            "em": 6.25,
+            "texto": "mesa"
+          }
+        ]
+      },
+      {
+        "em": 7.5,
+        "jeito": "assina",
+        "chao": "claro",
+        "texto": "Lume",
+        "itens": [
+          {
+            "em": 8,
+            "texto": "Cerâmica feita à mão"
+          },
+          {
+            "em": 9,
+            "texto": "Oficinas aos sábados"
+          }
+        ]
+      }
+    ],
+    "marca": "#e4572e"
+  },
+  "sons": [
+    {
+      "som": "drop-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "quica"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 0.93
+      },
+      "sobre": "o ponto quica"
+    },
+    {
+      "som": "drop-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "quica"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 1.93
+      },
+      "sobre": "o ponto quica"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "quica"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 2.1
+      },
+      "ganho": 0.14,
+      "sobre": "a palavra nasce"
+    },
+    {
+      "som": "drop-3",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "quica"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 2.95
+      },
+      "sobre": "o ponto acha o lugar dele na palavra"
+    },
+    {
+      "som": "drop-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "quica"
+        ],
+        "linha": true
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4.5
+      },
+      "sobre": "o ponto salta para a linha"
+    },
+    {
+      "som": "drop-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "quica"
+        ],
+        "linha": true
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 5
+      },
+      "sobre": "uma palavra da linha"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "troca"
+        ]
+      },
+      "alterna": [
+        "drop-low",
+        "drop-1",
+        "drop-2"
+      ],
+      "sobre": "a palavra troca"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "corta"
+        ]
+      },
+      "sobre": "a palavra entra"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "corta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 2
+      },
+      "ganho": 0.17,
+      "sobre": "o ponto sobe e puxa a linha do tempo"
+    },
+    {
+      "som": "snap",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "corta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 3.5
+      },
+      "sobre": "um corte na palavra"
+    },
+    {
+      "som": "snap",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "corta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4
+      },
+      "sobre": "um corte na palavra"
+    },
+    {
+      "som": "snap",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "corta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4.5
+      },
+      "sobre": "um corte na palavra"
+    },
+    {
+      "som": "lock",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "corta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 5.5
+      },
+      "sobre": "a palavra se junta"
+    },
+    {
+      "som": "climb",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "som"
+        ]
+      },
+      "sobre": "a câmera mergulha no som"
+    },
+    {
+      "som": "thud",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "som"
+        ]
+      },
+      "atraso": 0.03,
+      "sobre": "o medidor enche a tela"
+    },
+    {
+      "som": "implode",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "som"
+        ]
+      },
+      "atraso": -0.04,
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4
+      },
+      "sobre": "o ponto engole o som"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "volume"
+        ]
+      },
+      "ganho": 0.14,
+      "sobre": "a palavra aparece"
+    },
+    {
+      "som": "glide",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "volume"
+        ]
+      },
+      "atraso": 0.85,
+      "ganho": 0.18,
+      "sobre": "a palavra cresce e vira o bloco"
+    },
+    {
+      "som": "detent-1",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "volume"
+        ]
+      },
+      "alterna": [
+        "detent-1",
+        "detent-2",
+        "detent-3"
+      ],
+      "sobre": "a letra troca"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "atraso": 0.24,
+      "sobre": "o ponto cai na palavra"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 2
+      },
+      "ganho": 0.16,
+      "sobre": "a palavra sobe"
+    },
+    {
+      "som": "note-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 3.0
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "note-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 3.5
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "note-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4.0
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "note-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4.5
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "note-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 5.0
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "note-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 5.5
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "note-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 6.0
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "note-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "sobe"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 6.5
+      },
+      "sobre": "o ponto dá um salto na curva"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "chave"
+        ]
+      },
+      "atraso": 0.06,
+      "sobre": "o ponto vira o botão da chave"
+    },
+    {
+      "som": "switch",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "chave"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 1.5
+      },
+      "sobre": "a luz apaga"
+    },
+    {
+      "som": "glitter",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "cores"
+        ]
+      },
+      "ganho": 0.16,
+      "sobre": "a roda abre"
+    },
+    {
+      "som": "glass-1",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "cores"
+        ]
+      },
+      "alterna": [
+        "glass-1",
+        "glass-2",
+        "glass-3"
+      ],
+      "sobre": "o ponto escolhe uma cor"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "desenha"
+        ]
+      },
+      "atraso": 0.05,
+      "ganho": 0.15,
+      "sobre": "o ponto começa a desenhar"
+    },
+    {
+      "som": "glide",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "desenha"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 1.5
+      },
+      "ganho": 0.14,
+      "sobre": "o traço corre"
+    },
+    {
+      "som": "drop-3",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "desenha"
+        ],
+        "texto": true
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4
+      },
+      "sobre": "o ponto cai na palavra"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "conta"
+        ]
+      },
+      "atraso": 0.12,
+      "sobre": "o ponto entra na volta"
+    },
+    {
+      "som": "detent-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "conta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 1.5
+      },
+      "sobre": "o número corre"
+    },
+    {
+      "som": "detent-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "conta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 2.0
+      },
+      "sobre": "o número corre"
+    },
+    {
+      "som": "detent-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "conta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 2.5
+      },
+      "sobre": "o número corre"
+    },
+    {
+      "som": "detent-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "conta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 3.0
+      },
+      "sobre": "o número corre"
+    },
+    {
+      "som": "detent-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "conta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 3.5
+      },
+      "sobre": "o número corre"
+    },
+    {
+      "som": "glass-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "conta"
+        ]
+      },
+      "mais": {
+        "campo": "batida",
+        "padrao": 0.5,
+        "vezes": 4
+      },
+      "sobre": "o número chega"
+    },
+    {
+      "som": "drop-1",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "lista"
+        ]
+      },
+      "alterna": [
+        "drop-1",
+        "drop-2",
+        "drop-3"
+      ],
+      "sobre": "o ponto desce para o item"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "caminho"
+        ]
+      },
+      "alterna": [
+        "drop-low",
+        "drop-1",
+        "drop-2"
+      ],
+      "sobre": "o ponto chega à parada"
+    },
+    {
+      "som": "sub",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.05,
+      "ganho": 0.24,
+      "sobre": "o nome assina"
+    },
+    {
+      "som": "glass-3",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.14,
+      "sobre": "o ponto acha o lugar dele no nome"
+    },
+    {
+      "som": "drop-1",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.45,
+      "alterna": [
+        "drop-1",
+        "drop-3"
+      ],
+      "sobre": "o ponto pousa na linha"
+    }
+  ],
+  "tempos": [
+    "cenas[].em",
+    "cenas[].itens[].em"
+  ],
+  "pedacos": {}
+}

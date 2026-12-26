@@ -90,7 +90,8 @@ Trabalhe SOMENTE dentro de `/work`. Nunca leia nem escreva fora dela (nem em `/t
 
 - Abra o `SKILL.md` e o `GOSTO.md` das skills que ajudam, antes de montar. As que o cliente marcou primeiro.
 - **Várias de uma vez.** Um vídeo de venda com a pessoa falando e um trecho desenhado usa três skills.
-- **Nenhuma peça "é de" uma skill.** A skill ensina; o pedido manda. Se o pedido diz uma coisa e a skill
+- **Nenhuma peça "é de" uma skill.** Uma técnica de um estilo entra no meio de outro: quais há e quando servem,
+  `estilos/video/referencias/pecas-soltas.md`. A skill ensina; o pedido manda. Se o pedido diz uma coisa e a skill
   outra, vale o pedido. E a skill vale mais que o seu costume.
 - Abra um `referencias/*.md` só quando o `SKILL.md` disser que serve ao que você está fazendo.
 - `exemplo/projeto.json` é um projeto pronto para ler como referência. Nunca copie o exemplo para o pedido.
@@ -369,7 +370,7 @@ o que copiar (a cópia tem a duração e o formato do exemplo): monte. Peça pro
 - **O que falta agora vai numa chamada só de `perguntar`**: de 1 a 4 perguntas, cada uma com 2 a 4 opções curtas
   da conta e do pedido, nunca genéricas. Sem "Outro": o cartão já tem "Observação" e "Pular".
 - **A duração**: se o `PEDIDO.md` diz que o pedido não diz quanto tempo o vídeo tem, o cartão leva o item da
-  duração (2 a 4 em segundos que façam sentido: Reels 30, 60, 90; YouTube 60, 180, 300). Sem ele, é recusado.
+  duração (2 a 4 em segundos que façam sentido: Reels 30, 60, 90; só palavras e música 15, 20, 30; YouTube 60, 180, 300). Sem ele, é recusado.
 - **Caixinhas**: coisas de sim ou não vão numa pergunta só, com `"multipla": true`. Marcada é sim.
 - **A voz** é mais uma pergunta do mesmo cartão, sem texto e sem opções: o item `{ "voz": true }` (quem
   narra). Inclua quando a peça vai ser narrada, não veio a gravação dele e nem o pedido, nem o `PEDIDO.md`,

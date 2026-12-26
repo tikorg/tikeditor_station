@@ -44,8 +44,8 @@ uma gravação da pessoa: aqui o material é a coisa de verdade.
 
 ## Os filmes prontos
 
-Treze modelos são um filme inteiro numa tela, que você reescreve com o pedido. Quando o `PEDIDO.md` diz um deles em
-"O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim. As
+Quatorze modelos são um filme inteiro numa tela, que você reescreve com o pedido. Quando o `PEDIDO.md` diz um deles em
+"O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim (menos `ponto`: ali a ordem é sua). As
 cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, a música e o "Antes de responder" valem.
 
 | Filme | Tela e referência (`referencias/<tela>.md`) |
@@ -63,8 +63,10 @@ cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, 
 | Miniatura | `miniatura` |
 | E se…? | `e_se` |
 | Motion de marca | `motion_de_marca` |
+| O ponto que conduz | `ponto`: não é um filme pronto, são treze peças soltas. A referência ensina a escolher; a sequência é sua |
 
-Sem escolha no `PEDIDO.md`, um deles só entra quando as palavras do cliente descrevem aquele filme.
+Sem escolha no `PEDIDO.md`, um deles só entra INTEIRO quando as palavras do cliente descrevem aquele filme. Uma peça de um deles
+serve em qualquer vídeo: a skill de vídeo tem a tabela, "Peças soltas".
 
 ## As cenas (um vídeo de 30 s; ajuste ao pedido)
 
@@ -151,7 +153,7 @@ diz como foi montado.
 
 | Arquivo | Quando abrir |
 | --- | --- |
-| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md`, `referencias/corrida_de_barras.md`, `referencias/escala_real.md`, `referencias/versus.md`, `referencias/globo.md`, `referencias/miniatura.md`, `referencias/e_se.md`, `referencias/motion_de_marca.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
+| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md`, `referencias/corrida_de_barras.md`, `referencias/escala_real.md`, `referencias/versus.md`, `referencias/globo.md`, `referencias/miniatura.md`, `referencias/e_se.md`, `referencias/motion_de_marca.md`, `referencias/ponto.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
 | `referencias/lancamento.md` | sempre, menos num filme pronto: a estrutura de um filme de lançamento, cena a cena, o ritmo e o que um bloco tem |
 | `referencias/som.md` | sempre: a música, um som por ação, o grave que entra no primeiro resultado |
 | `referencias/tomada.md` | um filme de lançamento de sistema, app ou site: a tomada (motion design em código), a tela `tomada` pronta, como escrever a sua e como VER o movimento |
