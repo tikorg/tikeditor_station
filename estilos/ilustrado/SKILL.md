@@ -15,7 +15,7 @@ vídeo explica uma ideia que não tem imagem real.
 - **Ideias parecidas ganham objetos diferentes.** "Passo 1" e "passo 2" nunca têm a mesma montagem.
 - **3 a 5 peças por cena**: uma principal, grande e no meio, e as outras em volta, cada uma na sua palavra.
   Nunca mais de 3 s sem nada novo. Uma peça sozinha no palco é cena rala ("Cena cheia", abaixo); só uma
-  cena de menos de 2,5 s pode ter 2.
+  cena de menos de 2,5 s pode ter 2, e só a de uma ideia só (abaixo) pode ter 1.
 - **Cada peça entra na palavra que a diz.** Nunca "no relógio".
 - **O tom segue a fala**: a noite, o que pesa, o que está escondido = "escuro"; o dia, o que fica à vista,
   a explicação calma = "claro". Um contraste da fala vira a troca de tom. Nenhuma peça tem tom fixo.
@@ -68,6 +68,23 @@ palavra que o diz, com muito espaço em volta e uma cor só, a da marca. É a te
 `cena` junto. Serve a quem explica uma ideia, faz um jogo com quem assiste ("qual parece mais caro?") ou quer um visual
 sofisticado e quieto. Leia `referencias/linha_viva.md` antes de montar: "3 a 5 peças por cena" e "Cena cheia" são da tela
 `cena` e não valem nela. A legenda faz parte deste visual: ele sempre leva uma, sem o pedido pedir.
+
+## A cena de uma ideia só
+
+Antes de montar, escolha de uma a três partes da fala que são UMA ideia: a resposta curta ("O sono."), a virada, a frase
+final. Nelas a cena tem UMA peça, de ponta a ponta do palco, e nada em volta: depois de cenas cheias, é ela que faz o olho
+parar. Ela ganha a própria cena, de até 3,5 s, mesmo que seja só uma palavra: não a junte com a pergunta que veio antes.
+
+- A peça é o próprio assunto: a palavra (`texto` com `tamanho` 220 a 300, no meio do palco, y 500), o número, a fachada, o
+  celular. Se der, ela faz o que a frase diz: a luz apaga (`lanterna`), o número cai, o relógio anda.
+- Ela já está na tela quando a cena abre: comece a cena NA palavra (`--em 'fala:"açúcar"'`) com a peça em `em` 0, e deixe a
+  cena anterior segurar até ali. Palco vazio esperando a palavra não é espaço, é buraco. Vale para toda cena do vídeo.
+- Nenhum `chip` para encher. Uma etiqueta repetindo a fala ("no dia seguinte", "o que muda") não mostra nada, nem aqui nem
+  numa cena cheia, e enquanto está sozinha na tela é um quadro vazio.
+- Lista, passo, preço, erro numerado e comparação informam: são sempre cena cheia, como abaixo.
+
+**Quando a fala pergunta a quem assiste** ("qual das duas?", "qual é a diferença?"), as opções ficam lado a lado, do mesmo
+tamanho e sem dizer qual é a certa, até a palavra da resposta. Só nela uma ganha a cor da marca ou o `carimbo`.
 
 ## Cena cheia (o que mais se erra)
 

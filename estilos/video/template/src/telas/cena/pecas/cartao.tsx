@@ -1,5 +1,5 @@
 import { ease, F, fadeIn, ramp, SPRINGS, spr } from "../../../take";
-import { alpha, COR, fonts, P } from "../paleta";
+import { alpha, COR, corLivre, fonts, nomeDaCor, P } from "../paleta";
 import { junto, sombraCartao } from "../luz";
 import { caber, LETRA_MIN, umaLinha } from "../medida";
 import { ou, t } from "../jeito";
@@ -125,11 +125,11 @@ export const cartao = peca<Cartao>({
     };
     const chipEl = p.chip && (
       <div style={{ display: "flex", justifyContent: coluna ? "center" : "flex-start", marginTop: 16, opacity: fadeIn(chip), transform: `scale(${0.6 + 0.4 * chip})`, transformOrigin: coluna ? "50% 50%" : "0 50%" }}>
-        <div style={{ padding: "8px 22px", borderRadius: 999, background: alpha(COR[p.chip.cor ?? "verde"], 0.14), color: COR[p.chip.cor ?? "verde"], fontFamily: fonts.text, fontWeight: 800, fontSize: MIUDO, whiteSpace: "nowrap" }}>{p.chip.texto}</div>
+        <div style={{ padding: "8px 22px", borderRadius: 999, background: alpha(COR[nomeDaCor(p.chip.cor, ["vermelho", "verde", "marca"], "verde")], 0.14), color: COR[nomeDaCor(p.chip.cor, ["vermelho", "verde", "marca"], "verde")], fontFamily: fonts.text, fontWeight: 800, fontSize: MIUDO, whiteSpace: "nowrap" }}>{p.chip.texto}</div>
       </div>
     );
     const nota = p.nota && (
-      <div style={{ fontFamily: fonts.mono, fontSize: MIUDO, color: (p.nota.cor ?? "marca") === "marca" ? (escuro ? P.aHi : P.a) : COR[p.nota.cor!], marginTop: 10, maxWidth: "100%", ...umaLinha }}>{p.nota.texto}</div>
+      <div style={{ fontFamily: fonts.mono, fontSize: MIUDO, color: nomeDaCor(p.nota.cor, ["vermelho", "verde", "marca"], "marca") === "marca" ? (escuro ? P.aHi : P.a) : COR[nomeDaCor(p.nota.cor, ["vermelho", "verde", "marca"], "marca")], marginTop: 10, maxWidth: "100%", ...umaLinha }}>{p.nota.texto}</div>
     );
     return (
       <div style={{ position: "absolute", inset: 0, filter: lose ? `grayscale(${lose})` : undefined, opacity: 1 - 0.5 * lose, transform: `translateY(${-10 * Math.min(1, win)}px) scale(${1 + 0.035 * win})` }}>
@@ -138,7 +138,7 @@ export const cartao = peca<Cartao>({
           <div style={{ position: "absolute", inset: 0, padding: "32px 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
             {p.icone && (
               <div style={{ height: 130, display: "flex", alignItems: "center" }}>
-                <Ladrilho tipo={p.icone} cor={p.corIcone ?? P.a} tamanho={104} />
+                <Ladrilho tipo={p.icone} cor={corLivre(p.corIcone, P.a)} tamanho={104} />
               </div>
             )}
             {p.titulo && <div style={{ fontFamily: fonts.text, fontWeight: 800, fontSize: tituloDe(p).tamanho, color: ink, letterSpacing: -0.5, lineHeight: "52px", maxWidth: vao(p), ...umaLinha }}>{junto(p.titulo)}</div>}
@@ -157,7 +157,7 @@ export const cartao = peca<Cartao>({
               </div>
             )}
             <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-              {p.icone && <Ladrilho tipo={p.icone} cor={p.corIcone ?? P.a} />}
+              {p.icone && <Ladrilho tipo={p.icone} cor={corLivre(p.corIcone, P.a)} />}
               {temCheck(p) && (
                 <div style={{ width: 44, height: 44, borderRadius: 11, border: `3px solid ${ticked > 0 ? P.green : t(escuro ? "#6a6057" : "#c9bfb1")}`, background: ticked > 0 ? P.green : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   {ticked > 0 && <div style={{ transform: `scale(${ticked})` }}><Simbolo tipo="ok" tamanho={30} traco={3} /></div>}

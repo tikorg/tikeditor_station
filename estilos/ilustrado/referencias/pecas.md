@@ -157,7 +157,7 @@ números de cada cena vêm da fala e do pedido do cliente. Cada linha vai dentro
 ## Confira antes de pôr a cena
 
 - [ ] Cada peça tem a caixa entre y 40 e 960? (y ± metade da altura × escala)
-- [ ] A cena tem 3 peças ou mais, a principal com a escala de "Cena cheia", e alguma peça abaixo de y 600?
+- [ ] A cena tem 3 peças ou mais (ou é a de uma ideia só, com uma peça enorme), a principal com a escala de "Cena cheia", e alguma peça abaixo de y 600?
 - [ ] Nenhuma base cobre outra base?
 - [ ] Texto na metade de baixo fica até x 925? (no Reels os botões ficam à direita)
 - [ ] Nenhuma escala abaixo da mínima?

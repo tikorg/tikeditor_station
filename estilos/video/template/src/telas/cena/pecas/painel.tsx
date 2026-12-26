@@ -1,5 +1,5 @@
 import { bump, F, fadeIn, SPRINGS, spr } from "../../../take";
-import { alpha, fonts, P } from "../paleta";
+import { alpha, corLivre, fonts, nomeDaCor, P } from "../paleta";
 import { rnd, sombraCartao } from "../luz";
 import { ou, t } from "../jeito";
 import { peca, type Base } from "../peca";
@@ -91,7 +91,7 @@ export const painel = peca<Painel>({
           if (f < at - 1) return null;
           return (
             <div key={i} style={{ position: "absolute", left: 48, top: top + i * ROW, width: w - 96, height: ROW - 14, display: "flex", alignItems: "center", gap: 28, opacity: fadeIn(e), transform: `translateX(${(1 - e) * 90}px)` }}>
-              {l.icone && <Ladrilho tipo={l.icone} cor={l.cor ?? P.a} />}
+              {l.icone && <Ladrilho tipo={l.icone} cor={corLivre(l.cor, P.a)} />}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontFamily: fonts.text, fontWeight: 700, fontSize: 38, color: ink, letterSpacing: -0.5, whiteSpace: "nowrap" }}>{l.rotulo}</div>
                 {l.sub && <div style={{ fontFamily: fonts.mono, fontSize: 22, color: ink2, marginTop: 2 }}>{l.sub}</div>}
@@ -103,7 +103,7 @@ export const painel = peca<Painel>({
         })}
         {p.rodape && f >= F(p.rodape.em) - 1 && (
           <div style={{ position: "absolute", left: 48, top: top + p.linhas.length * ROW + 8, display: "flex", alignItems: "center", gap: 12, opacity: fadeIn(foot), fontFamily: fonts.mono, fontSize: 24, color: ink2 }}>
-            <div style={{ width: 14, height: 14, borderRadius: 7, background: { marca: P.a, verde: P.green, vermelho: P.red }[p.rodape.cor ?? "marca"] }} />
+            <div style={{ width: 14, height: 14, borderRadius: 7, background: { marca: P.a, verde: P.green, vermelho: P.red }[nomeDaCor(p.rodape.cor, ["vermelho", "verde", "marca"], "marca")] }} />
             {p.rodape.texto}
           </div>
         )}

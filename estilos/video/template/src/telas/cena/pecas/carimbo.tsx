@@ -1,5 +1,5 @@
 import { F, fadeIn, SPRINGS, spr, squash } from "../../../take";
-import { alpha, fonts, P } from "../paleta";
+import { alpha, fonts, nomeDaCor, P } from "../paleta";
 import { degrade, jeito, sombra, t } from "../jeito";
 import { peca, type Base } from "../peca";
 
@@ -28,7 +28,7 @@ export const carimbo = peca<Carimbo>({
     const at = F(p.em);
     const e = spr(f, at, SPRINGS.snap);
     const sq = squash(f, at + 3, 0.12, 14);
-    const cor = { vermelho: P.red, verde: P.green, marca: P.a }[p.cor ?? "vermelho"];
+    const cor = { vermelho: P.red, verde: P.green, marca: P.a }[nomeDaCor(p.cor, ["vermelho", "verde", "marca"], "vermelho")];
     const k = 1.9 - 0.9 * e;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: fadeIn(e), transform: `rotate(${p.angulo ?? -8}deg) scale(${k * sq.sx}, ${k * sq.sy})` }}>

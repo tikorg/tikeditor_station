@@ -1,5 +1,5 @@
 import { F, fadeIn, hop, SPRINGS, spr } from "../../../take";
-import { alpha, fonts, P } from "../paleta";
+import { alpha, fonts, nomeDaCor, P } from "../paleta";
 import { junto } from "../luz";
 import { largura, quebrar } from "../medida";
 import { aro, jeito, letreiro, ou, Solto, sombra } from "../jeito";
@@ -39,7 +39,7 @@ export const chip = peca<Chip>({
   numero: p => /(R\$|US\$|\$|€|£)\s?\d|\d\s?%/.test(p.texto),
   letra: chipT,
   Desenho: ({ p, escuro }) => {
-    const kind = p.cor ?? "neutro";
+    const kind = nomeDaCor(p.cor, ["neutro", "vermelho", "verde", "marca"], "neutro");
     const c = COR(escuro)[kind];
     const dot = chipDot(p);
     return (
@@ -80,7 +80,7 @@ export const texto = peca<Texto>({
   letras: true,
   Desenho: ({ p, escuro }) => {
     const contorno = useContorno();
-    const c = { tinta: escuro ? P.txt : P.ink, marca: escuro ? P.aHi : P.a, vermelho: P.red, verde: P.green, cinza: escuro ? P.txt2 : P.ink2 }[p.cor ?? "tinta"];
+    const c = { tinta: escuro ? P.txt : P.ink, marca: escuro ? P.aHi : P.a, vermelho: P.red, verde: P.green, cinza: escuro ? P.txt2 : P.ink2 }[nomeDaCor(p.cor, ["tinta", "marca", "vermelho", "verde", "cinza"], "tinta")];
     const family = p.fonte === "mono" ? fonts.mono : p.fonte === "texto" ? fonts.text : fonts.display;
     return (
       // a small loose text takes the look's paper strip under it (a big word keeps the outline around its letters)

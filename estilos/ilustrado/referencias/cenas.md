@@ -9,7 +9,7 @@
   a voz já diz.
 - Uma cena dura de 2 a 6 s (o `projeto conferir` avisa acima de 7 s). Uma frase longa com duas ideias = duas
   cenas.
-- 3 a 5 peças por cena (2 só numa cena de menos de 2,5 s). Uma peça principal (a maior, no meio) e as
+- 3 a 5 peças por cena (2 só numa cena de menos de 2,5 s; 1, enorme, na cena de uma ideia só do `SKILL.md`). Uma peça principal (a maior, no meio) e as
   outras em volta, entrando depois, cada uma na sua palavra. As caixas, juntas, ocupam o palco de perto de
   y 150 até perto de y 850: `SKILL.md`, "Cena cheia", tem as escalas e dois exemplos medidos.
 - A cena começa ~0,1 s antes da palavra da primeira peça: `--em 'fala:"primeiro"-0.12'`. Palco vazio por mais

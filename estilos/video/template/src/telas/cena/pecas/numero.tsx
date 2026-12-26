@@ -1,6 +1,6 @@
 import { RISE_LENGTH } from "../../../sfx";
 import { bump, F, fadeIn, SPRINGS, spr, squash } from "../../../take";
-import { alpha, fonts, mix, P } from "../paleta";
+import { alpha, fonts, mix, nomeDaCor, P } from "../paleta";
 import { rnd } from "../luz";
 import { letreiro, ou, Solto } from "../jeito";
 import { peca, useContorno, type Base } from "../peca";
@@ -60,7 +60,7 @@ export const numero = peca<Numero>({
     const final = texto(p);
     // while rolling, every digit is a random one that changes every 2 frames
     const shown = rolling ? final.replace(/\d/g, (_, k: number) => String(Math.floor(rnd(Math.floor(f / 2), k + 3) * 10))) : final;
-    const cor = p.cor ?? "marca";
+    const cor = nomeDaCor(p.cor, ["marca", "tinta", "vermelho", "verde"], "marca");
     const base = { marca: escuro ? P.aNoite : P.a, tinta: escuro ? P.txt : P.ink, vermelho: P.red, verde: P.green }[cor];
     const hi = cor === "marca" ? P.aHi : mix(base, "#ffffff", 0.3);
     const lo = cor === "marca" ? P.aLo : mix(base, "#000000", 0.3);

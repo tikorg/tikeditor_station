@@ -1,5 +1,5 @@
 import { F, squash } from "../../../take";
-import { fonts, P } from "../paleta";
+import { corLivre, fonts, P } from "../paleta";
 import { faces, sombraChao } from "../luz";
 import { ou } from "../jeito";
 import { peca, type Base } from "../peca";
@@ -40,7 +40,7 @@ export const caixa = peca<Caixa>({
   sons: p => [{ t: p.em + 0.28, kind: "knock", on: p.rotulo ?? "caixa" }],
   Desenho: ({ p, f, escuro }) => {
     const m = medida(p);
-    const c = faces(p.cor ?? P.a);
+    const c = faces(corLivre(p.cor, P.a));
     const sq = squash(f, F(p.em) + 8, 0.1, 16);
     const W = m.w + m.dx;
     const H = m.h + m.dy;

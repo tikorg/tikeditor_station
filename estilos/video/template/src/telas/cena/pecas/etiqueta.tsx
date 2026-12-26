@@ -1,5 +1,5 @@
 import { F, fadeIn, SPRINGS, spr } from "../../../take";
-import { fonts, P } from "../paleta";
+import { fonts, nomeDaCor, P } from "../paleta";
 import { swing } from "../luz";
 import { degrade, jeito, sombra, t } from "../jeito";
 import { peca, type Base } from "../peca";
@@ -36,7 +36,7 @@ export const etiqueta = peca<Etiqueta>({
     // the drop, the damped swing after it, then a slow pendulum that never quite stops
     const settle = swing(f, at + 5, 10, 1.6, 2.2);
     const pendulum = f > at ? 2.2 * Math.sin(((f - at) / 30) * ((2 * Math.PI) / 3.4)) * Math.min(1, (f - at) / 40) : 0;
-    const head = { vermelho: P.red, marca: P.a, verde: P.green }[p.cor ?? "vermelho"];
+    const head = { vermelho: P.red, marca: P.a, verde: P.green }[nomeDaCor(p.cor, ["vermelho", "verde", "marca"], "vermelho")];
     return (
       <div style={{ position: "absolute", left: 0, top: -(1 - e) * 760, width: W, height: corda + TAG, opacity: fadeIn(e), transformOrigin: `${W / 2}px 0px`, transform: `rotate(${settle + pendulum}deg)` }}>
         <div style={{ position: "absolute", left: W / 2 - 1, top: 0, width: 2, height: corda + 18, background: jeito().id === "estudio" ? "rgba(255,240,220,.6)" : P.ink2 }} />

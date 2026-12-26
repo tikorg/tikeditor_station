@@ -1,5 +1,5 @@
 import { ease, F, ramp } from "../../../take";
-import { P } from "../paleta";
+import { nomeDaCor, P } from "../paleta";
 import { ou } from "../jeito";
 import { peca, type Base } from "../peca";
 
@@ -69,7 +69,7 @@ export const seta = peca<Seta>({
     }
     const at = F(p.em);
     const d = ramp(f, at, at + F(p.duracao ?? 0.5), ease.inOut);
-    const color = { marca: escuro ? P.aHi : P.a, tinta: escuro ? P.txt : P.ink, vermelho: P.red, verde: P.green }[p.cor ?? "marca"];
+    const color = { marca: escuro ? P.aHi : P.a, tinta: escuro ? P.txt : P.ink, vermelho: P.red, verde: P.green }[nomeDaCor(p.cor, ["marca", "tinta", "vermelho", "verde"], "marca")];
     const sw = p.espessura ?? 10;
     const angle = (Math.atan2(b.y - c.y, b.x - c.x) * 180) / Math.PI;
     const head = ramp(f, at + F(p.duracao ?? 0.5) - 4, at + F(p.duracao ?? 0.5) + 2, ease.out);

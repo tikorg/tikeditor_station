@@ -157,3 +157,9 @@ export const COR = {
     return P.a;
   },
 };
+
+/** O nome de cor que a peça usa: o que foi escrito, se ela o conhece, senão o padrão dela. Um nome que não existe
+    ("branco" num chip) dava uma cor vazia à conta de cores e derrubava o render do vídeo inteiro (2026-12-26). */
+export const nomeDaCor = <K extends string>(cor: unknown, nomes: readonly K[], padrao: K): K => ((nomes as readonly unknown[]).includes(cor) ? (cor as K) : padrao);
+/** A cor de uma peça que aceita qualquer uma: "#rrggbb", ou um dos nomes de `COR`; outra coisa é o padrão. */
+export const corLivre = (cor: unknown, padrao: string): string => (typeof cor !== "string" ? padrao : /^#[0-9a-f]{6}$/i.test(cor) ? cor : Object.hasOwn(COR, cor) ? COR[cor as keyof typeof COR] : padrao);

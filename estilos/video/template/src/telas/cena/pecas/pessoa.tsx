@@ -1,5 +1,5 @@
 import { ease, F, fadeIn, ramp, SPRINGS, spr } from "../../../take";
-import { alpha, fonts, mix, P } from "../paleta";
+import { alpha, corLivre, fonts, mix, P } from "../paleta";
 import { faces, sombraCartao, sombraChao } from "../luz";
 import { ou, Solto, sombra, t } from "../jeito";
 import { peca, type Base } from "../peca";
@@ -33,7 +33,7 @@ export const pessoa = peca<Pessoa>({
   tempos: p => [...(p.selo ? [p.selo.em, ...(p.selo.saiEm !== undefined ? [p.selo.saiEm] : [])] : []), ...(p.apagaEm !== undefined ? [p.apagaEm] : [])],
   sons: p => [{ t: p.em + 0.05, kind: "pop" }, ...(p.selo ? [{ t: p.selo.em, kind: "pop" as const, on: p.selo.texto }] : [])],
   Desenho: ({ p, f, escuro }) => {
-    const cor = p.cor ?? P.a;
+    const cor = corLivre(p.cor, P.a);
     const badge = p.selo ? spr(f, F(p.selo.em), SPRINGS.pop) * (p.selo.saiEm !== undefined ? 1 - ramp(f, F(p.selo.saiEm), F(p.selo.saiEm) + 6, ease.in) : 1) : 0;
     const gone = p.apagaEm !== undefined ? ramp(f, F(p.apagaEm), F(p.apagaEm) + 10, ease.out) : 0;
     // (K3) a person with no name still draws ("?"): the tool refuses it, an old project may have it
