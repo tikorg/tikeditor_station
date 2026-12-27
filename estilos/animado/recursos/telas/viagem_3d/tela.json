@@ -1,0 +1,347 @@
+{
+  "id": "viagem_3d",
+  "nome": "A viagem da ficha",
+  "resumo": "Um mundo claro em 3D com a cara da marca: uma ficha de metal com a logo cunhada, um celular com a tela do cliente, um cartão e um globo de pontos. Um objeto vira o outro sem corte: a ficha cai no celular, vira pilha e coluna, voa pelo globo, o cartão gira e vira a ficha que assina.",
+  "quando": "Mostrar um app, um serviço, um clube, um pagamento, um resultado que cresce ou um caminho entre cidades com cara de lançamento de produto; ou UMA cena dessas (de 2 a 5 s) no meio de um vídeo de qualquer estilo. Só palavras, números e traços: `ponto`. Com fotos do cliente: `motion_de_marca`.",
+  "cheia": true,
+  "livre": true,
+  "campos": {
+    "cenas": "o filme: [{ em, jeito, … }], de 1 a 10, na ordem que VOCÊ escrever. `jeito`: ficha, chove, cresce, lista, encosta, viaja, assina. O que cada um pede está em `referencias/viagem_3d.md`: `palavra` e `destaque` (o título, com o fim nas cores da marca), `linha`, `rotulo`, `numero`, `selo`, `aviso`, `cartao`, `chip`, `itens` [{ texto, valor, icone, lat, lon }]",
+    "selo": "o que vai cunhado na ficha, no celular e no cartão: até 3 letras, um ícone da biblioteca ou um arquivo de logo sem fundo. Sem ele, a logo da conta (ou a inicial do nome)",
+    "nome": "o nome escrito no cartão; sem ele, o da conta",
+    "letra": "a fonte: a da marca, ou uma de `fontes lista`",
+    "marca": "\"#rrggbb\": a cor do celular, do cartão e dos destaques; sem ela, a da conta",
+    "acento": "\"#rrggbb\": a segunda cor dos degradês; sem ela, uma vizinha mais quente",
+    "metal": "\"#rrggbb\": a cor da ficha; sem ela, ouro",
+    "papel": "\"#rrggbb\": o chão, sempre claro"
+  },
+  "textos": [],
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "palavra": {
+          "tipo": "texto",
+          "rotulo": "Título"
+        },
+        "destaque": {
+          "tipo": "texto",
+          "rotulo": "Título em cor"
+        },
+        "linha": {
+          "tipo": "texto",
+          "rotulo": "Linha pequena"
+        },
+        "rotulo": {
+          "tipo": "texto",
+          "rotulo": "Nome do número"
+        },
+        "numero": {
+          "tipo": "texto",
+          "rotulo": "Número"
+        },
+        "selo": {
+          "tipo": "texto",
+          "rotulo": "Pílula"
+        },
+        "aviso": {
+          "tipo": "texto",
+          "rotulo": "Recado"
+        },
+        "cartao": {
+          "tipo": "texto",
+          "rotulo": "Texto do cartão"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 3.4
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 14.6,
+    "cenas": [
+      {
+        "em": 0,
+        "jeito": "chove",
+        "palavra": "Todo café",
+        "destaque": "conta.",
+        "linha": "Cada xícara vira uma ficha.",
+        "rotulo": "Suas fichas",
+        "numero": "30",
+        "selo": "+1 hoje",
+        "itens": [
+          {
+            "icone": "xicara",
+            "texto": "Pedir"
+          },
+          {
+            "icone": "presente",
+            "texto": "Trocar"
+          }
+        ]
+      },
+      {
+        "em": 3.9,
+        "jeito": "cresce",
+        "palavra": "Junte",
+        "destaque": "mais.",
+        "linha": "Em dobro de segunda a quarta.",
+        "rotulo": "Neste mês",
+        "numero": "58",
+        "selo": "em dobro",
+        "itens": [
+          {
+            "texto": "Seg",
+            "valor": "6"
+          },
+          {
+            "texto": "Ter",
+            "valor": "9"
+          },
+          {
+            "texto": "Qua",
+            "valor": "13"
+          },
+          {
+            "texto": "Qui",
+            "valor": "17"
+          }
+        ]
+      },
+      {
+        "em": 7.2,
+        "jeito": "encosta",
+        "palavra": "Encoste e",
+        "destaque": "pronto.",
+        "linha": "O cartão do clube, em qualquer loja.",
+        "rotulo": "Suas fichas",
+        "numero": "62",
+        "aviso": "Somou",
+        "cartao": "Clube da Casa",
+        "itens": [
+          {
+            "icone": "xicara",
+            "texto": "Coado",
+            "valor": "+1"
+          },
+          {
+            "icone": "sacola",
+            "texto": "Grãos",
+            "valor": "+3"
+          }
+        ]
+      },
+      {
+        "em": 11.2,
+        "jeito": "assina",
+        "palavra": "Torra Clara",
+        "linha": "Café todo dia, ficha todo dia."
+      }
+    ],
+    "selo": "xicara",
+    "nome": "Torra Clara",
+    "marca": "#1f7a5a",
+    "acento": "#e0a03a"
+  },
+  "sons": [
+    {
+      "som": "swell-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "chove"
+        ]
+      },
+      "ganho": 0.2,
+      "sobre": "a ficha vem na direção do celular"
+    },
+    {
+      "som": "coins-drop",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "chove"
+        ]
+      },
+      "atraso": 1.35,
+      "ganho": 0.22,
+      "sobre": "as fichas caem no pote"
+    },
+    {
+      "som": "glide",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "ficha"
+        ]
+      },
+      "ganho": 0.16,
+      "sobre": "a ficha gira e para"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "cresce"
+        ]
+      },
+      "ganho": 0.16,
+      "sobre": "as fichas saem do pote"
+    },
+    {
+      "som": "coins-handle",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "cresce"
+        ]
+      },
+      "atraso": 0.75,
+      "ganho": 0.2,
+      "sobre": "as fichas empilham"
+    },
+    {
+      "som": "glass-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "cresce"
+        ],
+        "numero": true
+      },
+      "atraso": 1.9,
+      "sobre": "o número chega"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "lista"
+        ]
+      },
+      "atraso": -0.2,
+      "ganho": 0.16,
+      "sobre": "o celular chega"
+    },
+    {
+      "som": "detent-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "lista"
+        ]
+      },
+      "atraso": 0.5,
+      "sobre": "a primeira linha entra"
+    },
+    {
+      "som": "detent-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "lista"
+        ]
+      },
+      "atraso": 0.9,
+      "sobre": "as linhas entram"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "encosta"
+        ]
+      },
+      "atraso": -0.15,
+      "ganho": 0.16,
+      "sobre": "o celular vira"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "encosta"
+        ]
+      },
+      "atraso": 0.5,
+      "ganho": 0.15,
+      "sobre": "o cartão sai da tela"
+    },
+    {
+      "som": "confirm-tone",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "encosta"
+        ]
+      },
+      "atraso": 1.02,
+      "ganho": 0.2,
+      "sobre": "o cartão encosta"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "viaja"
+        ]
+      },
+      "atraso": -0.1,
+      "ganho": 0.18,
+      "sobre": "o globo desce"
+    },
+    {
+      "som": "glide",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "viaja"
+        ]
+      },
+      "atraso": 0.42,
+      "ganho": 0.16,
+      "sobre": "a ficha voa pelo globo"
+    },
+    {
+      "som": "sub",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.02,
+      "ganho": 0.24,
+      "sobre": "a ficha assina"
+    },
+    {
+      "som": "glass-3",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.45,
+      "sobre": "o nome corre"
+    }
+  ],
+  "tempos": [
+    "cenas[].em"
+  ],
+  "pedacos": {}
+}

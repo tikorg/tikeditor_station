@@ -21,6 +21,14 @@ export type Cena3D = {
   poe: (t: number) => { olhar: Olhar; chao: string };
   /** os pontos que mais andam: por eles se sabe quanto borrar */
   marcos: Object3D[];
+  /** a abertura da câmera, em graus (30 se não vier) */
+  abertura?: number;
+  /** a luz própria da cena, no lugar do estúdio escuro de sempre; devolve quem a apaga */
+  estudio?: (render: WebGLRenderer, cena: Scene) => () => void;
+  /** quanto o obturador fica aberto, em segundos (meio quadro se não vier) */
+  obturador?: number;
+  /** o quadro em movimento é desenhado no tamanho inteiro (letra pequena e beira fina na cena): custa mais */
+  inteiro?: boolean;
   fecha?: () => void;
 };
 
@@ -41,7 +49,7 @@ const RAD = Math.PI / 180;
 const CHEIO = "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
 const rgb = (cor: string) => new Vector3(...([1, 3, 5].map(i => parseInt(cor.slice(i, i + 2), 16) / 255) as [number, number, number]));
 
-class Palco {
+export class Palco {
   private render: WebGLRenderer;
   private cena = new Scene();
   private camera = new PerspectiveCamera(ABERTURA, 1, 0.02, 200);
@@ -53,6 +61,8 @@ class Palco {
   private reto = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   private so = new Scene();
   private apaga: () => void;
+  private tan = TAN;
+  private aberto = 0.5 / FPS;
   private cores = new Map<string, Vector3[]>();
   private feito = "";
   private cheio = "";
@@ -64,7 +74,12 @@ class Palco {
     r.setClearColor(0x000000, 0);
     Object.assign(r.domElement.style, { position: "absolute", inset: "0", width: "100%", height: "100%", display: "block" });
     caixa.appendChild(r.domElement);
-    this.apaga = estudio(r, this.cena);
+    this.apaga = (atos.estudio ?? estudio)(r, this.cena);
+    if (atos.abertura) {
+      this.camera.fov = atos.abertura;
+      this.tan = Math.tan((atos.abertura * Math.PI) / 360);
+    }
+    if (atos.obturador) this.aberto = atos.obturador;
     const raiz = new Group();
     raiz.add(atos.grupo);
     this.cena.add(raiz);
@@ -87,7 +102,7 @@ class Palco {
 
   private olha(o: Olhar) {
     const giro = new Quaternion().setFromEuler(new Euler(-o.rx * RAD, o.ry * RAD, (o.rz ?? 0) * RAD, "YXZ"));
-    const alto = 2 * TAN * o.dist;
+    const alto = 2 * this.tan * o.dist;
     // o alvo cai em (x, y) do quadro: a câmera anda de lado, sem virar
     const lado = new Vector3(-(o.x ?? 0) * alto, (o.y ?? 0) * alto, o.dist).applyQuaternion(giro);
     this.camera.position.set(...o.alvo).add(lado);
@@ -129,9 +144,11 @@ class Palco {
     this.camera.clearViewOffset();
     let [n, parte] = [1, 1];
     if (borra) {
-      const [a, b] = [this.lugares(t, W, H), this.lugares(t + 0.5 / FPS, W, H)];
+      const [a, b] = [this.lugares(t, W, H), this.lugares(t + this.aberto, W, H)];
       const anda = Math.max(0, ...a.map((p, i) => (p.dentro ? Math.hypot(p.x - b[i]!.x, p.y - b[i]!.y) : 0)));
       ({ n, parte } = poses(anda, Math.max(W, H)));
+      // (letra e beira finas viram cópias separadas com poses longe uma da outra: aqui elas ficam a 2 px)
+      if (this.atos.inteiro && n > 1) { n = Math.min(20, Math.max(8, Math.ceil(anda / ((2 * Math.max(W, H)) / 1920)))); parte = n > 12 ? 0.75 : 1; }
     }
     // parada: um desenho só, com a beira suavizada pelo 4×. Andando: cada pose cai em outro pedaço do pixel e a soma já
     // suaviza, sem o 4× (sem placa de vídeo ele custa mais que o desenho)
@@ -144,7 +161,7 @@ class Palco {
     r.clear();
     let chao = "#000000";
     for (let i = 0; i < n; i++) {
-      const e = this.poe(t + ((i / n) * 0.5) / FPS);
+      const e = this.poe(t + (i / n) * this.aberto);
       if (!i) chao = e.chao;
       if (!parada) this.camera.setViewOffset(aw, ah, ((i * 0.618) % 1) - 0.5, ((i * 0.382 + 0.25) % 1) - 0.5, aw, ah);
       else this.camera.clearViewOffset();

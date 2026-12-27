@@ -27,6 +27,10 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | um site ou sistema num notebook, ou um detalhe dele | `site_no_notebook` (`perto` no detalhe) | animado | sim, uma cena dela |
 | quantas páginas ou telas existem | `site_no_notebook` (`anel`) | animado | sim |
 | escolher uma entre várias | `filme_continuo` (`roleta`) | animado | sim |
+| pontos, vagas ou dinheiro que se juntam e crescem | `viagem_3d` (`chove`, `cresce`) | animado | sim |
+| um cartão que encosta e soma ou desconta | `viagem_3d` (`encosta`) | animado | sim |
+| um caminho entre cidades, com quem chegou | `viagem_3d` (`viaja`) | animado | sim |
+| a marca cunhada numa medalha de metal | `viagem_3d` (`ficha`, `assina`) | animado | sim |
 | uma pergunta e a resposta | `filme_continuo` (`conversa`) | animado | sim |
 | uma agenda que enche | `filme_continuo` (`grade`) | animado | sim |
 | valores lado a lado, ou quanto falta | `filme_continuo` (`barras`, `enche`) | animado | sim |

@@ -75,7 +75,7 @@ export const tela2d = (l: number, a: number, pinta: (c: CanvasRenderingContext2D
 const LADO = 128;
 const NIVEIS = 9;
 const LISO = 0.2;
-const TABELA = "tabelaDoReflexo";
+export const TABELA = "tabelaDoReflexo";
 const LEITURA = `
 #ifdef ENVMAP_TYPE_CUBE_UV
   uniform sampler2D ${TABELA};
@@ -89,7 +89,7 @@ const LEITURA = `
   }
 #endif
 `;
-const tabelaDe = (render: WebGLRenderer, sala: Texture) => {
+export const tabelaDe = (render: WebGLRenderer, sala: Texture) => {
   const alto = (sala.image as { height: number }).height;
   const maior = Math.log2(alto) - 2;
   const alvo = new WebGLRenderTarget(LADO, LADO * NIVEIS, { type: HalfFloatType, depthBuffer: false });
@@ -134,11 +134,14 @@ export const reflexoLeve = (cena: Scene) => {
   cena.traverse((o: { material?: unknown }) => {
     for (const m of [o.material].flat() as MeshStandardMaterial[]) {
       if (!m?.isMeshStandardMaterial || m.roughness < LISO || ((m as { clearcoat?: number }).clearcoat && (m as { clearcoatRoughness?: number }).clearcoatRoughness! < LISO)) continue;
-      m.onBeforeCompile = (x: { uniforms: Record<string, unknown>; fragmentShader: string }) => {
+      // (o material que já mexe no próprio shader continua mexendo; `userData.chave` diz qual é a mexida)
+      const antes = m.onBeforeCompile as unknown as (x: unknown, r: unknown) => void, chave = String(m.userData.chave ?? "");
+      m.onBeforeCompile = (x: { uniforms: Record<string, unknown>; fragmentShader: string }, r?: unknown) => {
+        antes.call(m, x, r);
         x.uniforms[TABELA] = { value: tabela };
         x.fragmentShader = x.fragmentShader.replace("#include <cube_uv_reflection_fragment>", LEITURA);
       };
-      m.customProgramCacheKey = () => TABELA;
+      m.customProgramCacheKey = () => TABELA + chave;
       m.needsUpdate = true;
     }
   });
