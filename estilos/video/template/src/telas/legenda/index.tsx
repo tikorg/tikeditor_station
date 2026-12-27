@@ -80,7 +80,9 @@ export type LegendaProps = TelaBase & {
       vez, a segunda um degrau abaixo, a mais forte das duas grande numa serifada itálica (com `porVez` 2) */
   /** (2026-12-22) "marcada": pesada e inclinada, o anel na cor da marca e o destaque amarelo; sobre uma tela de chão
       claro, escura sem anel e o destaque na cor da marca */
-  estilo?: "acompanha" | "frase" | "degrau" | "marcada";
+  /** (2026-12-24) "tarja": o grupo inteiro apagado, cada palavra acende quando é dita, e uma tarja da cor da marca varre
+      as de `destaques` da esquerda para a direita (a legenda no alto de um palco escuro) */
+  estilo?: "acompanha" | "frase" | "degrau" | "marcada" | "tarja";
   /** (2026-11-20) a legenda de vozes escolhidas (`projeto cartao legenda --vozes`): cada letra da transcrição
       (`f` de cada palavra) com quem ela é e a cor dela; a palavra sai na cor da voz que a diz */
   vozes?: Record<string, { quem: string; cor: string }>;
@@ -135,6 +137,25 @@ const Fantasma: React.FC<{ c: Cartao; aoMontar: (id: string, no: HTMLDivElement 
   );
 };
 
+const meia = (p: number) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
+/** (2026-12-24) Uma palavra da legenda "tarja". O grupo chega junto, apagado, de um desfoque curto; a palavra acende quando
+    é dita; a do assunto ganha a tarja, que a cobre em 0,13 s e troca a cor da letra só onde já passou. */
+const NaTarja: React.FC<{ t: number; p: Palavra; de: number; pinta: boolean; cor: string; marca: string; familia: string; corpo: number; vao: number; caixaAlta: boolean }> = ({ t, p, de, pinta, cor, marca, familia, corpo, vao, caixaAlta }) => {
+  const chega = meia((t - de + 0.05) / 0.16);
+  const dita = meia((t - p.s + 0.03) / 0.1);
+  const varre = pinta ? meia((t - p.s) / 0.13) : 0;
+  const palavra = p.w.replace(/[.,;:]+$/, "");
+  const recuo = corpo * 0.11;
+  return (
+    <span style={{ position: "relative", display: "inline-block", margin: `0 ${pinta ? vao + recuo * 0.6 : vao * 0.8}px`, fontFamily: familia, fontWeight: 800, fontSize: corpo, lineHeight: 1.16, letterSpacing: "-0.045em", color: cor, textTransform: caixaAlta ? "uppercase" : "none", transform: `translateY(${((1 - chega) * corpo * 0.16).toFixed(2)}px)`, filter: chega < 0.98 ? `blur(${((1 - chega) * corpo * 0.1).toFixed(2)}px)` : undefined, opacity: chega }}>
+      <span style={{ opacity: 0.36 + 0.64 * dita }}>{palavra}</span>
+      {varre > 0 && (
+        <span aria-hidden style={{ position: "absolute", inset: `${-recuo * 0.1}px ${-recuo}px`, padding: `${recuo * 0.1}px ${recuo}px`, borderRadius: corpo * 0.13, background: marca, color: luminance(marca) > 0.2 ? "#121016" : "#ffffff", transform: "rotate(-1.2deg)", clipPath: `inset(-4% ${((1 - varre) * 100).toFixed(2)}% -4% -2%)` }}>{palavra}</span>
+      )}
+    </span>
+  );
+};
+
 /** Os segundos em que a CENA muda por baixo da legenda: uma tela cheia entra, uma imagem ou vídeo por cima
     passa a encher o quadro, ou começa um trecho de OUTRA mídia (um corte dentro da mesma gravação não é cena nova). */
 const cortesDeCena = (linha: NonNullable<ReturnType<typeof useLinha>>): number[] => [
@@ -162,9 +183,9 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
       return !!tr && tr.volume === 0 && (tr.tipo === "video" || tr.tipo === "audio");
     };
     const todos = agruparComFortes(texto ? ditas : ditas.filter(p => !mudo(p.s)), Math.max(1, porVez), quebra, fortes, impacto);
-    return estilo === "marcada" ? emUmaLinha(todos) : todos;
+    return estilo === "marcada" ? emUmaLinha(todos) : estilo === "tarja" ? emUmaLinha(todos, layout.id === "youtube" ? 24 : 19) : todos;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [em, ate, texto, palavras, porVez, quebra, linha, estilo, fortes.join("|"), impacto.join("|")]);
+  }, [em, ate, texto, palavras, porVez, quebra, linha, estilo, layout.id, fortes.join("|"), impacto.join("|")]);
   const chaves = useMemo(() => new Set(destaques.flatMap(d => [d, ...d.split(/\s+/)]).map(plain)), [destaques]);
   const t = frame / FPS;
   const visivel = t >= em && t < ate + 0.2;
@@ -371,6 +392,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   const acompanha = estilo === "acompanha";
   const naFrase = estilo === "frase";
   const degrau = estilo === "degrau";
+  const tarja = estilo === "tarja";
   // (K8) a sombra escura da letra: a que o cartão diz (`sombra: true` ou `false`); sem dizer, ela existe
   // sobre uma FOTO ou um vídeo de apoio (ninguém sabe se a imagem é clara: o filme antigo de só voz escurecia a
   // metade de baixo de toda imagem, e sem isso a letra branca some num plano claro). Sobre a gravação de quem
@@ -379,7 +401,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   // ("inteiro": o grupo numa linha só enquanto couber na largura do quadro, com 60 px de cada lado no celular)
   const inteiro = modo === "inteiro";
   // a palavra que ainda não foi dita guarda o lugar dela (a linha não anda)
-  const guarda = acompanha || inteiro || naFrase || degrau || modo === "fixo";
+  const guarda = acompanha || inteiro || naFrase || degrau || tarja || modo === "fixo";
   const familia = (fonte && fonteDaMarca(fonte)) || (acompanha ? fonts.text : fonts.display);
   // a palavra mais comprida do grupo (a primeira delas, num empate)
   const maior = pintar === "maior" || (degrau && !grupo.palavras.some(p => chaves.has(plain(p.w)))) ? grupo.palavras.reduce((m, p, i) => (plain(p.w).length > plain(grupo.palavras[m]!.w).length ? i : m), 0) : -1;
@@ -412,12 +434,13 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
       <div style={{ position: "absolute", ...(naPessoa ? { left: layout.pessoa.left, right: layout.width - layout.pessoa.left - layout.pessoa.width } : { left: 0, right: 0 }), ...pos, zIndex: 2, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
         {/* (2026-11-17, o dono: "a legenda ficou com uma sombra bem estranha") a sombra é da LETRA clara
             (`emVolta`, abaixo), nunca mais uma faixa escura de lado a lado do quadro */}
-        <div ref={caixa} data-desvio={desvio} {...(posto && naCena !== null ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round(naCena * 10) / 10 }) : posto && naFamilia ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round((noPe / layout.height) * 1000) / 10 }) : posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: Math.round((bloco.y! + (desvio / layout.height) * 100) * 10) / 10 }) : marcaDaCaixa(bloco?.id))} style={{ display: "block", textAlign: "center", ...(estilo === "marcada" && !grupo.forte ? { whiteSpace: "nowrap" as const } : { textWrap: "balance" as const }), margin: `0 ${-s(8)}px`, maxWidth: naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(inteiro || grupo.forte || degrau || naFamilia || estilo === "marcada" ? 46 : naFrase ? 90 : 140) }}>
+        <div ref={caixa} data-desvio={desvio} {...(posto && naCena !== null ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round(naCena * 10) / 10 }) : posto && naFamilia ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round((noPe / layout.height) * 1000) / 10 }) : posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: Math.round((bloco.y! + (desvio / layout.height) * 100) * 10) / 10 }) : marcaDaCaixa(bloco?.id))} style={{ display: "block", textAlign: "center", ...(tarja || (estilo === "marcada" && !grupo.forte) ? { whiteSpace: "nowrap" as const } : { textWrap: "balance" as const }), margin: `0 ${-s(8)}px`, maxWidth: naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(inteiro || grupo.forte || degrau || naFamilia || tarja || estilo === "marcada" ? 46 : naFrase ? 90 : 140) }}>
           {grupo.palavras.map((p, i) => {
             if (t < p.s - 0.03 && !guarda) return null;
             // "inteiro": o grupo já está lá, parado, do primeiro ao último quadro dele (a legenda dos cortes: nada
             // se mexe entre um grupo e o outro, só a cor)
             const forte = !!grupo.forte;
+            if (tarja) return <NaTarja key={`${p.s}-${i}`} t={t} p={p} de={grupo.de} pinta={chaves.has(plain(p.w))} cor={escuro ? c.ink : cor} marca={corDestaque} familia={familia} corpo={s(tamanho)} vao={s(8)} caixaAlta={caixaAlta} />;
             const e = inteiro ? 1 : spr(frame, F(p.s - 0.03), degrau ? SPRINGS.glide : SPRINGS.pop);
             const dita = acende && t >= p.s && t < p.e;
             // (uma troca de duas palavras, "7 dias", é uma palavra só da legenda: pinta inteira)

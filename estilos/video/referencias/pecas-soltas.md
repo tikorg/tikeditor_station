@@ -30,6 +30,10 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | pontos, vagas ou dinheiro que se juntam e crescem | `viagem_3d` (`chove`, `cresce`) | animado | sim |
 | um cartão que encosta e soma ou desconta | `viagem_3d` (`encosta`) | animado | sim |
 | um caminho entre cidades, com quem chegou | `viagem_3d` (`viaja`) | animado | sim |
+| uma quantidade que vira mil pontos, ou enche um copo e garrafas | `palco_de_luz` (`mil`, `enche`) | animado | sim |
+| o tamanho de uma coisa ao lado de outra | `palco_de_luz` (`medida`) | animado | sim |
+| uma coisa aberta, com o que passa por dentro | `palco_de_luz` (`corte`), com o objeto que você desenha | animado | sim |
+| uma coisa apagada que se acende | `palco_de_luz` (`acende`, `camadas`) | animado | sim |
 | a marca cunhada numa medalha de metal | `viagem_3d` (`ficha`, `assina`) | animado | sim |
 | muita coisa que entra num lugar só | `pasta_viva` (`enche`, `assina`) | animado | sim |
 | as partes de um curso, de um acervo, de um serviço | `pasta_viva` (`pastas`) | animado | sim |

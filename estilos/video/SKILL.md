@@ -275,6 +275,7 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/cor.md` | partes com cor diferente, um apoio que destoa, um pedido de cor |
 | `referencias/fundo.md` | o pedido pede outro fundo atrás da pessoa, ou a referência tem outro fundo |
 | `referencias/pecas-soltas.md` | ao escolher como mostrar cada ideia: o que as telas de TODOS os estilos fazem, pelo verbo da ideia, e quais entram sozinhas no meio de outro vídeo |
+| `referencias/direcao.md` | antes de escrever uma animação sua: o recuo, a ponta que chega depois, uma coisa acesa por vez, o som na batida, e as peças prontas |
 | `referencias/tela-nova.md` | a fala precisa de algo que se mexe com ela e nenhuma tela do catálogo faz |
 | `referencias/cartao-da-marca.md` | o `CONTEXTO.md` diz "Cartões da marca": os cartões saem com o desenho do produto da conta |
 | `referencias/gravacao-de-tela.md` | a gravação é alguém usando um sistema, um site ou um app: os trechos pelos momentos do `tela`, o zoom na caixa, a câmera que segue a tela, as teclas |

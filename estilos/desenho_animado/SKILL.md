@@ -87,7 +87,8 @@ quadro. O manual de cada peça: `referencias/kit.md`; o jeito inteiro: `exemplo/
    Numa edição sem `biblioteca/src/telas/cena3d/desenho/corpo.js`, o vídeo foi feito com o kit de antes: mexa só no
    que foi pedido, com o kit que está lá.
 4. A cena: reescreva `biblioteca/src/telas/cena3d/cena.js` no jeito do exemplo: primeiro a lista dos lugares e dos
-   planos pelos segundos das falas, depois cada lugar, depois os planos.
+   planos pelos segundos das falas, depois cada lugar, depois os planos. Quem pula, empurra ou bate recua antes, e a ponta
+   chega depois do corpo: `direcao.md` das referências da skill `video`.
 5. Registre de novo: `projeto tela nova cena3d`. Ele compila, desenha um quadro e faz a conta dos planos (quantos,
    os longos com a câmera andando, o mais curto, a câmera parada, os trechos sem ninguém e sem nada agindo no
    quadro) e mede o que aparece (o rosto escondido, alguém pequeno, uma coisa tapando a câmera, um pedaço de gente

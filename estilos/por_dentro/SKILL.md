@@ -19,7 +19,8 @@ lados, a entrega é a peça 3D: o objeto girando, que o cliente gira no editor e
 - **Um caminho, contado em ordem** (`referencias/caminho.md`): o gancho, onde começa, o caminho, o mecanismo, o
   resultado, o fecho. Cada parte da fala vira dois ou três planos.
 - **Planos curtos, câmera sempre andando.** ~2 s por plano, corte seco entre eles; dentro do plano a câmera voa,
-  se aproxima, anda de lado ou gira devagar. Nenhum plano parado, nenhum plano vazio.
+  se aproxima, anda de lado ou gira devagar. Nenhum plano parado, nenhum plano vazio. O recuo antes de agir, a ponta que
+  chega depois e uma coisa acesa por vez: `direcao.md` das referências da skill `video`.
 - **Tudo desenhado do zero com o estúdio** (`referencias/estudio.md`): materiais (molhado, metal, vidro, raio-X,
   plástico, luz, estrias), formas (orgânica lisa, com dobras, torno, tubo, galhos, extrusão, engrenagem),
   partículas, anéis, multidão e câmeras. Não existe uma peça pronta para cada assunto: você monta o que o pedido

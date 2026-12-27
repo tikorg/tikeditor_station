@@ -45,7 +45,7 @@ uma gravação da pessoa: aqui o material é a coisa de verdade.
 ## Os filmes prontos
 
 Dezesseis modelos são um filme inteiro numa tela, que você reescreve com o pedido. Quando o `PEDIDO.md` diz um deles em
-"O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim (menos `ponto`, `viagem_3d`, `pasta_viva`, `filme_continuo`, `abertura_3d`, `site_no_notebook` e `e_se`: ali a ordem é sua). As
+"O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim (menos `ponto`, `viagem_3d`, `palco_de_luz`, `pasta_viva`, `filme_continuo`, `abertura_3d`, `site_no_notebook` e `e_se`: ali a ordem é sua). As
 cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, a música e o "Antes de responder" valem.
 
 | Filme | Tela e referência (`referencias/<tela>.md`) |
@@ -65,6 +65,7 @@ cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, 
 | Motion de marca | `motion_de_marca` |
 | O ponto que conduz | `ponto`: não é um filme pronto, são treze peças soltas. A referência ensina a escolher; a sequência é sua |
 | A viagem da ficha | `viagem_3d`: também são peças soltas, sete, em 3D. A sequência é sua |
+| Palco | `palco_de_luz`: nove peças soltas em volta de um objeto que você desenha. A sequência é sua |
 | A pasta que se enche | `pasta_viva`: peças soltas, sete, no quadro todo ou na metade com a pessoa. A sequência é sua |
 
 Sem escolha no `PEDIDO.md`, um deles só entra INTEIRO quando as palavras do cliente descrevem aquele filme. Uma peça de um deles
@@ -121,6 +122,8 @@ um bloco, a marca. Nenhuma cena com menos de 2 s; o ritmo e os cortes: `referenc
 - Ponha o que importa no meio do quadro: a cópia para outro formato (`projeto peca copiar <id> --formato
   reels`) não corta nada. Abra a folha da cópia também.
 - A biblioteca não tem a tela que a cena pede? O arquivo `tela-nova.md` das referências da skill `video`.
+- Vai escrever ou mudar um movimento? Antes, `direcao.md` das referências da skill `video`: o recuo, a ponta que chega depois,
+  uma coisa acesa por vez, o som na batida, e as peças prontas.
 
 ## Antes de responder, olhe
 
@@ -156,7 +159,7 @@ diz como foi montado.
 
 | Arquivo | Quando abrir |
 | --- | --- |
-| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md`, `referencias/corrida_de_barras.md`, `referencias/escala_real.md`, `referencias/versus.md`, `referencias/globo.md`, `referencias/miniatura.md`, `referencias/e_se.md`, `referencias/motion_de_marca.md`, `referencias/ponto.md`, `referencias/viagem_3d.md`, `referencias/pasta_viva.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
+| `referencias/letras_na_batida.md`, `referencias/produto_em_destaque.md`, `referencias/produto_3d.md`, `referencias/site_no_notebook.md`, `referencias/filme_continuo.md`, `referencias/abertura_3d.md`, `referencias/corrida_de_barras.md`, `referencias/escala_real.md`, `referencias/versus.md`, `referencias/globo.md`, `referencias/miniatura.md`, `referencias/e_se.md`, `referencias/motion_de_marca.md`, `referencias/ponto.md`, `referencias/viagem_3d.md`, `referencias/palco_de_luz.md`, `referencias/pasta_viva.md` | só a do filme pronto que o cliente escolheu, e antes de tudo |
 | `referencias/lancamento.md` | sempre, menos num filme pronto: a estrutura de um filme de lançamento, cena a cena, o ritmo e o que um bloco tem |
 | `referencias/som.md` | sempre: a música, um som por ação, o grave que entra no primeiro resultado |
 | `referencias/tomada.md` | um filme de lançamento de sistema, app ou site: a tomada (motion design em código), a tela `tomada` pronta, como escrever a sua e como VER o movimento |
