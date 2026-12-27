@@ -1,21 +1,21 @@
 {
   "id": "abertura_3d",
   "nome": "Abertura 3D",
-  "resumo": "A abertura de comercial num plano só, em 3D: a frase enche o quadro, a câmera recua e ela estava na tela de um celular, que vira de costas; a câmera entra na lente dele, a lente se abre em peças e se fecha com a logo dentro; a luz sai do vidro e é o chão claro da próxima cena.",
-  "quando": "Os primeiros 7 s de um filme de lançamento, anúncio ou vídeo da marca que pede impacto. Registre com `projeto tela nova abertura_3d --de estilos/animado/recursos/telas/abertura_3d`.",
+  "resumo": "Um celular, a lente dele, a logo que se forma no vidro e a luz que sai dela, em 3D e num plano só. São cinco cenas soltas, na ordem que você escrever: a frase na tela do celular, ele de costas, a lente em peças, a logo, o chão claro. A câmera emenda duas quaisquer sem corte.",
+  "quando": "O começo de um lançamento ou anúncio que pede impacto; a logo se formando no vidro, sozinha, para abrir ou assinar qualquer vídeo; uma frase que cabe na tela de um celular. Nem todo filme precisa de uma abertura: se a primeira cena do assunto já para quem rola, comece por ela.",
   "cheia": true,
   "campos": {
-    "falas": "[{ fina, forte }]: quatro, na ordem: a que abre o vídeo, na tela; a que fica com o celular de costas; o nome debaixo da logo; a que fica no chão claro",
-    "logo": "\"midia\": a logo que se forma na lente (sem ela, a da conta)",
+    "cenas": "[{ em, jeito, fina, forte }]: de 1 a 6, na ordem que VOCÊ escrever. `jeito`: tela (a frase na tela do celular), costas (o celular de costas, a frase ao lado), pecas (a lente aberta em peças), logo (ela se fecha com a logo dentro; a fala é o nome, e sem logo é ele que se forma no vidro), luz (o chão claro, a frase no meio)",
+    "logo": "\"midia\": a logo que se forma na lente (sem ela, a da conta; sem nenhuma, o nome)",
     "logoBranca": "true = a logo toda branca (para uma logo escura)",
     "corpo": "\"#rrggbb\": a cor do celular",
     "noite": "\"#rrggbb\": o chão escuro da abertura",
-    "papel": "\"#rrggbb\": a cor da tela acesa e da luz do fim, que vira o chão da próxima cena"
+    "papel": "\"#rrggbb\": a cor da tela acesa e da luz, que vira o chão da próxima cena"
   },
   "tipos": {
-    "falas": {
+    "cenas": {
       "tipo": "lista",
-      "rotulo": "Falas",
+      "rotulo": "Cenas",
       "itens": {
         "fina": {
           "tipo": "texto",
@@ -39,101 +39,162 @@
   },
   "visuais": [],
   "previa": {
-    "quadro": 5.3
+    "quadro": 1.9
   },
   "exemplo": {
     "em": 0,
-    "ate": 7.6,
-    "falas": [
+    "ate": 7.4,
+    "cenas": [
       {
-        "fina": "Isso cabe",
-        "forte": "aqui?"
+        "em": 0,
+        "jeito": "logo",
+        "forte": "Grão Alto"
       },
       {
-        "fina": "Cabe",
-        "forte": "tudo."
+        "em": 2.2,
+        "jeito": "costas",
+        "fina": "O café",
+        "forte": "agora chega"
       },
       {
-        "fina": "",
-        "forte": "tikeditor"
+        "em": 4.1,
+        "jeito": "tela",
+        "fina": "pelo",
+        "forte": "celular"
       },
       {
-        "fina": "Agora",
-        "forte": "olha."
+        "em": 6,
+        "jeito": "luz",
+        "forte": "Peça."
       }
     ]
   },
   "sons": [
     {
+      "som": "shutter",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "logo"
+        ]
+      },
+      "atraso": 0.43,
+      "ganho": 0.4,
+      "sobre": "a lente se fecha e a logo se forma"
+    },
+    {
       "som": "air-long",
-      "em": "entrada",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "tela"
+        ]
+      },
       "atraso": 0.4,
       "ganho": 0.18,
-      "sobre": "a câmera recua: a frase estava num celular"
+      "sobre": "a câmera se afasta: a frase está num celular"
     },
     {
       "som": "whoosh-soft",
-      "em": "entrada",
-      "atraso": 1.75,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "costas"
+        ]
+      },
+      "atraso": 0.1,
       "ganho": 0.26,
       "sobre": "o celular vira de costas"
     },
     {
       "som": "air-short",
-      "em": "entrada",
-      "atraso": 2.0,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "costas"
+        ]
+      },
+      "atraso": 0.35,
       "ganho": 0.1,
       "sobre": "a frase sobe"
     },
     {
       "som": "whoosh",
-      "em": "entrada",
-      "atraso": 2.93,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "pecas"
+        ]
+      },
+      "atraso": -0.2,
       "ganho": 0.32,
       "sobre": "a câmera entra na lente"
     },
     {
       "som": "impact",
-      "em": "entrada",
-      "atraso": 2.95,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "pecas"
+        ]
+      },
+      "atraso": -0.15,
       "ganho": 0.34,
       "sobre": "o vidro cobre o quadro"
     },
     {
       "som": "air-long",
-      "em": "entrada",
-      "atraso": 3.2,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "pecas"
+        ]
+      },
+      "atraso": 0.05,
       "ganho": 0.18,
       "sobre": "a lente se abre em peças"
     },
     {
-      "som": "shutter",
-      "em": "entrada",
-      "atraso": 4.55,
-      "ganho": 0.4,
-      "sobre": "ela se fecha e a logo se forma"
-    },
-    {
       "som": "sparkle",
-      "em": "entrada",
-      "atraso": 4.85,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "logo"
+        ]
+      },
+      "atraso": 0.73,
       "ganho": 0.15,
       "sobre": "o brilho corre pela logo"
     },
     {
       "som": "whoosh",
-      "em": "entrada",
-      "atraso": 5.72,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "luz"
+        ]
+      },
+      "atraso": -0.5,
       "ganho": 0.26,
-      "sobre": "a luz sai do vidro"
+      "sobre": "a luz sai do objeto"
     },
     {
       "som": "stamp",
-      "em": "entrada",
-      "atraso": 6.2,
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "luz"
+        ]
+      },
+      "atraso": 0,
       "ganho": 0.26,
       "sobre": "o chão claro assenta"
     }
   ],
-  "pedacos": {}
+  "pedacos": {},
+  "livre": true,
+  "textos": [],
+  "tempos": [
+    "cenas[].em"
+  ]
 }

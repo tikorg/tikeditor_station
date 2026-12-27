@@ -24,13 +24,23 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | uma frase que bate, estica, acende ou atravessa a tela | `letras_na_batida` | animado | sim |
 | o produto do cliente enorme, com a foto dele | `produto_em_destaque` | animado | sim, uma cena dela |
 | uma embalagem em 3D com o rótulo | `produto_3d` | animado | sim, uma cena dela |
-| um site ou sistema num notebook | `site_no_notebook` | animado | sim, uma cena dela |
+| um site ou sistema num notebook, ou um detalhe dele | `site_no_notebook` (`perto` no detalhe) | animado | sim, uma cena dela |
+| quantas páginas ou telas existem | `site_no_notebook` (`anel`) | animado | sim |
+| escolher uma entre várias | `filme_continuo` (`roleta`) | animado | sim |
+| uma pergunta e a resposta | `filme_continuo` (`conversa`) | animado | sim |
+| uma agenda que enche | `filme_continuo` (`grade`) | animado | sim |
+| valores lado a lado, ou quanto falta | `filme_continuo` (`barras`, `enche`) | animado | sim |
+| antes e depois | `filme_continuo` (`lados`) | animado | sim |
+| um preço ou uma data | `filme_continuo` (`cartao`) | animado | sim |
+| as etapas, uma depois da outra | `filme_continuo` (`passos`) | animado | sim |
+| uma frase num celular em 3D | `abertura_3d` (`tela`) | animado | sim |
+| a logo em 3D, para abrir ou assinar | `abertura_3d` (`logo`) | animado | sim |
 | dois jeitos de viver, com o tempo correndo | `versus` | animado | é um trecho inteiro |
 | quanto uma coisa é maior que a outra | `escala_real` | animado | é um trecho inteiro |
 | de onde vem, até onde chega | `globo` | animado | é um trecho inteiro |
 | quem passa quem ao longo dos anos | `corrida_de_barras` | animado | é um trecho inteiro |
 | um lugar montado peça por peça | `miniatura` | animado | é um trecho inteiro |
-| o que acontece por dentro | `e_se`, ou `cena3d` | animado, por_dentro | é um trecho inteiro |
+| o que acontece por dentro do corpo | `e_se` (`dentro`, gasta imagem), ou `cena3d` | animado, por_dentro | `dentro`: sim; `cena3d`: é um trecho inteiro |
 | personagens vivendo uma situação | `cena3d` | desenho_animado | sim |
 
 As telas do catálogo da biblioteca (`/work/biblioteca/src/telas/CATALOGO.md`) vêm antes destas quando já fazem o mesmo.

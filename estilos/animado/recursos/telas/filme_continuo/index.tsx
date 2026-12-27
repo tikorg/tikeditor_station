@@ -1,28 +1,19 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
-import { c, FPS, luminance, mix, useLayout } from "../../theme";
+import { c, fonts, FPS, luminance, mix, useLayout } from "../../theme";
 import type { TelaBase } from "../base";
-import { Formas, Letras, Plano, pousou, Risco, Roleta, useMeio, type Cena, type Linha } from "../transforma";
+import { ICONES } from "../icones";
+import { Formas, Letras, Plano, Risco, Roleta, segue, useMeio, type Linha } from "../transforma";
 import { TelaCheia } from "../pecas_do_cartao";
+import { erros, lida, monta, type Dados } from "./conta";
 
-/* UM FILME QUE SE TRANSFORMA, inteiro, para você ler e trocar pelo do pedido. O que fica de um filme para outro é a
-   ESTRUTURA (uma lista de cenas, uma forma que atravessa todas, os textos por cima); a sequência é do assunto.
+/* UM FILME QUE SE TRANSFORMA: uma forma só atravessa todas as cenas, e cada `jeito` diz no que ela vira. As cenas são
+   peças soltas, na ordem de quem escreve (`conta.ts`). Um jeito que o pedido precisa e não há é uma função em `POE`. */
 
-   Aqui a forma é o AVISO de mensagem: ele vira a janela da roleta → a bolha de quem responde → os três pontinhos
-   viram o chão → o chão vira um horário → o horário vira a agenda → a agenda vira o traço → e o traço, o aviso. */
-
-export type FilmeContinuoProps = TelaBase & {
-  /** as falas do filme, na ordem das cenas: `fina` (pequena) e `forte` (a palavra que manda) */
-  falas?: { fina?: string; forte?: string }[];
-  /** as respostas da roleta; ela para na última */
-  opcoes?: string[];
-  /** os horários escritos nas células */
-  horarios?: string[];
-  /** a cor do chão em que a tela anterior acabou (a `abertura_3d` acaba no `papel` dela): o aviso nasce desse chão */
+export type FilmeContinuoProps = TelaBase & Dados & {
+  /** a cor do chão em que a tela anterior acabou (a `abertura_3d` acaba no `papel` dela): a forma nasce desse chão */
   chao?: string;
 };
-
-const linhas = (f?: { fina?: string; forte?: string }): Linha[] => [{ texto: f?.fina ?? "" }, { texto: f?.forte ?? "", forte: true }];
 
 export const FilmeContinuo: React.FC<FilmeContinuoProps> = props => {
   const { width, height } = useLayout();
@@ -38,80 +29,66 @@ export const FilmeContinuo: React.FC<FilmeContinuoProps> = props => {
   );
 };
 
-const Cenas: React.FC<FilmeContinuoProps & { t: number; noite: string }> = ({ em, ate, t, noite, falas = [], opcoes = [], horarios = [], chao }) => {
-  const { deitado, cobre } = useMeio();
-  const [aviso, pergunta, resposta, agora, marca, fim, nome] = falas.map(linhas);
-  const marcaCor = c.accent;
-  const sobre = luminance(marcaCor) > 0.45 ? noite : "#ffffff";
+const Cenas: React.FC<FilmeContinuoProps & { t: number; noite: string }> = ({ em, ate, t, noite, cenas, chao }) => {
+  const { mw, mh, cobre } = useMeio();
+  const marca = c.accent;
+  const id = JSON.stringify(cenas);
+  const filme = useMemo(() => {
+    // os segundos do vídeo viram segundos do cartão; um campo esvaziado no editor (null) é um campo que não veio
+    const limpo = JSON.parse(id ?? "[]", (_, v) => v ?? undefined) as NonNullable<Dados["cenas"]>;
+    const dados = { cenas: limpo.map(x => ({ ...lida(x), em: x.em - em })) };
+    const falhas = erros(dados, ate - em, ICONES);
+    if (falhas.length) throw new Error(`filme_continuo: ${falhas.slice(0, 4).join(" · ")}`);
+    return monta(dados, ate - em, { W: mw * 2, H: mh * 2, cobre }, { marca, noite, vazia: mix(noite, "#ffffff", 0.09), meia: mix(mix(noite, "#ffffff", 0.13), marca, 0.2), sobre: luminance(marca) > 0.45 ? noite : "#ffffff" }, chao);
+  }, [id, em, ate, mw, mh, marca, noite, chao]);
 
-  // a agenda: 3 × 4 em pé, 6 × 2 deitada
-  const colunas = deitado ? 6 : 3;
-  const total = 12;
-  const lado = deitado ? 190 : 210;
-  const meioDaGrade = { x: 0, y: deitado ? 130 : 190 };
-  const casa = (i: number) => ({ x: meioDaGrade.x + ((i % colunas) - (colunas - 1) / 2) * (lado + 26), y: meioDaGrade.y + (Math.floor(i / colunas) - (total / colunas - 1) / 2) * (lado + 26) });
-  const primeira = deitado ? 2 : 4;
-  const outras = Array.from({ length: total }, (_, i) => i).filter(i => i !== primeira);
-  const longe = (i: number) => Math.hypot(casa(i).x - casa(primeira).x, casa(i).y - casa(primeira).y) / (lado + 26);
-  const vazia = mix(noite, "#ffffff", 0.09);
-  const cheia = (i: number) => 8.55 + ((i * 7) % total) * 0.1;
-  const canto = { x: 350, y: -190 };
-
-  const cenas: Cena[] = [
-    // o aviso, ainda do tamanho de nada
-    { em: 0, formas: { aviso: chao ? { ...cobre, luz: 0, cor: chao, z: 5 } : { ...canto, l: 0, a: 0, raio: 60, cor: marcaCor, z: 5 } } },
-    chao ? { em: 0, dura: 0.6, curva: "meio", formas: { aviso: { ...canto, l: 84, a: 84, raio: 42, cor: marcaCor } } } : { em: 0.7, dura: 0.55, curva: "mola", formas: { aviso: { l: 84, a: 84 } } },
-    // o aviso abre e vira a janela da roleta
-    { em: 1.75, dura: 0.55, formas: { aviso: { x: 0, y: 40, l: 780, a: 176, raio: 50, vidro: 1 } } },
-    // a janela encolhe, fica branca e é uma bolha: três pontos saem dela
-    { em: 4.45, dura: 0.6, formas: { aviso: { x: 0, y: -40, l: 330, a: 170, raio: 85, vidro: 0, cor: "#ffffff" } } },
-    { em: 4.7, dura: 0.5, curva: "mola", formas: { p1: { nasce: "aviso", x: -76, y: -40, l: 40, a: 40, raio: 20, cor: noite, z: 6 }, p2: { nasce: "aviso", x: 0, y: -40, l: 40, a: 40, raio: 20, cor: marcaCor, z: 7 }, p3: { nasce: "aviso", x: 76, y: -40, l: 40, a: 40, raio: 20, cor: noite, z: 6 } } },
-    // os três viram um, e ele cobre o quadro: é o chão da próxima cena
-    { em: 6.15, dura: 0.3, curva: "entrada", formas: { p1: { funde: "p2" }, p3: { funde: "p2" } } },
-    { em: 6.35, dura: 0.7, curva: "meio", formas: { p2: cobre, aviso: { l: 200, a: 100 } } },
-    { em: 7.05, dura: 0, formas: { aviso: { funde: "p2" } } },
-    // o chão fecha num horário, e dele sai a agenda
-    { em: 7.75, dura: 0.75, curva: "meio", formas: { p2: { ...casa(primeira), l: lado, a: lado, raio: 44, luz: 0 } } },
-    { em: 8.05, dura: 0.6, curva: "mola", formas: Object.fromEntries(outras.map(i => [`h${i}`, { nasce: "p2", ...casa(i), l: lado, a: lado, raio: 44, cor: vazia, z: 1, atraso: longe(i) * 0.07 }])) },
-    // os horários enchem, um a um
-    ...outras.map(i => ({ em: cheia(i), dura: 0.22, curva: "saida" as const, formas: { [`h${i}`]: { cor: marcaCor } } })).sort((a, b) => a.em - b.em),
-    // a agenda inteira se junta e vira o traço debaixo da palavra
-    { em: 10.2, dura: 0.55, formas: { p2: { x: 0, y: 196, l: 640, a: 12, raio: 6 }, ...Object.fromEntries(outras.map(i => [`h${i}`, { funde: "p2", atraso: (3 - longe(i)) * 0.03 }])) } },
-    // o traço volta a ser o aviso, no mesmo canto da abertura
-    { em: 11.6, dura: 0.3, curva: "saida", formas: { p2: { x: 320, l: 84, a: 84, raio: 42 } } },
-    { em: 11.8, dura: 0.6, curva: "mola", formas: { p2: canto } },
-  ];
-
-  // a vida de quem espera: os pontinhos sobem um depois do outro, e o horário que enche dá um pulo
-  const mexe = (id: string, s: number) => {
-    const n = ["p1", "p2", "p3"].indexOf(id);
-    if (n >= 0 && s > 5.1 && s < 6.15) return { y: -24 * Math.max(0, Math.sin((s - 5.1 - n * 0.13) * 8.5)) };
-    if (id[0] === "h" && s > 8 && s < 10.2) {
-      const p = Math.min(1, Math.max(0, (s - cheia(Number(id.slice(1)))) / 0.3));
-      return { l: 26 * Math.sin(Math.PI * p), a: 26 * Math.sin(Math.PI * p) };
-    }
-    if (id === "p2" && s > 12.3) return { l: 14 * Math.sin((s - 12.3) * 5), a: 14 * Math.sin((s - 12.3) * 5) };
+  // a vida de quem espera: os pontinhos sobem um depois do outro, e a casa que enche dá um pulo
+  const mexe = (forma: string, s: number) => {
+    const digita = filme.digita.find(d => s > d.em && s < d.ate && d.ids.includes(forma));
+    if (digita) return { y: -24 * Math.max(0, Math.sin((s - digita.em - digita.ids.indexOf(forma) * 0.13) * 8.5)) };
+    const pulo = filme.pulos[forma];
+    if (pulo === undefined || s < pulo || s > pulo + 0.3) return undefined;
+    const cresce = 26 * Math.sin((Math.PI * (s - pulo)) / 0.3);
+    return { l: cresce, a: cresce };
   };
-  const hora = (i: number) => () => (
-    <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-      <div style={{ position: "relative", width: 0, height: 0 }}>{t > 8.1 && t < 10.3 && <Letras t={t} em={8.15 + longe(i) * 0.1} sai={10} linhas={[{ texto: horarios[i % Math.max(1, horarios.length)] ?? "", forte: true }]} corpo={52} largura={lado * 0.8} cor={i === primeira || t > cheia(i) ? sobre : "#ffffff"} />}</div>
+  const linhas = (x: { fina?: string; forte?: string }): Linha[] => [{ texto: x.fina ?? "" }, { texto: x.forte ?? "", forte: true }];
+  // o que vai dentro de uma forma anda com ela: os textos daquela casa, e o desenho
+  const casas = [...new Set([...filme.textos.flatMap(x => x.casa ?? []), ...(filme.desenhos.length ? ["f"] : [])])];
+  const dentro = Object.fromEntries(casas.map(casa => [casa, () => (
+    <div style={{ position: "absolute", left: "50%", top: "50%", width: 0, height: 0 }}>
+      {filme.textos.filter(x => x.casa === casa).map((x, i) => <Letras key={i} t={t} em={x.em} sai={x.sai} linhas={linhas(x)} y={x.y} corpo={x.corpo} largura={x.largura} cor={x.cor} />)}
+      {casa === "f" && filme.desenhos.map((d, i) => <Desenho key={i} t={t} {...d} cor={luminance(marca) > 0.45 ? noite : "#ffffff"} />)}
     </div>
-  );
-  const dentro = { p2: hora(primeira), ...Object.fromEntries(outras.map(i => [`h${i}`, hora(i)])) };
+  )]));
 
-  const topo = deitado ? -330 : -560;
   return (
     <>
-      <Formas em={em} cenas={cenas} mexe={mexe} dentro={dentro} />
-      <Roleta inicio={em} em={2.05} dura={1.75} sai={4.35} itens={opcoes} escolhida={Math.max(0, opcoes.length - 1)} y={40} />
-      {aviso && <Letras t={t} em={chao ? 0.36 : 0.12} sai={1.6} linhas={aviso} corpo={270} />}
-      {pergunta && <Letras t={t} em={2} sai={4.3} linhas={pergunta} y={-300} corpo={140} />}
-      {resposta && <Letras t={t} em={4.95} sai={6.15} linhas={resposta} y={210} corpo={150} />}
-      {agora && <Letras t={t} em={6.6} sai={7.7} linhas={agora} corpo={290} cor={sobre} entra="foco" />}
-      {marca && <Letras t={t} em={8.2} sai={10.1} linhas={marca} y={topo} corpo={160} />}
-      {fim && <Letras t={t} em={10.45} sai={11.6} linhas={fim} corpo={230} />}
-      {nome && <Letras t={t} em={11.95} linhas={nome} corpo={240} entra="foco" />}
-      {nome && <Risco t={t} em={pousou(11.85, nome)} sai={ate - em} y={150} l={520} cor={marcaCor} />}
+      <Formas em={em} cenas={filme.cenas} mexe={mexe} dentro={dentro} />
+      {filme.roletas.map((r, i) => <Roleta key={i} inicio={em} em={r.em} dura={r.dura} sai={r.sai} itens={r.itens} escolhida={r.itens.length - 1} y={r.y} passo={r.passo} corpo={r.corpo} />)}
+      {filme.textos.filter(x => x.esquerda).map((x, i) => <Rotulo key={i} t={t} em={x.em} sai={x.sai} texto={x.forte ?? ""} x={x.x} y={x.y} corpo={Math.min(x.corpo, x.largura / Math.max(1, (x.forte ?? "").length * 0.56))} cor={x.cor} />)}
+      {filme.textos.filter(x => !x.casa && !x.esquerda).map((x, i) => <Letras key={i} t={t} em={x.em} sai={x.sai} linhas={linhas(x)} x={x.x} y={x.y} corpo={x.corpo} largura={x.largura} cor={x.cor} entra={x.entra} />)}
+      {filme.riscos.map((r, i) => <Risco key={i} t={t} em={r.em} sai={r.sai} y={r.y} l={r.l} cor={marca} />)}
     </>
   );
+};
+
+/** Um ícone da biblioteca que se risca, no meio da forma. */
+const Desenho: React.FC<{ t: number; em: number; sai?: number; nome: string; cor: string }> = ({ t, em, sai = 1e9, nome, cor }) => {
+  const risca = segue(t, 0, [[em, 0.7, 1, "meio"]]);
+  const some = segue(t, 1, [[sai, 0.2, 0, "entrada"]]);
+  const icone = ICONES[nome as keyof typeof ICONES] as { t: string }[] | undefined;
+  if (!icone || risca <= 0 || some <= 0) return null;
+  return (
+    <svg viewBox="0 0 24 24" width={230} height={230} style={{ position: "absolute", left: -115, top: -115, opacity: some, overflow: "visible" }} fill="none" stroke={cor} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      {icone.map(({ t: forma, ...medidas }, i) => React.createElement(forma, { key: i, ...medidas, pathLength: 1, strokeDasharray: `${risca} 2` }))}
+    </svg>
+  );
+};
+
+/** O nome ao lado de uma parada: começa sempre no mesmo lugar. */
+const Rotulo: React.FC<{ t: number; em: number; sai?: number; texto: string; x: number; y: number; corpo: number; cor: string }> = ({ t, em, sai = 1e9, texto, x, y, corpo, cor }) => {
+  const chega = segue(t, 0, [[em, 0.4, 1, "saida"]]);
+  const vai = segue(t, 0, [[sai, 0.25, 1, "entrada"]]);
+  if (chega <= 0 || vai >= 1) return null;
+  return <div style={{ position: "absolute", left: x, top: y, transform: `translate(${((1 - chega) * -40).toFixed(2)}px, -50%)`, opacity: chega * (1 - vai), filter: vai > 0 ? `blur(${(vai * 14).toFixed(1)}px)` : undefined, color: cor, fontFamily: fonts.display, fontWeight: 800, fontSize: corpo, lineHeight: 1.1, letterSpacing: "-0.045em", whiteSpace: "pre" }}>{texto}</div>;
 };

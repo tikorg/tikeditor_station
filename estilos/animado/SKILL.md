@@ -45,7 +45,7 @@ uma gravação da pessoa: aqui o material é a coisa de verdade.
 ## Os filmes prontos
 
 Quatorze modelos são um filme inteiro numa tela, que você reescreve com o pedido. Quando o `PEDIDO.md` diz um deles em
-"O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim (menos `ponto`: ali a ordem é sua). As
+"O vídeo que o cliente escolheu", ele já está decidido: abra a referência e siga a ordem DELA, do começo ao fim (menos `ponto`, `filme_continuo`, `abertura_3d`, `site_no_notebook` e `e_se`: ali a ordem é sua). As
 cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, a música e o "Antes de responder" valem.
 
 | Filme | Tela e referência (`referencias/<tela>.md`) |
@@ -55,7 +55,7 @@ cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, 
 | Embalagem em 3D | `produto_3d` |
 | Site no notebook | `site_no_notebook` |
 | Tudo se transforma | `filme_continuo` |
-| Abertura em 3D | `abertura_3d`, e o resto do filme em `filme_continuo` |
+| Abertura em 3D | `abertura_3d`, e o resto do filme em `filme_continuo` ou outra tela |
 | Corrida de barras | `corrida_de_barras` |
 | Escala real | `escala_real` |
 | Versus | `versus` |

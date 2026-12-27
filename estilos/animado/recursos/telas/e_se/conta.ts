@@ -8,6 +8,26 @@ export type Caixa = { x: number; y: number; l: number; a: number };
 /** Uma bolinha num segundo: onde, de que tamanho, girada quanto, e quanto dela se vê. */
 export type Bola = { g: number; i: number; x: number; y: number; r: number; giro: number; ve: number; pousada: boolean };
 
+/** Uma parte do filme: a `pessoa` (ou outra coisa inteira) na tela, ou a câmera `dentro` dela. */
+export type Parte = { em: number; jeito: "pessoa" | "dentro"; imagem?: string; titulo?: string; fina?: string; forte?: string; espanto?: boolean; alvos?: Ponto[]; saida?: Ponto; entra?: Ponto };
+
+/** O que está errado na lista de partes, em frases que dizem o que mudar. */
+export const erros = (partes: Parte[], grupos: { em: number; encaixa?: boolean }[], ate: number): string[] => {
+  if (!partes.length) return ["escreva `partes`: [{ em, jeito: \"pessoa\" ou \"dentro\", imagem, … }]"];
+  const ruim: string[] = [];
+  partes.forEach((p, i) => {
+    if (p.jeito !== "pessoa" && p.jeito !== "dentro") return void ruim.push(`parte ${i + 1}: \`jeito\` é "pessoa" ou "dentro"`);
+    if (!Number.isFinite(p.em)) return void ruim.push(`parte ${i + 1}: diga o segundo dela em \`em\``);
+    const tem = (partes[i + 1]?.em ?? ate) - p.em;
+    if (tem < 1.5 - 0.011) ruim.push(`parte ${i + 1} (${p.jeito}): tem ${tem.toFixed(2)} s e precisa de 1.5`);
+  });
+  if (!partes.some(p => p.jeito === "dentro")) ruim.push("falta uma parte `dentro`: sem ela não há o que mostrar");
+  grupos.forEach((g, i) => { const p = parteEm(partes, g.em); if (p?.jeito !== "dentro") ruim.push(`grupo ${i + 1}: o \`em\` dele cai fora de uma parte \`dentro\``); else if (g.encaixa && !p.alvos?.length) ruim.push(`grupo ${i + 1}: ele encaixa, e a parte \`dentro\` dele não diz os \`alvos\``); });
+  return ruim;
+};
+/** A parte que está na tela no segundo `t`. */
+export const parteEm = <T extends { em: number }>(partes: T[], t: number): T | undefined => partes.filter(p => t >= p.em - 1e-4).at(-1) ?? partes[0];
+
 /** Quanto a bolinha leva da saída até o ponto, e o passo entre uma e outra. */
 export const VOO = 0.85;
 export const PASSO = 0.16;

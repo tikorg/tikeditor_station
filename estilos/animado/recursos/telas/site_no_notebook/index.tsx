@@ -15,10 +15,11 @@ import { PAGINAS_DO_EXEMPLO } from "./exemplo";
 import { ABERTA, costas, folha, mede, NOTE, notebook, VISOR, type Folha } from "./objetos";
 
 /* O SITE NO NOTEBOOK: a imagem de verdade do site do cliente na tela de um notebook 3D sem marca. Ele se abre, a página
-   rola, a câmera dá a volta, mergulha na tela até a página ser o quadro inteiro e, quando se afasta, ela é uma placa entre
-   muitas, num anel de páginas que gira. Uma câmera só, sem corte. O filme é a lista `cenas`. */
+   rola, a câmera dá a volta, mergulha na tela até a página ser o quadro inteiro, ou se afasta até ela ser uma placa entre
+   muitas, num anel de páginas que gira. Uma câmera só, sem corte. O filme é a lista `cenas`, em qualquer ordem: entre o
+   notebook e o anel, a passagem é sempre a página no quadro inteiro, e quem a faz é a tela (`PONTE`). */
 
-export type GestoDoSite = "abre" | "rola" | "lado" | "mergulha" | "anel" | "logo";
+export type GestoDoSite = "abre" | "rola" | "lado" | "cima" | "perto" | "volta" | "mergulha" | "fecha" | "anel" | "logo";
 export type CenaDoSite = {
   em: number;
   gesto?: GestoDoSite;
@@ -35,12 +36,17 @@ export type SiteNoNotebookProps = TelaBase & { paginas?: string[]; cenas?: CenaD
 
 type Pronta = { i: number; em: number; fim: number; gesto: GestoDoSite; titulo: string; pagina: number; rola: number; chao: string; tinta: string };
 const TROCA = 0.55;
+/** Quanto leva a página a encher o quadro, no fim de uma cena, quando a seguinte é do outro lado (notebook ou anel). */
+const PONTE = 0.6;
+/** Depois de nada, de uma assinatura ou do notebook fechado não há página para o anel sair dela. */
+const nasceDoNada = (antes?: { gesto: GestoDoSite }) => !antes || antes.gesto === "logo" || antes.gesto === "fecha";
+const doAnel = (p?: { gesto: GestoDoSite }) => p?.gesto === "anel" || p?.gesto === "logo";
 
 const preparar = (cenas: CenaDoSite[], quantas: number, ate: number, cores: { marca: string; noite: string; papel: string }): Pronta[] => {
   let pagina = 0;
   let rola = 0;
   let chao = cores.papel;
-  return [...cenas].filter(x => x && Number.isFinite(x.em)).sort((a, b) => a.em - b.em).map((x, i, l) => {
+  const prontas = [...cenas].filter(x => x && Number.isFinite(x.em)).sort((a, b) => a.em - b.em).map((x, i, l) => {
     const nova = x.pagina ? Math.min(quantas, Math.max(1, Math.round(x.pagina))) - 1 : pagina;
     if (nova !== pagina) rola = 0;
     pagina = nova;
@@ -48,6 +54,9 @@ const preparar = (cenas: CenaDoSite[], quantas: number, ate: number, cores: { ma
     chao = x.chao === "marca" || x.chao === "noite" || x.chao === "papel" ? cores[x.chao] : hex(x.chao) ? x.chao : chao;
     return { i, em: x.em, fim: l[i + 1]?.em ?? ate, gesto: x.gesto ?? (i ? "rola" : "abre"), titulo: String(x.titulo ?? ""), pagina, rola, chao, tinta: claro(chao) ? cores.noite : cores.papel };
   });
+  // um anel que nasce do nada e acaba num notebook já traz na frente a página dele: a passagem não troca de imagem
+  prontas.forEach((p, i) => { const s = prontas[i + 1]; if (p.gesto === "anel" && nasceDoNada(prontas[i - 1]) && s && !doAnel(s) && s.pagina !== p.pagina) Object.assign(p, { pagina: s.pagina, rola: 0 }); });
+  return prontas;
 };
 
 type Pose = { ry: number; rx: number; parte: number; x: number; y: number; graus: number; perto: number };
@@ -60,9 +69,14 @@ const poseDe = (p: Pronta, u: number, deitado: boolean): Pose => {
   const base: Pose = { ry: -16 + 12 * v, rx: 15, parte: deitado ? (p.titulo ? 0.45 : 0.54) : 0.76, x: lado || (deitado ? 0 : -0.012), y: baixo, graus: ABERTA, perto: 0 };
   if (p.gesto === "abre") return { ...base, ry: -44 + 22 * passa(u, -0.1, 1.5, "expo") + 5 * v, rx: 27 - 11 * passa(u, 0, 1.3, "expo"), graus: 26 + (ABERTA - 26) * passa(u, 0.06, 0.95, "expo"), parte: base.parte * (0.92 + 0.08 * passa(u, 0, 1, "expo")) };
   if (p.gesto === "lado") return { ...base, ry: 34 - 10 * v, rx: 11, parte: base.parte * (deitado ? 1.08 : 0.98), x: deitado && p.titulo ? 0.31 : 0 };
+  if (p.gesto === "cima") return { ...base, ry: -6 + 12 * v, rx: 46 - 6 * v, parte: base.parte * 0.9, graus: ABERTA + 14 };
+  if (p.gesto === "perto") return { ...base, ry: 9 - 14 * v, rx: 9, parte: base.parte * (deitado ? (p.titulo ? 1.3 : 1.55) : 1.5) * (1 + 0.06 * v), x: deitado && p.titulo ? 0.42 : 0, y: p.titulo && !deitado ? 0.16 : 0.05 };
+  if (p.gesto === "volta") return { ...base, ry: -20 + 360 * passa(u, 0.1, Math.min(2.4, d - 0.2), "meio"), rx: 14 };
+  if (p.gesto === "fecha") return { ...base, ry: 4 - 26 * passa(u, 0, 1.2, "expo"), rx: 16 + 10 * passa(u, 0.1, 1, "expo"), graus: ABERTA * (1 - passa(u, 0.15, 0.95, "meio")) + 1, parte: base.parte * 0.92 };
   if (p.gesto === "mergulha") return { ...base, ry: 0, rx: ABERTA - 90, x: 0, y: 0, perto: 1 };
   return { ...base, ry: 15 - 24 * v, rx: 12, parte: base.parte * 1.05 };
 };
+const COLADA: Pose = { ry: 0, rx: ABERTA - 90, parte: 0.5, x: 0, y: 0, graus: ABERTA, perto: 1 };
 const entre = (a: Pose, b: Pose, v: number): Pose => Object.fromEntries((Object.keys(b) as (keyof Pose)[]).map(k => [k, a[k] + (b[k] - a[k]) * v])) as Pose;
 
 /** Onde a página está rolada no segundo `t` (0 a 1), sem pular entre as cenas. */
@@ -87,8 +101,7 @@ const cenaDoSite = async (enderecos: string[], prontas: Pronta[], W: number, H: 
   const [pl, pa] = deitado ? [2.2, 1.375] : [2, 2.5];
   const n = deitado ? 13 : 9;
   const raioDoAnel = (pl * 1.09) / 2 / Math.tan(Math.PI / n);
-  const vai = prontas.find(p => p.gesto === "anel");
-  const naFrente = vai ?? prontas[prontas.length - 1]!;
+  const naFrente = prontas.find(doAnel) ?? prontas[prontas.length - 1]!;
   const placas: { f: Folha; fila: number; i: number }[] = [];
   const filas = [-1, 0, 1].map(fila => {
     const roda = new Group();
@@ -131,32 +144,55 @@ const cenaDoSite = async (enderecos: string[], prontas: Pronta[], W: number, H: 
       const antes = prontas[k - 1];
       const u = t - p.em;
       const chao = antes ? mix(antes.chao, p.chao, passa(u, 0, TROCA, "saida")) : p.chao;
-      const noAnel = p.gesto === "anel" || p.gesto === "logo";
+      const noAnel = doAnel(p);
       note.grupo.visible = !noAnel;
       anel.visible = noAnel;
       if (noAnel) {
-        const inicio = vai ?? p;
+        // o anel de que esta cena faz parte: ele começou na primeira cena seguida de anel (a assinatura leva embora o que havia)
+        let i0 = k;
+        while (i0 > 0 && doAnel(prontas[i0 - 1]) && prontas[i0 - 1]!.gesto !== "logo") i0--;
+        const inicio = prontas[i0]!;
+        const vai = inicio.gesto === "anel" ? inicio : null;
         const w = t - inicio.em;
-        const sai = passa(w, 0.02, 0.95, "expo");
-        const fora = p.gesto === "logo" ? passa(u, 0, 0.75, "entrada") : 0;
+        const seguinte = prontas[k + 1];
+        // sem nada antes (ou depois de uma assinatura), o anel nasce pequeno em vez de sair da página cheia
+        const doNada = nasceDoNada(prontas[i0 - 1]);
+        // para um notebook depois dele, a página volta a encher o quadro
+        const junta = p.gesto === "anel" && seguinte && !doAnel(seguinte) ? passa(t, p.fim - PONTE, PONTE, "meio") : 0;
+        const sai = (doNada ? 1 : passa(w, 0.02, 0.95, "expo")) * (1 - junta);
+        const fora = p.gesto === "logo" ? (doNada && !vai ? 1 : passa(u, 0, 0.75, "entrada")) : 0;
+        const nasce = doNada ? passa(w, 0, 0.8, "expo") : 1;
+        const daVez = mapas[inicio.pagina]!;
+        const imagem = daVez.image as { width: number; height: number };
+        daFrente.f.material.uniforms.mapa!.value = daVez;
+        daFrente.f.material.uniforms.pagina!.value = imagem.height / imagem.width;
         // começa como a página no quadro inteiro (o fim do mergulho) e encolhe até ser uma placa do anel
         const a = (pl / aspecto) * 1.006 + (pa - (pl / aspecto) * 1.006) * sai;
         mede(daFrente.f, pl, a, 0.07 * sai);
-        const rolada = topoDe(daFrente.f.material.uniforms.mapa!.value as Texture, roladaEm(prontas, prontas.indexOf(inicio), Math.min(t, inicio.fim)), pl, a);
+        const rolada = topoDe(daFrente.f.material.uniforms.mapa!.value as Texture, roladaEm(prontas, i0, Math.min(t, inicio.fim)), pl, a);
         daFrente.f.material.uniforms.topo!.value = rolada;
-        anel.scale.setScalar(Math.max(0.001, 1 - fora));
-        anel.visible = fora < 1;
-        const roda = 26 * w * passa(w, 0.25, 0.9, "meio") + 150 * fora;
+        anel.scale.setScalar(Math.max(0.001, (1 - fora) * nasce));
+        anel.visible = fora < 1 && nasce > 0.001;
+        // (no fim, para a página voltar ao quadro, a roda termina a volta em que está)
+        const solta = 26 * w * passa(w, doNada ? 0 : 0.25, 0.9, "meio");
+        const roda = solta + (Math.round(solta / 360) * 360 - solta) * junta + 150 * fora;
         // as fileiras de cima e de baixo chegam de fora: no começo a página ainda ocupa o quadro inteiro
         filas.forEach((r, i) => { r.position.y = (i - 1) * (pa + 0.2 + 1.6 * pa * (1 - sai)); r.rotation.y = ((i === 1 ? -roda : roda * 0.8 + 14 * sai) * Math.PI) / 180; });
-        const apaga = (vai?.titulo && p.gesto === "anel" ? 1 - 0.84 * passa(w, 0.6, 0.5, "saida") : vai?.titulo ? 0.16 + 0.84 * passa(u, 0, 0.3, "saida") : 1);
+        const apaga = (p.titulo && p.gesto === "anel" ? 1 - 0.84 * passa(u, k === i0 ? 0.6 : 0, 0.5, "saida") * (1 - junta) : vai?.titulo ? 0.16 + 0.84 * passa(u, 0, 0.3, "saida") : 1);
         for (const x of placas) x.f.material.uniforms.acesa!.value = apaga;
         const dist = Math.exp(Math.log(distanciaDe(pl / aspecto, 1.004)) * (1 - sai) + Math.log(distanciaDe(pl / aspecto, deitado ? 0.33 : 0.56)) * sai) * (1 + 0.06 * Math.min(1, w / 4));
         return { olhar: { dist, alvo: [0, 0, 0], rx: 7 * sai, ry: -9 * sai, rz: -7 * sai + 26 * fora }, chao };
       }
       const solto = passa(u, 0, p.gesto === "mergulha" ? 0.85 : 0.8, p.gesto === "mergulha" ? "meio" : "expo");
       const novo = poseDe(p, u, deitado);
-      const pose = antes && antes.gesto !== "anel" ? entre(poseDe(antes, p.em - antes.em, deitado), novo, solto) : novo;
+      // de onde vem: da cena de antes; do anel, com a página no quadro inteiro; de uma assinatura, lá do fundo
+      const de = !antes ? null : antes.gesto === "logo" ? { ...novo, parte: novo.parte * 0.04 } : antes.gesto === "anel" ? COLADA : poseDe(antes, p.em - antes.em, deitado);
+      const parado = de ? entre(de, novo, solto) : novo;
+      // para onde vai: antes de um anel (ou da assinatura), a página enche o quadro, se a cena já não é o mergulho
+      const seguinte = prontas[k + 1];
+      const ponte = seguinte && doAnel(seguinte) && p.gesto !== "mergulha" ? passa(t, p.fim - PONTE, PONTE, "meio") : 0;
+      // (fechado, ele não reabre para isso: vai embora para o fundo)
+      const pose = ponte > 0 && p.gesto === "fecha" ? { ...parado, parte: parado.parte * (1 - 0.97 * ponte) } : ponte > 0 ? entre(parado, { ...COLADA, ry: Math.round(parado.ry / 360) * 360 }, ponte) : parado;
       note.abre(pose.graus);
       // a tela acende quando a tampa passa do meio; a troca de página pisca
       const troca = antes && antes.pagina !== p.pagina ? 0.8 * Math.exp(-u * 9) : 0;
@@ -206,13 +242,17 @@ export const SiteNoNotebook: React.FC<SiteNoNotebookProps> = ({ em, ate, paginas
   const n = Math.max(0, prontas.filter(p => t >= p.em - 1e-4).length - 1);
   const p = prontas[n]!;
   const u = t - p.em;
+  // quando a página vai encher o quadro no fim da cena, a frase sai antes dela
+  const depois = prontas[n + 1];
+  const vaiEncher = depois && doAnel(depois) !== doAnel(p) && p.gesto !== "mergulha";
+  const dela = p.fim - p.em - (vaiEncher ? PONTE - 0.1 : 0);
   return (
     <TelaCheia em={em} ate={ate} style={{ background: prontas[0]!.chao }}>
       <Palco3D nome="site_no_notebook" chave={JSON.stringify([enderecos.map(e => e.length + e.slice(-40)), prontas, W > H, corpo])} monta={() => cenaDoSite(enderecos, prontas, W, H, hex(corpo) ? corpo : "#c3c5ca")} t={t} largura={width} altura={height} />
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transformOrigin: "0 0", transform: `scale(${k})` }}>
         <Corre px={u < 1.5 || u > p.fim - p.em - 0.25 ? 8 : 0}>
-          {p.titulo && p.gesto !== "logo" && <Frase key={p.i} texto={p.titulo} u={u} d={p.fim - p.em} W={W} H={H} pilha={pilha} marca={p.gesto === "anel" ? mix(cor, "#ffffff", 0.3) : cor} tinta={p.gesto === "anel" ? "#ffffff" : p.tinta} lugar={p.gesto === "anel" ? "meio" : W > H ? "lado" : "cima"} atraso={p.gesto === "anel" ? 0.75 : p.i ? 0.22 : -0.5} />}
-          {p.gesto === "logo" && <Assinatura logo={logo ? arquivo(logo) : logoDaMarca() ?? undefined} nome={MARCA.nome} linha={p.titulo} u={u} W={W} H={H} pilha={pilha} tinta={p.tinta} />}
+          {p.titulo && p.gesto !== "logo" && <Frase key={p.i} texto={p.titulo} u={u} d={dela} W={W} H={H} pilha={pilha} marca={p.gesto === "anel" ? mix(cor, "#ffffff", 0.3) : cor} tinta={p.gesto === "anel" ? "#ffffff" : p.tinta} lugar={p.gesto === "anel" ? "meio" : W > H ? "lado" : "cima"} atraso={p.gesto === "anel" ? 0.75 : p.i ? 0.22 : -0.5} />}
+          {p.gesto === "logo" && <Assinatura logo={logo ? arquivo(logo) : logoDaMarca() ?? undefined} nome={MARCA.nome} linha={!logo && !logoDaMarca() && p.titulo?.replace(/\*/g, "").trim().toLowerCase() === MARCA.nome.trim().toLowerCase() ? undefined : p.titulo} u={u} W={W} H={H} pilha={pilha} tinta={p.tinta} />}
         </Corre>
       </div>
     </TelaCheia>
