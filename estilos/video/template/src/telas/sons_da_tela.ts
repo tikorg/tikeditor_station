@@ -136,6 +136,8 @@ export type SomTocado = {
   /** how many times that level (absent = 1) */
   vezes?: number
   sobre?: string
+  /** (233) the item said this sound: the video's draw leaves it alone */
+  proprio?: true
 }
 
 /** What an item writes in its `doItem` field to make no sound. */
@@ -969,7 +971,8 @@ export function sonsDaRegra(
           ),
           ...(numero(volume)
             ? { vezes: Math.min(200, Math.max(0, volume)) / 100 }
-            : {})
+            : {}),
+          ...(proprio ? { proprio: true as const } : {})
         })
       }
     } else if (s.em.startsWith('campo:')) {

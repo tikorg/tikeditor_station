@@ -84,7 +84,10 @@ A mesma ideia pede peças diferentes conforme o que ela é no pedido. Pense assi
 ## O som
 
 Cada peça já traz os seus, presos ao segundo dela e à `batida`. Não ponha outros por cima. Num filme inteiro a música entra a 40 ou 45,
-sem abaixar no fim, porque ela também emenda. Com narração, `fala:"…"` no `em` da cena põe a peça na palavra dita.
+sem abaixar no fim, porque ela também emenda: `projeto musica por --midia <id> --em 0 --ate <fim do filme> --inicio <s> --volume 40
+--entra-dur 0 --sai-dur 0`. Sem os dois zeros, ela entra em 1 s e sai em 1,5 s, e a emenda fica com um buraco de silêncio. O trecho
+da música tem um número inteiro de compassos (compasso = 4 × `batida`) e o `--inicio` cai no começo de um deles: assim ela também
+recomeça no lugar certo. Com `volta: false`, o fim da música pode baixar. Com narração, `fala:"…"` no `em` da cena põe a peça na palavra dita.
 
 ## Confira, em pé e deitado
 

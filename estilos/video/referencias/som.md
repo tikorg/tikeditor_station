@@ -51,6 +51,34 @@ animada", "a música que mandei" valem mais que tudo aqui.
   | uma foto é tirada | `lens` |
 
   Vizinhos: para um clique de mouse, `click`; para o ar de um corte comum, `air-*`; para o que chega numa interface, `bloop`.
+- **Mais opções** (134 sons, para um vídeo não soar igual ao outro). Escolha pelo que acontece na cena, e varie de um vídeo
+  para o outro; dentro do MESMO vídeo, a mesma coisa faz sempre o mesmo som. Os encorpados (impacto, explosão, trovão, digital):
+  um ou dois por cena, nunca em fila, nenhum por baixo de uma frase importante. O `--em` é a batida, ou o ponto mais forte do
+  que cresce (trailer, subida, sopro); no que dura (digitando, aplausos, contagem, telefone) é o começo.
+
+  - **Câmera**: `camera-hard` foto, clique forte; `camera-lens` foto, clique curto; `camera-phone` foto tirada no celular; `camera-classic` foto, câmera de filme; `camera-long` foto com obturador demorado; `camera-old` foto antiga, clique miúdo; `camera-focus` a lente procura o foco.
+  - **Impacto de cinema**: `drum-deep` título ou número que bate; `drum-low` título ou número que bate, mais escuro; `drum-hit` título ou número que bate, mais curto; `trailer-cool` a revelação do vídeo; `trailer-epic` cresce por 2 s e bate na revelação; `trailer-thunder` a revelação, com trovão; `trailer-reverse` a imagem é puxada para trás; `drum-hall` título de cinema, com eco de salão; `boom-hall` revelação curta e pesada; `cine-boom` a revelação maior, uma por vídeo.
+  - **Peso grave**: `bass-short` peso por baixo de uma palavra; `bass-future` peso por baixo de tecnologia; `bass-drum` peso por baixo de um corte; `bass-knock` batidas que pedem atenção; `bass-808` peso no ritmo da música; `boom-drop` algo desaba, cauda de 4 s; `bass-dive` a câmera mergulha; `bass-split` a tela racha ou treme; `bass-hit` uma palavra enorme bate na tela.
+  - **Explosão e trovão**: `boom-blast` explosão de verdade; `boom-far` explosão ao longe; `boom-shock` energia que se espalha; `thunder-near` tempestade, susto; `thunder-far` tempestade que chega.
+  - **Tensão antes da troca**: `riser-trailer` tensão antes da revelação; `riser-synth` tensão por 4 s; o tempo é o começo; `riser-short` tensão; o tempo é a troca; `riser-long` tensão longa; o tempo é a troca; `whoosh-reverse` o ar é puxado até a troca; `riser-sharp` tensão curta que para seca na troca.
+  - **Sopro**: `whoosh-air` movimento grande e macio; `whoosh-cut` troca rápida; `whoosh-arrow` algo pequeno passa voando; `whoosh-tunnel` passagem longa e funda; `whoosh-wide` troca grande; `whoosh-firm` um painel atravessa; `whoosh-smooth` um painel entra de leve; `whoosh-quick` algo pequeno sai; `whoosh-deep` algo grande atravessa o quadro.
+  - **Fogo**: `fire-short` chama que passa; `fire-wave` uma chama maior passa; `fire-match` um fósforo acende; `flame` fogo que acende em dois sopros.
+  - **Digital**: `glitch-break` imagem que falha; `glitch-static` imagem que falha, chiado; `robot-sweep` máquina que lê algo; `scan` leitura de um documento, um rosto; `data` números e códigos correndo; `power-up` um sistema liga; `power-down` um sistema desliga; `static` sinal perdido; `cyber` falha, invasão; `overload` sistema caindo; `ripple-1` uma superfície ondula; `ripple-2` ondula em dois tempos; `ripple-3` ondula rápido; `warp-1` a imagem se deforma e cresce; `warp-2` a imagem se deforma e se desfaz; `grains` partículas que se juntam; `futuristic` uma tela futurista liga.
+  - **Aviso e acerto**: `notify-tone` um aviso chega; `notify-bright` uma boa notícia chega; `win-game` prêmio, meta batida; `win-short` deu certo, em festa; `win-soft` deu certo, discreto; `win-bell` conquista; `notify-message` uma mensagem aparece; `success-clear` uma ação deu certo; `confirm-tone` uma ação deu certo num app.
+  - **Erro**: `wrong-buzz` resposta errada; `wrong-electric` resposta errada, curta; `wrong-long` resposta errada, longa.
+  - **Pop**: `pop-long` um elemento grande aparece; `pop-hard` um elemento aparece com força; `pop-dry` um elemento aparece; `pop-balloon` um elemento estoura; `pop-tiny` um elemento pequeno aparece.
+  - **Clique e teclado**: `click-switch` um botão é apertado; `click-typewriter` uma tecla de máquina de escrever; `typing` alguém digita, 2,4 s; `typing-laptop` alguém digita no notebook, 2,4 s; `typewriter` texto antigo, 2,4 s; `key-single` uma tecla só; `key-laptop` uma tecla só, mais leve; `light-pull` a luz acende ou apaga; `hover` o cursor passa por algo.
+  - **Brilho e vidro**: `clink-wine` taças; `clink-toast` copos; `clink-soft` um copo; `shimmer` brilho, algo valioso; `glass-reverse` os cacos voltam e viram uma coisa só.
+  - **Dinheiro**: `coins-ring` dinheiro que chega; `coins-handle` dinheiro na mão; `coins-bag` dinheiro guardado; `coins-drop` um saco de dinheiro cai.
+  - **Papel e escrita**: `paper-slide` uma folha entra; `paper-crinkle` uma folha é amassada; `page-book` uma página vira; `write-sign` uma assinatura; `write-scribble` um rabisco.
+  - **Tempo**: `clock-tick` o tempo passa; `countdown-beeps` contagem, 3,4 s; `countdown-simple` contagem, 3,2 s; `countdown-go` bipes em 0, 1 e 2 s; o já em 3 s.
+  - **Aplauso e festa**: `applause-end` fim de apresentação; `applause-strong` conquista; `applause-soft` conquista, discreto; `applause-small` grupo pequeno; `drumroll-long` suspense que fecha no golpe; `drum-joke` depois da piada; `fireworks-many` festa; `fireworks-one` festa.
+  - **Porta, telefone, campainha**: `door-knock` alguém bate na porta; `door-slam` a porta bate; `door-shut` a porta fecha; `bell-home` alguém chega; `bell-press` alguém chega; `bell-store` alguém entra na loja; `phone-old` ligação, telefone antigo; `phone-office` ligação no escritório; `key-lock` abrir ou trancar; `key-shop` trancar.
+  - **Mola e água**: `spring-hit` algo quica; `spring-cartoon` algo quica, engraçado; `spring-metal` algo quica, metálico; `splash` algo cai na água; `splash-jump` alguém mergulha.
+
+  **O sorteio.** Uma peça nova já nasce com o seu (`sorteio` da peça): o pop, o toque, a notificação, o sucesso, o sopro, a
+  câmera e outros sons que as TELAS fazem sozinhas tocam uma opção parecida, a mesma no vídeo inteiro. Não é para mexer: o som
+  que você põe à mão (`efeito por`, `--som`) é sempre o que você disse.
 - **O sopro antes do corte** (`swell`, e `swell-short` nas trocas leves): um ar que cresce por meio segundo e bate
   no quadro do corte. O `--em` é o segundo do CORTE; o som começa antes sozinho. É dos reels rápidos, de muitos
   cortes (`reel-de-noticia.md`): nas trocas de assunto, nunca em todas, nem dois a menos de 2 s.
