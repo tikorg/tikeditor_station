@@ -62,6 +62,23 @@ class Malha:
 
         return self.run.get_tensor(self.saida).reshape(478, 3).copy()
 
+    def na_imagem(self, picture, box, points):
+        """The 478 points (x, y) in the picture's own pixels: `pontos`' cut undone."""
+        import numpy as np
+
+        p = self.pontos(picture, box, points)[:, :2]
+        if float(p.max()) <= 2:  # a build of the model that answers 0..1
+            p = p * SIDE
+        (rx, ry), (lx, ly) = points[0], points[1]
+        turn = math.atan2(ly - ry, lx - rx)
+        tall = box[3] - box[1]
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        scale = ROOM * max(box[2] - box[0], tall) / SIDE
+        c, s = math.cos(turn) * scale, math.sin(turn) * scale
+        x, y = p[:, 0] - SIDE / 2, p[:, 1] - SIDE / 2
+
+        return np.stack([cx + c * x - s * y, cy + s * x + c * y], axis=1)
+
     def medir(self, picture, box, points, cuts=CUTS):
         """{cabeca, giro (degrees), boca, labios, olho}: the middle of what each cut says."""
         import statistics

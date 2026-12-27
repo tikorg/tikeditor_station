@@ -14,6 +14,7 @@
 #                         --lugar <left,top,w,h> [--sombra <cx,cy,w>]
 #   python3 midia.py vestir --entrada <drawn.png> --real <photo> --saida <out.png> [--no-rosto]
 #   python3 midia.py medir --entrada <photo>
+#   python3 midia.py dentes --entrada <clip.mp4> --saida <out.mp4>
 #   python3 midia.py quadros --entrada <video> --saida <prefix> [--quantos 8] [--lado 1920]
 #
 # `audio`: any audio or video ffmpeg reads (webm/opus, m4a, mp4, mov, mp3, wav…) → mp3 mono 44.1 kHz
@@ -740,6 +741,236 @@ def closes(args):
     return answer({"lado": side, "x": x, "y": y, "alturaDoRosto": round(bottom - top)})
 
 
+# (2026-12-27, CONTRATO_PEDIDOS 234; owner: "achei que os dentes dele ficaram brancos demais") The Fiel face paints the
+# teeth white whatever it is told. How white teeth really are is read against the white of the person's OWN eyes, in the
+# same light (the skin is no ruler: it changes with the person). Measured in L of Lab, the teeth's brightest tenth over the
+# eyes: four real people in six recordings 8 to 21, the Fiel's clips 37 to 41.
+DENTES_ACIMA_DO_OLHO = 22.0
+# not touched until this much over it: a real recording is never changed
+DENTES_FOLGA = 6.0
+# (same day; owner: "ainda tem uma certa escuridão na boca dele") The mouth's shadows, its darkest twentieth, over the same
+# white of the eyes: 0,25 to 0,42 in his real recording (a warm brown), 0,09 in the Fiel (black corners, a black line by the
+# teeth). A recording with hard contrast has them black too, so what is lifted has a ceiling.
+SOMBRA_DO_OLHO = 0.42
+SOMBRA_PRETA = 0.2
+SOMBRA_TETO = 22.0
+LABIO_DE_DENTRO = (78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95)
+OLHOS = (((33, 246, 161, 160, 159, 158, 157, 173, 133, 155, 154, 153, 145, 144, 163, 7), (469, 470, 471, 472, 474, 475, 476, 477)),
+         ((263, 466, 388, 387, 386, 385, 384, 398, 362, 382, 381, 380, 374, 373, 390, 249), (469, 470, 471, 472, 474, 475, 476, 477)))
+
+
+def lab_de(rgb):
+    """float sRGB 0..1 → Lab (D65)."""
+    import numpy as np
+
+    linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    xyz = linear @ np.array([[0.412453, 0.212671, 0.019334], [0.357580, 0.715160, 0.119193], [0.180423, 0.072169, 0.950227]])
+    xyz = xyz / np.array([0.950456, 1.0, 1.088754])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], axis=-1)
+
+
+def rgb_de(lab):
+    import numpy as np
+
+    y = (lab[..., 0] + 16) / 116
+    f = np.stack([y + lab[..., 1] / 500, y, y - lab[..., 2] / 200], axis=-1)
+    xyz = np.where(f > 0.206893, f ** 3, (f - 16 / 116) / 7.787) * np.array([0.950456, 1.0, 1.088754])
+    linear = xyz @ np.array([[3.240479, -0.969256, 0.055648], [-1.537150, 1.875991, -0.204043], [-0.498535, 0.041556, 1.057311]])
+    linear = np.clip(linear, 0, 1)
+
+    return np.where(linear <= 0.0031308, linear * 12.92, 1.055 * linear ** (1 / 2.4) - 0.055)
+
+
+def dentro_de(pontos, lado):
+    """The inside of a line of points, 0..1, in a picture of `lado` (width, height)."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    mask = Image.new("L", lado, 0)
+    ImageDraw.Draw(mask).polygon([(float(x), float(y)) for x, y in pontos], fill=255)
+
+    return np.asarray(mask, dtype=np.float32) / 255
+
+
+def macio(mask, raio):
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    image = Image.fromarray((np.clip(mask, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+    return np.asarray(image.filter(ImageFilter.GaussianBlur(raio)), dtype=np.float32) / 255
+
+
+def recorte_de(pontos, folga, largura, altura):
+    """(left, top, right, bottom) around the points, inside the frame; None when nothing is left of it."""
+    import numpy as np
+
+    left, top = (np.floor(pontos.min(0)) - folga).astype(int)
+    right, bottom = (np.ceil(pontos.max(0)) + folga + 1).astype(int)
+    left, top, right, bottom = max(0, left), max(0, top), min(largura, right), min(altura, bottom)
+
+    return (left, top, right, bottom) if right - left > 3 and bottom - top > 3 else None
+
+
+def branco_do_olho(quadro, p):
+    """The white of the eyes (L), or None: closed, or too small."""
+    import numpy as np
+
+    lidos = []
+    for borda, iris in OLHOS:
+        box = recorte_de(p[list(borda)], 1, quadro.shape[1], quadro.shape[0])
+        if not box:
+            continue
+        left, top, right, bottom = box
+        mask = dentro_de(p[list(borda)] - (left, top), (right - left, bottom - top)) > 0.5
+        y, x = np.mgrid[top:bottom, left:right]
+        # the iris of this eye is the nearer of the two circles
+        for circulo in (iris[:4], iris[4:]):
+            centro = p[list(circulo)].mean(0)
+            raio = np.linalg.norm(p[list(circulo)] - centro, axis=1).max() * 1.15 + 1
+            mask &= (x - centro[0]) ** 2 + (y - centro[1]) ** 2 > raio ** 2
+        if mask.sum() > 15:
+            lidos.append(np.percentile(lab_de(quadro[top:bottom, left:right][mask] / 255.0)[:, 0], 85))
+
+    return float(np.median(lidos)) if lidos else None
+
+
+def boca_medida(quadro, p, alto):
+    """(the teeth's brightest tenth, the darkest twentieth of the mouth), in L; the first None with no teeth, or None: shut."""
+    import numpy as np
+
+    pontos = p[list(LABIO_DE_DENTRO)]
+    box = recorte_de(pontos, 1, quadro.shape[1], quadro.shape[0])
+    if not box:
+        return None
+    left, top, right, bottom = box
+    mask = dentro_de(pontos - (left, top), (right - left, bottom - top)) > 0.5
+    if mask.sum() < alto * alto * 0.002:
+        return None
+    lab = lab_de(quadro[top:bottom, left:right][mask] / 255.0)
+    claros = lab[(lab[:, 0] > 45) & (lab[:, 1] < 16)]
+
+    return (float(np.percentile(claros[:, 0], 90)) if len(claros) >= 40 else None, float(np.percentile(lab[:, 0], 5)))
+
+
+def pinta_a_boca(quadro, p, alto, k, piso):
+    """In place: the teeth `k` times as bright and a little warmer; the shadows no darker than `piso` (L), and warm. What is
+    between them (the lips, the tongue) stays."""
+    import numpy as np
+
+    pontos = p[list(LABIO_DE_DENTRO)]
+    box = recorte_de(pontos, int(alto * 0.05) + 2, quadro.shape[1], quadro.shape[0])
+    if not box:
+        return
+    left, top, right, bottom = box
+    suave = max(1.0, alto * 0.006)
+
+    def degrau(x, a, b):
+        x = np.clip((x - a) / (b - a), 0, 1)
+        return x * x * (3 - 2 * x)
+
+    # a little out of the line, where the lip's edge is soft: what is red there is kept by its color
+    boca = np.clip(macio(dentro_de(pontos - (left, top), (right - left, bottom - top)), suave) * 2, 0, 1)
+    lab = lab_de(quadro[top:bottom, left:right] / 255.0)
+    peso = macio(boca * degrau(lab[..., 0], 38, 62) * (1 - degrau(lab[..., 1], 14, 22)), suave * 0.6)
+    lab[..., 0] *= 1 - peso * (1 - k)
+    if k < 1:
+        lab[..., 1] += peso * 4.0
+        lab[..., 2] += peso * 3.0
+    if piso:
+        # 0 goes to `piso` and twice `piso` stays: what was darker is still darker, with no edge
+        teto = piso * 2
+        falta = np.clip(1 - lab[..., 0] / teto, 0, 1) * boca
+        lab[..., 0] += falta * piso
+        lab[..., 1] += falta * np.maximum(0, 14 - lab[..., 1])
+        lab[..., 2] += falta * np.maximum(0, 8 - lab[..., 2])
+    quadro[top:bottom, left:right] = (np.clip(rgb_de(lab), 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def dentes(args):
+    """A Fiel clip with the person's teeth no whiter than teeth are (`DENTES_ACIMA_DO_OLHO`) and the mouth's shadows no
+    blacker than shadows are (`SOMBRA_DO_OLHO`). Already so, or no mesh, face,
+    eyes or teeth to read: `mudou` false and nothing is written. The sound is copied as it is."""
+    import numpy as np
+    from PIL import Image
+
+    rostos, malha_do_rosto = ferramentas_do_rosto()
+    malha = malha_do_rosto.Malha.abrir()
+    fatos = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate", "-of", "json", args.entrada],
+        capture_output=True, text=True)
+    streams = json.loads(fatos.stdout or "{}").get("streams") or []
+    if not streams:
+        return fail("ilegivel", "o clipe não abre")
+    if malha is None:
+        return answer({"mudou": False, "motivo": "sem_malha"})
+    largura, altura, taxa = streams[0]["width"], streams[0]["height"], streams[0]["r_frame_rate"]
+    tamanho = largura * altura * 3
+
+    def quadros():
+        ler = subprocess.Popen(["ffmpeg", "-v", "error", "-i", args.entrada, "-map", "0:v:0", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                               stdout=subprocess.PIPE)
+        try:
+            while len(dado := ler.stdout.read(tamanho)) == tamanho:
+                yield np.frombuffer(dado, np.uint8).reshape(altura, largura, 3)
+        finally:
+            ler.stdout.close()
+            ler.wait()
+
+    sessao, vistos, olhos, bocas = rostos.detector(), [], [], []
+    for n, quadro in enumerate(quadros()):
+        imagem = Image.fromarray(quadro)
+        menor = imagem.copy()
+        menor.thumbnail((800, 800))
+        escala = largura / menor.size[0]
+        achados = rostos.faces_of(sessao, menor)
+        if not achados:
+            vistos.append(None)
+            continue
+        _, box, pontos = max(achados, key=lambda f: (f[1][2] - f[1][0]) * (f[1][3] - f[1][1]))
+        box = [float(v) * escala for v in box]
+        p = malha.na_imagem(imagem, box, [(float(x) * escala, float(y) * escala) for x, y in pontos])
+        alto = box[3] - box[1]
+        vistos.append((p, alto))
+        if n % 3 == 0:
+            olhos.append(branco_do_olho(quadro, p))
+            bocas.append(boca_medida(quadro, p, alto))
+    olhos = [v for v in olhos if v is not None]
+    bocas = [b for b in bocas if b]
+    claros = [b[0] for b in bocas if b[0] is not None]
+    if not olhos or not bocas:
+        return answer({"mudou": False, "motivo": "sem_medida"})
+    # one measure for the whole clip: a factor per frame would flicker
+    olho, escuro = float(np.median(olhos)), float(np.median([b[1] for b in bocas]))
+    claro = float(np.median(claros)) if claros else None
+    medida = {"olho": round(olho, 1), "dentes": claro and round(claro, 1), "sombra": round(escuro, 1)}
+    k = (olho + DENTES_ACIMA_DO_OLHO) / claro if claro and claro > olho + DENTES_ACIMA_DO_OLHO + DENTES_FOLGA else 1.0
+    piso = min(SOMBRA_TETO, olho * SOMBRA_DO_OLHO) if escuro < olho * SOMBRA_PRETA else 0.0
+    if k == 1 and not piso:
+        return answer({"mudou": False, "motivo": "natural", **medida})
+
+    fazer = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{largura}x{altura}", "-r", taxa, "-i", "-",
+         "-i", args.entrada, "-map", "0:v", "-map", "1:a?", "-c:a", "copy", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15",
+         "-pix_fmt", "yuv420p", "-map_metadata", "-1", "-movflags", "+faststart", args.saida],
+        stdin=subprocess.PIPE)
+    try:
+        for quadro, visto in zip(quadros(), vistos):
+            if visto:
+                quadro = quadro.copy()
+                pinta_a_boca(quadro, *visto, k, piso)
+            fazer.stdin.write(quadro.tobytes())
+        fazer.stdin.close()
+    except BrokenPipeError:
+        pass
+    if fazer.wait() != 0:
+        return fail("nao_escreveu", "o clipe não foi escrito")
+
+    return answer({"mudou": True, "k": round(k, 3), "piso": round(piso, 1), **medida})
+
+
 def meio_do_video(vistos):
     """The person's own middle of what has no number good for everyone: the eyes, the lips, the sharpness."""
     import statistics
@@ -937,6 +1168,9 @@ def main():
     cl.add_argument("--entrada", required=True)
     cl.add_argument("--saida", required=True)
     cl.add_argument("--lado", type=int, default=1024)
+    de = sub.add_parser("dentes")
+    de.add_argument("--entrada", required=True)
+    de.add_argument("--saida", required=True)
     qu = sub.add_parser("quadros")
     qu.add_argument("--entrada", required=True)
     qu.add_argument("--saida", required=True)
@@ -956,7 +1190,7 @@ def main():
         return fail("ilegivel", "a foto do clone não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
             "imagem": imagem, "slide": slide_em_video, "glb": glb, "cena": cena, "vestir": vestir_clone,
-            "medir": medir, "closes": closes, "quadros": quadros,
+            "medir": medir, "closes": closes, "dentes": dentes, "quadros": quadros,
             "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
 
 
