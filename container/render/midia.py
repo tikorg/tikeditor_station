@@ -650,6 +650,8 @@ PISCADA = 0.85
 # the face under this share of the video's own middle sharpness: moving (seen: 0,6 and 0,71 blurred; 0,87 and up fine)
 TREMIDO = 0.8
 HDR = ("arib-std-b67", "smpte2084")
+# the side of a close, in heights of the face (`closes`)
+CLOSE = 1.75
 
 
 def ferramentas_do_rosto():
@@ -705,6 +707,37 @@ def medir(args):
     found = rosto_medido(rostos, rostos.detector(), malha_do_rosto.Malha.abrir(), picture)
 
     return answer({"rosto": do_rosto(found, malha_do_rosto) if found else None})
+
+
+def closes(args):
+    """(2026-12-27, CONTRATO_PEDIDOS 234) The biggest face of a frame as a square close (the Fiel level's reference): the side is
+    1,75 of the face's height, the head whole in it, cut from the frame's own pixels."""
+    from PIL import Image, ImageOps
+
+    rostos, _ = ferramentas_do_rosto()
+    try:
+        with Image.open(args.entrada) as image:
+            picture = ImageOps.exif_transpose(image).convert("RGB")
+    except Exception as error:  # Pillow raises many kinds for a file it cannot read
+        return fail("ilegivel", f"o quadro não abre: {type(error).__name__}")
+    # found on a smaller copy (the detector's own size), cut from the whole frame
+    small = picture.copy()
+    small.thumbnail((1920, 1920))
+    scale = picture.size[0] / small.size[0]
+    faces = rostos.faces_of(rostos.detector(), small)
+    if not faces:
+        return fail("sem_rosto", "nenhum rosto no quadro")
+    _, box, _ = max(faces, key=lambda f: (f[1][2] - f[1][0]) * (f[1][3] - f[1][1]))
+    left, top, right, bottom = (float(v) * scale for v in box)
+    side = int(round(min((bottom - top) * CLOSE, *picture.size)))
+    x = (left + right) / 2 - side / 2
+    y = (top + bottom) / 2 + side * 0.03 - side / 2
+    x = int(round(min(max(0, x), picture.size[0] - side)))
+    y = int(round(min(max(0, y), picture.size[1] - side)))
+    picture.crop((x, y, x + side, y + side)).resize((args.lado, args.lado), Image.BICUBIC).save(
+        args.saida, "JPEG", quality=95)
+
+    return answer({"lado": side, "x": x, "y": y, "alturaDoRosto": round(bottom - top)})
 
 
 def meio_do_video(vistos):
@@ -900,6 +933,10 @@ def main():
     ve.add_argument("--no-rosto", action="store_true")
     me = sub.add_parser("medir")
     me.add_argument("--entrada", required=True)
+    cl = sub.add_parser("closes")
+    cl.add_argument("--entrada", required=True)
+    cl.add_argument("--saida", required=True)
+    cl.add_argument("--lado", type=int, default=1024)
     qu = sub.add_parser("quadros")
     qu.add_argument("--entrada", required=True)
     qu.add_argument("--saida", required=True)
@@ -919,7 +956,7 @@ def main():
         return fail("ilegivel", "a foto do clone não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
             "imagem": imagem, "slide": slide_em_video, "glb": glb, "cena": cena, "vestir": vestir_clone,
-            "medir": medir, "quadros": quadros,
+            "medir": medir, "closes": closes, "quadros": quadros,
             "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
 
 

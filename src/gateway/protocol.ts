@@ -514,6 +514,11 @@ export type RostoRequest = (
   /** (2026-11-17) The number of the clone's photo to speak from (`clone/foto-<n>.…`); it stays the job's photo. */
   foto?: number
   /**
+   * (2026-12-27, CONTRATO_PEDIDOS 234) The level of the clone's face; it stays
+   * the job's, as `foto`. Never with `imagem`.
+   */
+  qualidade?: 'padrao' | 'fiel'
+  /**
    * (2026-12-02) With `audio` only: a picture the `imagem` tool drew (a
    * drawn character in its scene, opaque) speaks instead of the clone's
    * photo (`desenhos.ts`: the station's record, then a look that it is a

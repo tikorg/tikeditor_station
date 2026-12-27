@@ -19,6 +19,9 @@
  * Only this sentence: each one says its look.
  * If it fails, the sentence stays as sound under a card or an image:
  * never a still photo "talking".
+ * `--qualidade padrao|fiel` (2026-12-27): the level of the clone's face (Fiel:
+ * closer to the person, dearer, only of a photo taken from their video). From
+ * this call on it is the order's.
  * `--ouvindo <voz-N>` (2026-11-18, with --audio): the clone on camera
  * LISTENING to a role's sentence (`voz --quem`) and then saying his own;
  * with `--trecho <the answer's>`, the role's trecho right before it and the
@@ -41,7 +44,7 @@ import {
 } from './lib.ts'
 
 export const USAGE =
-  'rosto --audio <mídia de voz> [--ouvindo <frase de outro papel, que o clone escuta antes>] [--trecho <id do trecho>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho] | rosto --audio <mídia de voz> --imagem <a pose do personagem> [--gesto "<em inglês: o que ele faz enquanto fala>"] --trecho <id>   ·   [--peca <id>] [--foto <número da foto do clone> | --visual <outro visual do clone, feito com imagem editar --visual>]'
+  'rosto --audio <mídia de voz> [--ouvindo <frase de outro papel, que o clone escuta antes>] [--trecho <id do trecho>] | rosto --de <anexo> --inicio <s> --fim <s> [--trecho] | rosto --audio <mídia de voz> --imagem <a pose do personagem> [--gesto "<em inglês: o que ele faz enquanto fala>"] --trecho <id>   ·   [--peca <id>] [--foto <número da foto do clone> | --visual <outro visual do clone, feito com imagem editar --visual>] [--qualidade padrao|fiel]'
 
 const seconds = (name: string, value: string | undefined) => {
   const number = Number(String(value ?? '').replace(',', '.'))
@@ -74,6 +77,7 @@ export function parseRostoArgs(
     trecho?: string | boolean
     peca?: string
     foto?: string
+    qualidade?: string
     ouvindo?: string
     imagem?: string
     gesto?: string
@@ -91,6 +95,7 @@ export function parseRostoArgs(
         trecho: { type: dublagem ? 'boolean' : 'string' },
         peca: { type: 'string' },
         foto: { type: 'string' },
+        qualidade: { type: 'string' },
         ouvindo: { type: 'string' },
         imagem: { type: 'string' },
         gesto: { type: 'string' },
@@ -129,7 +134,26 @@ export function parseRostoArgs(
       '--visual já é uma foto do clone: não vale junto com --foto nem com --imagem'
     )
 
-  let foto: { foto?: number; visual?: string } = {}
+  // (2026-12-27) the level of the clone's face; from this call on it is the order's
+  if (
+    values.qualidade !== undefined &&
+    values.qualidade !== 'padrao' &&
+    values.qualidade !== 'fiel'
+  )
+    throw new UsageError(
+      `--qualidade é padrao ou fiel, não "${values.qualidade}"`
+    )
+
+  if (values.qualidade !== undefined && values.imagem !== undefined)
+    throw new UsageError(
+      '--qualidade é do rosto do clone: não vale com --imagem'
+    )
+
+  let foto: {
+    foto?: number
+    visual?: string
+    qualidade?: 'padrao' | 'fiel'
+  } = {}
 
   if (values.foto !== undefined) foto = { foto: Number(values.foto) }
 
@@ -141,6 +165,8 @@ export function parseRostoArgs(
 
     foto = { visual }
   }
+
+  if (values.qualidade !== undefined) foto.qualidade = values.qualidade
 
   if (values.ouvindo !== undefined && (values.de || !values.ouvindo.trim()))
     throw new UsageError(

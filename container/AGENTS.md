@@ -989,6 +989,9 @@ voz: voz-2 · midias/voz-2.mp3 · 1.58 s · 4 palavras · trecho t2
   <transcrição>` e `projeto trecho por --midia <id>`. Diga que usou o áudio dele.
 - **O rosto**: `rosto --audio voz-1 --trecho t1` troca o trecho daquela frase pelo clone falando para a
   câmera. Nada mais sai do lugar. Leva 1 a 2 minutos por frase. Só nas frases em que ele aparece.
+- **O rosto tem duas qualidades**, padrão e Fiel (mais parecido com a pessoa, e mais caro). "Não ficou parecido
+  comigo, refaz com um clone melhor" é pedido do Fiel: `--qualidade fiel` em todo `rosto` do vídeo. O
+  `PEDIDO.md` ("Qualidade do rosto") diz a deste pedido, o custo e quando trocar.
 - **O rosto tem um limite por pedido** (`PEDIDO.md`, "Rosto neste pedido"; cada `rosto` diz quanto
   sobra). Escolha antes quais frases vão na câmera. Quando o `rosto` responde que o rosto acabou, nada foi
   gasto: siga sem ele, com a voz daquela frase sobre imagens do banco (vários `banco buscar`, em palavras
