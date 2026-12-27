@@ -135,6 +135,7 @@ um bloco, a marca. Nenhuma cena com menos de 2 s; o ritmo e os cortes: `referenc
 - O primeiro quadro não é um palco vazio (ele é a capa) e não é a logo.
 - Cada ação tem o seu som, e a música toca do começo ao fim (`projeto ver`).
 - A mensagem está escrita no fim; a logo está sozinha nos últimos segundos.
+- No Animado o clone é só a voz: não gere o rosto dele. O rosto, só se o pedido pedir.
 
 ## Numa edição
 

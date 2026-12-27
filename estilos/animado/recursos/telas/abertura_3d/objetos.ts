@@ -75,7 +75,7 @@ const reflexoDaLente = () => new ShaderMaterial({
 });
 
 /** O vidro das peças soltas: só a beira aparece, e quanto mais de lado, mais acesa. */
-const vidro = (forca: number, parede = 0) => new ShaderMaterial({
+export const vidro = (forca: number, parede = 0) => new ShaderMaterial({
   transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, uniforms: { forca: { value: forca }, parede: { value: parede } },
   vertexShader: /* glsl */ `varying vec3 vN; varying vec3 vV; void main() { vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }`,
   fragmentShader: /* glsl */ `uniform float forca; uniform float parede; varying vec3 vN; varying vec3 vV;

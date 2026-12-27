@@ -37,6 +37,7 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | antes e depois | `filme_continuo` (`lados`) | animado | sim |
 | um preço ou uma data | `filme_continuo` (`cartao`) | animado | sim |
 | as etapas, uma depois da outra | `filme_continuo` (`passos`) | animado | sim |
+| o objeto que é a cara do negócio, em 3D (um pão, um dente, uma chave) | `abertura_3d` (`objeto`) | animado | sim |
 | uma frase num celular em 3D | `abertura_3d` (`tela`) | animado | sim |
 | a logo em 3D, para abrir ou assinar | `abertura_3d` (`logo`) | animado | sim |
 | dois jeitos de viver, com o tempo correndo | `versus` | animado | é um trecho inteiro |

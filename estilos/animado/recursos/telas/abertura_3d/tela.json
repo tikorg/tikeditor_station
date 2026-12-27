@@ -1,11 +1,11 @@
 {
   "id": "abertura_3d",
   "nome": "Abertura 3D",
-  "resumo": "Um celular, a lente dele, a logo que se forma no vidro e a luz que sai dela, em 3D e num plano só. São cinco cenas soltas, na ordem que você escrever: a frase na tela do celular, ele de costas, a lente em peças, a logo, o chão claro. A câmera emenda duas quaisquer sem corte.",
+  "resumo": "A coisa do negócio (uma xícara, um pão, um dente), a logo que se forma numa lente, um celular e a luz que vira o chão, em 3D e num plano só. São seis cenas soltas, na ordem que você escrever: o objeto, a logo, o chão claro, a frase na tela do celular, ele de costas, a lente em peças. A câmera emenda duas quaisquer sem corte.",
   "quando": "O começo de um lançamento ou anúncio que pede impacto; a logo se formando no vidro, sozinha, para abrir ou assinar qualquer vídeo; uma frase que cabe na tela de um celular. Nem todo filme precisa de uma abertura: se a primeira cena do assunto já para quem rola, comece por ela.",
   "cheia": true,
   "campos": {
-    "cenas": "[{ em, jeito, fina, forte }]: de 1 a 6, na ordem que VOCÊ escrever. `jeito`: tela (a frase na tela do celular), costas (o celular de costas, a frase ao lado), pecas (a lente aberta em peças), logo (ela se fecha com a logo dentro; a fala é o nome, e sem logo é ele que se forma no vidro), luz (o chão claro, a frase no meio)",
+    "cenas": "[{ em, jeito, fina, forte }]: de 1 a 6, na ordem que VOCÊ escrever. `jeito`: objeto (a coisa deste negócio girando no ar, com `objeto`: as partes dela), logo (a lente se fecha com a logo dentro; a fala é o nome, e sem logo é ele que se forma no vidro), luz (o chão claro, a frase no meio), tela (a frase na tela do celular), costas (o celular de costas, a frase ao lado), pecas (a lente aberta em peças). Celular só quando o assunto vive nele. `objeto`, só no jeito objeto: [{ forma, cor, acabamento, em: [x,y,z], gira: [x,y,z], emVolta, eixo, … }]. `forma`: torno (`perfil` [[raio, altura]…]), bloco (`tamanho` [l,a,f], `canto`), bola (`tamanho`), cano (`caminho` [[x,y,z]…], `grosso`, `fino`), recorte (`contorno` [[x,y]…], `fundo`), anel (`raio`, `grosso`). `acabamento`: louca, fosco, macio, metal, vidro. O guia tem um exemplo de cada",
     "logo": "\"midia\": a logo que se forma na lente (sem ela, a da conta; sem nenhuma, o nome)",
     "logoBranca": "true = a logo toda branca (para uma logo escura)",
     "corpo": "\"#rrggbb\": a cor do celular",
@@ -39,37 +39,133 @@
   },
   "visuais": [],
   "previa": {
-    "quadro": 1.9
+    "quadro": 1.4
   },
   "exemplo": {
     "em": 0,
-    "ate": 7.4,
+    "ate": 7.9,
     "cenas": [
       {
         "em": 0,
+        "jeito": "objeto",
+        "fina": "O dia",
+        "forte": "começa aqui",
+        "objeto": [
+          {
+            "forma": "torno",
+            "cor": "#f3ede2",
+            "perfil": [
+              [0, 0],
+              [0.42, 0],
+              [0.46, 0.06],
+              [0.62, 0.3],
+              [0.8, 0.72],
+              [0.84, 0.98],
+              [0.8, 0.98],
+              [0.74, 0.74],
+              [0.56, 0.34],
+              [0.4, 0.14],
+              [0, 0.12]
+            ]
+          },
+          {
+            "forma": "torno",
+            "cor": "#3a1d10",
+            "perfil": [
+              [0, 0.8],
+              [0.765, 0.8]
+            ],
+            "liso": false
+          },
+          {
+            "forma": "torno",
+            "cor": "#8a5230",
+            "perfil": [
+              [0.55, 0.803],
+              [0.77, 0.806]
+            ],
+            "liso": false
+          },
+          {
+            "forma": "cano",
+            "cor": "#f3ede2",
+            "grosso": 0.065,
+            "caminho": [
+              [0.78, 0.82, 0],
+              [1.12, 0.86, 0],
+              [1.2, 0.55, 0],
+              [1.0, 0.3, 0],
+              [0.62, 0.3, 0]
+            ]
+          },
+          {
+            "forma": "torno",
+            "cor": "#f3ede2",
+            "perfil": [
+              [0, -0.08],
+              [0.5, -0.08],
+              [0.7, -0.03],
+              [1.25, 0.08],
+              [1.27, 0.12],
+              [1.22, 0.12],
+              [0.7, 0.02],
+              [0, 0]
+            ]
+          }
+        ]
+      },
+      {
+        "em": 2.2,
         "jeito": "logo",
         "forte": "Grão Alto"
       },
       {
-        "em": 2.2,
-        "jeito": "costas",
-        "fina": "O café",
-        "forte": "agora chega"
+        "em": 4.4,
+        "jeito": "objeto",
+        "fina": "Torrado",
+        "forte": "hoje",
+        "objeto": [
+          {
+            "forma": "bola",
+            "cor": "#5a2f17",
+            "acabamento": "fosco",
+            "tamanho": [1.5, 2, 1.05]
+          },
+          {
+            "forma": "cano",
+            "cor": "#1e0d06",
+            "acabamento": "macio",
+            "grosso": 0.055,
+            "caminho": [
+              [0, 0.76, 0.3],
+              [0.13, 0.5, 0.43],
+              [-0.1, 0.02, 0.51],
+              [0.12, -0.5, 0.43],
+              [0, -0.76, 0.3]
+            ]
+          }
+        ]
       },
       {
-        "em": 4.1,
-        "jeito": "tela",
-        "fina": "pelo",
-        "forte": "celular"
-      },
-      {
-        "em": 6,
+        "em": 6.4,
         "jeito": "luz",
-        "forte": "Peça."
+        "forte": "Passa lá."
       }
     ]
   },
   "sons": [
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "objeto"
+        ]
+      },
+      "atraso": -0.22,
+      "ganho": 0.26,
+      "sobre": "a coisa do negócio chega girando"
+    },
     {
       "som": "shutter",
       "em": "cada:cenas",

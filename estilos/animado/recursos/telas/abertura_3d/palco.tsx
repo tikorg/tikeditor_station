@@ -8,6 +8,7 @@ import { FPS } from "../../theme";
 import { estudio, JOELHO, reflexoLeve } from "../pecas_3d";
 import { poses, semFoto } from "../palco_3d";
 import { tonsDaLuz } from "../transforma";
+import { coisa, type Parte } from "./coisa";
 import { CELULAR, celular, lente, LENTE_1, TELA, type Lente } from "./objetos";
 
 /* O PALCO DA ABERTURA: desenha a lente e o celular num canvas, com o mesmo chão do `Plano` do filme. Quem diz o que
@@ -31,6 +32,10 @@ export type Estado = {
   /** o corpo da lente solta aparece? o celular aparece? */
   corpo: boolean;
   celular: boolean;
+  /** a coisa do negócio que aparece: o número da cena dela */
+  objeto?: number;
+  /** 0 a 1: o tamanho do que está em cena (0 = sumiu; é aí que uma coisa troca com a outra) */
+  tam?: number;
   /** 0 a 1: a logo se formando; e o tamanho dela (0 = sumiu lá no fundo) */
   logo: number;
   logoTam: number;
@@ -54,7 +59,9 @@ const raiz = (s: Estado) => {
   const giro = new Quaternion().setFromEuler(new Euler(s.rx * RAD, s.ry * RAD, s.rz * RAD, "ZXY"));
   const eixo = new Vector3(LENTE_1.x * (1 - s.eixo), LENTE_1.y * (1 - s.eixo), LENTE_1.z * (1 - s.eixo)).applyQuaternion(giro);
   const alto = 2 * TAN * s.dist;
-  return new Matrix4().compose(new Vector3(s.x * alto - eixo.x, -s.y * alto - eixo.y, -eixo.z), giro, new Vector3(1, 1, 1));
+  const tam = Math.max(1e-4, s.tam ?? 1);
+  eixo.multiplyScalar(tam);
+  return new Matrix4().compose(new Vector3(s.x * alto - eixo.x, -s.y * alto - eixo.y, -eixo.z), giro, new Vector3(tam, tam, tam));
 };
 const noQuadro = (s: Estado, m: Matrix4, p: [number, number, number], w: number, h: number) => {
   const v = new Vector3(...p).applyMatrix4(m);
@@ -91,6 +98,7 @@ class Palco {
   private raiz = new Group();
   private solta: Lente;
   private aparelho: ReturnType<typeof celular>;
+  private coisas: (Group | null)[];
   private poeira: Points;
   private risco: Mesh;
   private alvo: WebGLRenderTarget;
@@ -104,7 +112,7 @@ class Palco {
   private so = new Scene();
   private apaga: () => void;
 
-  constructor(caixa: HTMLElement, logo: Texture, proporcao: number, cores: { corpo: string; papel: string; logoBranca: boolean; chao: Vector3[] }) {
+  constructor(caixa: HTMLElement, logo: Texture, proporcao: number, coisas: (Parte[] | null)[], cores: { corpo: string; papel: string; logoBranca: boolean; chao: Vector3[] }) {
     const r = new WebGLRenderer({ antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
     this.render = r;
     r.autoClear = false;
@@ -117,6 +125,14 @@ class Palco {
     this.aparelho = celular(cores.corpo, cores.papel);
     this.raiz.matrixAutoUpdate = false;
     this.raiz.add(this.solta.grupo, this.aparelho.grupo);
+    // a coisa de cada cena fica no lugar da lente: a câmera é a mesma
+    this.coisas = coisas.map(partes => {
+      if (!partes) return null;
+      const g = coisa(partes);
+      g.position.set(LENTE_1.x, LENTE_1.y, LENTE_1.z);
+      this.raiz.add(g);
+      return g;
+    });
     this.cena.add(this.raiz);
     reflexoLeve(this.cena);
 
@@ -163,6 +179,9 @@ class Palco {
     this.raiz.matrix.copy(raiz(s));
     this.raiz.matrixWorldNeedsUpdate = true;
     this.solta.corpo.visible = s.corpo;
+    // (a frente da lente é também a do celular: some só quando a coisa do negócio está em cena)
+    this.solta.grupo.visible = s.corpo || s.celular;
+    this.coisas.forEach((g, i) => { if (g) g.visible = s.objeto === i && (s.tam ?? 1) > 0.002; });
     this.solta.abre(s.abre);
     this.aparelho.grupo.visible = s.celular;
     const m = this.solta.logo.material as ShaderMaterial;
@@ -237,6 +256,7 @@ class Palco {
     const { x, y, z } = LENTE_1;
     const pontos: [number, number, number][] = [[x + 1, y, z], [x - 1, y, z], [x, y + 1, z], [x, y - 1, z]];
     if (a.celular) pontos.push([CELULAR.l / 2, CELULAR.a / 2, 0], [-CELULAR.l / 2, CELULAR.a / 2, 0], [CELULAR.l / 2, -CELULAR.a / 2, 0], [-CELULAR.l / 2, -CELULAR.a / 2, 0]);
+    if (a.objeto !== undefined) pontos.push([x + 0.8, y + 0.8, z], [x - 0.8, y + 0.8, z], [x + 0.8, y - 0.8, z], [x - 0.8, y - 0.8, z], [x, y, z + 1]);
     if (a.corpo) pontos.push([x, y, z - 1.1 - 2.4 * a.abre]);
     const anda = pontos.map(p => {
       const [i, j] = [noQuadro(a, ma, p, w, h), noQuadro(b, mb, p, w, h)];
@@ -260,7 +280,7 @@ const rgb = (cor: string) => new Vector3(...([1, 3, 5].map(i => parseInt(cor.sli
 
 /** A lente e o celular no quadro. `t` = o segundo da cena; `logo` = o endereço da logo que se forma na lente (null = a
     lente vazia); `corpo` = a cor do celular; `papel` = a cor da tela acesa (a do chão da próxima cena); `noite` e `luz` = os do `Plano` em volta. */
-export const LenteECelular: React.FC<{ t: number; largura: number; altura: number; roteiro: (t: number) => Estado; logo: string | null; logoBranca?: boolean; corpo: string; papel: string; noite: string; luz?: number; some?: boolean }> = ({ t, largura, altura, roteiro, logo, logoBranca = false, corpo, papel, noite, luz = 1, some = false }) => {
+export const LenteECelular: React.FC<{ t: number; largura: number; altura: number; roteiro: (t: number) => Estado; logo: string | null; coisas: string; logoBranca?: boolean; corpo: string; papel: string; noite: string; luz?: number; some?: boolean }> = ({ t, largura, altura, roteiro, logo, coisas, logoBranca = false, corpo, papel, noite, luz = 1, some = false }) => {
   const caixa = useRef<HTMLDivElement>(null);
   const palco = useRef<Palco | null>(null);
   const [espera] = useState(() => delayRender("abertura_3d: a cena 3D", { timeoutInMilliseconds: 120_000 }));
@@ -277,7 +297,7 @@ export const LenteECelular: React.FC<{ t: number; largura: number; altura: numbe
       if (!vivo || !caixa.current) return;
       mapa.colorSpace = SRGBColorSpace;
       mapa.anisotropy = 8;
-      palco.current = new Palco(caixa.current, mapa, proporcao, { corpo, papel, logoBranca, chao: tonsDaLuz(noite, luz).map(rgb) });
+      palco.current = new Palco(caixa.current, mapa, proporcao, JSON.parse(coisas) as (Parte[] | null)[], { corpo, papel, logoBranca, chao: tonsDaLuz(noite, luz).map(rgb) });
       desenhar.current();
     };
     const vazia = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -291,7 +311,7 @@ export const LenteECelular: React.FC<{ t: number; largura: number; altura: numbe
       palco.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [logo, logoBranca, corpo, papel, noite, luz]);
+  }, [logo, coisas, logoBranca, corpo, papel, noite, luz]);
   useLayoutEffect(() => desenhar.current());
   return <div ref={caixa} style={{ position: "absolute", inset: 0, visibility: some ? "hidden" : undefined }} />;
 };
