@@ -31,6 +31,11 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | um cartão que encosta e soma ou desconta | `viagem_3d` (`encosta`) | animado | sim |
 | um caminho entre cidades, com quem chegou | `viagem_3d` (`viaja`) | animado | sim |
 | a marca cunhada numa medalha de metal | `viagem_3d` (`ficha`, `assina`) | animado | sim |
+| muita coisa que entra num lugar só | `pasta_viva` (`enche`, `assina`) | animado | sim |
+| as partes de um curso, de um acervo, de um serviço | `pasta_viva` (`pastas`) | animado | sim |
+| quantas aulas, páginas ou modelos existem, espalhados | `pasta_viva` (`folhas`) | animado | sim |
+| muitas opções, as recusadas e a que fica | `pasta_viva` (`mural`) | animado | sim |
+| uma lista de conferir que se revela na fala | `pasta_viva` (`confere`) | animado | sim |
 | uma pergunta e a resposta | `filme_continuo` (`conversa`) | animado | sim |
 | uma agenda que enche | `filme_continuo` (`grade`) | animado | sim |
 | valores lado a lado, ou quanto falta | `filme_continuo` (`barras`, `enche`) | animado | sim |

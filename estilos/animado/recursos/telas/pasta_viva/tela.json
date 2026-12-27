@@ -1,0 +1,511 @@
+{
+  "id": "pasta_viva",
+  "nome": "A pasta que se enche",
+  "resumo": "Uma pasta engole o que a fala cita, uma coisa por palavra, estufa e brilha; abre numa grade de pastas; uma lista se confere; um mural se afasta e mergulha na imagem escolhida; folhas saem do meio com o número correndo; dois cartões se comparam; a pasta fecha e assina. São sete cenas soltas, na ordem que você escrever, no quadro todo ou na metade, com a pessoa na outra.",
+  "quando": "O pedido fala de MUITA coisa junta num lugar só: um acervo, um curso, um material que se entrega, uma biblioteca de modelos, os documentos de um cliente, o que já vem incluído. Ou UMA cena dessas (de 2 a 5 s) no meio de um vídeo de qualquer estilo. Só uma lista que acende: `lista`. Só dois vídeos com um vencedor: `comparar`. O site do cliente num notebook: `site_no_notebook`.",
+  "livre": true,
+  "cheiaSe": {
+    "campo": "lugar",
+    "valores": [
+      "cheio"
+    ],
+    "ausente": true
+  },
+  "tomDoChao": "escuro",
+  "campos": {
+    "cenas": "o filme: [{ em, jeito, … }], de 1 a 12, na ordem que VOCÊ escrever, repetidas ou não. `jeito`: enche, pastas, confere, mural, folhas, compara, assina. O que cada um pede está em `referencias/pasta_viva.md`: `texto`, `linha` (a linha pequena), `numero`, `itens` [{ em, texto, linha, icone, midia }], `forte` (o `texto` do item que vence ou é escolhido), `forteEm`, `chao` (\"escuro\" | \"claro\" | \"marca\")",
+    "lugar": "\"cheio\" (padrão): o quadro todo. \"metade\": a metade de cima, em pé, ou a da esquerda, deitado; a pessoa fica na outra, pelo `quadro` do trecho dela",
+    "simbolo": "o ícone gravado na frente da pasta: um da biblioteca, do assunto do cliente",
+    "marca": "\"#rrggbb\": a cor dos destaques; sem ela, a da conta",
+    "pasta": "\"#rrggbb\": a cor da pasta; sem ela, a da marca",
+    "noite": "\"#rrggbb\": o chão escuro",
+    "papel": "\"#rrggbb\": o chão claro",
+    "letra": "a fonte das palavras: a da marca, ou uma de `fontes lista`",
+    "logo": "um arquivo do pedido, na frente da pasta em `assina`. Só um que se leia sobre a cor da pasta; sem ele, o `simbolo`"
+  },
+  "textos": [],
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "linha": {
+          "tipo": "texto",
+          "rotulo": "Linha pequena"
+        },
+        "numero": {
+          "tipo": "texto",
+          "rotulo": "Número"
+        }
+      }
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 3.9
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 18.6,
+    "simbolo": "wheat",
+    "marca": "#e2a03f",
+    "cenas": [
+      {
+        "em": 0,
+        "jeito": "enche",
+        "texto": "Caderno do forno",
+        "numero": "140 receitas",
+        "itens": [
+          {
+            "em": 0.5,
+            "texto": "Fermento natural",
+            "icone": "wheat"
+          },
+          {
+            "em": 1.2,
+            "texto": "Tempo de forno",
+            "icone": "clock"
+          },
+          {
+            "em": 1.9,
+            "texto": "Vídeo da sova",
+            "icone": "video"
+          },
+          {
+            "em": 2.6,
+            "texto": "Lista de compras",
+            "icone": "bag"
+          }
+        ]
+      },
+      {
+        "em": 4.4,
+        "jeito": "pastas",
+        "texto": "Caderno do forno",
+        "forte": "Pão de casa",
+        "itens": [
+          {
+            "texto": "Fermento",
+            "icone": "wheat"
+          },
+          {
+            "texto": "Massas doces",
+            "icone": "coracao"
+          },
+          {
+            "texto": "Pão de casa",
+            "icone": "fogo"
+          },
+          {
+            "texto": "Recheios",
+            "icone": "layers"
+          },
+          {
+            "texto": "Pizza",
+            "icone": "flame"
+          },
+          {
+            "texto": "Bolos",
+            "icone": "presente"
+          },
+          {
+            "texto": "Geladeira",
+            "icone": "snow"
+          },
+          {
+            "texto": "Café",
+            "icone": "xicara"
+          },
+          {
+            "texto": "Festa",
+            "icone": "star"
+          },
+          {
+            "texto": "Integrais",
+            "icone": "sun"
+          },
+          {
+            "texto": "Vitrine",
+            "icone": "image"
+          },
+          {
+            "texto": "Entregas",
+            "icone": "sacola"
+          }
+        ],
+        "forteEm": 7.4
+      },
+      {
+        "em": 8,
+        "jeito": "confere",
+        "texto": "Pão no ponto",
+        "linha": "antes de abrir o forno",
+        "itens": [
+          {
+            "em": 9.2,
+            "texto": "A massa dobrou"
+          },
+          {
+            "em": 9.9,
+            "texto": "O forno está a 230 graus"
+          },
+          {
+            "em": 10.6,
+            "texto": "O vapor está pronto"
+          },
+          {
+            "em": 11.3,
+            "texto": "O corte foi feito"
+          }
+        ]
+      },
+      {
+        "em": 12.3,
+        "jeito": "folhas",
+        "numero": "140",
+        "texto": "receitas",
+        "itens": [
+          {
+            "texto": "Pão rústico de um dia",
+            "linha": "Fermento",
+            "icone": "wheat"
+          },
+          {
+            "texto": "Focaccia de alecrim",
+            "linha": "Pão de casa",
+            "icone": "flame"
+          },
+          {
+            "texto": "Brioche sem batedeira",
+            "linha": "Massas doces",
+            "icone": "coracao"
+          },
+          {
+            "texto": "Pizza de longa fermentação",
+            "linha": "Pizza",
+            "icone": "clock"
+          },
+          {
+            "texto": "Bolo de fubá",
+            "linha": "Bolos",
+            "icone": "presente"
+          }
+        ]
+      },
+      {
+        "em": 15.4,
+        "jeito": "assina",
+        "texto": "Casa Fermento",
+        "linha": "Escola de pão",
+        "itens": [
+          {
+            "texto": "Receitas",
+            "icone": "documento"
+          },
+          {
+            "texto": "Vídeos",
+            "icone": "video"
+          },
+          {
+            "texto": "Listas",
+            "icone": "check"
+          },
+          {
+            "texto": "Tempos",
+            "icone": "clock"
+          }
+        ]
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "drop-1",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "enche"
+        ]
+      },
+      "alterna": [
+        "drop-1",
+        "drop-2",
+        "drop-3"
+      ],
+      "sobre": "a coisa aparece"
+    },
+    {
+      "som": "bloop",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "enche"
+        ]
+      },
+      "atraso": 1.02,
+      "ganho": 0.2,
+      "sobre": "a pasta engole"
+    },
+    {
+      "som": "click",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "pastas"
+        ]
+      },
+      "atraso": 0.7,
+      "sobre": "o clique na pasta"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "pastas"
+        ]
+      },
+      "atraso": 0.76,
+      "ganho": 0.2,
+      "sobre": "as pastas se abrem"
+    },
+    {
+      "som": "click",
+      "em": "cada:cenas",
+      "no": "forteEm",
+      "quando": {
+        "jeito": [
+          "pastas"
+        ]
+      },
+      "sobre": "o clique na escolhida"
+    },
+    {
+      "som": "whoosh-smooth",
+      "em": "cada:cenas",
+      "no": "forteEm",
+      "quando": {
+        "jeito": [
+          "pastas"
+        ]
+      },
+      "atraso": 0.08,
+      "ganho": 0.24,
+      "sobre": "a câmera mergulha na pasta"
+    },
+    {
+      "som": "lock",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "confere"
+        ]
+      },
+      "atraso": 0.08,
+      "ganho": 0.3,
+      "sobre": "o certo pousa"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "confere"
+        ]
+      },
+      "atraso": 0.62,
+      "sobre": "o título chega"
+    },
+    {
+      "som": "blip-1",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "confere"
+        ]
+      },
+      "atraso": 0.04,
+      "alterna": [
+        "blip-1",
+        "blip-2",
+        "blip-3"
+      ],
+      "sobre": "um item confere"
+    },
+    {
+      "som": "glide",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "mural"
+        ]
+      },
+      "atraso": 0.02,
+      "ganho": 0.18,
+      "sobre": "a câmera se afasta"
+    },
+    {
+      "som": "whoosh-air",
+      "em": "cada:cenas",
+      "no": "forteEm",
+      "quando": {
+        "jeito": [
+          "mural"
+        ]
+      },
+      "ganho": 0.26,
+      "sobre": "a câmera mergulha na escolhida"
+    },
+    {
+      "som": "glass-2",
+      "em": "cada:cenas",
+      "no": "forteEm",
+      "quando": {
+        "jeito": [
+          "mural"
+        ]
+      },
+      "atraso": 0.7,
+      "sobre": "a escolhida chega"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "folhas"
+        ]
+      },
+      "atraso": 0.42,
+      "ganho": 0.24,
+      "sobre": "as folhas saem do meio"
+    },
+    {
+      "som": "detent-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "folhas"
+        ]
+      },
+      "atraso": 0.75,
+      "sobre": "o número corre"
+    },
+    {
+      "som": "detent-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "folhas"
+        ]
+      },
+      "atraso": 1.0,
+      "sobre": "o número corre"
+    },
+    {
+      "som": "detent-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "folhas"
+        ]
+      },
+      "atraso": 1.25,
+      "sobre": "o número corre"
+    },
+    {
+      "som": "detent-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "folhas"
+        ]
+      },
+      "atraso": 1.45,
+      "sobre": "o número corre"
+    },
+    {
+      "som": "glass-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "folhas"
+        ]
+      },
+      "atraso": 1.7,
+      "sobre": "o número chega"
+    },
+    {
+      "som": "drop-1",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "compara"
+        ]
+      },
+      "atraso": 0.03,
+      "sobre": "o primeiro cartão"
+    },
+    {
+      "som": "drop-2",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "compara"
+        ]
+      },
+      "atraso": 0.15,
+      "sobre": "o segundo cartão"
+    },
+    {
+      "som": "blip-2",
+      "em": "cada:cenas",
+      "no": "forteEm",
+      "quando": {
+        "jeito": [
+          "compara"
+        ]
+      },
+      "sobre": "um dos dois vence"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.25,
+      "ganho": 0.18,
+      "sobre": "as folhas entram na pasta"
+    },
+    {
+      "som": "sub",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.55,
+      "ganho": 0.22,
+      "sobre": "o nome assina"
+    }
+  ],
+  "tempos": [
+    "cenas[].em",
+    "cenas[].forteEm",
+    "cenas[].itens[].em"
+  ],
+  "pedacos": {}
+}
