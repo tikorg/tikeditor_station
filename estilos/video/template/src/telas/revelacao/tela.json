@@ -1,0 +1,200 @@
+{
+  "id": "revelacao",
+  "nome": "Foto trancada que se revela",
+  "curto": "Foto trancada",
+  "grupo": "explicar",
+  "resumo": "Um mosaico inclinado de fotos em que a maior está trancada, com o nome em código. Na palavra o cadeado abre, as letras se decifram e a foto sai do desfoque enquanto o mosaico se endireita. Num painel ou no quadro inteiro.",
+  "quando": "A fala GUARDA uma coisa e entrega depois: o ambiente que faltava, o produto novo, o resultado, o convidado, o lugar (\"e aqui está a melhor parte\"). `abreEm` na palavra da entrega. O cartão entra ANTES dela, com o segredo à vista por pelo menos 1 s. A primeira foto é a trancada; as outras já aparecem e são do mesmo assunto. Só fotos do cliente ou do pedido. Uma vez por vídeo. Uma lista escondida é a `lista_trancada`. Nunca o resultado de um paciente sem o pedido do cliente.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "rotulo": "a linha pequena do alto (opcional)",
+    "nome": "a frase grande, até duas linhas; `|` quebra a linha e *asteriscos* dão a cor da conta (\"A casa em|*cinco fotos*\") (opcional)",
+    "itens": "[{ midia, nome, detalhe }]: de 1 a 5 fotos ou vídeos; a PRIMEIRA é a trancada. `nome` de 1 a 3 palavras; `detalhe` uma coisa curta (\"27 m²\") (opcional)",
+    "abreEm": "o segundo em que o cadeado abre",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 3.2
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Frase grande"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Fotos",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Mídia"
+        },
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "detalhe": {
+          "tipo": "texto",
+          "rotulo": "Detalhe"
+        }
+      }
+    },
+    "abreEm": {
+      "tipo": "tempo"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.2,
+    "rotulo": "Capadócia",
+    "nome": "A viagem em|*cinco fotos*",
+    "abreEm": 1.3,
+    "itens": [
+      {
+        "midia": "telas/foto/paisagem.jpg",
+        "nome": "O amanhecer",
+        "detalhe": "6h12"
+      },
+      {
+        "midia": "telas/foto/balao-03.jpg",
+        "nome": "A subida"
+      },
+      {
+        "midia": "telas/foto/balao-06.jpg",
+        "nome": "Lá em cima"
+      },
+      {
+        "midia": "telas/foto/balao-09.jpg",
+        "nome": "O vale"
+      },
+      {
+        "midia": "telas/foto/balao-12.jpg",
+        "nome": "A volta"
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "ganho": 0.06,
+      "sobre": "o mosaico chega"
+    },
+    {
+      "som": "lock",
+      "em": "campo:abreEm",
+      "padrao": 1.2,
+      "ganho": 0.3,
+      "sobre": "o cadeado abre"
+    },
+    {
+      "som": "shimmer",
+      "em": "campo:abreEm",
+      "padrao": 1.2,
+      "atraso": 0.4,
+      "ganho": 0.16,
+      "sobre": "a foto se revela"
+    }
+  ],
+  "tempos": [
+    "abreEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Frase grande",
+      "tipo": "texto",
+      "campo": "nome",
+      "apagar": {
+        "nome": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "itens[]": {
+      "nome": "Foto",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    }
+  }
+}

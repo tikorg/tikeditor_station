@@ -1,0 +1,271 @@
+{
+  "id": "duelo",
+  "nome": "Duelo de números",
+  "curto": "Duelo",
+  "grupo": "explicar",
+  "resumo": "Duas escolhas frente a frente, critério por critério: os dois números contam juntos e as barras saem do meio, na proporção de verdade entre eles. O critério que decide fica numa caixa, e uma pergunta pode fechar. Num painel ou no quadro inteiro.",
+  "quando": "A fala compara DUAS opções com NÚMEROS dos dois lados: comprar ou alugar, à vista ou parcelado, plano mensal ou anual, antes e depois da reforma. Um item por critério, o `em` na palavra dele, os números exatos da fala, de um documento ou do cliente (falta um dos dois, o critério fica fora). `destaque` só no que decide. Diga em `base` a condição da conta (\"mesmo imóvel, em 5 anos\"). Um número só é o `numero`; dois vídeos ou duas fotos, a `comparar` ou a `dois_lados`; nunca o preço de um concorrente sem o cliente pedir.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "esquerda": "o nome da primeira escolha, 1 ou 2 palavras (\"COMPRAR\")",
+    "direita": "o nome da segunda (\"ALUGAR\")",
+    "base": "em que condição a comparação vale, uma linha (opcional)",
+    "itens": "[{ criterio, a, b, prefixo, sufixo, casas, destaque, em }]: de 1 a 5 critérios. `a` é o número da esquerda e `b` o da direita, só o número; `prefixo` (\"R$\") e `sufixo` (\"%\", \" h\") valem para os dois; `casas` depois da vírgula (0 a 2)",
+    "pergunta": "a pergunta do pé (\"Quanto tempo você quer ficar?\") (opcional)",
+    "perguntaEm": "o segundo da pergunta",
+    "corDaDireita": "a cor do segundo lado (padrão: a segunda da conta)",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 4
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "esquerda": {
+      "tipo": "texto",
+      "rotulo": "Esquerda"
+    },
+    "direita": {
+      "tipo": "texto",
+      "rotulo": "Direita"
+    },
+    "base": {
+      "tipo": "texto",
+      "rotulo": "Condição"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Critérios",
+      "itens": {
+        "criterio": {
+          "tipo": "texto",
+          "rotulo": "Critério"
+        },
+        "a": {
+          "tipo": "numero",
+          "rotulo": "Esquerda"
+        },
+        "b": {
+          "tipo": "numero",
+          "rotulo": "Direita"
+        },
+        "prefixo": {
+          "tipo": "texto",
+          "rotulo": "Antes"
+        },
+        "sufixo": {
+          "tipo": "texto",
+          "rotulo": "Depois"
+        },
+        "casas": {
+          "tipo": "numero",
+          "rotulo": "Casas"
+        },
+        "destaque": {
+          "tipo": "simnao",
+          "rotulo": "Destaque"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "pergunta": {
+      "tipo": "texto",
+      "rotulo": "Pergunta"
+    },
+    "perguntaEm": {
+      "tipo": "tempo"
+    },
+    "corDaDireita": {
+      "tipo": "cor",
+      "rotulo": "Cor direita"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.8,
+    "esquerda": "COMPRAR",
+    "direita": "ALUGAR",
+    "base": "Mesmo aparelho, em 3 anos",
+    "itens": [
+      {
+        "criterio": "Para começar",
+        "a": 48000,
+        "b": 2900,
+        "prefixo": "R$",
+        "em": 0.8
+      },
+      {
+        "criterio": "Por mês",
+        "a": 650,
+        "b": 2900,
+        "prefixo": "R$",
+        "em": 1.5
+      },
+      {
+        "criterio": "No fim dos 3 anos",
+        "a": 71400,
+        "b": 104400,
+        "prefixo": "R$",
+        "destaque": true,
+        "em": 2.2
+      }
+    ],
+    "pergunta": "Quanto você vai usar?",
+    "perguntaEm": 3.1
+  },
+  "sons": [
+    {
+      "som": "whoosh-firm",
+      "em": "entrada",
+      "ganho": 0.1,
+      "sobre": "os dois lados se encontram"
+    },
+    {
+      "som": "rise",
+      "em": "cada:itens",
+      "ganho": 0.09,
+      "sobre": "os números contam"
+    },
+    {
+      "som": "stamp",
+      "em": "cada:itens",
+      "atraso": 0.5,
+      "quando": {
+        "destaque": true
+      },
+      "ganho": 0.24,
+      "sobre": "o critério que decide"
+    },
+    {
+      "som": "pop-tiny",
+      "em": "campo:perguntaEm",
+      "ganho": 0.2,
+      "sobre": "a pergunta"
+    }
+  ],
+  "tempos": [
+    "itens[].em",
+    "perguntaEm"
+  ],
+  "pedacos": {
+    "esquerda": {
+      "nome": "Esquerda",
+      "tipo": "texto",
+      "campo": "esquerda",
+      "apagar": {
+        "esquerda": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "direita": {
+      "nome": "Direita",
+      "tipo": "texto",
+      "campo": "direita",
+      "apagar": {
+        "direita": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "base": {
+      "nome": "Condição",
+      "tipo": "texto",
+      "campo": "base",
+      "apagar": {
+        "base": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "itens[]": {
+      "nome": "Critério",
+      "tipo": "texto",
+      "campo": "itens[].criterio",
+      "apagar": "item"
+    },
+    "pergunta": {
+      "nome": "Pergunta",
+      "tipo": "texto",
+      "campo": "pergunta",
+      "apagar": {
+        "pergunta": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

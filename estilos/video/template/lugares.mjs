@@ -90,6 +90,8 @@ for (const d of fs.readdirSync(DIR, { withFileTypes: true }).sort((a, b) => a.na
     //               bloco `pessoas` na frente a partir da troca): a conferência não pede distância do rosto a ele
     //               enquanto ele passa para trás; sem a pessoa na frente, avisa que ele fica no rosto
     ...(t.atrasDaPessoa === true ? { atrasDaPessoa: true } : {}),
+    // (2026-12-27) recorta  a tela redesenha a pessoa da gravação (`pessoa_viva`): precisa dela recortada no tempo do cartão
+    ...(t.recorta === true ? { recorta: true } : {}),
     // (2026-12-25) pessoaNaFrente  o título de capa, que fica atrás da pessoa desde o começo: com a pessoa recortada na
     //               frente dele, a conferência não pede distância do rosto; sem ela, pede, e diz esse comando
     ...(t.pessoaNaFrente === true ? { pessoaNaFrente: true } : {}),

@@ -127,8 +127,8 @@ const casco = (pts: [number, number][]): [number, number][] => {
 };
 
 /** A ordem de pintar blocos vistos de cima e de frente: o que está embaixo, atrás ou mais para fora vai primeiro.
-    Vale enquanto a câmera olha do lado +z (um giro pequeno não muda quem tampa quem). Os índices, na ordem. */
-export const emOrdem = (blocos: readonly Solido[]): number[] => {
+    Vale enquanto a câmera olha do lado +z (um giro pequeno não muda quem tampa quem; um grande se diz em `giro`). Os índices, na ordem. */
+export const emOrdem = (blocos: readonly Solido[], giro = 0): number[] => {
   const caixas = blocos.map(b => {
     const p = cantosDo(b);
     const xs = p.map(q => q[0]);
@@ -142,8 +142,9 @@ export const emOrdem = (blocos: readonly Solido[]): number[] => {
     if (b.y1 <= a.y0 + e) return false;
     if (a.z1 <= b.z0 + e) return true;
     if (b.z1 <= a.z0 + e) return false;
-    if (a.x1 <= b.x0 + e) return a.xm + b.xm < 0;
-    if (b.x1 <= a.x0 + e) return a.xm + b.xm > 0;
+    // com o mundo bem girado, é o lado que fica perto de quem olha que tampa o outro
+    if (a.x1 <= b.x0 + e) return Math.abs(giro) > 0.3 ? giro < 0 : a.xm + b.xm < 0;
+    if (b.x1 <= a.x0 + e) return Math.abs(giro) > 0.3 ? giro > 0 : a.xm + b.xm > 0;
     return a.zm < b.zm;
   };
   const faltam = caixas.map((a, i) => caixas.reduce((n, b, j) => n + (i !== j && antes(b, a) ? 1 : 0), 0));

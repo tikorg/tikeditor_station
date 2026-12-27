@@ -41,6 +41,9 @@ export const PESSOA_MARGEM = 0.02
 /** A render cuts at most this many seconds of recording itself (~17 s of machine each on 2 CPUs): more = refused. */
 export const RECORTE_NO_RENDER_MAX_S = 60
 
+/** The screens that redraw the person (`"recorta": true` in their tela.json; a test keeps the two equal). */
+export const TELAS_QUE_RECORTAM = new Set(['pessoa_viva'])
+
 /** A cut's file name by its stretch (`arquivoDoRecorte` of the gateway, the same rule). */
 export const nomeDoRecorte = (midia, de, ate) =>
   `${String(midia).replace(/[^\w.-]/g, '_')}-${Math.round(de * 1000)}-${Math.round(ate * 1000)}.mp4`
@@ -56,9 +59,13 @@ const r3 = v => Math.round(v * 1000) / 1000
 export function pedacosDaPeca(document) {
   const peca = document?.peca
   const midias = document?.midias ?? {}
-  const blocos = (Array.isArray(peca?.pessoas) ? peca.pessoas : []).filter(
-    b => b && !b.off && num(b.em) && num(b.ate) && b.ate > b.em
-  )
+  const blocos = [
+    ...(Array.isArray(peca?.pessoas) ? peca.pessoas : []),
+    // a card whose screen redraws the person needs the same cut a block does
+    ...(Array.isArray(peca?.cartoes) ? peca.cartoes : []).filter(c =>
+      TELAS_QUE_RECORTAM.has(c?.tela)
+    )
+  ].filter(b => b && !b.off && num(b.em) && num(b.ate) && b.ate > b.em)
 
   if (!blocos.length || !Array.isArray(peca?.trechos)) return []
 

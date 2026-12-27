@@ -8,13 +8,16 @@ import { alpha, c, FPS, logoDaMarca, luminance, mix, useLayout } from "../../the
 import type { TelaBase } from "../base";
 import { TelaCheia } from "../pecas_do_cartao";
 import { cabe, claro, hex, montar, passa, porDentro, Quadro, Texto, useLetra } from "../letreiro";
+import { ehJeitoVivo, LetrasVivas, type JeitoVivo } from "../letras_vivas";
 import { Corre, segue, tonsDaLuz } from "../transforma";
 
 /* AS LETRAS NA BATIDA: só texto, enorme, e cada frase chega de um jeito na batida da música. O filme é a lista
    `batidas`: o segundo de cada uma (`em`, o da batida), o texto, o `jeito` e o chão. Nada aqui é fixo: a ordem, os
    jeitos e as cores são de quem escreve. Medidas em px de um quadro cujo lado menor tem 1080, com o zero no MEIO. */
 
-export type Jeito = "bate" | "estica" | "parede" | "volume" | "acende" | "uma" | "corta" | "atravessa" | "sobe" | "logo";
+export type JeitoDaqui = "bate" | "estica" | "parede" | "volume" | "acende" | "uma" | "corta" | "atravessa" | "sobe" | "logo";
+/** os daqui e os das letras vivas (telas/letras_vivas.tsx), menos a troca de palavra: aqui quem faz isso é `uma` */
+type Jeito = JeitoDaqui | Exclude<JeitoVivo, "troca">;
 export type Batida = {
   em: number;
   /** a frase: `|` quebra a linha, *asteriscos* acendem a palavra que manda */
@@ -322,7 +325,7 @@ const Logo: React.FC<Ctx & { logo?: string }> = ({ b, u, W, H, pilha, peso, logo
 };
 
 /** Quanto do começo e do fim de cada jeito corre a ponto de borrar. */
-const CORRE: Record<Jeito, [comeco: number, fim: number]> = { bate: [0.6, 0], estica: [0.5, 0.16], parede: [0.9, 0], volume: [0.6, 0], acende: [0, 0], uma: [0, 0], corta: [0.2, 0], atravessa: [0.45, 0.46], sobe: [0.45, 0], logo: [0.25, 0] };
+const CORRE: Record<JeitoDaqui, [comeco: number, fim: number]> = { bate: [0.6, 0], estica: [0.5, 0.16], parede: [0.9, 0], volume: [0.6, 0], acende: [0, 0], uma: [0, 0], corta: [0.2, 0], atravessa: [0.45, 0.46], sobe: [0.45, 0], logo: [0.25, 0] };
 
 const Cena: React.FC<{ b: Pronta; W: number; H: number; pilha: string; peso: number; logo?: string }> = ({ b, W, H, pilha, peso, logo }) => {
   // (o primeiro quadro do vídeo é a capa: a primeira frase já está no lugar)
@@ -342,6 +345,11 @@ const Cena: React.FC<{ b: Pronta; W: number; H: number; pilha: string; peso: num
       {b.jeito === "atravessa" && <Atravessa {...ctx} />}
       {b.jeito === "sobe" && <Atravessa {...ctx} entra={false} />}
       {b.jeito === "logo" && <Logo {...ctx} logo={logo} />}
+      {ehJeitoVivo(b.jeito) && (
+        <Quadro W={W} H={H}>
+          <LetrasVivas jeito={b.jeito} texto={b.jeito === "roda" ? b.texto : b.texto.toLocaleUpperCase("pt-BR")} u={u} larg={W * 0.86} alt={H * (b.jeito === "fileiras" ? 0.96 : cabe(W, H, 0.5, 0.7))} quadro={W} pilha={pilha} peso={peso} tinta={b.tinta} forte={b.forte} />
+        </Quadro>
+      )}
     </AbsoluteFill>
   );
 };
@@ -365,7 +373,7 @@ export const LetrasNaBatida: React.FC<LetrasNaBatidaProps> = ({ em, ate, batidas
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transformOrigin: "0 0", transform: `scale(${k})`, overflow: "hidden" }}>
         {[...agora, ...saindo].map(b => {
           const u = quadro / FPS - b.em;
-          const [comeco, fim] = CORRE[b.jeito];
+          const [comeco, fim] = ehJeitoVivo(b.jeito) ? [["corre", "eco", "fileiras", "junta"].includes(b.jeito) ? 0.45 : 0, 0] : CORRE[b.jeito];
           const corre = (b.i > 0 && u < comeco) || u > b.fim - b.em - fim;
           return <Corre key={b.i} px={corre ? 9 : 0} amostras={b.jeito === "estica" ? 22 : 10}><Cena b={b} W={W} H={H} pilha={pilha} peso={peso} logo={logo ? arquivo(logo) : logoDaMarca() ?? undefined} /></Corre>;
         })}

@@ -59,6 +59,18 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 
 As telas do catálogo da biblioteca (`/work/biblioteca/src/telas/CATALOGO.md`) vêm antes destas quando já fazem o mesmo.
 
+Da biblioteca, prontas para `projeto cartao por --tela`. Sem gravação atrás, ponha `"forma": "cheia"` nas cinco primeiras: um painel
+sozinho num fundo vazio parece inacabado. Por cima de quem fala, o painel (o padrão):
+
+| Quero mostrar | Tela |
+| --- | --- |
+| de que cidades vêm, para onde vai, quantos em cada uma, com a soma | `conexoes` (não `barras`: o lugar é a notícia) |
+| o que tem em cada andar | `andares` |
+| a planta de um lugar, um cômodo dela, a medida | `planta_azul` |
+| duas escolhas comparadas em números | `duelo` |
+| uma coisa guardada que se entrega no fim, com foto | `revelacao` |
+| uma palavra que chega do jeito que ela diz | `palavra_viva` (`palavra-viva.md`) |
+
 ## Para escrever a sua
 
 Quando nenhuma faz o verbo, escreva a tela (`referencias/tela-nova.md`) com o que a biblioteca já tem, em

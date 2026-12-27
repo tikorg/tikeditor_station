@@ -45,7 +45,12 @@ Escolha pelo que a frase diz. Os campos e os segundos de cada tela estão no `CA
 | --- | --- |
 | um prédio, uma clínica, quantos andares | `predio` |
 | os cômodos, a metragem, a planta que ganha paredes e móveis | `planta` |
+| o que tem em cada andar de um lugar | `andares` |
+| do papel ao projeto, a planta do cliente, um cômodo dentro dela | `planta_azul` |
 | onde fica, quantos minutos até algum lugar | `mapa` |
+| várias cidades: de onde vêm, para onde foi, quantos em cada uma | `conexoes` |
+| duas escolhas comparadas em números | `duelo` |
+| uma coisa guardada que se entrega depois, com foto | `revelacao` |
 | uma região do rosto, um músculo | `regioes_rosto` |
 | o nome do personagem, o título de uma parte | `titulo_cena` |
 | "o que eu falo aparece" | `fala_vira` |

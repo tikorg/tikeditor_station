@@ -1,0 +1,278 @@
+{
+  "id": "palavra_viva",
+  "nome": "Palavra viva",
+  "curto": "Palavra viva",
+  "grupo": "frases",
+  "resumo": "Uma palavra ou uma frase curta, solta sobre a gravação, que chega de um de vinte jeitos: estoura letra por letra, sai de uma fresta, gira, rola como caça-níquel, pisca como neon, se desenha, se embaralha, treme como gelatina, vem com eco, troca de palavra.",
+  "quando": "Na palavra que carrega a frase, quando o jeito de ela chegar DIZ o que ela diz: \"dinheiro\" rola como caça-níquel, \"aberto\" acende como neon, \"cresceu\" se estica, \"confuso\" se embaralha, \"rápido\" corre, \"projeto\" se desenha, \"o segredo\" aparece num facho de luz. A tabela inteira está em `referencias/palavra-viva.md`. Uma ou duas por vídeo curto, cada uma de um jeito. Nunca em toda frase (a legenda já faz isso), nunca por cima do rosto, nunca numa frase de mais de 5 palavras (aí é `destaque`).",
+  "campos": {
+    "texto": "1 a 5 palavras; o que está entre *asteriscos* sai na cor forte, `|` quebra a linha",
+    "jeito": "como chega: \"pula\", \"desliza\", \"gira\", \"pinta\", \"caixa\", \"roleta\", \"sombra\", \"neon\", \"cresce\", \"roda\", \"traca\", \"corre\", \"holofote\", \"fileiras\", \"embaralha\", \"quadradinhos\", \"gelatina\", \"eco\", \"troca\", \"junta\" (padrão \"pula\")",
+    "trocas": "só no jeito \"troca\": [{ texto, em }], as palavras que se revezam depois do texto (\"Mais\" + tempo, saúde, clientes), cada uma na palavra em que é dita",
+    "cor": "a cor forte (\"#rrggbb\"; opcional, padrão a da conta)",
+    "letra": "uma letra do catálogo (\"Anton\", \"Sora\", \"Montserrat\"…; opcional, padrão a da conta)"
+  },
+  "origem": "geral",
+  "visuais": [],
+  "lugar": {
+    "y": 66
+  },
+  "passagens": {
+    "entra": "corte",
+    "sai": "esmaecer"
+  },
+  "previa": {
+    "quadro": 0.75
+  },
+  "tipos": {
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Palavra"
+    },
+    "jeito": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pula",
+        "desliza",
+        "gira",
+        "pinta",
+        "caixa",
+        "roleta",
+        "sombra",
+        "neon",
+        "cresce",
+        "roda",
+        "traca",
+        "corre",
+        "holofote",
+        "fileiras",
+        "embaralha",
+        "quadradinhos",
+        "gelatina",
+        "eco",
+        "troca",
+        "junta"
+      ],
+      "rotulo": "Jeito"
+    },
+    "trocas": {
+      "tipo": "lista",
+      "rotulo": "Outras palavras",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Palavra"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "texto",
+      "rotulo": "Letra"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 3,
+    "lado": "centro",
+    "texto": "Agenda cheia",
+    "jeito": "pula"
+  },
+  "sons": [
+    {
+      "som": "pop-tiny",
+      "em": "entrada",
+      "atraso": 0.03,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "pula",
+          "roda"
+        ],
+        "ausente": true
+      },
+      "sobre": "as letras estouram"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "desliza",
+          "caixa",
+          "fileiras"
+        ]
+      },
+      "sobre": "a palavra desliza"
+    },
+    {
+      "som": "air",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "gira",
+          "junta",
+          "embaralha"
+        ]
+      },
+      "sobre": "as letras voam"
+    },
+    {
+      "som": "typing",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "roleta"
+        ]
+      },
+      "sobre": "o rolo corre"
+    },
+    {
+      "som": "lock",
+      "em": "entrada",
+      "atraso": 1.1,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "roleta"
+        ]
+      },
+      "sobre": "a última letra trava"
+    },
+    {
+      "som": "blip-2",
+      "em": "entrada",
+      "atraso": 0.16,
+      "ganho": 0.16,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "pinta",
+          "quadradinhos"
+        ]
+      },
+      "sobre": "a cor passa"
+    },
+    {
+      "som": "snap",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "sombra"
+        ]
+      },
+      "sobre": "a sombra abre"
+    },
+    {
+      "som": "light-pull",
+      "em": "entrada",
+      "atraso": 0.54,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "neon"
+        ]
+      },
+      "sobre": "o letreiro acende"
+    },
+    {
+      "som": "spring-hit",
+      "em": "entrada",
+      "atraso": 0.02,
+      "ganho": 0.16,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "cresce",
+          "gelatina"
+        ]
+      },
+      "sobre": "as letras balançam"
+    },
+    {
+      "som": "write",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "traca"
+        ]
+      },
+      "sobre": "o contorno se desenha"
+    },
+    {
+      "som": "whoosh-quick",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "corre",
+          "eco"
+        ]
+      },
+      "sobre": "a palavra passa"
+    },
+    {
+      "som": "switch",
+      "em": "entrada",
+      "atraso": 0.9,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "holofote"
+        ]
+      },
+      "sobre": "a luz abre"
+    },
+    {
+      "som": "tick",
+      "em": "cada:trocas",
+      "minimo": 0.2,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "troca"
+        ]
+      },
+      "sobre": "a palavra troca"
+    }
+  ],
+  "tempos": [
+    "trocas[].em"
+  ],
+  "pedacos": {
+    "texto": {
+      "nome": "Palavra",
+      "tipo": "texto",
+      "campo": "texto",
+      "fonte": true
+    }
+  }
+}

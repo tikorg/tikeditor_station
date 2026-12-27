@@ -212,6 +212,22 @@ import { Janela } from "./janela";
 import janelaJson from "./janela/tela.json";
 import { Convite } from "./convite";
 import conviteJson from "./convite/tela.json";
+// (2026-12-27) os efeitos dos dois reels: a palavra que chega de vinte jeitos
+import { PalavraViva } from "./palavra_viva";
+import palavraVivaJson from "./palavra_viva/tela.json";
+import { PessoaViva } from "./pessoa_viva";
+import pessoaVivaJson from "./pessoa_viva/tela.json";
+// (2026-12-27) o reel de imóveis: o mapa que liga cidades, os andares que se abrem, a planta azul, a foto trancada e o duelo
+import { Conexoes } from "./conexoes";
+import conexoesJson from "./conexoes/tela.json";
+import { Andares } from "./andares";
+import andaresJson from "./andares/tela.json";
+import { PlantaAzul } from "./planta_azul";
+import planta_azulJson from "./planta_azul/tela.json";
+import { Revelacao } from "./revelacao";
+import revelacaoJson from "./revelacao/tela.json";
+import { Duelo } from "./duelo";
+import dueloJson from "./duelo/tela.json";
 
 /* A biblioteca de telas deste projeto: cada uma é uma pasta (index.tsx + tela.json + previa.jpg) e uma
    linha aqui. O catálogo (CATALOGO.md) diz o que cada uma mostra, quando usar e os campos.
@@ -340,6 +356,13 @@ export const TELAS = {
   leque: tela(Leque, lequeJson),
   janela: tela(Janela, janelaJson),
   convite: tela(Convite, conviteJson),
+  palavra_viva: tela(PalavraViva, palavraVivaJson),
+  pessoa_viva: tela(PessoaViva, pessoaVivaJson),
+  conexoes: tela(Conexoes, conexoesJson),
+  andares: tela(Andares, andaresJson),
+  planta_azul: tela(PlantaAzul, planta_azulJson),
+  revelacao: tela(Revelacao, revelacaoJson),
+  duelo: tela(Duelo, dueloJson),
 } as const;
 
 export type TelaId = keyof typeof TELAS;

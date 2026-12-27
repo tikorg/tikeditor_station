@@ -5,7 +5,7 @@
   "quando": "Quando a força do vídeo é o que se DIZ e não uma tela a mostrar: provocação, campanha, inauguração, convite, uma verdade em poucas palavras, anúncio sem imagem. A lista `batidas` é o filme: escreva a sua, com a ordem e os jeitos que a frase pede (`referencias/letras_na_batida.md`).",
   "cheia": true,
   "campos": {
-    "batidas": "[{ em, texto, jeito, chao, tinta, som }]: uma por frase. `em`: o segundo da batida. `texto`: 1 a 5 palavras; `|` quebra a linha, *asteriscos* acendem a palavra que manda. `jeito`: bate, estica, parede, volume, acende, uma, corta, atravessa, sobe ou logo. `chao` e `tinta`: \"marca\", \"noite\", \"papel\" ou \"#rrggbb\"",
+    "batidas": "[{ em, texto, jeito, chao, tinta, som }]: uma por frase. `em`: o segundo da batida. `texto`: 1 a 5 palavras; `|` quebra a linha, *asteriscos* acendem a palavra que manda. `jeito`: bate, estica, parede, volume, acende, uma, corta, atravessa, sobe ou logo; e os da palavra viva: pula, desliza, gira, pinta, caixa, roleta, sombra, neon, cresce, roda, traca, corre, holofote, fileiras, embaralha, quadradinhos, gelatina, eco ou junta (`estilos/video/referencias/palavra-viva.md`). `chao` e `tinta`: \"marca\", \"noite\", \"papel\" ou \"#rrggbb\"",
     "letra": "\"Anton\" (padrão), \"Archivo Black\", \"Bebas Neue\", \"Montserrat\", \"Sora\", \"Space Mono\"…: a letra do filme inteiro",
     "marca": "\"#rrggbb\": a cor forte; sem ela, a da conta",
     "noite": "\"#rrggbb\": o chão escuro",
@@ -42,14 +42,46 @@
     "ate": 15,
     "marca": "#ff3d2e",
     "batidas": [
-      { "em": 0, "texto": "Segunda|eu *começo.*", "jeito": "bate", "chao": "papel" },
+      {
+        "em": 0,
+        "texto": "Segunda|eu *começo.*",
+        "jeito": "bate",
+        "chao": "papel"
+      },
       { "em": 1.5, "texto": "Segunda", "jeito": "parede", "chao": "marca" },
-      { "em": 3, "texto": "Terça? Quarta? Sexta? *Segunda.*", "jeito": "uma", "chao": "noite" },
-      { "em": 5, "texto": "Não existe|*segunda*", "jeito": "corta", "chao": "papel", "som": "shutter" },
-      { "em": 6.5, "texto": "Existe|*hoje*", "jeito": "acende", "chao": "noite" },
+      {
+        "em": 3,
+        "texto": "Terça? Quarta? Sexta? *Segunda.*",
+        "jeito": "uma",
+        "chao": "noite"
+      },
+      {
+        "em": 5,
+        "texto": "Não existe|*segunda*",
+        "jeito": "corta",
+        "chao": "papel",
+        "som": "shutter"
+      },
+      {
+        "em": 6.5,
+        "texto": "Existe|*hoje*",
+        "jeito": "acende",
+        "chao": "noite"
+      },
       { "em": 8.5, "texto": "Hoje", "jeito": "estica", "chao": "marca" },
-      { "em": 10, "texto": "30 minutos|por dia", "jeito": "atravessa", "chao": "papel" },
-      { "em": 11.5, "texto": "Bora", "jeito": "volume", "chao": "noite", "tinta": "marca" },
+      {
+        "em": 10,
+        "texto": "30 minutos|por dia",
+        "jeito": "atravessa",
+        "chao": "papel"
+      },
+      {
+        "em": 11.5,
+        "texto": "Bora",
+        "jeito": "volume",
+        "chao": "noite",
+        "tinta": "marca"
+      },
       { "em": 13.5, "texto": "Pulso", "jeito": "logo", "chao": "papel" }
     ]
   },
@@ -58,8 +90,115 @@
       "som": "stamp",
       "em": "cada:batidas",
       "doItem": "som",
+      "quando": {
+        "jeito": [
+          "bate",
+          "estica",
+          "parede",
+          "volume",
+          "acende",
+          "uma",
+          "corta",
+          "atravessa",
+          "sobe",
+          "logo"
+        ]
+      },
       "ganho": 0.24,
       "sobre": "cada frase chega"
+    },
+    {
+      "som": "light-pull",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["neon"] },
+      "atraso": 0.54,
+      "ganho": 0.24,
+      "sobre": "o letreiro acende"
+    },
+    {
+      "som": "switch",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["holofote"] },
+      "atraso": 0.9,
+      "ganho": 0.24,
+      "sobre": "o facho acende tudo"
+    },
+    {
+      "som": "lock",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["roleta"] },
+      "atraso": 1.1,
+      "ganho": 0.24,
+      "sobre": "as letras travam"
+    },
+    {
+      "som": "write",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["traca"] },
+      "ganho": 0.2,
+      "sobre": "o contorno se desenha"
+    },
+    {
+      "som": "blip-2",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["pinta", "quadradinhos"] },
+      "atraso": 0.16,
+      "ganho": 0.2,
+      "sobre": "letra por letra"
+    },
+    {
+      "som": "snap",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["sombra"] },
+      "atraso": 0.2,
+      "ganho": 0.24,
+      "sobre": "a sombra cresce"
+    },
+    {
+      "som": "spring-hit",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["cresce", "gelatina"] },
+      "ganho": 0.2,
+      "sobre": "as letras se esticam"
+    },
+    {
+      "som": "pop-tiny",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["pula", "roda"] },
+      "ganho": 0.24,
+      "sobre": "as letras chegam"
+    },
+    {
+      "som": "whoosh-quick",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["corre", "eco"] },
+      "ganho": 0.16,
+      "sobre": "a frase corre"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["desliza", "caixa", "fileiras"] },
+      "ganho": 0.16,
+      "sobre": "a frase desliza"
+    },
+    {
+      "som": "air",
+      "em": "cada:batidas",
+      "doItem": "som",
+      "quando": { "jeito": ["gira", "junta", "embaralha"] },
+      "ganho": 0.16,
+      "sobre": "as letras se ajeitam"
     }
   ],
   "pedacos": {}

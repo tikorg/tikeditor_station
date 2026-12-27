@@ -62,16 +62,16 @@ const ESCONDIDO: React.CSSProperties = { position: "absolute", left: 0, top: 0, 
 const LOG = "TIK_PESSOA ";
 const dizer = (o: Record<string, unknown>) => console.log(LOG + JSON.stringify(o));
 
-type Fonte = HTMLVideoElement | HTMLImageElement;
-type Pintor = { pintar: (fonte: Fonte, w: number, h: number, d: Desenho) => void; soltar: () => void };
+export type Fonte = HTMLVideoElement | HTMLImageElement;
+export type Pintor = { pintar: (fonte: Fonte, w: number, h: number, d: Desenho) => void; soltar: () => void };
 
 /** O tamanho do quadro na fonte (0 enquanto não chegou nenhum). */
-const tamanhoDe = (f: Fonte): [number, number] => (f instanceof HTMLVideoElement ? [f.videoWidth, f.videoHeight] : f.complete ? [f.naturalWidth, f.naturalHeight] : [0, 0]);
+export const tamanhoDe = (f: Fonte): [number, number] => (f instanceof HTMLVideoElement ? [f.videoWidth, f.videoHeight] : f.complete ? [f.naturalWidth, f.naturalHeight] : [0, 0]);
 
 /** O tamanho da tela: o de uma metade do arquivo (o da gravação). */
 const metadeDe = (w: number, h: number) => (metades(w, h).ladoALado ? [w / 2, h] : [w, h / 2]) as [number, number];
 
-const pintorWebGL = (tela: HTMLCanvasElement): Pintor | null => {
+export const pintorWebGL = (tela: HTMLCanvasElement): Pintor | null => {
   const gl = tela.getContext("webgl", { premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: true, antialias: false });
   if (!gl) return null;
   const sombreador = (tipo: number, fonte: string) => {
@@ -123,7 +123,7 @@ const pintorWebGL = (tela: HTMLCanvasElement): Pintor | null => {
 
 /** Sem WebGL: o quadro lido em 2D e a mesma conta de `pixelDaPessoa` (recorte.ts), pixel a pixel (só o render chega
     aqui na prática: ~2 M pixels por quadro). */
-const pintor2D = (tela: HTMLCanvasElement): Pintor => {
+export const pintor2D = (tela: HTMLCanvasElement): Pintor => {
   const trabalho = document.createElement("canvas");
   return {
     pintar: (fonte, w, h, d) => {
@@ -279,7 +279,7 @@ export const PessoaNaGravacao: React.FC<{ t: TrechoNaLinha; lugar: React.CSSProp
 };
 
 /** O `lugar` da imagem de um trecho na caixa dele (o mesmo de Gravacao.tsx, `Imagem`). */
-const lugarDe = (t: TrechoNaLinha, dims: { W: number; H: number } | null): React.CSSProperties => {
+export const lugarDe = (t: TrechoNaLinha, dims: { W: number; H: number } | null): React.CSSProperties => {
   const m = t.figura!;
   const W = m.largura && m.altura ? m.largura : dims?.W;
   const H = m.largura && m.altura ? m.altura : dims?.H;

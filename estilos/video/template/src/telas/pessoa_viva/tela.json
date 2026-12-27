@@ -1,0 +1,396 @@
+{
+  "id": "pessoa_viva",
+  "nome": "Pessoa viva",
+  "curto": "Efeito na pessoa",
+  "grupo": "figuras",
+  "resumo": "Por um ou dois segundos a própria gravação vira o efeito: a pessoa que fala é recortada e a cena muda em volta dela (a sala vira papel, ela se multiplica, o quadro se abre em camadas, vira jornal, vira mangá, ela se desfaz em pontinhos), e volta para a gravação sozinha.",
+  "quando": "Na frase que tem uma imagem dentro, com UMA pessoa falando para a câmera: \"eu queria ser dez\" → fila; \"das nove às seis\" → relogio; \"saiu até no jornal\" → jornal; \"cem posts em trinta dias\" → parede; \"me manda um áudio\" → audio. A tabela de cada efeito está em `referencias/pessoa-viva.md`: escolha pelo que a frase diz, nunca pelo enfeite. De 1 a 2 s cada, um a cada 8 a 10 s no máximo, cada um uma vez só no vídeo. A estação recorta a pessoa nesse trecho (uns 17 s de máquina por segundo). Nunca com duas pessoas no quadro, com a pessoa pequena ou de costas, nem em cima de um cartão que ocupa o rosto.",
+  "campos": {
+    "efeito": "qual: \"selecao\", \"fila\", \"relogio\", \"teclado\", \"anel\", \"codigo\", \"parede\", \"mergulho\", \"comentario\", \"camadas\", \"rabisco\", \"corte\", \"etiquetas\", \"foco\", \"cedula\", \"audio\", \"manga\", \"aproxima\", \"jornal\", \"sopro\"",
+    "texto": "a palavra do efeito, com as palavras da fala: o nome na etiqueta (selecao), a palavra digitada (teclado), a do anel, a que vira letra (codigo), o rótulo do número (parede), a que a câmera atravessa (mergulho), o comentário, a palavra enorme (rabisco, manga, camadas), a manchete (jornal), o que vai escrito na cédula",
+    "apoio": "a segunda linha, quando há: o começo da frase (teclado), a linha à mão (rabisco), o nome do jornal, a resposta (comentario), \"Entregue\" (audio), o valor escrito na cédula (\"R$ 100\")",
+    "itens": "[{ texto }]: as etiquetas que se empilham (etiquetas), as palavras nos raios (relogio), os nomes das quatro camadas (camadas)",
+    "numero": "o número que conta: parede, curtidas do comentario, valor da cedula",
+    "cor": "a cor forte (\"#rrggbb\"; opcional, padrão a da conta)",
+    "vazio": "só no sopro, foco e aproxima: uma foto do mesmo enquadramento sem a pessoa (opcional; sem ela, a parede é completada)"
+  },
+  "origem": "geral",
+  "cheia": true,
+  "recorta": true,
+  "visuais": [],
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "previa": {
+    "quadro": 1
+  },
+  "tipos": {
+    "efeito": {
+      "tipo": "opcao",
+      "opcoes": [
+        "selecao",
+        "fila",
+        "relogio",
+        "teclado",
+        "anel",
+        "codigo",
+        "parede",
+        "mergulho",
+        "comentario",
+        "camadas",
+        "rabisco",
+        "corte",
+        "etiquetas",
+        "foco",
+        "cedula",
+        "audio",
+        "manga",
+        "aproxima",
+        "jornal",
+        "sopro"
+      ],
+      "rotulo": "Efeito"
+    },
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Palavra"
+    },
+    "apoio": {
+      "tipo": "texto",
+      "rotulo": "Segunda linha"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Etiquetas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Palavra"
+        }
+      }
+    },
+    "numero": {
+      "tipo": "numero",
+      "rotulo": "Número"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "vazio": {
+      "tipo": "midia",
+      "rotulo": "Lugar vazio"
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 2,
+    "efeito": "selecao",
+    "texto": "Você"
+  },
+  "sons": [
+    {
+      "som": "click",
+      "em": "entrada",
+      "atraso": 0.34,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "selecao"
+        ],
+        "ausente": true
+      },
+      "sobre": "o cursor começa a puxar"
+    },
+    {
+      "som": "click-switch",
+      "em": "entrada",
+      "atraso": 0.7,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "selecao"
+        ],
+        "ausente": true
+      },
+      "sobre": "solta a seleção"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "fila"
+        ]
+      },
+      "sobre": "as cópias saem"
+    },
+    {
+      "som": "clock-tick",
+      "em": "entrada",
+      "atraso": 0.02,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "relogio"
+        ]
+      },
+      "sobre": "o ponteiro varre"
+    },
+    {
+      "som": "typing",
+      "em": "entrada",
+      "atraso": 0.36,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "teclado"
+        ]
+      },
+      "sobre": "as teclas"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.95,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "teclado"
+        ]
+      },
+      "sobre": "a sugestão é tocada"
+    },
+    {
+      "som": "air-long",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "anel"
+        ]
+      },
+      "sobre": "o anel gira"
+    },
+    {
+      "som": "scan",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "codigo"
+        ]
+      },
+      "sobre": "a linha desce"
+    },
+    {
+      "som": "rise",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "parede"
+        ]
+      },
+      "sobre": "a parede enche"
+    },
+    {
+      "som": "whoosh-tunnel",
+      "em": "entrada",
+      "atraso": 0.4,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "mergulho"
+        ]
+      },
+      "sobre": "a câmera mergulha"
+    },
+    {
+      "som": "drop-1",
+      "em": "entrada",
+      "atraso": 0.62,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "comentario"
+        ]
+      },
+      "sobre": "as letras caem"
+    },
+    {
+      "som": "notify-tone",
+      "em": "entrada",
+      "atraso": 1.3,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "comentario"
+        ]
+      },
+      "sobre": "a resposta chega"
+    },
+    {
+      "som": "whoosh-wide",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "camadas"
+        ]
+      },
+      "sobre": "as camadas se abrem"
+    },
+    {
+      "som": "write-scribble",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "rabisco"
+        ]
+      },
+      "sobre": "o rabisco"
+    },
+    {
+      "som": "whoosh-cut",
+      "em": "entrada",
+      "atraso": 0.06,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "corte"
+        ]
+      },
+      "sobre": "a linha corta"
+    },
+    {
+      "som": "knock",
+      "em": "entrada",
+      "atraso": 0.2,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "etiquetas"
+        ]
+      },
+      "sobre": "a primeira etiqueta pousa"
+    },
+    {
+      "som": "camera-focus",
+      "em": "entrada",
+      "atraso": 0.4,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "foco"
+        ]
+      },
+      "sobre": "o foco muda"
+    },
+    {
+      "som": "paper-slide",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "cedula"
+        ]
+      },
+      "sobre": "a cédula entra"
+    },
+    {
+      "som": "notify-message",
+      "em": "entrada",
+      "atraso": 0.02,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "audio"
+        ]
+      },
+      "sobre": "a mensagem sobe"
+    },
+    {
+      "som": "impact",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "manga"
+        ]
+      },
+      "sobre": "a pancada"
+    },
+    {
+      "som": "warp-1",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "aproxima"
+        ]
+      },
+      "sobre": "a sala cresce"
+    },
+    {
+      "som": "page-book",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.28,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "jornal"
+        ]
+      },
+      "sobre": "o jornal bate"
+    },
+    {
+      "som": "grains",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.28,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "sopro"
+        ]
+      },
+      "sobre": "a pessoa se desfaz"
+    }
+  ],
+  "pedacos": {}
+}

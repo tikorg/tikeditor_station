@@ -65,6 +65,35 @@ Um cartão de algo que está em andamento: uma pílula, o título, uma linha de 
 projeto cartao por --tela andamento --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"casca":"cor","entrada":"desdobrar","selo":"Pedido 218","titulo":"Bolo de cenoura inteiro","texto":"Entrega na Rua das Flores, 120.","dados":["3 itens","Entrega 10:00"],"rotulo":"Progresso","valor":60,"valorEm":"fala:\"...\"","rodape":"Etapa","rodapeValor":"No forno","botao":"Avisar cliente","apertoEm":"fala:\"...\"","feito":"Cliente avisado"}'
 ```
 
+## `andares`: Andares que se abrem
+
+Um imóvel de dois ou três andares em volume, um em cima do outro; na palavra eles se separam e mostram o que tem dentro, e uma linha fina leva ao nome de cada um. Num painel ou no quadro inteiro.
+
+**Quando:** A fala diz o que fica em cada ANDAR de um lugar: um duplex ("embaixo a sala, em cima os quartos"), uma clínica ("recepção e consultórios no primeiro, escritório no segundo"), uma loja com garagem. `abreEm` na palavra que divide ("dois andares"), e o `em` de cada andar quando ele é dito. Só o que a fala ou o cliente diz. Os desenhos são os da biblioteca: não cite um cômodo que eles não mostram, e deixe o `aviso`. Um andar só, cômodo por cômodo, é a `planta`; quantos andares o prédio tem é o `predio`.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `rotulo`: a linha pequena do alto ("Dois andares") (opcional)
+- `nome`: a frase grande, até duas linhas; `|` quebra a linha e *asteriscos* dão a cor da conta ("O duplex,|*por dentro*") (opcional)
+- `abreEm`: o segundo em que os andares se separam. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `itens`: [{ tipo, andar, nome, em }]: 2 ou 3 andares, DE CIMA PARA BAIXO. `tipo` é o desenho: "quartos", "sala" (com varanda), "consultorios", "escritorio", "garagem"; `andar` a linha pequena ("2º andar"); `nome` o que tem nele, 1 a 4 palavras. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `aviso`: o aviso do pé (padrão "imagem ilustrativa"; "" tira)
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `nome` (Frase grande, campo `nome`, cor, fonte e sombra), `itens.<n>` (Andar, campo `itens[].nome`, sai da lista), `aviso` (Aviso, campo `aviso`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/andares/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela andares --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"rotulo":"Dois andares","nome":"O duplex,|*por dentro*","abreEm":"fala:\"...\"","itens":[{"tipo":"quartos","andar":"2º andar","nome":"Duas suítes","em":"fala:\"...\""},{"tipo":"sala","andar":"1º andar","nome":"Sala e varanda","em":"fala:\"...\""}]}'
+```
+
 ## `anel`: Anel de porcentagem
 
 Um anel que enche enquanto o número conta: os dois pousam juntos na palavra em que o número é dito, com o que ele é uma parte escrito junto.
@@ -632,6 +661,36 @@ Dois cartões em pé lado a lado, com um vídeo ou uma imagem cada. Os dois apro
 projeto cartao por --tela comparar --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"itens":[{"palavra":"original"},{"palavra":"cópia"}],"vencedor":"esquerda","julgaEm":"fala:\"...\""}'
 ```
 
+## `conexoes`: Cidades ligadas no mapa
+
+O contorno de verdade de um país e um arco que sai da cidade de origem para cada cidade dita; no alto, a soma cresce a cada chegada. Com as cidades todas numa região só, o mapa já nasce perto dela. Num painel ou no quadro inteiro.
+
+**Quando:** A fala diz que uma coisa saiu de um lugar e chegou a VÁRIOS: pacientes que vêm de outras cidades, vendas por estado, unidades, entregas ("vem gente de Londrina, de Curitiba, de Santos"). Uma cidade por item, cada `em` na palavra dela. `valor` só com o número que a fala, um documento ou o cliente dá: a soma é feita dos `valor`, e sem nenhum o mapa fica sem número. `lat` e `lon` são as da cidade de verdade (confira; sem certeza, deixe a cidade fora). Um país ou uma cidade só é a `pais`; o caminho pelas ruas é o `mapa`.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `pais`: o código do país em duas letras (ISO: "BR", "PT", "US")
+- `rotulo`: a linha pequena do alto ("Em 2026") (opcional)
+- `unidade`: o que a soma conta ("pacientes") (opcional)
+- `embaixo`: a linha embaixo da soma (padrão: o nome do país)
+- `origem`: { cidade, lat, lon, valor?, em? }: de onde os arcos saem; sem ela, só os pontos
+- `itens`: [{ cidade, lat, lon, valor, em }]: até 8 cidades, na ordem da fala; o arco CHEGA no `em`. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `@numero` (Soma, cor, fonte e sombra), `embaixo` (Linha de baixo, campo `embaixo`, cor, fonte e sombra), `origem.cidade` (Cidade de origem, campo `origem.cidade`, cor, fonte e sombra), `itens.<n>` (Cidade, campo `itens[].cidade`, sai da lista)
+
+**Prévia:** `src/telas/conexoes/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela conexoes --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"pais":"BR","rotulo":"Neste ano","unidade":"pacientes","origem":{"cidade":"São Paulo","lat":-23.55,"lon":-46.63,"valor":120},"itens":[{"cidade":"Recife","lat":-8.05,"lon":-34.9,"valor":36,"em":"fala:\"...\""},{"cidade":"Brasília","lat":-15.79,"lon":-47.88,"valor":52,"em":"fala:\"...\""},{"cidade":"Porto Alegre","lat":-30.03,"lon":-51.23,"valor":41,"em":"fala:\"...\""},{"cidade":"Manaus","lat":-3.1,"lon":-60.02,"valor":18,"em":"fala:\"...\""}]}'
+```
+
 ## `conta`: Conta com resultado
 
 Um cartão branco com uma soma: cada parcela entra quando é dita, um traço, e o total conta e pousa em verde, com o que ele é embaixo. "orcamento": uma folha com cada item à esquerda e o valor ou a medida dele à direita, e o total, que conta ou fica escondido em bolinhas.
@@ -969,6 +1028,37 @@ Uma frase curta que enche a tela em duas letras: a da marca, pesada, e a itálic
 
 ```
 projeto cartao por --tela duas_letras --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"rotulo":"No WhatsApp","linhas":[{"texto":"Cadê","jeito":"forte","em":"fala:\"...\""},{"texto":"o paciente","jeito":"grande","em":"fala:\"...\""},{"texto":"de ontem à noite?","jeito":"apoio","em":"fala:\"...\""}]}'
+```
+
+## `duelo`: Duelo de números
+
+Duas escolhas frente a frente, critério por critério: os dois números contam juntos e as barras saem do meio, na proporção de verdade entre eles. O critério que decide fica numa caixa, e uma pergunta pode fechar. Num painel ou no quadro inteiro.
+
+**Quando:** A fala compara DUAS opções com NÚMEROS dos dois lados: comprar ou alugar, à vista ou parcelado, plano mensal ou anual, antes e depois da reforma. Um item por critério, o `em` na palavra dele, os números exatos da fala, de um documento ou do cliente (falta um dos dois, o critério fica fora). `destaque` só no que decide. Diga em `base` a condição da conta ("mesmo imóvel, em 5 anos"). Um número só é o `numero`; dois vídeos ou duas fotos, a `comparar` ou a `dois_lados`; nunca o preço de um concorrente sem o cliente pedir.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `esquerda`: o nome da primeira escolha, 1 ou 2 palavras ("COMPRAR")
+- `direita`: o nome da segunda ("ALUGAR")
+- `base`: em que condição a comparação vale, uma linha (opcional)
+- `itens`: [{ criterio, a, b, prefixo, sufixo, casas, destaque, em }]: de 1 a 5 critérios. `a` é o número da esquerda e `b` o da direita, só o número; `prefixo` ("R$") e `sufixo` ("%", " h") valem para os dois; `casas` depois da vírgula (0 a 2). É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `pergunta`: a pergunta do pé ("Quanto tempo você quer ficar?") (opcional)
+- `perguntaEm`: o segundo da pergunta. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `corDaDireita`: a cor do segundo lado (padrão: a segunda da conta)
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `esquerda` (Esquerda, campo `esquerda`, cor, fonte e sombra), `direita` (Direita, campo `direita`, cor, fonte e sombra), `base` (Condição, campo `base`, cor, fonte e sombra), `itens.<n>` (Critério, campo `itens[].criterio`, sai da lista), `pergunta` (Pergunta, campo `pergunta`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/duelo/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela duelo --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"esquerda":"COMPRAR","direita":"ALUGAR","base":"Mesmo aparelho, em 3 anos","itens":[{"criterio":"Para começar","a":48000,"b":2900,"prefixo":"R$","em":"fala:\"...\""},{"criterio":"Por mês","a":650,"b":2900,"prefixo":"R$","em":"fala:\"...\""},{"criterio":"No fim dos 3 anos","a":71400,"b":104400,"prefixo":"R$","destaque":true,"em":"fala:\"...\""}],"pergunta":"Quanto você vai usar?","perguntaEm":"fala:\"...\""}'
 ```
 
 ## `editor_video`: Pedido virando vídeo
@@ -2026,6 +2116,30 @@ O mapa que mostra de onde é a notícia: começa no continente, a câmera voa at
 projeto cartao por --tela pais --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"pais":"FR","cidade":"Lyon","lat":45.76,"lon":4.84,"zoomEm":"fala:\"...\"","pinoEm":"fala:\"...\""}'
 ```
 
+## `palavra_viva`: Palavra viva
+
+Uma palavra ou uma frase curta, solta sobre a gravação, que chega de um de vinte jeitos: estoura letra por letra, sai de uma fresta, gira, rola como caça-níquel, pisca como neon, se desenha, se embaralha, treme como gelatina, vem com eco, troca de palavra.
+
+**Quando:** Na palavra que carrega a frase, quando o jeito de ela chegar DIZ o que ela diz: "dinheiro" rola como caça-níquel, "aberto" acende como neon, "cresceu" se estica, "confuso" se embaralha, "rápido" corre, "projeto" se desenha, "o segredo" aparece num facho de luz. A tabela inteira está em `referencias/palavra-viva.md`. Uma ou duas por vídeo curto, cada uma de um jeito. Nunca em toda frase (a legenda já faz isso), nunca por cima do rosto, nunca numa frase de mais de 5 palavras (aí é `destaque`).
+
+**Campos:**
+
+- `texto`: 1 a 5 palavras; o que está entre *asteriscos* sai na cor forte, `|` quebra a linha
+- `jeito`: como chega: "pula", "desliza", "gira", "pinta", "caixa", "roleta", "sombra", "neon", "cresce", "roda", "traca", "corre", "holofote", "fileiras", "embaralha", "quadradinhos", "gelatina", "eco", "troca", "junta" (padrão "pula")
+- `trocas`: só no jeito "troca": [{ texto, em }], as palavras que se revezam depois do texto ("Mais" + tempo, saúde, clientes), cada uma na palavra em que é dita
+- `cor`: a cor forte ("#rrggbb"; opcional, padrão a da conta)
+- `letra`: uma letra do catálogo ("Anton", "Sora", "Montserrat"…; opcional, padrão a da conta)
+
+**Peças:** `texto` (Palavra, campo `texto`, fonte)
+
+**Prévia:** `src/telas/palavra_viva/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela palavra_viva --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"texto":"Agenda cheia","jeito":"pula"}'
+```
+
 ## `pedestal`: Pedestal
 
 Uma coisa em cima de um pedestal branco, com o preço numa placa da cor da marca. Na palavra que diz que ela é cara ou para poucos, o pedestal cresce, a câmera se afasta, uma escada curta chega do lado e uma seta pontilhada sobe até onde a escada não alcança.
@@ -2127,6 +2241,32 @@ Um personagem (o mascote da conta, um personagem do cliente) parado no lugar faz
 projeto cartao por --tela personagem --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"pe":470,"altura":380,"pulo":64,"poses":{"base":{"midia":"telas/personagem/base.png","caixa":[284,197,741,962],"olhos":247},"agachada":{"midia":"telas/personagem/agachada.png","caixa":[274,308,760,970],"olhos":262},"comemorando":{"midia":"telas/personagem/comemorando.png","caixa":[228,225,812,965],"olhos":245}},"trocas":[{"em":"fala:\"...\"","pose":"base"},{"em":"fala:\"...\"","pose":"agachada"},{"em":"fala:\"...\"","pose":"comemorando"},{"em":"fala:\"...\"","pose":"agachada"},{"em":"fala:\"...\"","pose":"base"}],"movimentos":[{"tipo":"respirar","em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"balancar","graus":1.2,"em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"agachar","em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"agachar","forca":0.7,"em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"subir","em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"no_ar","em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"descer","em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"pousar","forca":0.8,"em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"pousar","forca":0.5,"em":"fala:\"...\"","ate":"fala:\"...\""}],"efeitos":[{"tipo":"tracos","em":"fala:\"...\""},{"tipo":"poeira","em":"fala:\"...\""},{"tipo":"confete","em":"fala:\"...\"","ate":"fala:\"...\""},{"tipo":"poeira","tamanho":18,"em":"fala:\"...\""}]}'
 ```
 
+## `pessoa_viva`: Pessoa viva
+
+Por um ou dois segundos a própria gravação vira o efeito: a pessoa que fala é recortada e a cena muda em volta dela (a sala vira papel, ela se multiplica, o quadro se abre em camadas, vira jornal, vira mangá, ela se desfaz em pontinhos), e volta para a gravação sozinha.
+
+**Quando:** Na frase que tem uma imagem dentro, com UMA pessoa falando para a câmera: "eu queria ser dez" → fila; "das nove às seis" → relogio; "saiu até no jornal" → jornal; "cem posts em trinta dias" → parede; "me manda um áudio" → audio. A tabela de cada efeito está em `referencias/pessoa-viva.md`: escolha pelo que a frase diz, nunca pelo enfeite. De 1 a 2 s cada, um a cada 8 a 10 s no máximo, cada um uma vez só no vídeo. A estação recorta a pessoa nesse trecho (uns 17 s de máquina por segundo). Nunca com duas pessoas no quadro, com a pessoa pequena ou de costas, nem em cima de um cartão que ocupa o rosto.
+
+**Campos:**
+
+- `efeito`: qual: "selecao", "fila", "relogio", "teclado", "anel", "codigo", "parede", "mergulho", "comentario", "camadas", "rabisco", "corte", "etiquetas", "foco", "cedula", "audio", "manga", "aproxima", "jornal", "sopro"
+- `texto`: a palavra do efeito, com as palavras da fala: o nome na etiqueta (selecao), a palavra digitada (teclado), a do anel, a que vira letra (codigo), o rótulo do número (parede), a que a câmera atravessa (mergulho), o comentário, a palavra enorme (rabisco, manga, camadas), a manchete (jornal), o que vai escrito na cédula
+- `apoio`: a segunda linha, quando há: o começo da frase (teclado), a linha à mão (rabisco), o nome do jornal, a resposta (comentario), "Entregue" (audio), o valor escrito na cédula ("R$ 100")
+- `itens`: [{ texto }]: as etiquetas que se empilham (etiquetas), as palavras nos raios (relogio), os nomes das quatro camadas (camadas)
+- `numero`: o número que conta: parede, curtidas do comentario, valor da cedula
+- `cor`: a cor forte ("#rrggbb"; opcional, padrão a da conta)
+- `vazio`: só no sopro, foco e aproxima: uma foto do mesmo enquadramento sem a pessoa (opcional; sem ela, a parede é completada)
+
+**Peças:** nenhuma (o cartão inteiro é uma coisa só)
+
+**Prévia:** `src/telas/pessoa_viva/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela pessoa_viva --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"efeito":"selecao","texto":"Você"}'
+```
+
 ## `pilha`: Pílulas em profundidade
 
 De 2 a 4 pílulas largas empilhadas em profundidade, sem cartão em volta: a de frente inteira, as de trás menores e mais apagadas. Elas sobem uma a uma de trás da de frente. O cursor aperta a segunda: a da frente vai para o fundo e a segunda vem para a frente. No fim todas se juntam numa pílula só, com um check e a frase.
@@ -2225,6 +2365,39 @@ A planta de um apartamento que nasce como desenho técnico, levanta as paredes, 
 
 ```
 projeto cartao por --tela planta --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"rotulo":"Residencial","nome":"Vista Clara","area":72,"letra":"serifa","ergueEm":"fala:\"...\"","mobiliaEm":"fala:\"...\"","itens":[{"comodo":"quarto1","nome":"Suíte","area":14,"em":"fala:\"...\""},{"comodo":"quarto2","nome":"Suíte","area":12,"em":"fala:\"...\""},{"comodo":"varanda","nome":"Varanda","area":9,"em":"fala:\"...\""}]}'
+```
+
+## `planta_azul`: Planta que vira projeto
+
+A planta se risca a nanquim no papel; na palavra uma mancha da cor da conta nasce no cômodo do assunto, toma o quadro, e o traço vira branco como numa cópia de projeto. Depois acendem o cômodo e a medida. Com os cômodos do cliente em metros, desenha a planta dele. Num painel ou no quadro inteiro.
+
+**Quando:** A fala vai do papel ao PROJETO: a planta de um imóvel, a reforma, a clínica que está sendo montada, ou um cômodo específico dentro da planta ("olha o tamanho dessa sala"). `inundaEm` na palavra da virada ("o projeto"). Tendo a planta ou as medidas do cliente, passe os cômodos em `itens` (metros; vizinhos dividem a parede). Sem isso fica a planta da biblioteca, com o aviso, e sem medida inventada. A planta que ganha paredes e móveis em volume é a `planta`.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `rotulo`: a linha pequena do alto ("Térreo") (opcional)
+- `nome`: a frase grande ("A sala integrada"); `|` quebra a linha (opcional)
+- `itens`: [{ nome, tipo, x, y, largura, fundo, porta }]: até 14 cômodos, em metros, `x` e `y` do canto de cima à esquerda. `tipo` é o que se risca dentro: "sala", "quarto", "cozinha", "banheiro", "varanda", "escada", "mesa" (escritório, consultório), "vazio"; `porta`: "cima", "baixo", "esquerda", "direita", "nenhuma". Sem `itens`: Escada, Entrada, Cozinha, Sala, Lavabo e Varanda
+- `inundaEm`: o segundo em que a cor toma o quadro. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `destaque`: o nome do cômodo que acende (igual ao da planta) (opcional)
+- `destaqueEm`: o segundo em que ele acende. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `medida`: a medida embaixo ("7,80 m"); com `itens`, a largura deles; sem nenhum dos dois, nada
+- `medidaEm`: o segundo da medida. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `aviso`: o aviso do pé (padrão "planta ilustrativa" na da biblioteca, nenhum na do cliente)
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `nome` (Frase grande, campo `nome`, cor, fonte e sombra), `itens.<n>` (Cômodo, campo `itens[].nome`, sai da lista), `medida` (Medida, campo `medida`, cor, fonte e sombra), `aviso` (Aviso, campo `aviso`, cor, fonte e sombra)
+
+**Prévia:** `src/telas/planta_azul/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela planta_azul --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"rotulo":"Térreo","nome":"A sala integrada","inundaEm":"fala:\"...\"","destaque":"Sala","destaqueEm":"fala:\"...\"","medida":"7,80 m","medidaEm":"fala:\"...\""}'
 ```
 
 ## `prancha`: Prancha de quadros (muitos → 1)
@@ -2405,6 +2578,34 @@ Um rosto de frente que se desenha em linha num painel claro e mostra, uma por ve
 
 ```
 projeto cartao por --tela regioes_rosto --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"musculos":true,"itens":[{"regiao":"testa","nome":"Testa","nota":"as linhas de expressão","em":"fala:\"...\""},{"regiao":"glabela","nome":"Glabela","nota":"entre as sobrancelhas","em":"fala:\"...\""}]}'
+```
+
+## `revelacao`: Foto trancada que se revela
+
+Um mosaico inclinado de fotos em que a maior está trancada, com o nome em código. Na palavra o cadeado abre, as letras se decifram e a foto sai do desfoque enquanto o mosaico se endireita. Num painel ou no quadro inteiro.
+
+**Quando:** A fala GUARDA uma coisa e entrega depois: o ambiente que faltava, o produto novo, o resultado, o convidado, o lugar ("e aqui está a melhor parte"). `abreEm` na palavra da entrega. O cartão entra ANTES dela, com o segredo à vista por pelo menos 1 s. A primeira foto é a trancada; as outras já aparecem e são do mesmo assunto. Só fotos do cliente ou do pedido. Uma vez por vídeo. Uma lista escondida é a `lista_trancada`. Nunca o resultado de um paciente sem o pedido do cliente.
+
+**Campos:**
+
+- `forma`: "cartao" (padrão: um painel) ou "cheia" (o quadro inteiro)
+- `rotulo`: a linha pequena do alto (opcional)
+- `nome`: a frase grande, até duas linhas; `|` quebra a linha e *asteriscos* dão a cor da conta ("A casa em|*cinco fotos*") (opcional)
+- `itens`: [{ midia, nome, detalhe }]: de 1 a 5 fotos ou vídeos; a PRIMEIRA é a trancada. `nome` de 1 a 3 palavras; `detalhe` uma coisa curta ("27 m²") (opcional)
+- `abreEm`: o segundo em que o cadeado abre. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `cor`: a cor da cena (padrão: a da conta)
+- `letra`: "marca" (padrão: a letra da conta) ou "serifa" (a letra de um empreendimento de alto padrão)
+- `entrada`: como o painel entra: "pousar", "virar", "desdobrar", "montar" (padrão)
+- `saida`: como o painel sai: "recolher" (padrão), "cair", "levado"
+
+**Peças:** `rotulo` (Linha pequena, campo `rotulo`, cor, fonte e sombra), `nome` (Frase grande, campo `nome`, cor, fonte e sombra), `itens.<n>` (Foto, campo `itens[].nome`, sai da lista)
+
+**Prévia:** `src/telas/revelacao/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela revelacao --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos '{"rotulo":"Capadócia","nome":"A viagem em|*cinco fotos*","abreEm":"fala:\"...\"","itens":[{"midia":"telas/foto/paisagem.jpg","nome":"O amanhecer","detalhe":"6h12"},{"midia":"telas/foto/balao-03.jpg","nome":"A subida"},{"midia":"telas/foto/balao-06.jpg","nome":"Lá em cima"},{"midia":"telas/foto/balao-09.jpg","nome":"O vale"},{"midia":"telas/foto/balao-12.jpg","nome":"A volta"}]}'
 ```
 
 ## `riscada`: Palavra riscada

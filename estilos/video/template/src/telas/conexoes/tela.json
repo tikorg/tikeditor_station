@@ -1,0 +1,276 @@
+{
+  "id": "conexoes",
+  "nome": "Cidades ligadas no mapa",
+  "curto": "Cidades ligadas",
+  "grupo": "explicar",
+  "resumo": "O contorno de verdade de um país e um arco que sai da cidade de origem para cada cidade dita; no alto, a soma cresce a cada chegada. Com as cidades todas numa região só, o mapa já nasce perto dela. Num painel ou no quadro inteiro.",
+  "quando": "A fala diz que uma coisa saiu de um lugar e chegou a VÁRIOS: pacientes que vêm de outras cidades, vendas por estado, unidades, entregas (\"vem gente de Londrina, de Curitiba, de Santos\"). Uma cidade por item, cada `em` na palavra dela. `valor` só com o número que a fala, um documento ou o cliente dá: a soma é feita dos `valor`, e sem nenhum o mapa fica sem número. `lat` e `lon` são as da cidade de verdade (confira; sem certeza, deixe a cidade fora). Um país ou uma cidade só é a `pais`; o caminho pelas ruas é o `mapa`.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "pais": "o código do país em duas letras (ISO: \"BR\", \"PT\", \"US\")",
+    "rotulo": "a linha pequena do alto (\"Em 2026\") (opcional)",
+    "unidade": "o que a soma conta (\"pacientes\") (opcional)",
+    "embaixo": "a linha embaixo da soma (padrão: o nome do país)",
+    "origem": "{ cidade, lat, lon, valor?, em? }: de onde os arcos saem; sem ela, só os pontos",
+    "itens": "[{ cidade, lat, lon, valor, em }]: até 8 cidades, na ordem da fala; o arco CHEGA no `em`",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 3.9
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "pais": {
+      "tipo": "texto",
+      "rotulo": "País"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "unidade": {
+      "tipo": "texto",
+      "rotulo": "Unidade"
+    },
+    "embaixo": {
+      "tipo": "texto",
+      "rotulo": "Embaixo"
+    },
+    "origem": {
+      "tipo": "grupo",
+      "rotulo": "Origem",
+      "campos": {
+        "cidade": {
+          "tipo": "texto",
+          "rotulo": "Cidade"
+        },
+        "lat": {
+          "tipo": "numero",
+          "rotulo": "Latitude"
+        },
+        "lon": {
+          "tipo": "numero",
+          "rotulo": "Longitude"
+        },
+        "valor": {
+          "tipo": "numero",
+          "rotulo": "Número"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Cidades",
+      "itens": {
+        "cidade": {
+          "tipo": "texto",
+          "rotulo": "Cidade"
+        },
+        "lat": {
+          "tipo": "numero",
+          "rotulo": "Latitude"
+        },
+        "lon": {
+          "tipo": "numero",
+          "rotulo": "Longitude"
+        },
+        "valor": {
+          "tipo": "numero",
+          "rotulo": "Número"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.6,
+    "pais": "BR",
+    "rotulo": "Neste ano",
+    "unidade": "pacientes",
+    "origem": {
+      "cidade": "São Paulo",
+      "lat": -23.55,
+      "lon": -46.63,
+      "valor": 120
+    },
+    "itens": [
+      {
+        "cidade": "Recife",
+        "lat": -8.05,
+        "lon": -34.9,
+        "valor": 36,
+        "em": 1.2
+      },
+      {
+        "cidade": "Brasília",
+        "lat": -15.79,
+        "lon": -47.88,
+        "valor": 52,
+        "em": 1.7
+      },
+      {
+        "cidade": "Porto Alegre",
+        "lat": -30.03,
+        "lon": -51.23,
+        "valor": 41,
+        "em": 2.2
+      },
+      {
+        "cidade": "Manaus",
+        "lat": -3.1,
+        "lon": -60.02,
+        "valor": 18,
+        "em": 2.7
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "ganho": 0.06,
+      "sobre": "o mapa abre"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:itens",
+      "atraso": -0.3,
+      "ganho": 0.1,
+      "sobre": "o arco corre até a cidade"
+    },
+    {
+      "som": "pop-tiny",
+      "em": "cada:itens",
+      "ganho": 0.24,
+      "sobre": "a cidade acende"
+    }
+  ],
+  "tempos": [
+    "origem.em",
+    "itens[].em"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "@numero": {
+      "nome": "Soma",
+      "tipo": "texto",
+      "apagar": {
+        "unidade": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "embaixo": {
+      "nome": "Linha de baixo",
+      "tipo": "texto",
+      "campo": "embaixo",
+      "apagar": {
+        "embaixo": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "origem.cidade": {
+      "nome": "Cidade de origem",
+      "tipo": "texto",
+      "campo": "origem.cidade",
+      "apagar": {
+        "origem": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "itens[]": {
+      "nome": "Cidade",
+      "tipo": "texto",
+      "campo": "itens[].cidade",
+      "apagar": "item"
+    }
+  }
+}

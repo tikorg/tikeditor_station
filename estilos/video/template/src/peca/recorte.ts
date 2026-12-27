@@ -83,9 +83,24 @@ const ajusteDe = (id: string, nome: "fundo" | "pessoa", valor: unknown, erros: s
 
 const recorteValido = (r: unknown): r is Recorte => !!r && typeof r === "object" && num((r as Recorte).de) && num((r as Recorte).ate) && (r as Recorte).ate > (r as Recorte).de && typeof (r as Recorte).url === "string" && (r as Recorte).url !== "";
 
+/** Os pedaços de gravação embaixo de um intervalo da peça (um bloco `pessoas`, ou um cartão que redesenha a pessoa:
+    telas/pessoa_viva), cada um com o recorte que o cobre, ou null. */
+export const pedacosDosTrechos = (b: { em: Seg; ate: Seg }, trechos: LerPessoas["trechos"], fps: number): PedacoDaPessoa[] => {
+  const F = (s: number) => Math.round(s * fps);
+  return trechos.flatMap((t): PedacoDaPessoa[] => {
+    if (t.tipo !== "video" || !t.figura || t.figura.tipo !== "video" || !t.midia) return [];
+    const f0 = F(Math.max(b.em, t.f0 / fps)), f1 = F(Math.min(b.ate, (t.f0 + t.n) / fps));
+    if (f1 <= f0) return [];
+    // o relógio da gravação como o trecho a toca (Gravacao.tsx: `trimBefore` = o `de` no quadro da peça)
+    const base = Math.round(t.de * fps);
+    const de = (base + (f0 - t.f0) * t.velocidade) / fps, ate = (base + (f1 - t.f0) * t.velocidade) / fps;
+    const recorte = (Array.isArray(t.figura.pessoaRecortada) ? t.figura.pessoaRecortada : []).filter(recorteValido).find(r => r.de <= de + PESSOA.margem && r.ate >= ate - PESSOA.margem) ?? null;
+    return [{ trecho: t.id, midia: t.midia, f0, f1, de, ate, velocidade: t.velocidade, recorte }];
+  });
+};
+
 /** Os blocos `pessoas` da peça, conferidos, com os pedaços de cada um. Um bloco desligado (`off`) não entra. */
 export const pessoasDaPeca = (valor: unknown, l: LerPessoas): PessoaNaLinha[] => {
-  const F = (s: number) => Math.round(s * l.fps);
   return l
     .blocos<Pessoa>("pessoa", valor)
     .filter(b => l.noTempo("pessoa", b))
@@ -99,19 +114,9 @@ export const pessoasDaPeca = (valor: unknown, l: LerPessoas): PessoaNaLinha[] =>
       const frente = b.nivel === "frente";
       if (!frente && fundo.luz === 100 && fundo.desfoque === 0 && fundo.cor === 100 && pessoa.luz === 100 && pessoa.desfoque === 0 && pessoa.cor === 100)
         l.avisos.push(`pessoa ${b.id}: não muda nada (diga o fundo, a pessoa ou "frente")`);
-      const pedacos: PedacoDaPessoa[] = [];
-      for (const t of l.trechos) {
-        if (t.tipo !== "video" || !t.figura || t.figura.tipo !== "video" || !t.midia) continue;
-        const ini = Math.max(b.em, t.f0 / l.fps), fim = Math.min(b.ate, (t.f0 + t.n) / l.fps);
-        const f0 = F(ini), f1 = F(fim);
-        if (f1 <= f0) continue;
-        // o relógio da gravação como o trecho a toca (Gravacao.tsx: `trimBefore` = o `de` no quadro da peça)
-        const base = Math.round(t.de * l.fps);
-        const de = (base + (f0 - t.f0) * t.velocidade) / l.fps, ate = (base + (f1 - t.f0) * t.velocidade) / l.fps;
-        const recorte = (Array.isArray(t.figura.pessoaRecortada) ? t.figura.pessoaRecortada : []).filter(recorteValido).find(r => r.de <= de + PESSOA.margem && r.ate >= ate - PESSOA.margem) ?? null;
-        if (!recorte) l.avisos.push(`pessoa ${b.id}: falta o recorte de ${seg(de)} a ${seg(ate)} da gravação "${t.midia}" (o render faz; no editor o bloco não aparece até lá)`);
-        pedacos.push({ trecho: t.id, midia: t.midia, f0, f1, de, ate, velocidade: t.velocidade, recorte });
-      }
+      const pedacos = pedacosDosTrechos(b, l.trechos, l.fps);
+      for (const p of pedacos)
+        if (!p.recorte) l.avisos.push(`pessoa ${b.id}: falta o recorte de ${seg(p.de)} a ${seg(p.ate)} da gravação "${p.midia}" (o render faz; no editor o bloco não aparece até lá)`);
       if (!pedacos.length) l.avisos.push(`pessoa ${b.id}: ${seg(b.em)} a ${seg(b.ate)} não tem gravação embaixo (só um trecho de vídeo tem pessoa para recortar)`);
       return [{ ...b, fundo, pessoa, entra: b.entra ?? (frente ? 0 : PESSOA.entra), sai: b.sai ?? (frente ? 0 : PESSOA.sai), pedacos }];
     })

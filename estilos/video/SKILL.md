@@ -85,7 +85,7 @@ o alvo: na folha, um cartão que parece um selo perdido no quadro está pequeno.
 ## Vídeo narrado, sem ninguém na câmera
 
 - **Cada segundo tem uma imagem**: uma cena desenhada (tela `cena`), uma imagem de apoio, uma tela cheia
-  ou um print. Um trecho de narração só com o fundo liso e um cartão pequeno é buraco, não respiro: some
+  ou um print. Cidades, andares, planta, dois preços: `conexoes`, `andares`, `planta_azul` e `duelo` com `"forma": "cheia"`. Um trecho de narração só com o fundo liso e um cartão pequeno é buraco, não respiro: some
   os trechos sem nada por baixo (`projeto ver`) e feche cada um.
 - Os 3 a 5 s finais também: a última cena, ou o `fechamento` "cheia", vai até o `fim`.
 - Cenas desenhadas (tela `cena`): 3 a 5 peças por cena, a principal grande (peça pequena, como
@@ -274,6 +274,8 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/legenda.md` | só quando o pedido pede legenda |
 | `referencias/cor.md` | partes com cor diferente, um apoio que destoa, um pedido de cor |
 | `referencias/fundo.md` | o pedido pede outro fundo atrás da pessoa, ou a referência tem outro fundo |
+| `referencias/palavra-viva.md` | uma palavra da fala merece aparecer grande e o jeito de ela chegar pode dizer o que ela diz: vinte entradas (`palavra_viva`), escolhidas pelo sentido |
+| `referencias/pessoa-viva.md` | alguém fala para a câmera e uma frase tem uma imagem dentro: a própria gravação vira o efeito por 1 a 2 s (`pessoa_viva`), vinte efeitos escolhidos pela frase |
 | `referencias/pecas-soltas.md` | ao escolher como mostrar cada ideia: o que as telas de TODOS os estilos fazem, pelo verbo da ideia, e quais entram sozinhas no meio de outro vídeo |
 | `referencias/direcao.md` | antes de escrever uma animação sua: o recuo, a ponta que chega depois, uma coisa acesa por vez, o som na batida, e as peças prontas |
 | `referencias/tela-nova.md` | a fala precisa de algo que se mexe com ela e nenhuma tela do catálogo faz |

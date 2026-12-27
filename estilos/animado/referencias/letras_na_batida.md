@@ -33,6 +33,32 @@ instante em que a música bate.
 | `sobe` | explica com calma, linha por linha, entre duas fortes | 1,5 a 2 s |
 | `logo` | assina: a marca, parada, até a última nota | 1,5 a 2,5 s |
 
+Mais dezenove, em que cada letra se mexe sozinha. Escolha pelo que a palavra diz; duram de 1 a 2 s:
+
+| `jeito` | A palavra… | O que se vê |
+| --- | --- | --- |
+| `pula` | é alegre, uma novidade, um brinde | cada letra estoura, passa do tamanho e assenta |
+| `desliza` | é uma informação calma, um nome, um lugar | a linha corre de dentro de uma fresta |
+| `gira` | vira, muda, dá a volta | as letras giram e crescem, depois a cor passa |
+| `pinta` | é um resultado, um acerto | a cor corre letra por letra, com um pulinho |
+| `caixa` | é a resposta que estava escondida | uma caixa cobre e, ao sair, deixa a palavra |
+| `roleta` | é dinheiro, sorte, preço, número | cada letra rola e trava em ordem |
+| `sombra` | é um aviso, um título forte | uma sombra dura cresce atrás |
+| `neon` | é "aberto", noite, balada, promoção | o letreiro falha e acende |
+| `cresce` | cresce, estica, sobe | as letras se esticam do chão |
+| `roda` | se repete, é um ciclo, um convite | a frase dá a volta; a *palavra forte* fica no meio |
+| `traca` | é projeto, plano, desenho | o contorno se desenha e enche |
+| `corre` | tem pressa | entra inclinada e freia |
+| `holofote` | é segredo, descoberta | um facho passa e acende tudo |
+| `fileiras` | se repete até cansar, ou é uma chamada de promoção | a palavra em fileiras que correm |
+| `embaralha` | confunde, bagunça | as letras trocam de lugar |
+| `quadradinhos` | é digital, tecnologia, carregando | a palavra se monta em quadradinhos |
+| `gelatina` | é mole, elástica, engraçada | bate e balança |
+| `eco` | volta, insiste | entra com os contornos atrasados |
+| `junta` | junta gente, peças, um time | as letras vêm de longe e se encaixam |
+
+Diga sempre o `jeito`: o som de cada um já vem junto (o neon acende, a roleta trava, o traço risca). `som` na batida só para trocar.
+
 ## O que não muda
 
 - **Nunca o mesmo jeito em duas frases seguidas**, nem três chãos iguais seguidos. Dois filmes do mesmo cliente não

@@ -1,0 +1,226 @@
+{
+  "id": "andares",
+  "nome": "Andares que se abrem",
+  "curto": "Andares",
+  "grupo": "explicar",
+  "resumo": "Um imóvel de dois ou três andares em volume, um em cima do outro; na palavra eles se separam e mostram o que tem dentro, e uma linha fina leva ao nome de cada um. Num painel ou no quadro inteiro.",
+  "quando": "A fala diz o que fica em cada ANDAR de um lugar: um duplex (\"embaixo a sala, em cima os quartos\"), uma clínica (\"recepção e consultórios no primeiro, escritório no segundo\"), uma loja com garagem. `abreEm` na palavra que divide (\"dois andares\"), e o `em` de cada andar quando ele é dito. Só o que a fala ou o cliente diz. Os desenhos são os da biblioteca: não cite um cômodo que eles não mostram, e deixe o `aviso`. Um andar só, cômodo por cômodo, é a `planta`; quantos andares o prédio tem é o `predio`.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "rotulo": "a linha pequena do alto (\"Dois andares\") (opcional)",
+    "nome": "a frase grande, até duas linhas; `|` quebra a linha e *asteriscos* dão a cor da conta (\"O duplex,|*por dentro*\") (opcional)",
+    "abreEm": "o segundo em que os andares se separam",
+    "itens": "[{ tipo, andar, nome, em }]: 2 ou 3 andares, DE CIMA PARA BAIXO. `tipo` é o desenho: \"quartos\", \"sala\" (com varanda), \"consultorios\", \"escritorio\", \"garagem\"; `andar` a linha pequena (\"2º andar\"); `nome` o que tem nele, 1 a 4 palavras",
+    "aviso": "o aviso do pé (padrão \"imagem ilustrativa\"; \"\" tira)",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 3.6
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Frase grande"
+    },
+    "abreEm": {
+      "tipo": "tempo"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Andares",
+      "itens": {
+        "tipo": {
+          "tipo": "opcao",
+          "opcoes": [
+            "quartos",
+            "sala",
+            "consultorios",
+            "escritorio",
+            "garagem"
+          ],
+          "rotulo": "Desenho"
+        },
+        "andar": {
+          "tipo": "texto",
+          "rotulo": "Andar"
+        },
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "em": {
+          "tipo": "tempo"
+        }
+      }
+    },
+    "aviso": {
+      "tipo": "texto",
+      "rotulo": "Aviso"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.4,
+    "rotulo": "Dois andares",
+    "nome": "O duplex,|*por dentro*",
+    "abreEm": 0.9,
+    "itens": [
+      {
+        "tipo": "quartos",
+        "andar": "2º andar",
+        "nome": "Duas suítes",
+        "em": 1.7
+      },
+      {
+        "tipo": "sala",
+        "andar": "1º andar",
+        "nome": "Sala e varanda",
+        "em": 2.3
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "ganho": 0.06,
+      "sobre": "o imóvel aparece"
+    },
+    {
+      "som": "glide",
+      "em": "campo:abreEm",
+      "padrao": 0.6,
+      "ganho": 0.16,
+      "sobre": "os andares se separam"
+    },
+    {
+      "som": "thud",
+      "em": "campo:abreEm",
+      "padrao": 0.6,
+      "atraso": 0.36,
+      "ganho": 0.18,
+      "sobre": "os andares assentam"
+    },
+    {
+      "som": "pop-tiny",
+      "em": "cada:itens",
+      "ganho": 0.22,
+      "sobre": "o nome do andar"
+    }
+  ],
+  "tempos": [
+    "abreEm",
+    "itens[].em"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Frase grande",
+      "tipo": "texto",
+      "campo": "nome",
+      "apagar": {
+        "nome": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "itens[]": {
+      "nome": "Andar",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    },
+    "aviso": {
+      "nome": "Aviso",
+      "tipo": "texto",
+      "campo": "aviso",
+      "apagar": {
+        "aviso": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}

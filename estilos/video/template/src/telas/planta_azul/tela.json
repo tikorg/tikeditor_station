@@ -1,0 +1,270 @@
+{
+  "id": "planta_azul",
+  "nome": "Planta que vira projeto",
+  "curto": "Planta azul",
+  "grupo": "explicar",
+  "resumo": "A planta se risca a nanquim no papel; na palavra uma mancha da cor da conta nasce no cômodo do assunto, toma o quadro, e o traço vira branco como numa cópia de projeto. Depois acendem o cômodo e a medida. Com os cômodos do cliente em metros, desenha a planta dele. Num painel ou no quadro inteiro.",
+  "quando": "A fala vai do papel ao PROJETO: a planta de um imóvel, a reforma, a clínica que está sendo montada, ou um cômodo específico dentro da planta (\"olha o tamanho dessa sala\"). `inundaEm` na palavra da virada (\"o projeto\"). Tendo a planta ou as medidas do cliente, passe os cômodos em `itens` (metros; vizinhos dividem a parede). Sem isso fica a planta da biblioteca, com o aviso, e sem medida inventada. A planta que ganha paredes e móveis em volume é a `planta`.",
+  "campos": {
+    "forma": "\"cartao\" (padrão: um painel) ou \"cheia\" (o quadro inteiro)",
+    "rotulo": "a linha pequena do alto (\"Térreo\") (opcional)",
+    "nome": "a frase grande (\"A sala integrada\"); `|` quebra a linha (opcional)",
+    "itens": "[{ nome, tipo, x, y, largura, fundo, porta }]: até 14 cômodos, em metros, `x` e `y` do canto de cima à esquerda. `tipo` é o que se risca dentro: \"sala\", \"quarto\", \"cozinha\", \"banheiro\", \"varanda\", \"escada\", \"mesa\" (escritório, consultório), \"vazio\"; `porta`: \"cima\", \"baixo\", \"esquerda\", \"direita\", \"nenhuma\". Sem `itens`: Escada, Entrada, Cozinha, Sala, Lavabo e Varanda",
+    "inundaEm": "o segundo em que a cor toma o quadro",
+    "destaque": "o nome do cômodo que acende (igual ao da planta) (opcional)",
+    "destaqueEm": "o segundo em que ele acende",
+    "medida": "a medida embaixo (\"7,80 m\"); com `itens`, a largura deles; sem nenhum dos dois, nada",
+    "medidaEm": "o segundo da medida",
+    "aviso": "o aviso do pé (padrão \"planta ilustrativa\" na da biblioteca, nenhum na do cliente)",
+    "cor": "a cor da cena (padrão: a da conta)",
+    "letra": "\"marca\" (padrão: a letra da conta) ou \"serifa\" (a letra de um empreendimento de alto padrão)",
+    "entrada": "como o painel entra: \"pousar\", \"virar\", \"desdobrar\", \"montar\" (padrão)",
+    "saida": "como o painel sai: \"recolher\" (padrão), \"cair\", \"levado\""
+  },
+  "origem": "geral",
+  "visuais": [],
+  "natural": {
+    "largura": 920,
+    "altura": 800
+  },
+  "lugar": {
+    "x": 50,
+    "y": 50,
+    "soDeitado": true
+  },
+  "cheiaSe": {
+    "campo": "forma",
+    "valores": [
+      "cheia"
+    ]
+  },
+  "tomDoChao": "escuro",
+  "previa": {
+    "quadro": 3.7
+  },
+  "tipos": {
+    "forma": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cartao",
+        "cheia"
+      ],
+      "rotulo": "Forma"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Linha pequena"
+    },
+    "nome": {
+      "tipo": "texto",
+      "rotulo": "Frase grande"
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Cômodos",
+      "itens": {
+        "nome": {
+          "tipo": "texto",
+          "rotulo": "Nome"
+        },
+        "tipo": {
+          "tipo": "opcao",
+          "opcoes": [
+            "sala",
+            "quarto",
+            "cozinha",
+            "banheiro",
+            "varanda",
+            "escada",
+            "mesa",
+            "vazio"
+          ],
+          "rotulo": "Móveis"
+        },
+        "x": {
+          "tipo": "numero",
+          "rotulo": "Esquerda"
+        },
+        "y": {
+          "tipo": "numero",
+          "rotulo": "Alto"
+        },
+        "largura": {
+          "tipo": "numero",
+          "rotulo": "Largura"
+        },
+        "fundo": {
+          "tipo": "numero",
+          "rotulo": "Fundo"
+        },
+        "porta": {
+          "tipo": "opcao",
+          "opcoes": [
+            "cima",
+            "baixo",
+            "esquerda",
+            "direita",
+            "nenhuma"
+          ],
+          "rotulo": "Porta"
+        }
+      }
+    },
+    "inundaEm": {
+      "tipo": "tempo"
+    },
+    "destaque": {
+      "tipo": "texto",
+      "rotulo": "Destaque"
+    },
+    "destaqueEm": {
+      "tipo": "tempo"
+    },
+    "medida": {
+      "tipo": "texto",
+      "rotulo": "Medida"
+    },
+    "medidaEm": {
+      "tipo": "tempo"
+    },
+    "aviso": {
+      "tipo": "texto",
+      "rotulo": "Aviso"
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "marca",
+        "serifa"
+      ],
+      "rotulo": "Letra"
+    },
+    "entrada": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pousar",
+        "virar",
+        "desdobrar",
+        "montar"
+      ],
+      "rotulo": "Entrada"
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "recolher",
+        "cair",
+        "levado"
+      ],
+      "rotulo": "Saída"
+    }
+  },
+  "exemplo": {
+    "em": 0.2,
+    "ate": 4.4,
+    "rotulo": "Térreo",
+    "nome": "A sala integrada",
+    "inundaEm": 1.6,
+    "destaque": "Sala",
+    "destaqueEm": 2.3,
+    "medida": "7,80 m",
+    "medidaEm": 2.7
+  },
+  "sons": [
+    {
+      "som": "write-scribble",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.12,
+      "sobre": "a planta se risca"
+    },
+    {
+      "som": "whoosh-deep",
+      "em": "campo:inundaEm",
+      "padrao": 1.3,
+      "ganho": 0.2,
+      "sobre": "a cor toma o quadro"
+    },
+    {
+      "som": "pop-tiny",
+      "em": "campo:destaqueEm",
+      "ganho": 0.22,
+      "sobre": "o cômodo acende"
+    },
+    {
+      "som": "tick",
+      "em": "campo:medidaEm",
+      "ganho": 0.2,
+      "sobre": "a medida"
+    }
+  ],
+  "tempos": [
+    "inundaEm",
+    "destaqueEm",
+    "medidaEm"
+  ],
+  "pedacos": {
+    "rotulo": {
+      "nome": "Linha pequena",
+      "tipo": "texto",
+      "campo": "rotulo",
+      "apagar": {
+        "rotulo": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "nome": {
+      "nome": "Frase grande",
+      "tipo": "texto",
+      "campo": "nome",
+      "apagar": {
+        "nome": null
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "itens[]": {
+      "nome": "Cômodo",
+      "tipo": "texto",
+      "campo": "itens[].nome",
+      "apagar": "item"
+    },
+    "medida": {
+      "nome": "Medida",
+      "tipo": "texto",
+      "campo": "medida",
+      "apagar": {
+        "medida": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    },
+    "aviso": {
+      "nome": "Aviso",
+      "tipo": "texto",
+      "campo": "aviso",
+      "apagar": {
+        "aviso": ""
+      },
+      "cores": [
+        "cor"
+      ],
+      "fonte": true,
+      "sombra": true
+    }
+  }
+}
