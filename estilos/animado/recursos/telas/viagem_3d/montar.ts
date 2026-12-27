@@ -1,11 +1,11 @@
-import { CanvasTexture, Euler, Group, Matrix4, Mesh, Object3D, Plane, PlaneGeometry, Quaternion, ShaderMaterial, SRGBColorSpace, Vector3 } from "three";
+import { CanvasTexture, Euler, Group, Matrix4, Mesh, Object3D, Plane, PlaneGeometry, Quaternion, ShaderMaterial, SRGBColorSpace, Vector3, type Scene, type WebGLRenderer } from "three";
 import type { Cena3D } from "../palco_3d";
 import mundo from "../pais/mundo.json";
 import { tela2d } from "../pecas_3d";
 import * as I from "./interface";
-import { titulo, type Trecho } from "./letras";
+import { decalque, titulo, type Trecho } from "./letras";
 import { APARELHO, aparelho, cartao, estudioClaro, fio, folha, globoDePontos, moeda, moedas, naEsfera, SEM_TOM, tonsDe, umaMoeda, type Cunho } from "./objetos";
-import { abreComFicha, acaso, celularDe, chuva, colunasDe, curva, ENTRADA, lerNumero, noCelular, paradasDe, prende, reparte, sai, suave, toquesDe, vai, valorDe, type CenaDaViagem } from "./roteiro";
+import { abreComFicha, acaso, celularDe, chuva, colunasDe, curva, ENTRADA, fichasDe, lerNumero, noCelular, paradasDe, prende, reparte, sai, suave, toquesDe, vai, valorDe, type CenaDaViagem } from "./roteiro";
 import { terraDe } from "./terra";
 
 /* A CENA DA VIAGEM: monta os objetos que as cenas pedem e diz onde cada um está em cada segundo. O mesmo objeto segue de uma
@@ -95,13 +95,15 @@ export async function montar({ cenas, ate, largura, altura, familia, tintas: T, 
   };
   /** O fundo do pote, em pontos da tela: sem botões embaixo, ele desce. */
   const pe = cenas.map(c => (c.jeito === "chove" ? (c.itens?.length ? 554.5 : 604) : c.jeito === "cresce" ? 640 : 0));
+  /** quantas fichas caem no pote de cada `chove` */
+  const caemNo = cenas.map(c => (c.jeito === "chove" ? fichasDe(c.numero, FICHAS) : 0));
   const colunas = cenas.map((c, i) => {
     if (c.jeito !== "cresce") return null;
-    const itens = c.itens!, n = itens.length, passo = Math.min(98, 294 / (n - 1)), xs = itens.map((_, j) => 197 + (j - (n - 1) / 2) * passo), fim = colunasDe(itens, 26), antes = cenas[i - 1]?.jeito === "chove" ? reparte(FICHAS, fim) : fim.map(() => 0);
+    const itens = c.itens!, n = itens.length, passo = Math.min(98, 294 / (n - 1)), xs = itens.map((_, j) => 197 + (j - (n - 1) / 2) * passo), fim = colunasDe(itens, 26), antes = cenas[i - 1]?.jeito === "chove" ? reparte(caemNo[i - 1]!, fim) : fim.map(() => 0);
     const caem = fim.flatMap((k, col) => Array.from({ length: k - antes[col]! }, (_, j) => ({ c: col, j: antes[col]! + j, T: chuvas[i]!.ini + 0.42 * Math.pow(j / Math.max(1, 25), 0.72) + 0.012 * acaso(col + j * 7) })));
     return { xs, fim, antes, caem, maior: fim.lastIndexOf(Math.max(...fim)) };
   });
-  const pilhas = cenas.map((c, i) => (c.jeito === "chove" ? chuva(FICHAS, pe[i]) : null));
+  const pilhas = cenas.map((c, i) => (c.jeito === "chove" ? chuva(caemNo[i]!, pe[i]) : null));
   const daLinha = (x: NonNullable<CenaDaViagem["itens"]>[number], nova = false): I.Linha => ({ icone: x.icone ?? "", nome: x.texto ?? "", valor: x.valor ?? "", nova });
 
   const pintaCena = (i: number, t: number, a: number) => {
@@ -110,7 +112,7 @@ export async function montar({ cenas, ate, largura, altura, familia, tintas: T, 
     if (c.jeito === "chove") {
       const f0 = (t - chuvas[i]!.ini) * 60, y1 = pe[i]! + 4.5, sobe = abreComFicha(cenas, i) ? f0 : 99;
       I.pote(q, 62, y1 - 62); I.pontilhado(q, [186, 256, 326, 396, 466].filter(y => y < y1 - 30), 0.8 * (1 - suave(f0 / 40)));
-      for (let k = 0; k < FICHAS; k++) { const m = pilhas[i]!(k, f0); if (!m) continue; q.save(); q.beginPath(); q.rect(0, 30, 393, 700); q.clip(); q.globalAlpha = 0.5 * a; q.shadowBlur = 9 * K; q.shadowOffsetX = 1000 * K; q.shadowOffsetY = 5 * K; q.shadowColor = "rgba(110,80,60,.7)"; q.fillStyle = "#000"; q.beginPath(); q.arc(m.x - 1000, m.y, 23.5, 0, 7); q.fill(); q.restore(); }
+      for (let k = 0; k < caemNo[i]!; k++) { const m = pilhas[i]!(k, f0); if (!m) continue; q.save(); q.beginPath(); q.rect(0, 30, 393, 700); q.clip(); q.globalAlpha = 0.5 * a; q.shadowBlur = 9 * K; q.shadowOffsetX = 1000 * K; q.shadowOffsetY = 5 * K; q.shadowColor = "rgba(110,80,60,.7)"; q.fillStyle = "#000"; q.beginPath(); q.arc(m.x - 1000, m.y, 23.5, 0, 7); q.fill(); q.restore(); }
       q.globalAlpha = a * suave((sobe - 14) / 10);
       if (c.rotulo) I.texto(q, c.rotulo, 27, y1 + 37, { t: 17.5, p: 450, cor: C.cinza, cabe: c.selo ? 220 : 330 });
       const n = numeros[i]; if (n) { const v = valorEm(i, t); I.numero(q, v, 27, y1 + 89, 62, C.tinta, v - valorEm(i, t - 1 / 60), { antes: n.antes, casas: n.casas, depois: n.depois, maior: n.valor, cabe: 339 }); }
@@ -186,7 +188,7 @@ export async function montar({ cenas, ate, largura, altura, familia, tintas: T, 
   // cada ficha do pote vai para uma coluna: as da esquerda enchem a primeira, e as de baixo saem antes
   const voos = cenas.map((c, i) => {
     if (c.jeito !== "cresce" || !pilhas[i - 1]) return null;
-    const alvo = Array.from({ length: FICHAS }, (_, k) => pilhas[i - 1]!(k, 1e4)!), ordem = alvo.map((p, k) => ({ k, v: pe[i - 1]! - p.y + p.x * 0.28 })).sort((a, b) => a.v - b.v).map(o => o.k), vagas = colunas[i]!.antes.flatMap((n, col) => Array.from({ length: n }, (_, j) => ({ c: col, j })));
+    const alvo = Array.from({ length: caemNo[i - 1]! }, (_, k) => pilhas[i - 1]!(k, 1e4)!), ordem = alvo.map((p, k) => ({ k, v: pe[i - 1]! - p.y + p.x * 0.28 })).sort((a, b) => a.v - b.v).map(o => o.k), vagas = colunas[i]!.antes.flatMap((n, col) => Array.from({ length: n }, (_, j) => ({ c: col, j })));
     return alvo.map((p, k) => ({ k, x: p.x })).sort((a, b) => a.x - b.x).map((p, n) => ({ i: p.k, k: ordem.indexOf(p.k), ...(vagas[n] ?? { c: -1, j: 0 }) }));
   });
   const X = new Matrix4(), P = new Vector3(), Qt = new Quaternion(), E3 = new Euler(), Es = new Vector3();
@@ -195,7 +197,7 @@ export async function montar({ cenas, ate, largura, altura, familia, tintas: T, 
   /** As fichas da cena `i` em `t`; `encolhe` (1 a 0) é a cena que já foi. */
   const poeFichasDe = (i: number, t: number, encolhe: number, pote: boolean, colu: boolean) => {
     const c = cenas[i]!, cols = colunas[i], voo = voos[i], f = (t - c.em) * 60 + 163;
-    if (c.jeito === "chove" && pote) for (let k = 0; k < FICHAS; k++) {
+    if (c.jeito === "chove" && pote) for (let k = 0; k < caemNo[i]!; k++) {
       const m = pilhas[i]!(k, (t - chuvas[i]!.ini) * 60); if (!m) continue;
       const [x, y] = naTela(m.x, m.y); P.set(x, y, 0.012 + ESP / 2); E3.set(0, 0, m.g); fixa(k, encolhe);
     }
@@ -452,7 +454,23 @@ export async function montar({ cenas, ate, largura, altura, familia, tintas: T, 
     }
     let [tx, ty] = [0, 0]; for (const fala of falas) { const [a, b] = fala(t); tx += a!; ty -= b!; } mTexto.position.set(tx, ty, 0);
   };
-  return { grupo: g, marcos, abertura: (2 * Math.atan(H / 2 / FOCO)) / RAD, estudio: estudioClaro, inteiro: true, obturador: 0.68 / 60, poe: t => { poeT(t); return { olhar: { dist: 5, alvo: [0, 0, -5], rx: 0, ry: 0 }, chao: T.papel }; } };
+  const abertura = (2 * Math.atan(H / 2 / FOCO)) / RAD, obturador = 0.68 / 60, texto = decalque(chapa2, abertura, obturador); g.add(texto.malha);
+  let render: WebGLRenderer | null = null, cena3d: Scene | null = null;
+  const lugarDoTexto = (t: number) => falas.reduce(([x, y], fala) => { const [a, b] = fala(t); return [x! + a!, y! + b!]; }, [0, 0]);
+  return {
+    grupo: g, marcos, abertura, inteiro: true, obturador, fecha: texto.fecha,
+    estudio: (r, c) => { render = r; cena3d = c; return estudioClaro(r, c); },
+    poe: t => {
+      poeT(t);
+      texto.poe(t, render, cena3d, () => {
+        const [x1, y1] = lugarDoTexto(t + obturador), [x0, y0] = lugarDoTexto(t);
+        // (a letra que ainda pousa fica no meio do caminho que ela faz com o obturador aberto)
+        lugarDoTexto(t + obturador / 2);
+        return Math.hypot(x1! - x0!, y1! - y0!) > 0.3;
+      });
+      return { olhar: { dist: 5, alvo: [0, 0, -5], rx: 0, ry: 0 }, chao: T.papel };
+    },
+  };
 }
 
 /** Uma cor no caminho da outra. */

@@ -499,6 +499,8 @@ export type MarcaDoCartao = {
   pedido?: string
   /** (200) The agent already read what `outro` is, beside its own words. */
   outroLido?: true
+  /** (2026-12-27) The agent was already told, once, that the request names a model ({@link modeloNoPedido}). */
+  ditoLido?: true
   /** (192) The customer's words that settle the look (`--sem-visual`): no look question in this job. */
   visualDito?: string
   dispensado?: { texto: string; em: string }
@@ -1747,6 +1749,32 @@ export function semVisual(dir: string, oQue: string, trecho: string): string {
   ].join('\n')
 }
 
+/**
+ * (2026-12-27) The model the request calls by its name ("no estilo A viagem da
+ * ficha"), and the words that say it: the card would ask what he already said.
+ * Only after "estilo" or "modelo" (many names are plain words: "Papel",
+ * "Vidro"), the longest name there ("3D fofinho", not "3D"), and only when the
+ * request names one: with two, or none, the customer picks.
+ */
+export function modeloNoPedido(marca: MarcaDoCartao | null) {
+  if (!marca?.aparencia || marca.semTipo) return null
+
+  const pedido = ` ${fold(marca.pedido ?? '')} `
+  const achados = (marca.modelos?.podem ?? []).flatMap(({ id, nome }) =>
+    ['estilo', 'modelo'].flatMap(antes => {
+      const palavras = `${antes} ${fold(nome)}`
+
+      return pedido.includes(` ${palavras} `) ? [{ id, nome, palavras }] : []
+    })
+  )
+  const ditos = achados.filter(
+    ({ palavras }) =>
+      !achados.some(outro => outro.palavras.startsWith(`${palavras} `))
+  )
+
+  return new Set(ditos.map(({ id }) => id)).size === 1 ? ditos[0]! : null
+}
+
 /** (CONTRATO_PEDIDOS 80) Whether the station's mark says this turn's card owes the duration question. */
 export function devePerguntarDuracao(dir: string) {
   try {
@@ -1885,6 +1913,24 @@ if (import.meta.main) {
       if (!/^[[{]/.test(doVisual) || /^\[\s*\]$/.test(doVisual)) return
 
       marca = lerMarcaDoCartao(dir)
+    }
+
+    // (2026-12-27) the request names the model and the agent was going to ask it
+    // again: said once, so that a name he mentions to refuse still gets the card
+    const dito =
+      !troca && argv[0] !== SEM_VISUAL && !marca?.ditoLido
+        ? modeloNoPedido(marca)
+        : null
+
+    if (dito) {
+      writeFileSync(
+        path.join(dir, CARTAO_ARQUIVO),
+        JSON.stringify({ ...marca!, ditoLido: true })
+      )
+
+      throw new UsageError(
+        `o pedido já diz o estilo ("${dito.palavras}"), e o cartão ia perguntar de novo. Nada foi mandado. Rode perguntar --sem-visual ${dito.id} "${dito.palavras}", com as perguntas que faltam na mesma chamada. Só se ele citou esse nome para dizer que não quer: repita esta chamada.`
+      )
     }
 
     // (2026-12-20) `--nada` with questions on stdin too: the questions are

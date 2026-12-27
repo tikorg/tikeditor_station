@@ -4,6 +4,7 @@ declare module "three" {
   export class IcosahedronGeometry extends Solto {}
   export class InstancedMesh extends Solto {}
   export class Plane extends Solto {}
+  export class Vector4 extends Solto {}
   export const LinearFilter: number;
   export const LinearMipmapLinearFilter: number;
   export const LinearSRGBColorSpace: string;

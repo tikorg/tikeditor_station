@@ -133,13 +133,15 @@ const ordena = (K: number[][]) => K.filter((k, i) => !i || K.slice(0, i).every(a
 export const acaso = (i: number) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 export type Lugar = { x: number; y: number; g: number };
 export const POTE = { E: 17.5, D: 376.5, C: 554.5, R: 25.9 };
-/** `chao` = onde fica o fundo do pote, em pontos da tela do celular. Devolve onde a ficha `i` está `f` quadros (de 60) depois da
+/** Quantas fichas caem: as do número, quando ele é uma conta de 1 a `cheio` ("12", "12 medalhas"); senão (dinheiro, 1.200) o pote cheio. */
+export const fichasDe = (numero: string | undefined, cheio: number) => { const n = numero ? lerNumero(numero) : null; return n && !n.antes.trim() && !n.casas && n.valor >= 1 && n.valor <= cheio ? n.valor : cheio; };
+/** `chao` = onde fica o fundo do pote, em pontos da tela do celular. Poucas fichas caem mais espaçadas: a chuva dura o mesmo que a conta do número. Devolve onde a ficha `i` está `f` quadros (de 60) depois da
     primeira cair (null = ainda não caiu). */
 export const chuva = (N: number, chao = POTE.C) => {
-  const { E, D, R } = POTE, por = 4, h = 1 / 60 / por, nasce = (i: number) => i * 2.05;
+  const { E, D, R } = POTE, por = 4, h = 1 / 60 / por, passo = Math.min(4.5, 61.5 / N), nasce = (i: number) => i * passo;
   const p = Array.from({ length: N }, (_, i) => ({ x: 197 + (i % 2 ? 27 : -29) + 8 * (acaso(i) - 0.5), y: 2, px: 0, py: 0, g: acaso(i + 50) * 6.28, w: 0, vivo: false }));
   const fita: Lugar[][] = [];
-  for (let f = -2; f <= N * 2.05 + 60; f++) {
+  for (let f = -2; f <= N * passo + 60; f++) {
     for (let k = 0; k < por; k++) {
       const t = f + k / por;
       p.forEach((a, i) => {

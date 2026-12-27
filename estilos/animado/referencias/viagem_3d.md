@@ -41,7 +41,7 @@ Menos que o mínimo é recusado, com o número da cena. A mesma peça não vem d
 | `jeito` | O que faz | Serve para | Campos | Mínimo |
 | --- | --- | --- | --- | --- |
 | `ficha` | a ficha enorme gira e para de frente | abrir, um selo, um prêmio, uma novidade | título | 1,6 s |
-| `chove` | as fichas caem no celular e enchem um pote, e o número corre | juntar, ganhar, receber | `rotulo`, `numero`, `selo`, `itens` (até 2 botões: `icone`, `texto`) | 2,4 s; vinda de fora do celular, 3,5 |
+| `chove` | as fichas caem no celular, e o número corre: até 30, caem exatamente as do `numero`; dinheiro ou mais que isso enche o pote | juntar, ganhar, receber | `rotulo`, `numero`, `selo`, `itens` (até 2 botões: `icone`, `texto`) | 2,4 s; vinda de fora do celular, 3,5 |
 | `cresce` | o celular deita e as fichas viram colunas em 3D | crescer, comparar meses, dias ou lojas | `itens` (2 a 6: `texto`, `valor`), `rotulo`, `numero`, `selo` | 2,6 s |
 | `lista` | as linhas entram uma a uma na tela | o que inclui, a agenda, os pedidos do dia | `itens` (1 a 5: `icone`, `texto`, `valor`), `rotulo`, `numero` | 2 s |
 | `encosta` | o cartão sai da tela e encosta: uma linha nova e o número muda a cada toque | pagar, entrar, somar ponto, marcar presença | `itens` (1 a 5: `icone`, `texto`, `valor`), `numero`, `cartao`, `chip`, `aviso` | 2,9 s |
@@ -69,8 +69,9 @@ Menos que o mínimo é recusado, com o número da cena. A mesma peça não vem d
 
 ## O som
 
-Cada peça já traz os seus, presos ao segundo dela. Não ponha outros por cima. Num filme inteiro, uma música leve e clara a 40 ou 45,
-com cada `em` num tempo forte dela (`batida` mede). Com narração, `fala:"…"` no `em` da cena põe a peça na palavra dita.
+Cada peça já traz os seus, presos ao segundo dela. Não ponha outros por cima. **Um filme inteiro sem narração leva música sempre**,
+mesmo que o pedido não fale dela: só sons soltos deixam buracos de silêncio. Fica sem só se ele disse que não quer. Leve e clara, a 40
+ou 45 (`banco buscar --tipo musica`), com cada `em` num tempo forte dela (`batida` mede). Com narração, `fala:"…"` no `em` da cena põe a peça na palavra dita.
 
 ## Confira, em pé e deitado
 
@@ -79,3 +80,4 @@ com cada `em` num tempo forte dela (`batida` mede). Com narração, `fala:"…"`
 - Os nomes e os números da tela do celular se leem no celular de quem assiste?
 - O título não passa por cima do objeto, e os lugares do globo estão onde deviam?
 - Todo número na tela veio do pedido?
+- `projeto ver` mostra a música? Sem ela, o filme não está pronto.
