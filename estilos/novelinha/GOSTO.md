@@ -2,7 +2,7 @@
 
 Responda olhando a folha e ouvindo o vídeo montado. Um "não" volta para a cena.
 
-1. **É engraçado sem explicação?** Diga em uma frase onde está o riso. Se precisa explicar, a história volta.
+1. **É engraçado sem explicação?** Diga em uma frase onde está o riso. Se precisa explicar, a história volta. Quais mecanismos de `referencias/historia.md` agem, e em que plano?
 2. **O problema está no primeiro segundo?**
 3. **Cada degrau é maior que o anterior**, e causado pelo personagem?
 4. **A virada é a última coisa**, e o começo já a preparava?
@@ -15,3 +15,9 @@ Responda olhando a folha e ouvindo o vídeo montado. Um "não" volta para a cena
 10. **No bicho de verdade**, nenhum rosto humano à vista?
 11. **Sem som, dá para entender a situação?** Sem imagem, dá para entender a conversa?
 12. **Alguém mandaria isso a um amigo?** O que você avisaria como ponto fraco é conserto, não aviso.
+13. **Quem nunca ouviu a história consegue recontá-la** depois de ver uma vez: quem, o que queria, o que deu errado, como acabou?
+14. **Nada fica parado?** Percorra segundo a segundo: nenhuma imagem parada com zoom no lugar de uma cena, nenhuma câmera lenta, nenhum quadro repetido.
+15. **Todo acontecimento tem reação**, e o rosto mostra o que a frase conta (sono é sono, medo é medo)?
+16. **Todos têm corpo inteiro**, e estátua ou objeto continua imóvel e sem vida?
+17. **O que cai tem peso**, e o que se move tem motivo?
+18. **A legenda deixa ver** o que a frase está contando, em todos os planos?
