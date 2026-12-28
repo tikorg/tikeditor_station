@@ -67,6 +67,10 @@ o alvo: na folha, um cartão que parece um selo perdido no quadro está pequeno.
 - **A logo no fechamento** é a peça principal daquela tela: de 25% a 40% da largura do quadro, no meio.
   Uma logo miúda num cartão branco quase vazio é fechamento fraco: aumente o cartão (`tamanho=130`) ou
   use o `fechamento` "cheia".
+  Quem fecha é a tela `fechamento`, que põe o logo e o nome juntos. `projeto logo por` é o selo do canto: numa
+  conta em que o logo é só o símbolo, ele fecha o vídeo sem o nome da marca.
+- **O nome da marca nunca se parte em duas linhas** ("Clínica Vida" numa, "Plena" na outra): mude o `tamanho`, a
+  frase ou onde a linha quebra, e olhe o quadro com a frase inteira.
 - **Tela, print ou gravação de tela**: o campo ou o botão de que a fala trata tem de se ler. O print
   inteiro num quadro deixa o texto minúsculo: um `projeto zoom por --caixa x,y,largura,altura` em cada
   campo citado, chegando na palavra (`--chegada 0.6`), e de volta ao print inteiro entre um e outro. Um

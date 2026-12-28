@@ -39,7 +39,7 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | as partes de um curso, de um acervo, de um serviço | `pasta_viva` (`pastas`) | animado | sim |
 | quantas aulas, páginas ou modelos existem, espalhados | `pasta_viva` (`folhas`) | animado | sim |
 | muitas opções, as recusadas e a que fica | `pasta_viva` (`mural`) | animado | sim |
-| muitos vídeos ou fotos do cliente de uma vez, com a música | `mural_na_batida` (`estoura`) | animado | sim |
+| muitos vídeos ou fotos de uma vez, com a música: os trabalhos do cliente, os momentos de um dia, a tela que enche até o auge | `mural_na_batida` (`estoura`) | animado | sim |
 | um número que cai e vira janela para os vídeos | `mural_na_batida` (`numero`) | animado | sim |
 | tudo puxado para dentro de uma tela, e a câmera entra nela | `mural_na_batida` (`suga`, `entra`) | animado | sim |
 | uma lista de conferir que se revela na fala | `pasta_viva` (`confere`) | animado | sim |
@@ -80,6 +80,22 @@ Quando nenhuma faz o verbo, escreva a tela (`referencias/tela-nova.md`) com o qu
 `biblioteca/src/telas/`: `transforma.tsx` (`Formas`: uma forma vira a outra; `Plano`, `Letras`, `Roleta`, `Risco`, `Corre`),
 `letreiro.tsx` (letra que enche o quadro), `mao.tsx` (escrita, seta e círculo à mão), `motion.tsx` (câmera que viaja por um
 cenário), `palco_3d.tsx` (volume, luz e textura).
+
+## Quando a tela vai enchendo até o auge
+
+"A cada batida entra mais um", "no auge aparece tudo junto": isso é UMA parede que cresce, não cartões soltos postos um a um por cima
+da cena. Cartão solto deixa um lado do quadro vazio e tapa o que já estava lá. Dois jeitos:
+
+- **Quase tudo é vídeo ou foto:** `mural_na_batida` (`estoura`). Com `fundo: "gravacao"`, a cena principal continua no meio e os
+  outros entram em volta dela.
+- **Telas de sistema, mensagens e vídeos misturados:** uma tela sua (`tela-nova.md`), com uma grade só. A câmera vai até a peça que
+  entra, na batida dela, e no auge se afasta até a parede inteira aparecer.
+
+Nos dois, olhe o quadro do auge antes de entregar:
+
+- A parede vai de uma beira à outra e do alto ao pé. Uma faixa vazia maior que um cartão é falta de peça: aumente as que há ou ponha mais.
+- A cena que abriu o vídeo se reconhece ali: nenhum cartão em cima do rosto nem do que ela mostra.
+- Cada peça se entende em meio segundo. Texto cortado na beira do cartão, ou um cursor parado no meio de uma tela gravada: outro recorte.
 
 ## Cuidados
 

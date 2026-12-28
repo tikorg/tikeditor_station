@@ -28,6 +28,9 @@ Não use com alguém explicando, num assunto sério, numa notícia triste nem nu
 
 - `forca` 1 é leve, 2 é a de sempre, 3 é a virada: escurece antes e um quadro fica em preto e branco. **De 2 a 4 viradas no vídeo**,
   nos pontos em que a música muda. Todas fortes é nenhuma forte.
+- **Quadro claro** (fundo branco, telas de sistema, cartões claros): o clarão não acende, ele apaga tudo o que está na tela. Ali use
+  `zoom`, `tranco` e `respiro`, sem `completa` nem `luz`; a virada é um `zoom` de `forca` 3. Se o vídeo começa numa gravação e passa
+  para um fundo claro, a regra vale do instante em que o claro entra, a batida da troca também.
 - Nem toda batida ganha golpe. Uma sequência boa: virada, respiro, zoom, respiro, tranco, completa.
 - `cor` pinta as faíscas e a luz (sem ela, a cor da conta). `faiscas: false` num visual limpo.
 - O clarão do quadro inteiro nunca pisca mais de três vezes por segundo, nem que a lista peça: piscar mais que isso pode causar

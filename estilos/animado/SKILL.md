@@ -67,7 +67,7 @@ cenas, os blocos e os cartões das outras partes daqui não entram nele; o som, 
 | A viagem da ficha | `viagem_3d`: também são peças soltas, sete, em 3D. A sequência é sua |
 | Palco | `palco_de_luz`: nove peças soltas em volta de um objeto que você desenha. A sequência é sua |
 | A pasta que se enche | `pasta_viva`: peças soltas, sete, no quadro todo ou na metade com a pessoa. A sequência é sua |
-| Mural na batida | `mural_na_batida`: cinco peças soltas com os vídeos do cliente, na batida da música. A sequência é sua |
+| Mural na batida | `mural_na_batida`: cinco peças soltas com muitos vídeos ou fotos (do cliente ou do banco), na batida da música. A sequência é sua |
 
 Sem escolha no `PEDIDO.md`, um deles só entra INTEIRO quando as palavras do cliente descrevem aquele filme. Uma peça de um deles
 serve em qualquer vídeo: a skill de vídeo tem a tabela, "Peças soltas".

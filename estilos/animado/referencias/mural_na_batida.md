@@ -1,7 +1,8 @@
 # Mural na batida: os trabalhos do cliente estouram com a música
 
-Abra para uma retrospectiva, um agradecimento, um marco (anos, clientes, entregas), os melhores momentos, uma virada de ano: quando o
-cliente tem **três ou mais vídeos ou fotos** e o vídeo anda pela música. **Não é um filme pronto: são cinco peças.** Você escolhe
+Abra para uma retrospectiva, um agradecimento, um marco (anos, clientes, entregas), os melhores momentos, uma virada de ano, **ou uma
+tela que vai enchendo até o auge** (um dia corrido, tudo o que um serviço faz): quando há **três ou mais vídeos ou fotos**, do cliente
+ou do banco, e o vídeo anda pela música. **Não é um filme pronto: são cinco peças.** Você escolhe
 quais entram, em que ordem, com que material. Uma peça sozinha, de 2 a 4 s, também serve no meio de outro vídeo.
 
 ## A ordem do trabalho
