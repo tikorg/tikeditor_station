@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { continueRender, delayRender, Freeze, getRemotionEnvironment, Sequence, useCurrentFrame } from "remotion";
 import { TELAS } from "..";
 import { F, SPRINGS, spr } from "../../take";
+import { medeLetra } from "../../take/letra";
 import { fonteDaMarca, PLAYFAIR_ITALICA, type FonteDaMarca } from "../../fonts";
 import { c, fonts, FPS, luminance, mix, useLayout } from "../../theme";
 import { alturaDoRecorte } from "../faixa/recorte";
@@ -10,6 +11,7 @@ import { BlocoCtx, marcaDaCaixa, useBloco, useLinha } from "../../peca/contexto"
 import { camposNoTempo, cheiaDe, longaDe, SAIDA_DO_CARTAO } from "../../peca/linha";
 import type { Cartao } from "../../peca/tipos";
 import { useEscala, type TelaBase } from "../base";
+import { useLetrasProntas } from "../computador";
 import { faixaDaLegenda } from "../estacao";
 import { agrupar, agruparComFortes, desviar, emUmaLinha, jaEscrita, palavrasDaLegenda, presenca, type Faixa, type Palavra } from "./regras";
 
@@ -171,6 +173,9 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   const layout = useLayout();
   const linha = useLinha();
   const bloco = useBloco();
+  const familia = (fonte && fonteDaMarca(fonte)) || (estilo === "acompanha" ? fonts.text : fonts.display);
+  // (a palavra larga demais é medida na letra dela: `caber`, abaixo)
+  useLetrasProntas(familia, 800);
   // (2026-11-20, o dono: "acelerou o vídeo aqui, aumentou a música e continuou colocando a legenda") a palavra de
   // um trecho MUDO (uma gravação ou um áudio com volume 0: a música cheia por cima) não é ouvida, então não é
   // escrita (um trecho sem mídia, só o fundo, não tem som para calar)
@@ -249,7 +254,9 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
         if (!r || !r.height || r.right <= minha.left || r.left >= minha.right || r.height >= quadro.height * 0.85) continue;
         cartoes.push(faixa(r));
       }
-      // (o lugar dela sem o desvio de agora: a conta não depende de onde ela já está)
+      // (o lugar dela sem o desvio de agora: a conta não depende de onde ela já está. `data-desvio` é o que foi
+      // DESENHADO: 0 onde a cena manda no lugar dela. Com o `desvio` calculado ali, cada medida desfazia a de antes e a
+      // legenda se media sem fim: React #185, o arquivo não saía; ped_ac46a8cb, 2026-12-28)
       const atual = Number(caixa.current.dataset.desvio) || 0;
       const novo = Math.round(desviar({ top: eu.top - atual, bottom: eu.bottom - atual }, cartoes, layout.margem.top, layout.height - layout.margem.bottom, s(14)));
       setDesvio(d => (Math.abs(novo - d) >= 1 ? novo : d));
@@ -402,9 +409,17 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
   const inteiro = modo === "inteiro";
   // a palavra que ainda não foi dita guarda o lugar dela (a linha não anda)
   const guarda = acompanha || inteiro || naFrase || degrau || tarja || modo === "fixo";
-  const familia = (fonte && fonteDaMarca(fonte)) || (acompanha ? fonts.text : fonts.display);
   // a palavra mais comprida do grupo (a primeira delas, num empate)
   const maior = pintar === "maior" || (degrau && !grupo.palavras.some(p => chaves.has(plain(p.w)))) ? grupo.palavras.reduce((m, p, i) => (plain(p.w).length > plain(grupo.palavras[m]!.w).length ? i : m), 0) : -1;
+  // "pontuacao": a vírgula e os dois-pontos do meio da frase ficam; só o ponto final não é escrito
+  const escrita = (p: Palavra) => (quebra === "pontuacao" ? p.w.replace(/\.$/, "") : p.w.replace(/[.,;:]+$/, ""));
+  // (2026-12-28, ped_b74631cd: "WHATSAPP" e "AUTONOMIA" cortadas na beira) uma palavra não quebra: a que não cabe na
+  // largura do quadro diminui, e o grupo com ela, até caber inteira. A que cabe fica como sempre
+  const caber = (corpo: number, peso: number) => {
+    const largura = (naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(46)) / Math.max(1, k) - 2 * s(8);
+    const maisLarga = Math.max(...grupo.palavras.flatMap(p => escrita(p).split(/\s+/)).map(w => medeLetra(caixaAlta ? w.toUpperCase() : w, familia, peso).direita));
+    return Math.min(corpo, Math.floor((largura * 100) / Math.max(1, maisLarga)));
+  };
   const agora = grupo.palavras.reduce((n, p, i) => (t >= p.s - 0.03 ? i : n), -1);
   // o traço: `contorno` é o anel que se vê em volta da letra; o traço do navegador é centrado na borda dela
   // (metade fica atrás do preenchimento), por isso o dobro
@@ -434,7 +449,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
       <div style={{ position: "absolute", ...(naPessoa ? { left: layout.pessoa.left, right: layout.width - layout.pessoa.left - layout.pessoa.width } : { left: 0, right: 0 }), ...pos, zIndex: 2, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
         {/* (2026-11-17, o dono: "a legenda ficou com uma sombra bem estranha") a sombra é da LETRA clara
             (`emVolta`, abaixo), nunca mais uma faixa escura de lado a lado do quadro */}
-        <div ref={caixa} data-desvio={desvio} {...(posto && naCena !== null ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round(naCena * 10) / 10 }) : posto && naFamilia ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round((noPe / layout.height) * 1000) / 10 }) : posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: Math.round((bloco.y! + (desvio / layout.height) * 100) * 10) / 10 }) : marcaDaCaixa(bloco?.id))} style={{ display: "block", textAlign: "center", ...(tarja || (estilo === "marcada" && !grupo.forte) ? { whiteSpace: "nowrap" as const } : { textWrap: "balance" as const }), margin: `0 ${-s(8)}px`, maxWidth: naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(inteiro || grupo.forte || degrau || naFamilia || tarja || estilo === "marcada" ? 46 : naFrase ? 90 : 140) }}>
+        <div ref={caixa} data-desvio={naCena !== null || naFamilia ? 0 : desvio} {...(posto && naCena !== null ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round(naCena * 10) / 10 }) : posto && naFamilia ? marcaDaCaixa(bloco.id, 1, { x: 50, y: Math.round((noPe / layout.height) * 1000) / 10 }) : posto ? marcaDaCaixa(bloco.id, k, { x: bloco.x!, y: Math.round((bloco.y! + (desvio / layout.height) * 100) * 10) / 10 }) : marcaDaCaixa(bloco?.id))} style={{ display: "block", textAlign: "center", ...(tarja || (estilo === "marcada" && !grupo.forte) ? { whiteSpace: "nowrap" as const } : { textWrap: "balance" as const, /* a palavra mais larga que a caixa fica no meio, não escorre para a direita */ minWidth: "min-content" }), margin: `0 ${-s(8)}px`, maxWidth: naPessoa ? layout.pessoa.width - 2 * s(16) : layout.width - 2 * s(inteiro || grupo.forte || degrau || naFamilia || tarja || estilo === "marcada" ? 46 : naFrase ? 90 : 140) }}>
           {grupo.palavras.map((p, i) => {
             if (t < p.s - 0.03 && !guarda) return null;
             // "inteiro": o grupo já está lá, parado, do primeiro ao último quadro dele (a legenda dos cortes: nada
@@ -449,13 +464,13 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
             const daVoz = p.f ? vozes?.[p.f]?.cor : undefined;
             const corBase = daVoz ?? (escuro ? c.ink : cor);
             const corDela = grupo.impacto ? corImpacto : forte ? (corForte ?? corBase) : destaque ? corDestaque : acompanha && i !== agora ? (escuro ? "#9a9184" : "rgba(255,255,255,.62)") : corBase;
-            // "pontuacao": a vírgula e os dois-pontos do meio da frase ficam; só o ponto final não é escrito
-            const palavra = quebra === "pontuacao" ? p.w.replace(/\.$/, "") : p.w.replace(/[.,;:]+$/, "");
+            const palavra = escrita(p);
             const escondida = !inteiro && !naFrase && t < p.s - 0.03;
             // "degrau": a palavra forte da dupla, grande, na serifada itálica (a letra do cartão em "tela cheia")
             const serifada = degrau && destaque && !forte;
             // a sombra pedida (ou a de sobre uma imagem): escura e macia em volta de cada letra clara, colada nela
             const emVolta = sombra && !escuro ? `, 0 ${s(2)}px ${s(3)}px rgba(8,10,20,.9), 0 0 ${s(22)}px rgba(8,10,20,.65)` : "";
+            const corpo = s((youtube ? tamanho : tamanho * 1.1) * (forte ? FORTE_VEZES : serifada ? 1.5 : 1) * aperto);
             return (
               <span
                 key={`${p.s}-${i}`}
@@ -464,7 +479,7 @@ export const Legenda: React.FC<LegendaProps> = ({ em, ate, destaques = [], forte
                   fontFamily: serifada ? `${PLAYFAIR_ITALICA}, serif` : familia,
                   fontWeight: serifada ? 500 : naFrase ? 700 : acompanha && !destaque && i !== agora ? 600 : 800,
                   fontStyle: serifada || marcada ? "italic" : undefined,
-                  fontSize: s((youtube ? tamanho : tamanho * 1.1) * (forte ? FORTE_VEZES : serifada ? 1.5 : 1) * aperto),
+                  fontSize: serifada ? corpo : caber(corpo, 800),
                   lineHeight: forte ? 1.02 : serifada ? 0.85 : degrau ? 1 : 1.18,
                   letterSpacing: serifada ? "-0.035em" : degrau ? "-0.05em" : undefined,
                   // (a letra de "degrau" já diz qual é a forte: a cor fica a do texto, e a da marca só quando o cartão diz)
