@@ -70,6 +70,10 @@
  *           its own sound ("mensagens": [{ …, "som": "notify" }]): a sound
  *           of the kit plays in the place of `som`, at the kit's own
  *           volume; "nenhum" = that item is silent; anything else = `som`
+ *   junto   (2026-12-27, CONTRATO_PEDIDOS 248) only with "cada:": a second
+ *           sound of an item that already has one on another line (the
+ *           line crosses, then the other): with a sound of its own in this
+ *           field (or "nenhum"), the item plays only that
  *   doVolume (2026-12-17) only with "cada:": the name of a field of the ITEM that
  *           holds its volume, in % of the level it would play at (0 to 200:
  *           the sounds of a 3D scene over a recording that has music)
@@ -115,6 +119,7 @@ export type SomDaTela = {
   seNao?: string | string[]
   seIgual?: { campo: string; valores: unknown[]; ausente?: boolean }
   doItem?: string
+  junto?: string
   doVolume?: string
   alterna?: string[]
   quando?: Record<string, unknown[] | boolean | undefined>
@@ -954,6 +959,13 @@ export function sonsDaRegra(
             : (item as Record<string, unknown>)[s.doItem]
 
         if (dele === SOM_NENHUM) continue
+
+        // (248) the item said its own sound, and this line only goes along
+        if (
+          s.junto !== undefined &&
+          typeof (item as Record<string, unknown>)[s.junto] === 'string'
+        )
+          continue
 
         // (an item with its own sound takes no turn: the next one goes on
         // from where the line was)

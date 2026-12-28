@@ -19,7 +19,7 @@ animada", "a música que mandei" valem mais que tudo aqui.
 ## Os efeitos
 
 - Cada cartão já traz os sons dele, um por coisa que acontece (um item que acende, um clique), nunca um
-  por palavra. Um apoio que empurra entra com um sopro baixo, e sopra de novo ao sair.
+  por palavra da fala. Só num vídeo SEM fala cada movimento de uma palavra pode ter o seu (`palavra-viva.md`, "O som de cada uma"). Um apoio que empurra entra com um sopro baixo, e sopra de novo ao sair.
 - **Num vídeo longo e falado, baixo e pouco.** Se o vídeo tem muitas telas e os sons ficam um em cima do
   outro, fique com o sopro dos empurrões e ponha os cartões do trecho cheio com `--sem-som`. Um pedido sem
   efeito nenhum: `--sem-som` em tudo (`projeto cartao por`, `projeto sobre por`). Um efeito solto:
@@ -51,7 +51,7 @@ animada", "a música que mandei" valem mais que tudo aqui.
   | uma foto é tirada | `lens` |
 
   Vizinhos: para um clique de mouse, `click`; para o ar de um corte comum, `air-*`; para o que chega numa interface, `bloop`.
-- **Mais opções** (134 sons, para um vídeo não soar igual ao outro). Escolha pelo que acontece na cena, e varie de um vídeo
+- **Mais opções** (160 sons, para um vídeo não soar igual ao outro). Escolha pelo que acontece na cena, e varie de um vídeo
   para o outro; dentro do MESMO vídeo, a mesma coisa faz sempre o mesmo som. Os encorpados (impacto, explosão, trovão, digital):
   um ou dois por cena, nunca em fila, nenhum por baixo de uma frase importante. O `--em` é a batida, ou o ponto mais forte do
   que cresce (trailer, subida, sopro); no que dura (digitando, aplausos, contagem, telefone) é o começo.
@@ -75,6 +75,8 @@ animada", "a música que mandei" valem mais que tudo aqui.
   - **Aplauso e festa**: `applause-end` fim de apresentação; `applause-strong` conquista; `applause-soft` conquista, discreto; `applause-small` grupo pequeno; `drumroll-long` suspense que fecha no golpe; `drum-joke` depois da piada; `fireworks-many` festa; `fireworks-one` festa.
   - **Porta, telefone, campainha**: `door-knock` alguém bate na porta; `door-slam` a porta bate; `door-shut` a porta fecha; `bell-home` alguém chega; `bell-press` alguém chega; `bell-store` alguém entra na loja; `phone-old` ligação, telefone antigo; `phone-office` ligação no escritório; `key-lock` abrir ou trancar; `key-shop` trancar.
   - **Mola e água**: `spring-hit` algo quica; `spring-cartoon` algo quica, engraçado; `spring-metal` algo quica, metálico; `splash` algo cai na água; `splash-jump` alguém mergulha.
+
+  - **Letra e palavra** (26, feitos para texto que se mexe): digitar: `type-short` uma frase curta é digitada, 1,2 s; `type-enter` o que foi digitado é enviado; `type-pop` uma palavra pequena aparece. Bater: `text-slam` uma palavra grande cai e bate na tela; `word-thump-1` uma palavra de cada vez, a primeira; `word-thump-2` a palavra seguinte (alterne com o 1). Passar: `swish-1` uma palavra é levada embora; `swish-2` uma linha entra de lado; `swish-swipe` a segunda linha entra do outro lado e freia; `swish-silk` uma frase sobe e some, sem pressa. Marcar: `letter-ticks` as letras chegam uma a uma, 1 s; `point-ding` uma linha sublinha, um ponto importante; `write-marker` um traço grosso sublinha, 1,3 s; `write-tick` um visto confirma; `sparkle-high` estrelinhas piscam. Falhar: `glitch-burst` uma palavra falha por meio segundo; `glitch-stutter` a imagem gagueja no lugar; `glitch-zap` a imagem fecha num ponto. Máquina de escrever: `typewriter-line` uma linha de máquina de escrever, campainha e volta, 3 s; `typewriter-key` uma letra de máquina de escrever; `typewriter-bell` o fim da linha; `typewriter-return` o carro volta e encosta; o `--em` é o encosto. Título e marca: `riser-noise` 2 s de tensão; o `--em` é a batida; `boom-title` o título do vídeo, depois da tensão, um por vídeo; `logo-bloom` a marca aparece no fim; `ui-pop` um botão ou etiqueta aparece.
 
   **O sorteio.** Uma peça nova já nasce com o seu (`sorteio` da peça): o pop, o toque, a notificação, o sucesso, o sopro, a
   câmera e outros sons que as TELAS fazem sozinhas tocam uma opção parecida, a mesma no vídeo inteiro. Não é para mexer: o som

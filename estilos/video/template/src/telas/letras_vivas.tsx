@@ -2,7 +2,7 @@ import React from "react";
 import { clamp01 } from "../take";
 import { medir, passa } from "./letreiro";
 
-/* AS LETRAS VIVAS: vinte jeitos de uma palavra (ou uma frase curta) chegar na tela. Cada jeito é uma conta do tempo `u`
+/* AS LETRAS VIVAS: trinta jeitos de uma palavra (ou uma frase curta) chegar na tela. Cada jeito é uma conta do tempo `u`
    (segundos desde a entrada): nada guarda estado, então qualquer quadro sai igual em qualquer ordem. O desenho tem o zero
    no MEIO do bloco e não pinta chão nenhum: quem usa põe em cima da gravação, de um cartão ou de uma cor.
    Quem usa hoje: a tela `palavra_viva` (qualquer estilo) e a `letras_na_batida` (Animado). */
@@ -10,6 +10,7 @@ import { medir, passa } from "./letreiro";
 export const JEITOS_VIVOS = [
   "pula", "desliza", "gira", "pinta", "caixa", "roleta", "sombra", "neon", "cresce", "roda",
   "traca", "corre", "holofote", "fileiras", "embaralha", "quadradinhos", "gelatina", "eco", "troca", "junta",
+  "digita", "carimba", "empilha", "sublinha", "cruza", "falha", "rabisca", "maquina", "impacto", "floresce",
 ] as const;
 export type JeitoVivo = (typeof JEITOS_VIVOS)[number];
 export const ehJeitoVivo = (v: unknown): v is JeitoVivo => (JEITOS_VIVOS as readonly unknown[]).includes(v);
@@ -99,6 +100,13 @@ export const compor = (texto: string, pilha: string, peso: number, larg: number,
   return posto;
 };
 
+/** Como a palavra vai embora: `varre` (um vento leva para o lado), `sobe` (corre para cima e some), `apaga` (fecha como uma tela
+    antiga, até um ponto), `esmaece`. Sem ela, quem usa a peça é que a tira do quadro. */
+export const SAIDAS_VIVAS = ["varre", "sobe", "apaga", "esmaece"] as const;
+export type SaidaViva = (typeof SAIDAS_VIVAS)[number];
+/** quanto cada saída leva, em segundos */
+export const DURA_A_SAIDA: Record<SaidaViva, number> = { varre: 0.2, sobe: 0.36, apaga: 0.42, esmaece: 0.22 };
+
 export type Troca = { texto: string; em: number };
 export type LetrasVivasProps = {
   jeito: JeitoVivo;
@@ -117,6 +125,9 @@ export type LetrasVivasProps = {
   /** só `troca`: as palavras que se revezam depois da frase, com o segundo (desde a entrada) em que cada uma chega */
   trocas?: Troca[];
   linhas?: number;
+  /** a saída, e o segundo (desde a entrada) em que a palavra já não está mais lá */
+  sai?: SaidaViva;
+  fim?: number;
 };
 
 type Mexe = { x?: number; y?: number; giro?: number; sx?: number; sy?: number; inclina?: number; o?: number; cor?: string };
@@ -435,7 +446,237 @@ const TrocaPalavra = (c: Ctx) => {
 /** As letras vêm de longe, cada uma de um lado, girando, e se juntam na palavra. */
 const Junta = (c: Ctx) => <Todas c={c} cor={daFrase(c)} cada={l => { const s = c.u - acaso(l.n, 4) * 0.1; if (s <= 0) return null; const v = passa(s, 0, 0.66, "saida"), a = acaso(l.n, 5) * Math.PI * 2, d = c.p.corpo * (1.6 + 1.6 * acaso(l.n, 6)) + c.p.larg * 0.16; return { x: Math.cos(a) * d * (1 - v), y: Math.sin(a) * d * (1 - v), giro: (acaso(l.n, 7) - 0.5) * 520 * (1 - v), sx: 0.55 + 0.45 * v, sy: 0.55 + 0.45 * v, o: clamp01(s * 7) }; }} />;
 
-const DESENHOS: Record<JeitoVivo, (c: Ctx) => React.ReactElement> = { pula: Pula, desliza: Desliza, gira: Gira, pinta: Pinta, caixa: Caixa, roleta: Roleta, sombra: Sombra, neon: Neon, cresce: Cresce, roda: Roda, traca: Traca, corre: Corre, holofote: Holofote, fileiras: Fileiras, embaralha: Embaralha, quadradinhos: Quadradinhos, gelatina: Gelatina, eco: Eco, troca: TrocaPalavra, junta: Junta };
+/* ---- os dez da letra com som (2026-12-27): cada gesto é uma coisa que se ouve ---- */
+
+/* O SOM VEM PRIMEIRO: cada som tem o tamanho dele, e o texto é qualquer um. Por isso quem faz som acontece num segundo
+   que não depende de quantas letras há: a letra cai numa das teclas que o arquivo tem (scripts/sfx_letras.py), e a linha,
+   a campainha e o golpe têm segundo fixo, o mesmo do `atraso` no tela.json (tests/letras_com_som.test.ts confere). */
+/** os segundos das teclas de `type-short`, dos tiques de `letter-ticks` e dos tipos de `typewriter-line` */
+export const TECLAS = [0, 0.13, 0.21, 0.32, 0.43, 0.49, 0.565, 0.7, 0.785, 0.875, 1.01];
+export const TIQUES = Array.from({ length: 20 }, (_, i) => i * 0.05);
+export const TIPOS = [0, 0.09, 0.18, 0.35, 0.54, 0.73, 0.9, 1.09, 1.26, 1.39, 1.56, 1.69, 1.88];
+/** em que segundo a letra `k` de `n` aparece: a primeira na primeira tecla, a última na última */
+export const naTecla = (k: number, n: number, teclas: readonly number[]) => teclas[n < 2 ? 0 : Math.round((k * (teclas.length - 1)) / (n - 1))]!;
+const quantas = (u: number, n: number, teclas: readonly number[]) => { let v = 0; while (v < n && naTecla(v, n, teclas) <= u + 1e-6) v++; return Math.max(1, v); };
+/** o segundo de cada coisa que se ouve além das letras */
+export const GOLPE = { linha: 1.05, outroLado: 0.75, rasga: 0.3, gagueja: 1.24, risca: 0.3, visto: 1.9, faisca: 2.3, sino: 2.02, carro: 2.29, cai: 0.1 } as const;
+const PASSO_EMPILHA = 0.6;
+/** Uma estrela de quatro pontas que acende e apaga (`v` de 0 a 1). */
+const Estrela: React.FC<{ x: number; y: number; r: number; v: number; cor: string }> = ({ x, y, r, v, cor }) => {
+  const k = v <= 0 || v >= 1 ? 0 : Math.min(1, Math.sin(Math.PI * v) * 1.5) * r, a = k * 0.13;
+  return k > 0.3 ? <path transform={`translate(${n2(x)} ${n2(y)})`} d={`M0 ${n2(-k)}L${n2(a)} ${n2(-a)}L${n2(k)} 0L${n2(a)} ${n2(a)}L0 ${n2(k)}L${n2(-a)} ${n2(a)}L${n2(-k)} 0L${n2(-a)} ${n2(-a)}Z`} fill={cor} opacity={Math.min(1, k / r)} /> : null;
+};
+
+/** Alguém digita: letra por letra, com o cursor fino que só pisca quando a mão para. */
+const Digita = (c: Ctx) => {
+  const n = quantas(c.u, c.p.letras.length, TECLAS), ult = c.p.letras[n - 1]!, parado = c.u - TECLAS.at(-1)! - 0.08;
+  const aceso = n < c.p.letras.length || (parado % 0.9 < 0.45 && parado < 1.8);
+  return (
+    <>
+      <Todas c={c} cor={daFrase(c)} cada={l => (l.n < n ? {} : null)} />
+      {aceso && <rect x={ult.cx + ult.l / 2 + c.p.corpo * 0.06} y={ult.cy - c.p.corpo * 0.54} width={Math.max(3, c.p.corpo * 0.035)} height={c.p.corpo * 1.08} fill={c.forte} />}
+    </>
+  );
+};
+
+/** Cai de perto e carimba o quadro: quatro quadros de queda, a pancada, e os risquinhos que saltam em volta. */
+const Carimba = (c: Ctx) => {
+  const cai = passa(c.u, 0, GOLPE.cai, "entrada"), s = c.u - GOLPE.cai, assenta = s > 0 ? 0.05 * Math.exp(-15 * s) : 0;
+  const k = cai < 1 ? 1.95 - 0.9 * cai : 1 + assenta, a = passa(s, 0, 0.36, "saida"), n = 18;
+  return (
+    <>
+      <g transform={`scale(${k.toFixed(4)})`} opacity={cai < 1 ? 0.08 + 0.5 * cai * cai : 1}><Todas c={c} /></g>
+      {s > 0 && a < 1 && Array.from({ length: n }, (_, i) => {
+        const g = (i / n) * Math.PI * 2 + 0.1, rx = c.p.larg / 2 + c.p.corpo * (0.12 + 0.34 * a), ry = c.p.alt / 2 + c.p.corpo * (0.14 + 0.3 * a), l = c.p.corpo * 0.12 * (1 - a);
+        const x = Math.cos(g) * rx, y = Math.sin(g) * ry, d = Math.hypot(x, y) || 1;
+        return <line key={i} x1={x} y1={y} x2={x + (x / d) * l} y2={y + (y / d) * l} stroke={c.tinta} strokeWidth={Math.max(2.5, c.p.corpo * 0.018)} strokeLinecap="round" opacity={0.9 * (1 - a)} />;
+      })}
+    </>
+  );
+};
+
+/** Uma palavra por vez, embaixo: a nova bate, as de antes sobem um degrau e se apagam. */
+const Empilha = (c: Ctx) => {
+  const ditas = [...(c.trocas ?? [])].filter(t => t?.texto).sort((a, b) => a.em - b.em);
+  const linhas = c.texto.includes("|") ? c.texto.split("|") : c.texto.split(/\s+/);
+  const vez = [...(c.texto.trim() ? linhas.map(t => t.trim()).filter(Boolean).map((texto, i) => ({ texto, em: i * PASSO_EMPILHA })) : [])].concat(ditas);
+  // (com as palavras ditas, o texto é só a primeira da pilha)
+  if (ditas.length && c.texto.trim()) vez.splice(0, vez.length, { texto: c.texto.replace(/\|/g, " ").trim(), em: 0 }, ...ditas);
+  const mede = (t: string) => Array.from(t.replace(/\*/g, "")).reduce((s, ch) => s + avanco(ch, c.pilha, c.peso), 0);
+  const corpo = Math.min(c.alt / 3.05, c.larg / Math.max(...vez.map(t => mede(t.texto)))), degrau = corpo * 1.02;
+  const i = vez.reduce((v, t, k) => (c.u >= t.em ? k : v), -1);
+  if (i < 0) return <g />;
+  const s = c.u - vez[i]!.em, sobe = i ? passa(s, 0.03, 0.2, "saida") : 1, bate = passa(s, 0, 0.1, "saida");
+  const luz = (d: number) => (d <= 0 ? 1 : d < 1 ? 1 - 0.34 * d : d < 2 ? 0.66 - 0.32 * (d - 1) : Math.max(0, 0.34 * (3 - d)));
+  return (
+    <>{vez.slice(Math.max(0, i - 3), i + 1).map((t, j, l) => {
+      const atras = l.length - 1 - j, d = atras ? atras - 1 + sobe : 0, k = atras ? 1 : 1.26 - 0.26 * bate;
+      return luz(d) > 0.01 ? <g key={i - atras} opacity={luz(d) * (atras ? 1 : clamp01(0.35 + s * 40))} transform={`translate(0 ${n2(c.alt / 2 - corpo * 0.62 - d * degrau)}) scale(${k.toFixed(4)})`}><text textAnchor="middle" y={corpo * 0.36} fontSize={corpo} style={{ letterSpacing: `${APERTO}em` }} fill={atras === 0 && t.texto.includes("*") ? c.forte : c.tinta}>{t.texto.replace(/\*/g, "")}</text></g> : null;
+    })}</>
+  );
+};
+
+/** Letra por letra, cada uma sobe um pouco; a linha embaixo abre do meio e uma estrela pisca no canto. */
+const Sublinha = (c: Ctx) => {
+  const n = c.p.letras.length, fim = GOLPE.linha, l = c.p.linhas.at(-1)!, a = passa(c.u, fim, 0.34, "saida"), y = c.p.alt / 2 + c.p.corpo * 0.3;
+  const p1 = c.p.linhas[0]!;
+  return (
+    <>
+      <Todas c={c} cor={daFrase(c)} cada={x => { const em = naTecla(x.n, n, TIQUES), v = passa(c.u, em, 0.13, "saida"); return c.u < em ? null : { y: (1 - v) * c.p.corpo * 0.26, o: 0.25 + 0.75 * v }; }} />
+      {a > 0 && <rect x={-(l.l / 2) * a} y={y} width={l.l * a} height={Math.max(3, c.p.corpo * 0.045)} rx={2} fill={c.forte} />}
+      <Estrela x={p1.x + p1.l + c.p.corpo * 0.26} y={p1.cy - c.p.corpo * 0.5} r={c.p.corpo * 0.2} v={(c.u - fim) / 0.6} cor={c.forte} />
+    </>
+  );
+};
+
+/** Uma linha entra pela esquerda, a de baixo pela direita, e cada uma freia no lugar. Numa linha só, quem vem da direita é um traço. */
+const Cruza = (c: Ctx) => {
+  const so = c.p.linhas.length < 2 ? c.p.linhas[0] : undefined, r = passa(c.u, GOLPE.outroLado, 0.26, "saida");
+  return <>{c.p.linhas.map((l, i) => {
+    const s = c.u - (i ? GOLPE.outroLado + (i - 1) * 0.08 : 0), lado = i % 2 ? 1 : -1;
+    if (s <= 0) return null;
+    const v = passa(s, 0, 0.26, "saida"), volta = s > 0.26 ? c.p.corpo * 0.04 * Math.exp(-14 * (s - 0.26)) * Math.sin(30 * (s - 0.26)) : 0;
+    const fora = c.quadro / 2 + l.l / 2 + c.p.corpo * 0.2;
+    return (
+      <g key={i}>
+        {v < 1 && [-0.24, 0.02, 0.25].map((y, k) => <rect key={k} x={lado * ((1 - v) * fora + l.l / 2) - (lado < 0 ? c.p.larg * 0.5 : 0)} y={l.cy + y * c.p.corpo} width={c.p.larg * 0.5} height={Math.max(2, c.p.corpo * 0.014)} fill={c.tinta} opacity={0.35 * (1 - v)} />)}
+        <g transform={`translate(${n2(lado * (1 - v) * fora - lado * volta)} 0)`}><Todas c={c} so={i} cor={x => (c.p.temForte ? daFrase(c)(x) : i ? c.forte : c.tinta)} /></g>
+      </g>
+    );
+  })}
+    {so && r > 0 && <rect x={so.x + (1 - r) * (c.quadro / 2 + so.l)} y={c.p.alt / 2 + c.p.corpo * 0.2} width={so.l} height={Math.max(4, c.p.corpo * 0.07)} rx={2} fill={c.forte} />}
+  </>;
+};
+
+/** O sinal falha: a palavra se rasga em fatias que trocam a cada três quadros, volta inteira, gagueja para os lados e firma. */
+const Falha = (c: Ctx) => {
+  const g = c.u - GOLPE.rasga, rasga = g >= 0 && g < 0.55, e = c.u - GOLPE.gagueja, gago = e >= 0 && e < 0.5, q = Math.floor(g / 0.05), r = c.p.corpo;
+  const w = c.p.larg + r, h = c.p.alt + r * 0.3, n = Math.max(9, Math.round(h / (r * 0.095)));
+  if (rasga) return (
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const some = acaso(i, q + 2) < 0.1, x = (acaso(i, q) - 0.5) * r * (acaso(i, q + 40) < 0.3 ? 0.75 : 0.32), y = -h / 2 + (i * h) / n;
+        return some ? null : <g key={i}><clipPath id={`${c.id}g${i}`}><rect x={-c.quadro} y={y} width={c.quadro * 2} height={h / n + 0.3} /></clipPath><g clipPath={`url(#${c.id}g${i})`}><g transform={`translate(${n2(x)} 0)`}><Todas c={c} cor={acaso(i, q + 9) < 0.22 ? () => c.forte : daFrase(c)} /></g></g></g>;
+      })}
+      {Array.from({ length: 6 }, (_, i) => <rect key={`b${i}`} x={(acaso(i, q + 60) - 0.5) * w * 1.15} y={(acaso(i, q + 70) - 0.5) * h * 1.5} width={r * (0.12 + 0.4 * acaso(i, q + 80))} height={Math.max(3, r * 0.03)} fill={i % 3 ? c.tinta : c.forte} opacity={0.85} />)}
+    </>
+  );
+  const lado = Math.floor(e / 0.1) % 2 ? 1 : -1;
+  return (
+    <>
+      {gago && [6, 5, 4, 3, 2, 1].map(k => <g key={k} transform={`translate(${n2(lado * k * r * 0.075)} 0)`} opacity={0.34 - k * 0.035}><Todas c={c} cor={() => c.forte} /></g>)}
+      <g opacity={clamp01(c.u / 0.16)}><Todas c={c} cor={daFrase(c)} /></g>
+    </>
+  );
+};
+
+/** Um pincel risca duas vezes embaixo, sem levantar, e um visto fecha do lado. */
+const Rabisca = (c: Ctx) => {
+  const r = c.p.corpo, l = c.p.linhas.at(-1)!, x0 = l.x - r * 0.02, x1 = l.x + l.l + r * 0.12, y0 = c.p.alt / 2 + r * 0.3, y1 = y0 + r * 0.17, n = 26;
+  const mao = (i: number, s: number) => (Math.sin(i * 0.62 + s) * 0.8 + Math.sin(i * 0.27 + s * 2) * 0.5 + (acaso(i, s) - 0.5) * 0.35) * r * 0.034;
+  const ida = Array.from({ length: n + 1 }, (_, i) => `${n2(x0 + ((x1 - x0) * i) / n)} ${n2(y0 + mao(i, 1))}`), volta = Array.from({ length: n + 1 }, (_, i) => `${n2(x1 - r * 0.03 - ((x1 - x0) * i) / n)} ${n2(y1 + mao(i, 4))}`);
+  const v = clamp01((c.u - GOLPE.risca) / 1.2), vis = passa(c.u, GOLPE.visto, 0.14, "saida"), g = Math.max(4, r * 0.064), xv = x1 + r * 0.16;
+  // o visto fica à direita da frase: uma frase que enche o quadro anda um pouco para a esquerda e encolhe para ele caber
+  const lado = c.p.larg / 2 + r * 0.85, meio = c.quadro * 0.47, dx = Math.min(Math.max(0, lado - meio), r * 0.42), s = Math.min(1, meio / (lado - dx));
+  return (
+    <g transform={`scale(${s.toFixed(4)}) translate(${n2(-dx)} 0)`}>
+      <g opacity={clamp01(c.u / 0.18)}><Todas c={c} cor={daFrase(c)} /></g>
+      {v > 0 && <path d={`M${ida.join("L")}L${n2(x1 + r * 0.05)} ${n2(y0 + r * 0.06)}L${volta.join("L")}`} pathLength={1} strokeDasharray={`${v.toFixed(4)} 2`} fill="none" stroke={c.forte} strokeWidth={g} strokeLinecap="round" strokeLinejoin="round" />}
+      {vis > 0 && <path d={`M${n2(xv)} ${n2(l.cy + r * 0.02)}l${n2(r * 0.15)} ${n2(r * 0.18)}l${n2(r * 0.3)} ${n2(-r * 0.46)}`} pathLength={1} strokeDasharray={`${vis.toFixed(4)} 2`} fill="none" stroke={c.forte} strokeWidth={g * 1.25} strokeLinecap="round" strokeLinejoin="round" />}
+      {[[-0.52, -0.95, 0], [0.56, 0.62, 0.08], [0.3, -1, 0.16]].map(([x, y, a], i) => <Estrela key={i} x={x! * c.p.larg} y={y! * r} r={r * 0.15} v={(c.u - GOLPE.faisca - a!) / 0.55} cor={c.tinta} />)}
+    </g>
+  );
+};
+
+/** Máquina de escrever: o papel anda e a letra bate sempre no mesmo ponto; no fim da linha o carro volta e a frase fica no meio. */
+const Maquina = (c: Ctx) => {
+  const ls = c.p.letras, n = quantas(c.u, ls.length, TIPOS), v = passa(c.u, GOLPE.carro, 0.34, "meio"), r = c.p.corpo;
+  const ult = ls[n - 1]!, ponta = (l: Letra) => l.cx + l.l / 2;
+  const x = -ponta(ult) * (1 - v), y = -ult.cy * (1 - v), treme = c.u < GOLPE.sino ? r * 0.02 * Math.exp(-40 * (c.u - naTecla(n - 1, ls.length, TIPOS))) : 0;
+  // a folha tem duas vezes a frase, para a linha correr inteira sem ser cortada; na volta do carro a câmera chega perto e a frase fica grande para ler
+  const batendo = c.p.larg * 2 + r * 0.5, lida = c.p.larg + r * 0.9, w = batendo + (lida - batendo) * v, h = c.p.alt + r * (2 - v), perto = (l: number) => Math.min(1, (c.quadro * 0.9) / l);
+  const cabe = perto(batendo) + (perto(lida) - perto(batendo)) * v;
+  return (
+    <g opacity={clamp01(c.u / 0.1 + 0.4)} transform={`scale(${cabe.toFixed(4)})`}>
+      <clipPath id={`${c.id}m`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={r * 0.12} /></clipPath>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={r * 0.12} fill={c.tinta} fillOpacity={0.05} stroke={c.tinta} strokeOpacity={0.32} strokeWidth={Math.max(2, r * 0.016)} />
+      <g clipPath={`url(#${c.id}m)`}>
+        <g transform={`translate(${n2(x)} ${n2(y + treme)})`}><Todas c={c} cor={daFrase(c)} cada={l => (l.n < n ? {} : null)} /></g>
+        {v <= 0 && <rect x={r * 0.05} y={-r * 0.56} width={Math.max(3, r * 0.03)} height={r * 1.12} fill={c.forte} />}
+      </g>
+      <Estrela x={w / 2 - r * 0.45} y={-h / 2 + r * 0.42} r={r * 0.2} v={(c.u - GOLPE.sino) / 0.5} cor={c.forte} />
+    </g>
+  );
+};
+
+/** quanto dura a tensão antes do golpe: a subida do som é do mesmo tamanho */
+export const TENSAO = 1.95;
+/** As letras boiam longe e apagadas, o ar puxa tudo para o meio cada vez mais rápido, e a palavra bate com um clarão e um anel. */
+const Impacto = (c: Ctx) => {
+  const q = clamp01(c.u / TENSAO), puxa = Math.pow(q, 4.2), s = c.u - TENSAO, r = c.p.corpo, meia = Math.min(c.quadro * 0.46, c.p.larg * 0.95), alto = Math.max(c.alt * 0.5, r * 1.1);
+  if (s < 0) return (
+    <>
+      {Array.from({ length: 22 }, (_, i) => {
+        const a = (i / 22) * Math.PI * 2, d = 1.12 - 0.72 * puxa, x = Math.cos(a) * meia * d, y = Math.sin(a) * alto * d, k = 0.8;
+        return <line key={i} x1={x} y1={y} x2={x * k} y2={y * k} stroke={c.tinta} strokeWidth={Math.max(2, r * 0.012)} opacity={(0.12 + 0.45 * puxa) * clamp01(c.u * 4)} />;
+      })}
+      <Todas c={c} cada={l => {
+        const a = (l.n * 0.382 + 0.12 * acaso(l.n, 21) + 0.45) * Math.PI * 2, d = 0.6 + 0.4 * acaso(l.n, 22), boia = Math.sin(c.u * 1.3 + l.n) * r * 0.03;
+        return { x: (Math.cos(a) * meia * d - l.cx) * (1 - puxa), y: (Math.sin(a) * alto * 0.8 * d - l.cy) * (1 - puxa) + boia * (1 - q), giro: (acaso(l.n, 23) - 0.5) * 190 * (1 - puxa), sx: 0.5 + 0.5 * puxa, sy: 0.5 + 0.5 * puxa, o: (0.28 + 0.65 * Math.pow(q, 2.5)) * clamp01(c.u * 3), cor: c.tinta };
+      }} />
+    </>
+  );
+  const a = passa(s, 0, 1, "saida"), k = 1 + 0.12 * Math.exp(-11 * s), R = r * 0.3 + a * Math.max(meia * 1.02, r * 2);
+  return (
+    <>
+      <radialGradient id={`${c.id}i`}><stop offset="0" stopColor={c.forte} stopOpacity={0.85} /><stop offset="1" stopColor={c.forte} stopOpacity={0} /></radialGradient>
+      {s < 0.22 && <circle r={r * 1.25} fill={`url(#${c.id}i)`} opacity={Math.pow(1 - s / 0.22, 1.4)} />}
+      {s < 1.3 && <circle r={R} fill="none" stroke={c.tinta} strokeWidth={Math.max(2, r * 0.02)} opacity={0.75 * (1 - passa(s, 0.1, 1.2, "saida"))} />}
+      <g transform={`scale(${k.toFixed(4)})`}><Todas c={c} /></g>
+    </>
+  );
+};
+
+/** O nome desabrocha: aberto e com luz, um anel cresce do meio, três estrelas piscam e a luz assenta. */
+const Floresce = (c: Ctx) => {
+  const v = passa(c.u, 0.04, 0.42, "meio"), a = passa(c.u, 0.08, 1, "saida"), luz = clamp01(c.u / 0.35) * (1 - 0.88 * passa(c.u, 0.6, 0.7, "meio")), r = c.p.corpo;
+  const abre = (l: Letra) => ({ x: l.cx * 0.24 * (1.4 - 0.4 * v) });
+  return (
+    <>
+      <circle r={r * 0.2 + a * Math.min(c.p.larg * 0.37, c.quadro * 0.3)} fill="none" stroke={c.forte} strokeWidth={Math.max(2, r * 0.022)} opacity={0.85 * clamp01(c.u * 8) * (1 - 0.65 * a)} />
+      <g transform="scale(0.79)">
+        {luz > 0.02 && <g opacity={luz * 0.75} style={{ filter: `blur(${n2(r * 0.11)}px)` }}><Todas c={c} cada={abre} cor={() => c.forte} /></g>}
+        <g opacity={v}><Todas c={c} cada={abre} cor={daFrase(c)} /></g>
+      </g>
+      {[[-0.4, -0.95, 0], [0, -1.35, 0.14], [0.42, -0.82, 0.07]].map(([x, y, t], i) => <Estrela key={i} x={x! * c.p.larg} y={y! * r} r={r * 0.17} v={(c.u - 0.2 - t!) / 0.75} cor={c.forte} />)}
+    </>
+  );
+};
+
+/** A palavra que vai embora: `v` de 0 a 1. */
+const Vai: React.FC<{ c: Ctx; sai: SaidaViva; s: number; children: React.ReactNode }> = ({ c, sai, s, children }) => {
+  const v = clamp01(s / DURA_A_SAIDA[sai]), r = c.p.corpo;
+  if (v <= 0) return <>{children}</>;
+  if (v >= 1) return null;
+  if (sai === "varre") return (
+    <>
+      <g transform={`translate(${n2(-(c.quadro / 2 + c.p.larg) * v * v)} 0) skewX(${n2(14 * v)})`} opacity={1 - 0.6 * v}>{children}</g>
+      {Array.from({ length: 9 }, (_, i) => <rect key={i} x={(0.55 - 1.5 * v + 0.12 * (i % 3)) * c.p.larg} y={((i + 0.5) / 9 - 0.5) * Math.max(c.p.alt, r) * 1.1} width={c.p.larg * 0.42} height={Math.max(2, r * 0.013)} fill={c.tinta} opacity={0.4 * Math.sin(Math.PI * v)} />)}
+    </>
+  );
+  if (sai === "sobe") return <g transform={`translate(0 ${n2(-r * 1.9 * v * v)})`} opacity={1 - v}>{children}</g>;
+  if (sai === "apaga") {
+    const f = clamp01(s / 0.2), ponto = clamp01((s - 0.2) / 0.22);
+    return f < 1 ? <g transform={`scale(${(1 + 0.2 * f * f).toFixed(4)} ${Math.max(0.02, 1 - Math.pow(f, 1.6)).toFixed(4)})`}>{children}</g> : <circle r={r * 0.05 * (1 - 0.5 * ponto)} fill={c.tinta} opacity={1 - ponto * ponto} />;
+  }
+  return <g opacity={1 - v}>{children}</g>;
+};
+
+/** Quando cada um dos dez está pronto e parado, em segundos (`empilha`: a primeira palavra). O gateway tem a mesma tabela
+    (projeto_conferir.ts): um cartão que sai antes disso corta o gesto no meio. */
+export const PRONTA_EM: Partial<Record<JeitoVivo, number>> = { digita: 1.01, carimba: 0.15, empilha: 0.1, sublinha: 1.4, cruza: 1.05, falha: 1.75, rabisca: 2.05, maquina: 2.65, impacto: 2.05, floresce: 0.5 };
+
+const DESENHOS: Record<JeitoVivo, (c: Ctx) => React.ReactElement> = { pula: Pula, desliza: Desliza, gira: Gira, pinta: Pinta, caixa: Caixa, roleta: Roleta, sombra: Sombra, neon: Neon, cresce: Cresce, roda: Roda, traca: Traca, corre: Corre, holofote: Holofote, fileiras: Fileiras, embaralha: Embaralha, quadradinhos: Quadradinhos, gelatina: Gelatina, eco: Eco, troca: TrocaPalavra, junta: Junta, digita: Digita, carimba: Carimba, empilha: Empilha, sublinha: Sublinha, cruza: Cruza, falha: Falha, rabisca: Rabisca, maquina: Maquina, impacto: Impacto, floresce: Floresce };
 
 /** A palavra viva, para pôr dentro de um <svg> com o zero no meio do lugar dela. */
 export const LetrasVivas: React.FC<LetrasVivasProps> = props => {
@@ -445,5 +686,7 @@ export const LetrasVivas: React.FC<LetrasVivasProps> = props => {
   const corFinal = (l: Letra) => (!p.temForte || l.forte ? props.forte : props.tinta);
   const passo = Math.min(0.075, 0.62 / Math.max(1, p.letras.length));
   // (uma função de desenho, nunca um componente novo a cada quadro)
-  return <g style={{ fontFamily: props.pilha, fontWeight: props.peso }}>{DESENHOS[props.jeito]({ ...props, p, id, passo, corFinal })}</g>;
+  const ctx: Ctx = { ...props, p, id, passo, corFinal }, desenho = DESENHOS[props.jeito](ctx);
+  const saindo = props.sai && props.fim !== undefined ? props.u - (props.fim - DURA_A_SAIDA[props.sai]) : 0;
+  return <g style={{ fontFamily: props.pilha, fontWeight: props.peso }}>{props.sai && saindo > 0 ? <Vai c={ctx} sai={props.sai} s={saindo}>{desenho}</Vai> : desenho}</g>;
 };

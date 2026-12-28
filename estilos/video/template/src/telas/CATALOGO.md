@@ -2118,15 +2118,16 @@ projeto cartao por --tela pais --em 'fala:"..."' --ate 'fim:"..."+1.5' --campos 
 
 ## `palavra_viva`: Palavra viva
 
-Uma palavra ou uma frase curta, solta sobre a gravação, que chega de um de vinte jeitos: estoura letra por letra, sai de uma fresta, gira, rola como caça-níquel, pisca como neon, se desenha, se embaralha, treme como gelatina, vem com eco, troca de palavra.
+Uma palavra ou uma frase curta, solta sobre a gravação, que chega de um de trinta jeitos: estoura letra por letra, sai de uma fresta, gira, rola como caça-níquel, pisca como neon, se desenha, se embaralha, treme como gelatina, vem com eco, troca de palavra, é digitada, carimba a tela, empilha, é sublinhada, falha como sinal ruim, sai de uma máquina de escrever, bate depois de uma tensão.
 
 **Quando:** Na palavra que carrega a frase, quando o jeito de ela chegar DIZ o que ela diz: "dinheiro" rola como caça-níquel, "aberto" acende como neon, "cresceu" se estica, "confuso" se embaralha, "rápido" corre, "projeto" se desenha, "o segredo" aparece num facho de luz. A tabela inteira está em `referencias/palavra-viva.md`. Uma ou duas por vídeo curto, cada uma de um jeito. Nunca em toda frase (a legenda já faz isso), nunca por cima do rosto, nunca numa frase de mais de 5 palavras (aí é `destaque`).
 
 **Campos:**
 
 - `texto`: 1 a 5 palavras; o que está entre *asteriscos* sai na cor forte, `|` quebra a linha
-- `jeito`: como chega: "pula", "desliza", "gira", "pinta", "caixa", "roleta", "sombra", "neon", "cresce", "roda", "traca", "corre", "holofote", "fileiras", "embaralha", "quadradinhos", "gelatina", "eco", "troca", "junta" (padrão "pula")
-- `trocas`: só no jeito "troca": [{ texto, em }], as palavras que se revezam depois do texto ("Mais" + tempo, saúde, clientes), cada uma na palavra em que é dita
+- `jeito`: como chega: "pula", "desliza", "gira", "pinta", "caixa", "roleta", "sombra", "neon", "cresce", "roda", "traca", "corre", "holofote", "fileiras", "embaralha", "quadradinhos", "gelatina", "eco", "troca", "junta", "digita", "carimba", "empilha", "sublinha", "cruza", "falha", "rabisca", "maquina", "impacto", "floresce" (padrão "pula")
+- `trocas`: nos jeitos "troca" e "empilha": [{ texto, em }], as palavras que vêm depois do texto ("Mais" + tempo, saúde, clientes), cada uma na palavra em que é dita
+- `saida`: como vai embora: "varre" (o vento leva), "sobe", "apaga" (fecha num ponto, como uma tela antiga) ou "esmaece" (o padrão)
 - `cor`: a cor forte ("#rrggbb"; opcional, padrão a da conta)
 - `letra`: uma letra do catálogo ("Anton", "Sora", "Montserrat"…; opcional, padrão a da conta)
 

@@ -274,7 +274,7 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/legenda.md` | só quando o pedido pede legenda |
 | `referencias/cor.md` | partes com cor diferente, um apoio que destoa, um pedido de cor |
 | `referencias/fundo.md` | o pedido pede outro fundo atrás da pessoa, ou a referência tem outro fundo |
-| `referencias/palavra-viva.md` | uma palavra da fala merece aparecer grande e o jeito de ela chegar pode dizer o que ela diz: vinte entradas (`palavra_viva`), escolhidas pelo sentido |
+| `referencias/palavra-viva.md` | uma palavra da fala merece aparecer grande e o jeito de ela chegar pode dizer o que ela diz: trinta entradas (`palavra_viva`), escolhidas pelo sentido |
 | `referencias/pessoa-viva.md` | alguém fala para a câmera e uma frase tem uma imagem dentro: a própria gravação vira o efeito por 1 a 2 s (`pessoa_viva`), vinte efeitos escolhidos pela frase |
 | `referencias/pecas-soltas.md` | ao escolher como mostrar cada ideia: o que as telas de TODOS os estilos fazem, pelo verbo da ideia, e quais entram sozinhas no meio de outro vídeo |
 | `referencias/direcao.md` | antes de escrever uma animação sua: o recuo, a ponta que chega depois, uma coisa acesa por vez, o som na batida, e as peças prontas |

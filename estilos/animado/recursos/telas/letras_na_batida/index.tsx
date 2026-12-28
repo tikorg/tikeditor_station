@@ -16,8 +16,8 @@ import { Corre, segue, tonsDaLuz } from "../transforma";
    jeitos e as cores são de quem escreve. Medidas em px de um quadro cujo lado menor tem 1080, com o zero no MEIO. */
 
 export type JeitoDaqui = "bate" | "estica" | "parede" | "volume" | "acende" | "uma" | "corta" | "atravessa" | "sobe" | "logo";
-/** os daqui e os das letras vivas (telas/letras_vivas.tsx), menos a troca de palavra: aqui quem faz isso é `uma` */
-type Jeito = JeitoDaqui | Exclude<JeitoVivo, "troca">;
+/** os daqui e os das letras vivas (telas/letras_vivas.tsx), menos a troca e a pilha de palavras: aqui quem faz isso é `uma` */
+type Jeito = JeitoDaqui | Exclude<JeitoVivo, "troca" | "empilha">;
 export type Batida = {
   em: number;
   /** a frase: `|` quebra a linha, *asteriscos* acendem a palavra que manda */

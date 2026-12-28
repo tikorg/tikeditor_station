@@ -8086,6 +8086,7 @@
     "texto",
     "jeito",
     "trocas",
+    "saida",
     "cor",
     "letra"
    ],
@@ -8267,6 +8268,153 @@
       ]
      },
      "sobre": "a palavra troca"
+    },
+    {
+     "som": "type-short",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.042,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "digita"
+      ]
+     },
+     "sobre": "as letras são digitadas"
+    },
+    {
+     "som": "text-slam",
+     "em": "entrada",
+     "atraso": 0.1,
+     "ganho": 0.218,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "carimba"
+      ]
+     },
+     "sobre": "a palavra carimba"
+    },
+    {
+     "som": "word-thump-1",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.175,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "empilha"
+      ]
+     },
+     "sobre": "a primeira palavra bate"
+    },
+    {
+     "som": "point-ding",
+     "em": "entrada",
+     "atraso": 1.05,
+     "ganho": 0.032,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "sublinha"
+      ]
+     },
+     "sobre": "a linha abre"
+    },
+    {
+     "som": "swish-2",
+     "em": "entrada",
+     "atraso": 0.12,
+     "ganho": 0.147,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "cruza"
+      ]
+     },
+     "sobre": "a linha entra pela esquerda"
+    },
+    {
+     "som": "glitch-burst",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.25,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "falha"
+      ]
+     },
+     "sobre": "o sinal rasga"
+    },
+    {
+     "som": "write-marker",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.071,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "rabisca"
+      ]
+     },
+     "sobre": "o pincel risca"
+    },
+    {
+     "som": "typewriter-line",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.057,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "maquina"
+      ]
+     },
+     "sobre": "a linha é batida e o carro volta"
+    },
+    {
+     "som": "boom-title",
+     "em": "entrada",
+     "atraso": 1.95,
+     "ganho": 0.148,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "impacto"
+      ]
+     },
+     "sobre": "o título bate"
+    },
+    {
+     "som": "logo-bloom",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.142,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "floresce"
+      ]
+     },
+     "sobre": "a marca acende"
+    },
+    {
+     "som": "word-thump-2",
+     "alterna": [
+      "word-thump-2",
+      "word-thump-1"
+     ],
+     "em": "cada:trocas",
+     "minimo": 0.2,
+     "ganho": 0.179,
+     "seIgual": {
+      "campo": "jeito",
+      "valores": [
+       "empilha"
+      ]
+     },
+     "sobre": "a palavra seguinte bate"
     }
    ],
    "tempos": [

@@ -3,12 +3,13 @@
   "nome": "Palavra viva",
   "curto": "Palavra viva",
   "grupo": "frases",
-  "resumo": "Uma palavra ou uma frase curta, solta sobre a gravação, que chega de um de vinte jeitos: estoura letra por letra, sai de uma fresta, gira, rola como caça-níquel, pisca como neon, se desenha, se embaralha, treme como gelatina, vem com eco, troca de palavra.",
+  "resumo": "Uma palavra ou uma frase curta, solta sobre a gravação, que chega de um de trinta jeitos: estoura letra por letra, sai de uma fresta, gira, rola como caça-níquel, pisca como neon, se desenha, se embaralha, treme como gelatina, vem com eco, troca de palavra, é digitada, carimba a tela, empilha, é sublinhada, falha como sinal ruim, sai de uma máquina de escrever, bate depois de uma tensão.",
   "quando": "Na palavra que carrega a frase, quando o jeito de ela chegar DIZ o que ela diz: \"dinheiro\" rola como caça-níquel, \"aberto\" acende como neon, \"cresceu\" se estica, \"confuso\" se embaralha, \"rápido\" corre, \"projeto\" se desenha, \"o segredo\" aparece num facho de luz. A tabela inteira está em `referencias/palavra-viva.md`. Uma ou duas por vídeo curto, cada uma de um jeito. Nunca em toda frase (a legenda já faz isso), nunca por cima do rosto, nunca numa frase de mais de 5 palavras (aí é `destaque`).",
   "campos": {
     "texto": "1 a 5 palavras; o que está entre *asteriscos* sai na cor forte, `|` quebra a linha",
-    "jeito": "como chega: \"pula\", \"desliza\", \"gira\", \"pinta\", \"caixa\", \"roleta\", \"sombra\", \"neon\", \"cresce\", \"roda\", \"traca\", \"corre\", \"holofote\", \"fileiras\", \"embaralha\", \"quadradinhos\", \"gelatina\", \"eco\", \"troca\", \"junta\" (padrão \"pula\")",
-    "trocas": "só no jeito \"troca\": [{ texto, em }], as palavras que se revezam depois do texto (\"Mais\" + tempo, saúde, clientes), cada uma na palavra em que é dita",
+    "jeito": "como chega: \"pula\", \"desliza\", \"gira\", \"pinta\", \"caixa\", \"roleta\", \"sombra\", \"neon\", \"cresce\", \"roda\", \"traca\", \"corre\", \"holofote\", \"fileiras\", \"embaralha\", \"quadradinhos\", \"gelatina\", \"eco\", \"troca\", \"junta\", \"digita\", \"carimba\", \"empilha\", \"sublinha\", \"cruza\", \"falha\", \"rabisca\", \"maquina\", \"impacto\", \"floresce\" (padrão \"pula\")",
+    "trocas": "nos jeitos \"troca\" e \"empilha\": [{ texto, em }], as palavras que vêm depois do texto (\"Mais\" + tempo, saúde, clientes), cada uma na palavra em que é dita",
+    "saida": "como vai embora: \"varre\" (o vento leva), \"sobe\", \"apaga\" (fecha num ponto, como uma tela antiga) ou \"esmaece\" (o padrão)",
     "cor": "a cor forte (\"#rrggbb\"; opcional, padrão a da conta)",
     "letra": "uma letra do catálogo (\"Anton\", \"Sora\", \"Montserrat\"…; opcional, padrão a da conta)"
   },
@@ -51,7 +52,17 @@
         "gelatina",
         "eco",
         "troca",
-        "junta"
+        "junta",
+        "digita",
+        "carimba",
+        "empilha",
+        "sublinha",
+        "cruza",
+        "falha",
+        "rabisca",
+        "maquina",
+        "impacto",
+        "floresce"
       ],
       "rotulo": "Jeito"
     },
@@ -67,6 +78,16 @@
           "tipo": "tempo"
         }
       }
+    },
+    "saida": {
+      "tipo": "opcao",
+      "opcoes": [
+        "esmaece",
+        "varre",
+        "sobe",
+        "apaga"
+      ],
+      "rotulo": "Saída"
     },
     "cor": {
       "tipo": "cor",
@@ -262,6 +283,153 @@
         ]
       },
       "sobre": "a palavra troca"
+    },
+    {
+      "som": "type-short",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.042,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "digita"
+        ]
+      },
+      "sobre": "as letras são digitadas"
+    },
+    {
+      "som": "text-slam",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.218,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "carimba"
+        ]
+      },
+      "sobre": "a palavra carimba"
+    },
+    {
+      "som": "word-thump-1",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.175,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "empilha"
+        ]
+      },
+      "sobre": "a primeira palavra bate"
+    },
+    {
+      "som": "point-ding",
+      "em": "entrada",
+      "atraso": 1.05,
+      "ganho": 0.032,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "sublinha"
+        ]
+      },
+      "sobre": "a linha abre"
+    },
+    {
+      "som": "swish-2",
+      "em": "entrada",
+      "atraso": 0.12,
+      "ganho": 0.147,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "cruza"
+        ]
+      },
+      "sobre": "a linha entra pela esquerda"
+    },
+    {
+      "som": "glitch-burst",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.25,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "falha"
+        ]
+      },
+      "sobre": "o sinal rasga"
+    },
+    {
+      "som": "write-marker",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.071,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "rabisca"
+        ]
+      },
+      "sobre": "o pincel risca"
+    },
+    {
+      "som": "typewriter-line",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.057,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "maquina"
+        ]
+      },
+      "sobre": "a linha é batida e o carro volta"
+    },
+    {
+      "som": "boom-title",
+      "em": "entrada",
+      "atraso": 1.95,
+      "ganho": 0.148,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "impacto"
+        ]
+      },
+      "sobre": "o título bate"
+    },
+    {
+      "som": "logo-bloom",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.142,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "floresce"
+        ]
+      },
+      "sobre": "a marca acende"
+    },
+    {
+      "som": "word-thump-2",
+      "alterna": [
+        "word-thump-2",
+        "word-thump-1"
+      ],
+      "em": "cada:trocas",
+      "minimo": 0.2,
+      "ganho": 0.179,
+      "seIgual": {
+        "campo": "jeito",
+        "valores": [
+          "empilha"
+        ]
+      },
+      "sobre": "a palavra seguinte bate"
     }
   ],
   "tempos": [

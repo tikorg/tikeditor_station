@@ -57,6 +57,23 @@ Mais dezenove, em que cada letra se mexe sozinha. Escolha pelo que a palavra diz
 | `eco` | volta, insiste | entra com os contornos atrasados |
 | `junta` | junta gente, peças, um time | as letras vêm de longe e se encaixam |
 
+Mais nove, em que o som É o gesto. Cada um pede o seu tempo inteiro até a próxima frase (o `projeto conferir` avisa se faltar):
+
+| `jeito` | A palavra… | O que se vê e se ouve | Pede |
+| --- | --- | --- | --- |
+| `digita` | é escrita agora: busca, mensagem | as teclas, com o cursor | 1,5 s |
+| `carimba` | é uma sentença, um "não" | cai e bate, com um grave | 0,6 s |
+| `sublinha` | é o que se deve guardar | tiques letra a letra; a linha abre com um sino | 1,8 s |
+| `cruza` | são dois lados (`antes\|depois`) | um vento de cada lado | 1,5 s |
+| `falha` | dá errado, sai do ar | o sinal rasga e gagueja | 2,2 s |
+| `rabisca` | foi conferida, aprovada | o pincel risca, o visto fecha, faíscas | 2,5 a 3 s |
+| `maquina` | é história, carta, tempo antigo | os tipos, a campainha, o carro volta | 3 s |
+| `impacto` | é o título, a virada | 1,95 s de ar puxando as letras e o estrondo | 3 a 4 s |
+| `floresce` | é a marca, a assinatura | um acorde acende o nome | 1,5 a 3 s |
+
+- **A batida deles não é sempre o `em`.** Em `impacto` o golpe cai 1,95 s depois do `em`: ponha o `em` 1,95 s antes do tempo forte. Um só por filme.
+- **Num filme só destes**, a música fica bem baixa, só para não haver buraco: quem marca o ritmo são os gestos. Silêncio entre um e outro também conta.
+
 Diga sempre o `jeito`: o som de cada um já vem junto (o neon acende, a roleta trava, o traço risca). `som` na batida só para trocar.
 
 ## O que não muda
@@ -70,7 +87,8 @@ Diga sempre o `jeito`: o som de cada um já vem junto (o neon acende, a roleta t
 - **Um `|` quebra a linha onde a fala respira**, e os *asteriscos* vão na palavra que muda o sentido, uma por frase.
 - **A última frase antes da marca é o convite**: o que fazer agora, com o que o pedido disse. Preço, data, endereço e
   telefone só os do pedido.
-- **Um som por frase, abaixo da música.** Ela é que bate; o carimbo só confirma. `"som": "nenhum"` cala a frase.
+- **Um som por frase, abaixo da música.** Ela é que bate; o carimbo só confirma. `"som": "nenhum"` cala a frase. Só os nove de cima
+  têm mais de um, um por movimento, e só porque aqui ninguém fala: **com narração**, cale-os (`"nenhum"`) menos em uma ou duas frases.
 - **Com narração**, o `em` é o segundo em que a voz diz a palavra, e a batida é a da voz.
 
 ## Em pé e deitado
