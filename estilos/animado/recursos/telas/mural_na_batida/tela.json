@@ -1,0 +1,207 @@
+{
+  "id": "mural_na_batida",
+  "nome": "Mural na batida",
+  "resumo": "Os vídeos e as fotos do cliente estouram em volta a cada batida da música, um número cai algarismo por algarismo e vira janela para eles, tudo é puxado para dentro de uma tela, e a câmera entra nela: lá dentro está o começo do próprio vídeo, que roda sem fim. São cinco peças soltas, na ordem que você escrever.",
+  "quando": "Uma retrospectiva, um agradecimento, um marco (anos, clientes, vídeos), os melhores momentos ou uma virada de ano, com vários vídeos ou fotos do cliente e música marcada; ou UMA cena dessas no meio de qualquer vídeo. Com a pessoa recortada na frente (`fundo: \"gravacao\"`), a parede fica atrás dela e o número, por cima. Menos de 3 imagens: `numero_video` ou `letras_na_batida`.",
+  "cheiaSe": {
+    "campo": "fundo",
+    "valores": [
+      "cor"
+    ],
+    "ausente": true
+  },
+  "atravessa": true,
+  "livre": true,
+  "campos": {
+    "cenas": "o filme: [{ em, jeito, … }], de 1 a 8, na ordem que VOCÊ escrever. `jeito`: estoura, numero, suga, entra, assina. O que cada um pede está em `referencias/mural_na_batida.md`: `itens` [{ midia ou texto }], `texto`, `linha`, `passo` (os segundos de uma batida), `midia`",
+    "fundo": "\"cor\" (o chão escuro na cor da marca; o padrão) ou \"gravacao\" (o mural sobre a gravação)",
+    "letra": "a fonte: a da marca, ou uma de `fontes lista`",
+    "marca": "\"#rrggbb\": a cor da luz e dos destaques; sem ela, a da conta",
+    "noite": "\"#rrggbb\": o chão, sempre escuro"
+  },
+  "textos": [],
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Número ou nome"
+        },
+        "linha": {
+          "tipo": "texto",
+          "rotulo": "Linha pequena"
+        },
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Começo do vídeo"
+        }
+      }
+    },
+    "fundo": {
+      "tipo": "opcao",
+      "opcoes": [
+        "cor",
+        "gravacao"
+      ],
+      "rotulo": "Fundo"
+    },
+    "marca": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "noite": {
+      "tipo": "cor",
+      "rotulo": "Chão"
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 5.2
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 12,
+    "cenas": [
+      {
+        "em": 0,
+        "jeito": "estoura",
+        "passo": 0.5,
+        "itens": [
+          {
+            "texto": "Bolo de milho"
+          },
+          {
+            "texto": "Pão na chapa"
+          },
+          {
+            "texto": "Broa"
+          },
+          {
+            "texto": "Fornada das 6h"
+          },
+          {
+            "texto": "Café"
+          },
+          {
+            "texto": "Sonho"
+          },
+          {
+            "texto": "Festa junina"
+          },
+          {
+            "texto": "Natal"
+          },
+          {
+            "texto": "Rosca"
+          },
+          {
+            "texto": "Pudim"
+          }
+        ]
+      },
+      {
+        "em": 2.5,
+        "jeito": "numero",
+        "passo": 0.5,
+        "texto": "12",
+        "linha": "Obrigado pelos",
+        "itens": [
+          {
+            "texto": "anos"
+          },
+          {
+            "texto": "juntos"
+          }
+        ]
+      },
+      {
+        "em": 6,
+        "jeito": "suga"
+      },
+      {
+        "em": 7.5,
+        "jeito": "entra",
+        "passo": 0.5,
+        "texto": "13",
+        "linha": "Vem o"
+      },
+      {
+        "em": 10,
+        "jeito": "assina",
+        "texto": "Pão da Vila"
+      }
+    ],
+    "marca": "#e07a2f"
+  },
+  "sons": [
+    {
+      "som": "swish-out",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "estoura"
+        ]
+      },
+      "ganho": 0.2,
+      "sobre": "os cartões estouram"
+    },
+    {
+      "som": "drop-low",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "numero"
+        ]
+      },
+      "ganho": 0.24,
+      "sobre": "o primeiro algarismo cai"
+    },
+    {
+      "som": "implode",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "suga"
+        ]
+      },
+      "atraso": 0.55,
+      "ganho": 0.24,
+      "sobre": "tudo entra na tela"
+    },
+    {
+      "som": "glide",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "entra"
+        ]
+      },
+      "atraso": 0.7,
+      "ganho": 0.2,
+      "sobre": "a câmera entra na tela"
+    },
+    {
+      "som": "sub",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.12,
+      "ganho": 0.24,
+      "sobre": "a marca assina"
+    }
+  ],
+  "tempos": [
+    "cenas[].em"
+  ],
+  "pedacos": {}
+}

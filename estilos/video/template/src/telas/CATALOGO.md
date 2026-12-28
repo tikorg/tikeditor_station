@@ -2141,6 +2141,28 @@ Uma palavra ou uma frase curta, solta sobre a gravação, que chega de um de tri
 projeto cartao por --tela palavra_viva --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"texto":"Agenda cheia","jeito":"pula"}'
 ```
 
+## `pancada`: Pancada na batida
+
+O quadro inteiro reage às batidas da música: um instante antes ele se borra para dentro, na batida acende, dá um tranco e a cor se abre, e faíscas voam. Vale sobre a gravação, as imagens e os outros cartões, de uma vez.
+
+**Quando:** Um vídeo com música marcada em que a energia é o assunto: melhores momentos, lançamento, retrospectiva, treino, evento, abertura, anúncio sem fala. Os segundos saem do comando `batida`, e a imagem troca no mesmo instante do golpe. Nunca com alguém explicando, num assunto sério ou num vídeo calmo. O guia é `referencias/pancada.md`.
+
+**Campos:**
+
+- `batidas`: [{ em, jeito, forca }], até 60: `em` é o segundo da batida (do comando `batida`). `jeito`: "completa" (tudo; o padrão), "zoom" (só o borrão e a aproximação), "luz" (só acende), "tranco" (treme), "respiro" (leve, para as batidas do meio). `forca`: 1 leve, 2 de sempre, 3 a virada (escurece antes e um quadro fica em preto e branco): de 2 a 4 no vídeo. É um segundo DO VÍDEO (não contado do cartão): escreva `fala:"palavras ditas"`.
+- `cor`: "#rrggbb": a cor das faíscas e da luz (opcional; sem ela, a da conta)
+- `faiscas`: false: sem faíscas
+
+**Peças:** nenhuma (o cartão inteiro é uma coisa só)
+
+**Prévia:** `src/telas/pancada/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela pancada --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"cor":"#ffb347","batidas":[{"em":"fala:\"...\"","jeito":"respiro","forca":1},{"em":"fala:\"...\"","jeito":"completa","forca":3},{"em":"fala:\"...\"","jeito":"tranco","forca":2},{"em":"fala:\"...\"","jeito":"zoom","forca":2}]}'
+```
+
 ## `pedestal`: Pedestal
 
 Uma coisa em cima de um pedestal branco, com o preço numa placa da cor da marca. Na palavra que diz que ela é cara ou para poucos, o pedestal cresce, a câmera se afasta, uma escada curta chega do lado e uma seta pontilhada sobe até onde a escada não alcança.

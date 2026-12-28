@@ -10,6 +10,7 @@ import { entradaDaMusica, rampaDaMusica, saidaDaMusica } from "./descida_da_musi
 import { BORRAO_DO_SOCO, FORCA_DO_SOCO, forcaValida, SOCO, socoDaForca } from "./soco";
 import { lerSob, sobAgoraDe, sobNovo, type EstadoDoSob } from "./sob";
 import type { Aparencia, Bipe, Cartao, CurvaDoZoom, Documento, Efeito, EntraDe, Filtro, Midia, Musica, Passagem, PecaProps, PecaSlides, Slide, Sobreposta, Trecho, Zoom } from "./tipos";
+import { golpes, type GolpeLido } from "./pancada";
 import { forcaDaPessoa, pessoasDaPeca, type PessoaNaLinha } from "./recorte";
 import { apagouEm, ehBrilho, erroDaLuzApaga, VEU_DO_BRILHO, type Brilho } from "./luz";
 
@@ -791,6 +792,8 @@ export type Linha = {
   caladoNoQuadro: (f: number) => boolean;
   /** (CONTRATO_PEDIDOS 151) os blocos da pessoa recortada ligados, no tempo, com os pedaços (peca/recorte.ts) */
   pessoas: PessoaNaLinha[];
+  /** (2026-12-27) as batidas em que o quadro inteiro reage (os cartões `pancada`; NaPancada.tsx desenha) */
+  golpes: GolpeLido[];
   /** os blocos da pessoa em `t`, cada um com a força dele no instante (0 a 1) */
   pessoaEm: (t: number) => { bloco: PessoaNaLinha; forca: number }[];
   /** a gravação em `t`, empurrada por uma sobreposta que enche o quadro e entra ou sai deslizando (em larguras) */
@@ -838,7 +841,7 @@ export type Linha = {
 
 const vazia = (fatal: string): Linha => {
   const layout = layoutOf("youtube", "deitado");
-  return { fatal, erros: [fatal], avisos: [], formato: "youtube", orientacao: "deitado", layout, total: FPS, fim: 1, dims: null, trechos: [], zooms: [], camera: () => ({ escala: 1, x: 0, y: 0 }), cameraDoArquivo: () => ({ escala: 1, x: 0, y: 0 }), varreduras: [], varreEm: () => null, cartoes: [], pilha: [], cheias: [], entradas: [], chegamViajando: [], levas: [], cartaoClaroEm: () => false, apoioEm: () => false, tomEm: () => "escuro", sobre: [], musicas: [], efeitos: [], bipes: [], caladoNoQuadro: () => false, pessoas: [], pessoaEm: () => [], empurrada: () => 0, viajando: () => false, janelaAndando: () => false, eixoEm: () => "x", claraoEm: () => 0, veuEm: () => ({ preto: 0, queimado: null, luz: null, apagao: null, forma: null, brilho: null }), nascem: [], saidasDaPeca: {}, sobEm: () => 0, sobAgora: () => null, centralEm: () => false, trechoEm: () => null, fundo: { cor: "#000", midia: null }, fundoPadrao: true, embaixoEm: () => false, cartaoEm: () => false, soltoEm: () => false, midias: {}, pecas: [] };
+  return { fatal, erros: [fatal], avisos: [], formato: "youtube", orientacao: "deitado", layout, total: FPS, fim: 1, dims: null, trechos: [], zooms: [], camera: () => ({ escala: 1, x: 0, y: 0 }), cameraDoArquivo: () => ({ escala: 1, x: 0, y: 0 }), varreduras: [], varreEm: () => null, cartoes: [], pilha: [], cheias: [], entradas: [], chegamViajando: [], levas: [], cartaoClaroEm: () => false, apoioEm: () => false, tomEm: () => "escuro", sobre: [], musicas: [], efeitos: [], bipes: [], caladoNoQuadro: () => false, pessoas: [], golpes: [], pessoaEm: () => [], empurrada: () => 0, viajando: () => false, janelaAndando: () => false, eixoEm: () => "x", claraoEm: () => 0, veuEm: () => ({ preto: 0, queimado: null, luz: null, apagao: null, forma: null, brilho: null }), nascem: [], saidasDaPeca: {}, sobEm: () => 0, sobAgora: () => null, centralEm: () => false, trechoEm: () => null, fundo: { cor: "#000", midia: null }, fundoPadrao: true, embaixoEm: () => false, cartaoEm: () => false, soltoEm: () => false, midias: {}, pecas: [] };
 };
 
 /** As telas que existem (src/telas): quem chama passa, para a linha não importar os componentes. */
@@ -1458,6 +1461,7 @@ export const linhaDe = (doc: PecaProps | null | undefined, telas?: Telas): Linha
     bipes,
     caladoNoQuadro,
     pessoas,
+    golpes: golpes(cartoes.filter(c => c.tela === "pancada").flatMap(c => ((camposNoTempo(c.campos ?? {}, c.em).batidas ?? []) as { em: number }[]).filter(g => g?.em >= c.em - 0.01 && g.em <= c.ate + 0.01))),
     pessoaEm: t => pessoas.flatMap(bloco => {
       const forca = forcaDaPessoa(bloco, t);
       return forca > 0 ? [{ bloco, forca }] : [];

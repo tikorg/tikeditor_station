@@ -210,6 +210,9 @@ import { Leque } from "./leque";
 import lequeJson from "./leque/tela.json";
 import { Janela } from "./janela";
 import janelaJson from "./janela/tela.json";
+// (2026-12-27) pancada: o quadro inteiro reage às batidas da música (peca/NaPancada.tsx)
+import { Pancada } from "./pancada";
+import pancadaJson from "./pancada/tela.json";
 import { Convite } from "./convite";
 import conviteJson from "./convite/tela.json";
 // (2026-12-27) os efeitos dos dois reels: a palavra que chega de vinte jeitos
@@ -332,6 +335,7 @@ export const TELAS = {
   videos: tela(Videos, videosJson),
   adesivo: tela(Adesivo, adesivoJson),
   chuva: tela(Chuva, chuvaJson),
+  pancada: tela(Pancada, pancadaJson),
   placar: tela(Placar, placarJson),
   comparar: tela(Comparar, compararJson),
   canal: tela(Canal, canalJson),

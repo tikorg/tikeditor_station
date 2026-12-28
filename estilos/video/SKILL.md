@@ -270,6 +270,7 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/explicacao-ao-vivo.md` | o jeito "Você explicando": a pessoa num cartão de canto arredondado e, em cima dela, o que ela diz se montando (o prédio, a planta, o mapa, o rosto); ela muda de roupa e vira um personagem |
 | `referencias/reel-de-noticia.md` | o jeito "Notícia", ou a fala conta algo que aconteceu (alguém criou, lançou, descobriu): achar a notícia, confirmar com o cliente, as cenas de cada frase, o ritmo rápido, o sopro antes do corte |
 | `referencias/chamadas.md` | o pedido pede o @, os botões, um QR |
+| `referencias/pancada.md` | um vídeo com música marcada em que a energia é o assunto, ou sem fala: cortar pela batida, a tela `pancada`, o vídeo que roda sem fim |
 | `referencias/som.md` | música (pedida ou não), os efeitos, o que não pode ser ouvido (o bipe), o silêncio |
 | `referencias/legenda.md` | só quando o pedido pede legenda |
 | `referencias/cor.md` | partes com cor diferente, um apoio que destoa, um pedido de cor |

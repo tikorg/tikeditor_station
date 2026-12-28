@@ -1,4 +1,5 @@
 import { FPS } from "../theme";
+import { pancadaEm } from "./pancada";
 import { erroDoEscuro } from "./escuro";
 import { trocasDe } from "./ao_lado";
 import { cobre, daPeca, duracaoDaPeca, PASSAGEM, SAIDA_DO_CARTAO, type Linha, type SobreNaLinha } from "./linha";
@@ -86,7 +87,9 @@ export const quadrosDoNavegador = (linha: Linha): [number, number][] => {
     const nasce = daPecaJanelas.some(([de, ate]) => q >= de && q < ate);
     // (CONTRATO_PEDIDOS 163) o túnel de um corte (a imagem pequena e esticada sobre os riscos): a página desenha
     // (CONTRATO_PEDIDOS 191) a varredura (dois trechos no mesmo quadro, e a linha de luz): a página também
-    if (!v.queimado && !v.luz && !linha.camera(t).borrao && !linha.camera(t).tunel && !linha.varreEm(t) && !desfoca && !linha.pessoaEm(t).length && !luz && !nasce) continue;
+    // (2026-12-27) a pancada mexe no quadro inteiro de uma vez: a página desenha os quadros dela
+    const bate = linha.golpes.length > 0 && pancadaEm(linha.golpes, t, linha.layout.width, linha.layout.height) !== null;
+    if (!bate && !v.queimado && !v.luz && !linha.camera(t).borrao && !linha.camera(t).tunel && !linha.varreEm(t) && !desfoca && !linha.pessoaEm(t).length && !luz && !nasce) continue;
     const ultima = faixas[faixas.length - 1];
     if (ultima && ultima[1] === q) ultima[1] = q + 1;
     else faixas.push([q, q + 1]);

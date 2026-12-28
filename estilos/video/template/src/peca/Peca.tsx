@@ -17,6 +17,7 @@ import { linhaDe } from "./linha";
 import { fixosDasSobres, PorCima, sobresDoQuadro } from "./PorCima";
 import { Veus } from "./Veu";
 import { ComDesfoque } from "./brilho";
+import { NaPancada } from "./NaPancada";
 import { Efeitos, Musicas } from "./Som";
 import type { Caixa, CaixaDePedaco, PecaProps } from "./tipos";
 
@@ -300,6 +301,7 @@ const PecaInteira: React.FC<Props> = props => {
           <AbsoluteFill data-formato={linha.formato} style={slideMarca(marca?.fonte) as React.CSSProperties}>
             <div ref={marco} style={{ display: "none" }} />
             {/* (CONTRATO_PEDIDOS 150) o que um véu de luz desfoca: tudo o que fica embaixo dele */}
+            <NaPancada>
             <ComDesfoque>
             <SobOCartao>
               <Gravacao som={audio === "full" || audio === "voice"} semImagem={soCartoes} />
@@ -314,6 +316,7 @@ const PecaInteira: React.FC<Props> = props => {
             {/* (2026-12-10) a metade de perto de uma tela que atravessa a pessoa (a chuva): por cima dela */}
             <NaFrenteDaPessoa estrito={estrito} />
             </ComDesfoque>
+            </NaPancada>
             <Clarao />
             <Veus />
             {soCartoes && <Camada marco={marco} />}

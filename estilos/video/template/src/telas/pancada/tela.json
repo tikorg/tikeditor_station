@@ -1,0 +1,95 @@
+{
+  "id": "pancada",
+  "nome": "Pancada na batida",
+  "curto": "Pancada",
+  "grupo": "figuras",
+  "resumo": "O quadro inteiro reage às batidas da música: um instante antes ele se borra para dentro, na batida acende, dá um tranco e a cor se abre, e faíscas voam. Vale sobre a gravação, as imagens e os outros cartões, de uma vez.",
+  "quando": "Um vídeo com música marcada em que a energia é o assunto: melhores momentos, lançamento, retrospectiva, treino, evento, abertura, anúncio sem fala. Os segundos saem do comando `batida`, e a imagem troca no mesmo instante do golpe. Nunca com alguém explicando, num assunto sério ou num vídeo calmo. O guia é `referencias/pancada.md`.",
+  "campos": {
+    "batidas": "[{ em, jeito, forca }], até 60: `em` é o segundo da batida (do comando `batida`). `jeito`: \"completa\" (tudo; o padrão), \"zoom\" (só o borrão e a aproximação), \"luz\" (só acende), \"tranco\" (treme), \"respiro\" (leve, para as batidas do meio). `forca`: 1 leve, 2 de sempre, 3 a virada (escurece antes e um quadro fica em preto e branco): de 2 a 4 no vídeo",
+    "cor": "\"#rrggbb\": a cor das faíscas e da luz (opcional; sem ela, a da conta)",
+    "faiscas": "false: sem faíscas"
+  },
+  "origem": "geral",
+  "atravessa": true,
+  "longa": true,
+  "lugar": {
+    "x": 50,
+    "y": 50
+  },
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 1.07
+  },
+  "tipos": {
+    "batidas": {
+      "tipo": "lista",
+      "rotulo": "Batidas",
+      "itens": {
+        "em": {
+          "tipo": "tempo"
+        },
+        "jeito": {
+          "tipo": "opcao",
+          "opcoes": [
+            "completa",
+            "zoom",
+            "luz",
+            "tranco",
+            "respiro"
+          ],
+          "rotulo": "Efeito"
+        },
+        "forca": {
+          "tipo": "numero",
+          "rotulo": "Força"
+        }
+      }
+    },
+    "cor": {
+      "tipo": "cor",
+      "rotulo": "Cor"
+    },
+    "faiscas": {
+      "tipo": "simnao",
+      "rotulo": "Faíscas"
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 3,
+    "lado": "centro",
+    "cor": "#ffb347",
+    "batidas": [
+      {
+        "em": 0.5,
+        "jeito": "respiro",
+        "forca": 1
+      },
+      {
+        "em": 1,
+        "jeito": "completa",
+        "forca": 3
+      },
+      {
+        "em": 1.5,
+        "jeito": "tranco",
+        "forca": 2
+      },
+      {
+        "em": 2,
+        "jeito": "zoom",
+        "forca": 2
+      }
+    ]
+  },
+  "sons": [],
+  "tempos": [
+    "batidas[].em"
+  ],
+  "pedacos": {}
+}

@@ -8445,6 +8445,34 @@
     }
    }
   },
+  "pancada": {
+   "nome": "Pancada na batida",
+   "campos": [
+    "batidas",
+    "cor",
+    "faiscas"
+   ],
+   "sons": [],
+   "tempos": [
+    "batidas[].em"
+   ],
+   "lado": "centro",
+   "lugar": {
+    "x": 50,
+    "y": 50
+   },
+   "atravessa": true,
+   "longa": true,
+   "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+   },
+   "listas": [
+    "batidas"
+   ],
+   "pedacos": {},
+   "tiposDasPecas": {}
+  },
   "pedestal": {
    "nome": "Pedestal",
    "campos": [

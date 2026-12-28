@@ -39,6 +39,9 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | as partes de um curso, de um acervo, de um serviço | `pasta_viva` (`pastas`) | animado | sim |
 | quantas aulas, páginas ou modelos existem, espalhados | `pasta_viva` (`folhas`) | animado | sim |
 | muitas opções, as recusadas e a que fica | `pasta_viva` (`mural`) | animado | sim |
+| muitos vídeos ou fotos do cliente de uma vez, com a música | `mural_na_batida` (`estoura`) | animado | sim |
+| um número que cai e vira janela para os vídeos | `mural_na_batida` (`numero`) | animado | sim |
+| tudo puxado para dentro de uma tela, e a câmera entra nela | `mural_na_batida` (`suga`, `entra`) | animado | sim |
 | uma lista de conferir que se revela na fala | `pasta_viva` (`confere`) | animado | sim |
 | uma pergunta e a resposta | `filme_continuo` (`conversa`) | animado | sim |
 | uma agenda que enche | `filme_continuo` (`grade`) | animado | sim |
