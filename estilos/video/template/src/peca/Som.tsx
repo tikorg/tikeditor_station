@@ -4,6 +4,7 @@ import { FPS } from "../theme";
 import { enderecoDe, useEnderecoFixo, useLinha } from "./contexto";
 import { vizinhasDe, volumeDaMusicaEm } from "./descida_da_musica";
 import { ARQUIVO_DO_BIPE, VOLUME_DO_BIPE } from "./linha";
+import { noMisturador } from "./misturador";
 import type { Midia, Musica } from "./tipos";
 
 /* O som que não é o da gravação: as músicas, cada uma no trecho dela (entra em `entraDur`, sai em `saiDur`:
@@ -52,7 +53,7 @@ export const Musicas: React.FC = () => {
 /** (2026-11-19) O áudio de uma música no endereço com que ele montou (`useEnderecoFixo`). */
 const AudioDaMusica: React.FC<{ midia: Midia; volume: number }> = ({ midia, volume }) => {
   const src = useEnderecoFixo(midia);
-  return src ? <Audio src={src} loop volume={volume} /> : null;
+  return src ? <Audio src={src} loop volume={volume} {...noMisturador()} /> : null;
 };
 
 /** O mesmo `master` do kit: um efeito-arquivo soa no nível dos outros. */
@@ -61,7 +62,7 @@ const MASTER_DOS_EFEITOS = 0.9;
 /** (2026-11-20) O áudio de um efeito-arquivo no endereço com que ele montou, como o da música. */
 const AudioDoEfeito: React.FC<{ midia: Midia; volume: number }> = ({ midia, volume }) => {
   const src = useEnderecoFixo(midia);
-  return src ? <Audio src={src} volume={volume} /> : null;
+  return src ? <Audio src={src} volume={volume} {...noMisturador()} /> : null;
 };
 
 /* Os efeitos: os do kit pelo `Sfx`; um som de banco (`midia`, 2026-11-18) inteiro, no ganho que o leva ao nível do
@@ -104,7 +105,7 @@ export const Bipes: React.FC = () => {
         const montar = noVideo ? { premountFor: FPS, style: { pointerEvents: "none" as const } } : { layout: "none" as const };
         return (
           <Sequence key={b.id} from={b.f0} durationInFrames={b.f1 - b.f0} {...montar} name={`bipe · ${b.id}`}>
-            <Audio src={src} loop volume={VOLUME_DO_BIPE} pauseWhenBuffering />
+            <Audio src={src} loop volume={VOLUME_DO_BIPE} pauseWhenBuffering {...noMisturador()} />
           </Sequence>
         );
       })}

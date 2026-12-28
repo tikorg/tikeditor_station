@@ -1,5 +1,6 @@
 import { Audio, getRemotionEnvironment, Sequence, staticFile, useVideoConfig } from "remotion";
 import { useMemo } from "react";
+import { noMisturador } from "../peca/misturador";
 import { KIT, keyChoices, type SfxEvent } from "./kit";
 
 /** Plays a score: every event is one <Audio> placed on its frame. `master` scales the whole track. A key
@@ -20,7 +21,7 @@ export const Sfx: React.FC<{ events: SfxEvent[]; master?: number }> = ({ events,
         const key = keys[i];
         return (
           <Sequence key={`${event.kind}-${i}`} from={Math.max(0, Math.round((event.t - sound.lead) * fps))} layout="none" name={`${event.kind} · ${event.on ?? ""}`}>
-            <Audio src={staticFile(key ? key.file : sound.file)} volume={(event.gain ?? sound.gain) * (key ? key.factor : 1) * master} />
+            <Audio src={staticFile(key ? key.file : sound.file)} volume={(event.gain ?? sound.gain) * (key ? key.factor : 1) * master} {...noMisturador()} />
           </Sequence>
         );
       })}

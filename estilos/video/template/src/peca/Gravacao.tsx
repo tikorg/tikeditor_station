@@ -13,6 +13,7 @@ import { Bipes } from "./Som";
 import { PessoaNaGravacao } from "./Pessoa";
 import { BeiraDaCaixa, foraDaCaixa, LinhaDeLuz } from "./varredura";
 import { luzFeitaDo, quadrosDasPartes, type ParteDaLuz } from "./luz_feita";
+import { noMisturador } from "./misturador";
 import { useFalhaDaMidia } from "./falhas";
 import { cobre, FILTRO, RAMPA_DO_SOM, transformDaJanela, type Camera, type Linha, type TrechoNaLinha } from "./linha";
 import type { Midia } from "./tipos";
@@ -57,7 +58,7 @@ const ParteDaLuzNoTrecho: React.FC<{ t: TrechoNaLinha; parte: ParteDaLuz; midia:
 const VideoDoTrecho: React.FC<{ t: TrechoNaLinha; midia: Midia; src: string; volume: number; lugar: React.CSSProperties }> = ({ t, midia, src, volume, lugar }) => {
   const calado = useLinha()!.caladoNoQuadro;
   const partes = luzFeitaDo(t, midia);
-  if (!partes) return <VideoDaMidia midia={midia} src={src} muted={volume <= 0} volume={volumeDe(t, volume, calado)} trimBefore={Math.round(t.de * FPS)} playbackRate={t.velocidade} pauseWhenBuffering style={lugar} />;
+  if (!partes) return <VideoDaMidia midia={midia} src={src} muted={volume <= 0} volume={volumeDe(t, volume, calado)} {...(volume > 0 ? noMisturador(t.velocidade) : {})} trimBefore={Math.round(t.de * FPS)} playbackRate={t.velocidade} pauseWhenBuffering style={lugar} />;
   // o player monta a próxima parte 1 s antes, como os trechos (`Trechos`)
   const premontar = getRemotionEnvironment().isPlayer ? FPS : 0;
   return (
@@ -384,7 +385,7 @@ const SomDoTrecho: React.FC<{ t: TrechoNaLinha; midia: Midia }> = ({ t, midia })
     return () => el.removeEventListener("error", ouvir);
   }, [aoFalhar, src, fora]);
   if (fora || !src) return null;
-  return <Audio ref={ref} src={src} trimBefore={Math.round(t.de * FPS)} playbackRate={t.velocidade} volume={volumeDe(t, t.volume / 100, calado)} pauseWhenBuffering />;
+  return <Audio ref={ref} src={src} trimBefore={Math.round(t.de * FPS)} playbackRate={t.velocidade} volume={volumeDe(t, t.volume / 100, calado)} pauseWhenBuffering {...noMisturador(t.velocidade)} />;
 };
 
 /** (2026-11-22) O caminho rápido do render: a gravação vem do ffmpeg, por baixo, e o `escuro` do trecho do instante
