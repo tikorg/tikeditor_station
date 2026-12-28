@@ -3,13 +3,13 @@
   "nome": "Pessoa viva",
   "curto": "Efeito na pessoa",
   "grupo": "figuras",
-  "resumo": "Por um ou dois segundos a própria gravação vira o efeito: a pessoa que fala é recortada e a cena muda em volta dela (a sala vira papel, ela se multiplica, o quadro se abre em camadas, vira jornal, vira mangá, ela se desfaz em pontinhos), e volta para a gravação sozinha.",
-  "quando": "Na frase que tem uma imagem dentro, com UMA pessoa falando para a câmera: \"eu queria ser dez\" → fila; \"das nove às seis\" → relogio; \"saiu até no jornal\" → jornal; \"cem posts em trinta dias\" → parede; \"me manda um áudio\" → audio. A tabela de cada efeito está em `referencias/pessoa-viva.md`: escolha pelo que a frase diz, nunca pelo enfeite. De 1 a 2 s cada, um a cada 8 a 10 s no máximo, cada um uma vez só no vídeo. A estação recorta a pessoa nesse trecho (uns 17 s de máquina por segundo). Nunca com duas pessoas no quadro, com a pessoa pequena ou de costas, nem em cima de um cartão que ocupa o rosto.",
+  "resumo": "Por um ou dois segundos a própria gravação vira o efeito: a pessoa que fala é recortada e a cena muda em volta dela (a sala vira papel, ela se multiplica, o quadro se abre em camadas, vira jornal, vira mangá, vira capa de revista, as imagens do cliente giram em volta dela, a parede vira uma tela ou um gráfico, ela se desfaz em pontinhos), e volta para a gravação sozinha.",
+  "quando": "Na frase que tem uma imagem dentro, com UMA pessoa falando para a câmera: \"eu queria ser dez\" → fila; \"das nove às seis\" → relogio; \"saiu até no jornal\" → jornal; \"cem posts em trinta dias\" → parede; \"me manda um áudio\" → audio; \"olha tudo que eu já postei\" → mural; \"de vinte para noventa\" → grafico; \"entra no meu site\" → tela. A tabela de cada efeito está em `referencias/pessoa-viva.md`: escolha pelo que a frase diz, nunca pelo enfeite. De 1 a 2 s cada, um a cada 8 a 10 s no máximo, cada um uma vez só no vídeo. A estação recorta a pessoa nesse trecho (uns 17 s de máquina por segundo). Nunca com duas pessoas no quadro, com a pessoa pequena ou de costas, nem em cima de um cartão que ocupa o rosto.",
   "campos": {
-    "efeito": "qual: \"selecao\", \"fila\", \"relogio\", \"teclado\", \"anel\", \"codigo\", \"parede\", \"mergulho\", \"comentario\", \"camadas\", \"rabisco\", \"corte\", \"etiquetas\", \"foco\", \"cedula\", \"audio\", \"manga\", \"aproxima\", \"jornal\", \"sopro\"",
-    "texto": "a palavra do efeito, com as palavras da fala: o nome na etiqueta (selecao), a palavra digitada (teclado), a do anel, a que vira letra (codigo), o rótulo do número (parede), a que a câmera atravessa (mergulho), o comentário, a palavra enorme (rabisco, manga, camadas), a manchete (jornal), o que vai escrito na cédula",
-    "apoio": "a segunda linha, quando há: o começo da frase (teclado), a linha à mão (rabisco), o nome do jornal, a resposta (comentario), \"Entregue\" (audio), o valor escrito na cédula (\"R$ 100\")",
-    "itens": "[{ texto }]: as etiquetas que se empilham (etiquetas), as palavras nos raios (relogio), os nomes das quatro camadas (camadas)",
+    "efeito": "qual: \"selecao\", \"fila\", \"relogio\", \"teclado\", \"anel\", \"codigo\", \"parede\", \"mergulho\", \"comentario\", \"camadas\", \"rabisco\", \"corte\", \"etiquetas\", \"foco\", \"cedula\", \"audio\", \"manga\", \"aproxima\", \"jornal\", \"sopro\", \"orbita\", \"mural\", \"solta\", \"moldura\", \"recortes\", \"grafico\", \"recuo\", \"tela\", \"colagem\", \"giz\", \"capa\", \"vidro\", \"aparelho\", \"quadro\", \"atravessa\"",
+    "texto": "a palavra do efeito, com as palavras da fala: o nome na etiqueta (selecao), a palavra digitada (teclado), a do anel, a que vira letra (codigo), o rótulo do número (parede), a que a câmera atravessa (mergulho), o comentário, a palavra enorme (rabisco, manga, camadas), a manchete (jornal), o que vai escrito na cédula, a frase digitada (solta), o @ (moldura), a etiqueta da virada (grafico), o nome do arquivo (recuo), o título da página sem imagem (tela), a palavra em letras recortadas (colagem, até 8 letras), o nome da revista (capa) e a palavra de vidro (vidro), o botão tocado (aparelho), o título do quadro (quadro)",
+    "apoio": "a segunda linha, quando há: o começo da frase (teclado), a linha à mão (rabisco), o nome do jornal, a resposta (comentario), \"Entregue\" (audio), o valor escrito na cédula (\"R$ 100\"), o título da página (solta), a frase do vídeo (moldura), o título do painel (recuo), o endereço da janela (tela), a linha do pé (capa), o nome de quem conversa (aparelho)",
+    "itens": "[{ texto, imagem, valor, desenho }]. `texto`: as etiquetas (etiquetas), as palavras nos raios (relogio), as quatro camadas (camadas), os recortes de papel (recortes, 4 a 10, o último é o que importa), os passos (recuo e quadro, até 5), as mensagens (aparelho, até 4: a 1ª é do outro, a 2ª é da pessoa), as linhas da página (tela), as chamadas (capa, até 3), o nome de cada ponto (grafico). `imagem`: uma imagem do cliente (orbita e mural, 4 a 8; solta, 3 a 6; tela, 1). `valor`: o número de cada ponto (grafico, 3 a 8). `desenho` (giz, até 4): \"coracao\", \"estrela\", \"lampada\", \"raio\", \"relogio\", \"dinheiro\", \"seta\", \"certo\", \"errado\", \"casa\", \"balao\", \"camera\"",
     "numero": "o número que conta: parede, curtidas do comentario, valor da cedula",
     "cor": "a cor forte (\"#rrggbb\"; opcional, padrão a da conta)",
     "vazio": "só no sopro, foco e aproxima: uma foto do mesmo enquadramento sem a pessoa (opcional; sem ela, a parede é completada)"
@@ -48,7 +48,22 @@
         "manga",
         "aproxima",
         "jornal",
-        "sopro"
+        "sopro",
+        "orbita",
+        "mural",
+        "solta",
+        "moldura",
+        "recortes",
+        "grafico",
+        "recuo",
+        "tela",
+        "colagem",
+        "giz",
+        "capa",
+        "vidro",
+        "aparelho",
+        "quadro",
+        "atravessa"
       ],
       "rotulo": "Efeito"
     },
@@ -62,11 +77,37 @@
     },
     "itens": {
       "tipo": "lista",
-      "rotulo": "Etiquetas",
+      "rotulo": "Itens",
       "itens": {
         "texto": {
           "tipo": "texto",
           "rotulo": "Palavra"
+        },
+        "imagem": {
+          "tipo": "midia",
+          "rotulo": "Imagem"
+        },
+        "valor": {
+          "tipo": "numero",
+          "rotulo": "Valor"
+        },
+        "desenho": {
+          "tipo": "opcao",
+          "opcoes": [
+            "coracao",
+            "estrela",
+            "lampada",
+            "raio",
+            "relogio",
+            "dinheiro",
+            "seta",
+            "certo",
+            "errado",
+            "casa",
+            "balao",
+            "camera"
+          ],
+          "rotulo": "Desenho"
         }
       }
     },
@@ -390,6 +431,318 @@
         ]
       },
       "sobre": "a pessoa se desfaz"
+    },
+    {
+      "som": "air-long",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "orbita"
+        ]
+      },
+      "sobre": "as imagens giram"
+    },
+    {
+      "som": "rise",
+      "em": "entrada",
+      "atraso": 0.02,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "mural"
+        ]
+      },
+      "sobre": "a parede enche"
+    },
+    {
+      "som": "paper-slide",
+      "em": "entrada",
+      "atraso": 0.24,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "solta"
+        ]
+      },
+      "sobre": "as imagens caem na caixa"
+    },
+    {
+      "som": "typing",
+      "em": "entrada",
+      "atraso": 0.9,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "solta"
+        ]
+      },
+      "sobre": "a frase é digitada"
+    },
+    {
+      "som": "whoosh-smooth",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "moldura"
+        ]
+      },
+      "sobre": "a gravação encolhe"
+    },
+    {
+      "som": "pop-tiny",
+      "em": "entrada",
+      "atraso": 0.5,
+      "ganho": 0.18,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "moldura"
+        ]
+      },
+      "sobre": "os ícones entram"
+    },
+    {
+      "som": "paper-slide",
+      "em": "entrada",
+      "atraso": 0.02,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "recortes"
+        ]
+      },
+      "sobre": "o primeiro papel cai"
+    },
+    {
+      "som": "stamp",
+      "em": "entrada",
+      "atraso": 0.95,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "recortes"
+        ]
+      },
+      "sobre": "o que importa bate"
+    },
+    {
+      "som": "glide",
+      "em": "entrada",
+      "atraso": 0.12,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "grafico"
+        ]
+      },
+      "sobre": "a linha corre"
+    },
+    {
+      "som": "sparkle",
+      "em": "entrada",
+      "atraso": 0.95,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "grafico"
+        ]
+      },
+      "sobre": "a virada acende"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "recuo"
+        ]
+      },
+      "sobre": "a câmera recua"
+    },
+    {
+      "som": "success-clear",
+      "em": "entrada",
+      "atraso": 1.4,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "recuo"
+        ]
+      },
+      "sobre": "tudo conferido"
+    },
+    {
+      "som": "whoosh-quick",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "tela"
+        ]
+      },
+      "sobre": "a sala vira a tela"
+    },
+    {
+      "som": "paper-crinkle",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.26,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "colagem"
+        ]
+      },
+      "sobre": "o papel entra"
+    },
+    {
+      "som": "write-sign",
+      "em": "entrada",
+      "atraso": 0.8,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "colagem"
+        ]
+      },
+      "sobre": "o círculo à mão"
+    },
+    {
+      "som": "write-scribble",
+      "em": "entrada",
+      "atraso": 0.08,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "giz"
+        ]
+      },
+      "sobre": "o giz corre"
+    },
+    {
+      "som": "camera-classic",
+      "em": "entrada",
+      "atraso": 0.02,
+      "ganho": 0.24,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "capa"
+        ]
+      },
+      "sobre": "a foto da capa"
+    },
+    {
+      "som": "glass-1",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "vidro"
+        ]
+      },
+      "sobre": "o vidro aparece"
+    },
+    {
+      "som": "shimmer",
+      "em": "entrada",
+      "atraso": 0.5,
+      "ganho": 0.16,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "vidro"
+        ]
+      },
+      "sobre": "o reflexo passa"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "aparelho"
+        ]
+      },
+      "sobre": "o celular entra"
+    },
+    {
+      "som": "notify-message",
+      "em": "entrada",
+      "atraso": 0.32,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "aparelho"
+        ]
+      },
+      "sobre": "a mensagem chega"
+    },
+    {
+      "som": "air-short",
+      "em": "entrada",
+      "atraso": 0,
+      "ganho": 0.2,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "quadro"
+        ]
+      },
+      "sobre": "o quadro entra"
+    },
+    {
+      "som": "confirm-tone",
+      "em": "entrada",
+      "atraso": 0.42,
+      "ganho": 0.18,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "quadro"
+        ]
+      },
+      "sobre": "o primeiro item é conferido"
+    },
+    {
+      "som": "whoosh-deep",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.28,
+      "seIgual": {
+        "campo": "efeito",
+        "valores": [
+          "atravessa"
+        ]
+      },
+      "sobre": "a câmera mergulha"
     }
   ],
   "pedacos": {}

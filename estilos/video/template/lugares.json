@@ -9041,6 +9041,318 @@
       ]
      },
      "sobre": "a pessoa se desfaz"
+    },
+    {
+     "som": "air-long",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.22,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "orbita"
+      ]
+     },
+     "sobre": "as imagens giram"
+    },
+    {
+     "som": "rise",
+     "em": "entrada",
+     "atraso": 0.02,
+     "ganho": 0.22,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "mural"
+      ]
+     },
+     "sobre": "a parede enche"
+    },
+    {
+     "som": "paper-slide",
+     "em": "entrada",
+     "atraso": 0.24,
+     "ganho": 0.24,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "solta"
+      ]
+     },
+     "sobre": "as imagens caem na caixa"
+    },
+    {
+     "som": "typing",
+     "em": "entrada",
+     "atraso": 0.9,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "solta"
+      ]
+     },
+     "sobre": "a frase é digitada"
+    },
+    {
+     "som": "whoosh-smooth",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.24,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "moldura"
+      ]
+     },
+     "sobre": "a gravação encolhe"
+    },
+    {
+     "som": "pop-tiny",
+     "em": "entrada",
+     "atraso": 0.5,
+     "ganho": 0.18,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "moldura"
+      ]
+     },
+     "sobre": "os ícones entram"
+    },
+    {
+     "som": "paper-slide",
+     "em": "entrada",
+     "atraso": 0.02,
+     "ganho": 0.26,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "recortes"
+      ]
+     },
+     "sobre": "o primeiro papel cai"
+    },
+    {
+     "som": "stamp",
+     "em": "entrada",
+     "atraso": 0.95,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "recortes"
+      ]
+     },
+     "sobre": "o que importa bate"
+    },
+    {
+     "som": "glide",
+     "em": "entrada",
+     "atraso": 0.12,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "grafico"
+      ]
+     },
+     "sobre": "a linha corre"
+    },
+    {
+     "som": "sparkle",
+     "em": "entrada",
+     "atraso": 0.95,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "grafico"
+      ]
+     },
+     "sobre": "a virada acende"
+    },
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.24,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "recuo"
+      ]
+     },
+     "sobre": "a câmera recua"
+    },
+    {
+     "som": "success-clear",
+     "em": "entrada",
+     "atraso": 1.4,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "recuo"
+      ]
+     },
+     "sobre": "tudo conferido"
+    },
+    {
+     "som": "whoosh-quick",
+     "em": "entrada",
+     "atraso": 0.1,
+     "ganho": 0.24,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "tela"
+      ]
+     },
+     "sobre": "a sala vira a tela"
+    },
+    {
+     "som": "paper-crinkle",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.26,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "colagem"
+      ]
+     },
+     "sobre": "o papel entra"
+    },
+    {
+     "som": "write-sign",
+     "em": "entrada",
+     "atraso": 0.8,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "colagem"
+      ]
+     },
+     "sobre": "o círculo à mão"
+    },
+    {
+     "som": "write-scribble",
+     "em": "entrada",
+     "atraso": 0.08,
+     "ganho": 0.24,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "giz"
+      ]
+     },
+     "sobre": "o giz corre"
+    },
+    {
+     "som": "camera-classic",
+     "em": "entrada",
+     "atraso": 0.02,
+     "ganho": 0.24,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "capa"
+      ]
+     },
+     "sobre": "a foto da capa"
+    },
+    {
+     "som": "glass-1",
+     "em": "entrada",
+     "atraso": 0.05,
+     "ganho": 0.22,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "vidro"
+      ]
+     },
+     "sobre": "o vidro aparece"
+    },
+    {
+     "som": "shimmer",
+     "em": "entrada",
+     "atraso": 0.5,
+     "ganho": 0.16,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "vidro"
+      ]
+     },
+     "sobre": "o reflexo passa"
+    },
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.22,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "aparelho"
+      ]
+     },
+     "sobre": "o celular entra"
+    },
+    {
+     "som": "notify-message",
+     "em": "entrada",
+     "atraso": 0.32,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "aparelho"
+      ]
+     },
+     "sobre": "a mensagem chega"
+    },
+    {
+     "som": "air-short",
+     "em": "entrada",
+     "atraso": 0,
+     "ganho": 0.2,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "quadro"
+      ]
+     },
+     "sobre": "o quadro entra"
+    },
+    {
+     "som": "confirm-tone",
+     "em": "entrada",
+     "atraso": 0.42,
+     "ganho": 0.18,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "quadro"
+      ]
+     },
+     "sobre": "o primeiro item é conferido"
+    },
+    {
+     "som": "whoosh-deep",
+     "em": "entrada",
+     "atraso": 0.1,
+     "ganho": 0.28,
+     "seIgual": {
+      "campo": "efeito",
+      "valores": [
+       "atravessa"
+      ]
+     },
+     "sobre": "a câmera mergulha"
     }
    ],
    "tempos": [],

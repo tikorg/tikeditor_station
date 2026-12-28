@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { AbsoluteFill, cancelRender, getRemotionEnvironment, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, cancelRender, Freeze, getRemotionEnvironment, Sequence, useCurrentFrame } from "remotion";
 import { FPS, useLayout } from "../../theme";
 import { VideoDaMidia, useCorDoQuadro } from "../../peca/cor";
 import { useEnderecoFixo, useLinha } from "../../peca/contexto";
@@ -28,6 +28,9 @@ export type Cena = {
   pessoa: Tela2D;
   vazio: () => Tela2D;
   cab: Cabeca;
+  /** (`noCorte`) quando a gravação corta embaixo do cartão, em segundos desde a entrada, e o último quadro de antes do corte */
+  corte?: number;
+  antes?: { fundo: Tela2D; pessoa: Tela2D; cab: Cabeca };
   /** uma folha de trabalho do tamanho do quadro, limpa, na mesma escala */
   folha: (n: number) => { tela: Tela2D; ctx: CanvasRenderingContext2D };
   /** os pixels de uma imagem em `cols` × `lins` (RGBA) */
@@ -110,10 +113,11 @@ const fecharBuraco = (px: Uint8ClampedArray, c: number, l: number): Uint8Clamped
   return saida;
 };
 
-type Oficina = { fundo: Tela2D; pessoa: Tela2D; folhas: Tela2D[]; pequenas: Map<string, Tela2D> };
+type Oficina = { fundo: Tela2D; pessoa: Tela2D; antes?: { fundo: Tela2D; pessoa: Tela2D }; folhas: Tela2D[]; pequenas: Map<string, Tela2D> };
+type Montada = Oficina & { webgl: Tela2D; pintor: Pintor | null };
 
 /** Pinta um quadro do efeito: `o.fundo` e `o.pessoa` já estão prontos, no tamanho do quadro. */
-const pintarCena = (tela: Tela2D, o: Oficina, { W, H, q, u, d, sala: sala0, pintar }: { W: number; H: number; q: number; u: number; d: number; sala: ((destino: Tela2D) => void) | null; pintar: (cena: Cena) => void }) => {
+const pintarCena = (tela: Tela2D, o: Oficina, { W, H, q, u, d, sala: sala0, corte, antes, pintar }: { W: number; H: number; q: number; u: number; d: number; sala: ((destino: Tela2D) => void) | null; corte?: number; antes?: { fundo: Tela2D; pessoa: Tela2D }; pintar: (cena: Cena) => void }) => {
   if (tela.width !== o.fundo.width || tela.height !== o.fundo.height) [tela.width, tela.height] = [o.fundo.width, o.fundo.height];
   const ctx = pincel(tela);
   const amostra = (imagem: Tela2D, cols: number, lins: number) => {
@@ -178,8 +182,16 @@ const pintarCena = (tela: Tela2D, o: Oficina, { W, H, q, u, d, sala: sala0, pint
   ctx.clearRect(0, 0, tela.width, tela.height);
   ctx.setTransform(q, 0, 0, q, 0, 0);
   ctx.save();
-  pintar({ ctx, W, H, u, d, fundo: o.fundo, pessoa: o.pessoa, vazio: semEla, cab, folha, amostra });
+  pintar({ ctx, W, H, u, d, fundo: o.fundo, pessoa: o.pessoa, vazio: semEla, cab, corte, antes: antes ? { fundo: antes.fundo, pessoa: antes.pessoa, cab: acharCabeca(amostra(antes.pessoa, cols, lins), cols, lins, W, H) } : undefined, folha, amostra });
   ctx.restore();
+};
+
+/** Um vídeo parado num quadro. No render o relógio anda com uma <Sequence> (o <Freeze> não segura o quadro de um vídeo lá); no player,
+    o <Freeze>, que também para de tocar. */
+const Parado: React.FC<{ quadro: number; children: React.ReactNode }> = ({ quadro, children }) => {
+  const frame = useCurrentFrame();
+  if (!getRemotionEnvironment().isRendering) return <Freeze frame={quadro}>{children}</Freeze>;
+  return <Sequence from={frame - quadro} layout="none">{children}</Sequence>;
 };
 
 /** Fora de um documento (a prévia da biblioteca) não há gravação: uma silhueta neutra faz o papel da pessoa. */
@@ -201,40 +213,47 @@ const Silhueta: React.FC<{ em: number; ate: number; pintar: (cena: Cena) => void
   return <canvas ref={alvo} style={{ position: "absolute", inset: 0, width: W, height: H }} />;
 };
 
-type Props = { t: TrechoNaLinha; pedaco: PedacoDaPessoa; em: number; ate: number; vazio?: HTMLImageElement | null; pintar: (cena: Cena) => void };
+type Props = { t: TrechoNaLinha; pedaco: PedacoDaPessoa; em: number; ate: number; vazio?: HTMLImageElement | null; naGravacao?: boolean; corte?: number; veio?: { t: TrechoNaLinha; pedaco: PedacoDaPessoa }; pintar: (cena: Cena) => void };
 
-const Pedaco: React.FC<Props> = ({ t, pedaco, em, ate, vazio, pintar }) => {
+const Pedaco: React.FC<Props> = ({ t, pedaco, em, ate, vazio, naGravacao = false, corte, veio, pintar }) => {
   const frame = useCurrentFrame();
   const linha = useLinha()!;
-  const { width: W, height: H } = useLayout();
+  const { width: WQ, height: HQ } = useLayout();
+  // `naGravacao`: a cena do efeito é a caixa da gravação, não o quadro (uma gravação em pé num vídeo deitado)
+  const area = naGravacao ? t.caixa : { left: 0, top: 0, width: WQ, height: HQ }, X0 = area.left, Y0 = area.top, W = area.width, H = area.height;
   const seg = (pedaco.f0 + frame) / FPS;
   const cam = linha.camera(seg);
   const lugar = lugarDe(t, linha.dims);
   const src = useEnderecoFixo(t.figura!);
   const srcPessoa = useEnderecoFixo({ url: pedaco.recorte!.url });
   const cor = useCorDoQuadro(t.figura!);
+  // o último quadro de antes do corte (`veio`), na câmera daquele instante
+  const camVeio = veio ? linha.camera((veio.pedaco.f1 - 1) / FPS) : cam, lugarVeio = veio ? lugarDe(veio.t, linha.dims) : lugar;
+  const srcVeio = useEnderecoFixo((veio?.t ?? t).figura!), srcPessoaVeio = useEnderecoFixo({ url: (veio?.pedaco ?? pedaco).recorte!.url }), corVeio = useCorDoQuadro((veio?.t ?? t).figura!);
   // no editor a conta é feita em meia resolução: o efeito toca sem engasgar num celular
   const q = getRemotionEnvironment().isPlayer ? 0.5 : 1;
   const alvo = useRef<HTMLCanvasElement>(null);
-  const deFundo = useRef<Fonte | null>(null), dePessoa = useRef<Fonte | null>(null);
-  const oficina = useRef<{ webgl: Tela2D; pintor: Pintor | null; fundo: Tela2D; pessoa: Tela2D; folhas: Tela2D[]; pequenas: Map<string, Tela2D> } | null>(null);
+  const deFundo = useRef<Fonte | null>(null), dePessoa = useRef<Fonte | null>(null), veioFundo = useRef<Fonte | null>(null), veioPessoa = useRef<Fonte | null>(null);
+  const oficina = useRef<Montada | null>(null);
   const falhou = useRef(false);
   const desenhar = useCallback(() => {
     const tela = alvo.current, f = deFundo.current, p = dePessoa.current;
-    if (!tela || !f || !p || falhou.current) return;
+    const vf = veioFundo.current, vp = veioPessoa.current;
+    if (!tela || !f || !p || falhou.current || (veio && (!vf || !vp))) return;
     const [fw, fh] = tamanhoDe(f), [pw, ph] = tamanhoDe(p);
     if (!fw || !fh || !pw || !ph) return;
     try {
-      const o = (oficina.current ??= { webgl: crua(2, 2), pintor: null, fundo: nova(W * q, H * q), pessoa: nova(W * q, H * q), folhas: [], pequenas: new Map() });
+      const o: Montada = (oficina.current ??= { webgl: crua(2, 2), pintor: null, fundo: nova(W * q, H * q), pessoa: nova(W * q, H * q), folhas: [], pequenas: new Map() });
       o.pintor ??= pintorWebGL(o.webgl) ?? pintor2D(o.webgl);
       o.pintor.pintar(p, pw, ph, { porCima: true, luzFundo: 1, luzPessoa: 1, forca: 1 });
-      const b = t.caixa;
+      const encher = (destino: Tela2D, imagem: CanvasImageSource, deQual = { t, lugar, cam, cor }) => {
+      const { t, lugar, cam, cor } = deQual, b = t.caixa;
       const [lx, ly, lw, lh] = [lugar.left, lugar.top, lugar.width, lugar.height].map((v, i) => (typeof v === "number" ? v : i === 2 ? b.width : i === 3 ? b.height : 0)) as [number, number, number, number];
-      const encher = (destino: Tela2D, imagem: CanvasImageSource) => {
         const c = destino.getContext("2d")!;
         c.setTransform(q, 0, 0, q, 0, 0);
         c.clearRect(0, 0, W, H);
         c.save();
+        c.translate(-X0, -Y0);
         c.beginPath(); c.rect(b.left, b.top, b.width, b.height); c.clip();
         c.translate(b.left + cam.x, b.top + cam.y); c.scale(cam.escala, cam.escala);
         // (a cor da extração, desfeita como na gravação de baixo: cor.tsx)
@@ -245,15 +264,24 @@ const Pedaco: React.FC<Props> = ({ t, pedaco, em, ate, vazio, pintar }) => {
       encher(o.fundo, f);
       encher(o.pessoa, o.webgl);
       // no render cada quadro se pinta uma vez só, quando os DOIS vídeos dele chegaram (e nunca com o do quadro anterior)
+      if (veio && vf && vp) {
+        const [vw, vh] = tamanhoDe(vp), foi = { t: veio.t, lugar: lugarVeio, cam: camVeio, cor: corVeio };
+        if (!vw || !vh) return;
+        o.antes ??= { fundo: nova(W * q, H * q), pessoa: nova(W * q, H * q) };
+        encher(o.antes.fundo, vf, foi);
+        o.pintor.pintar(vp, vw, vh, { porCima: true, luzFundo: 1, luzPessoa: 1, forca: 1 });
+        encher(o.antes.pessoa, o.webgl, foi);
+      }
+      // (o quadro de antes do corte está parado e chega uma vez só: apagado aqui, os quadros seguintes da mesma aba não se pintavam)
       if (getRemotionEnvironment().isRendering) deFundo.current = dePessoa.current = null;
-      pintarCena(tela, o, { W, H, q, u: seg - em, d: ate - em, sala: vazio ? c => encher(c, vazio) : null, pintar });
+      pintarCena(tela, o, { W, H, q, u: seg - em, d: ate - em, sala: vazio ? c => encher(c, vazio) : null, corte, antes: veio ? o.antes : undefined, pintar });
     } catch (erro) {
       // no render um efeito que não desenha para o vídeo com o motivo; no editor ele some e a gravação aparece
       falhou.current = true;
       if (getRemotionEnvironment().isRendering) cancelRender(new Error(`o efeito na pessoa não desenhou: ${erro instanceof Error ? erro.message : String(erro)}`));
       else tela.style.display = "none";
     }
-  }, [W, H, q, t, lugar.left, lugar.top, lugar.width, lugar.height, cam.x, cam.y, cam.escala, cor, seg, em, ate, vazio, pintar]);
+  }, [X0, Y0, W, H, q, t, lugar.left, lugar.top, lugar.width, lugar.height, cam.x, cam.y, cam.escala, cor, seg, em, ate, vazio, corte, veio?.pedaco.f1, camVeio.x, camVeio.y, camVeio.escala, corVeio, pintar]);
   // os dois vídeos chegam cada um na sua hora: quem chega por último pinta o quadro certo
   const agora = useRef(desenhar);
   agora.current = desenhar;
@@ -261,29 +289,39 @@ const Pedaco: React.FC<Props> = ({ t, pedaco, em, ate, vazio, pintar }) => {
   useEffect(() => () => { oficina.current?.pintor?.soltar(); oficina.current = null; }, []);
   const chegou = useCallback((qual: typeof deFundo) => (f: CanvasImageSource) => { qual.current = f as Fonte; agora.current(); }, []);
   const chegouFundo = useMemo(() => chegou(deFundo), [chegou]), chegouPessoa = useMemo(() => chegou(dePessoa), [chegou]);
-  if (!src || !srcPessoa) return null;
+  const chegouVeioF = useMemo(() => chegou(veioFundo), [chegou]), chegouVeioP = useMemo(() => chegou(veioPessoa), [chegou]);
+  if (!src || !srcPessoa || !srcVeio || !srcPessoaVeio) return null;
   const longe: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 2, height: 2, opacity: 0, pointerEvents: "none" };
   return (
     <>
       <VideoDaMidia midia={undefined} src={src} muted trimBefore={Math.round(t.de * FPS) + (pedaco.f0 - t.f0) * t.velocidade} playbackRate={t.velocidade} pauseWhenBuffering onVideoFrame={chegouFundo} style={longe} />
       <VideoDaMidia midia={undefined} src={srcPessoa} muted trimBefore={inicioDoRecorte(pedaco, FPS)} playbackRate={pedaco.velocidade} pauseWhenBuffering onVideoFrame={chegouPessoa} style={longe} />
-      <canvas ref={alvo} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, pointerEvents: "none" }} />
+      {veio ? (
+        <Parado quadro={veio.pedaco.f1 - 1 - veio.pedaco.f0}>
+          <VideoDaMidia midia={undefined} src={srcVeio} muted trimBefore={Math.round(veio.t.de * FPS) + (veio.pedaco.f0 - veio.t.f0) * veio.t.velocidade} playbackRate={veio.t.velocidade} onVideoFrame={chegouVeioF} style={longe} />
+          <VideoDaMidia midia={undefined} src={srcPessoaVeio} muted trimBefore={inicioDoRecorte(veio.pedaco, FPS)} playbackRate={veio.pedaco.velocidade} onVideoFrame={chegouVeioP} style={longe} />
+        </Parado>
+      ) : null}
+      <canvas ref={alvo} style={{ position: "absolute", left: X0, top: Y0, width: W, height: H, pointerEvents: "none" }} />
     </>
   );
 };
 
 /** O efeito sobre a gravação que está embaixo, de `em` a `ate`, um pedaço por trecho. */
-export const Quadros: React.FC<{ em: number; ate: number; vazio?: HTMLImageElement | null; pintar: (cena: Cena) => void }> = ({ em, ate, vazio, pintar }) => {
+export const Quadros: React.FC<{ em: number; ate: number; vazio?: HTMLImageElement | null; naGravacao?: boolean; noCorte?: boolean; pintar: (cena: Cena) => void }> = ({ em, ate, vazio, naGravacao, noCorte, pintar }) => {
   const linha = useLinha();
   if (!linha) return <Silhueta em={em} ate={ate} pintar={pintar} />;
   const montar = getRemotionEnvironment().isPlayer ? { premountFor: FPS, style: { pointerEvents: "none" as const } } : { layout: "none" as const };
+  // (`noCorte`: o efeito mora em cima do corte: o primeiro que houver embaixo do cartão, com a gravação dos dois lados)
+  const pedacos = pedacosDosTrechos({ em, ate }, linha.trechos, FPS), segundo = noCorte ? pedacos[1] : undefined, primeiro = pedacos[0];
+  const corte = segundo ? segundo.f0 / FPS - em : undefined, tVeio = segundo && linha.trechos.find(x => x.id === primeiro!.trecho);
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {pedacosDosTrechos({ em, ate }, linha.trechos, FPS).map(p => {
+      {pedacos.map((p, i) => {
         const t = linha.trechos.find(x => x.id === p.trecho);
         return p.recorte && t?.figura ? (
           <Sequence key={p.f0} from={p.f0} durationInFrames={p.f1 - p.f0} {...montar} name={`efeito na pessoa · ${p.trecho}`}>
-            <Pedaco t={t} pedaco={p} em={em} ate={ate} vazio={vazio} pintar={pintar} />
+            <Pedaco t={t} pedaco={p} em={em} ate={ate} vazio={vazio} naGravacao={naGravacao} corte={corte} veio={i < 2 && tVeio && primeiro!.recorte ? { t: tVeio, pedaco: primeiro! } : undefined} pintar={pintar} />
           </Sequence>
         ) : null;
       })}
