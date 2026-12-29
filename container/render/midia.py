@@ -674,7 +674,7 @@ def rosto_medido(rostos, session, malha, picture, cuts=None):
         return None
     _, box, points = max(faces, key=lambda f: (f[1][2] - f[1][0]) * (f[1][3] - f[1][1]))
     width, height = picture.size
-    found = {"larguraPct": round(float(100 * (box[2] - box[0]) / min(width, height * 9 / 16)), 1),
+    found = {"caixa": tuple(float(v) for v in box), "larguraPct": round(float(100 * (box[2] - box[0]) / min(width, height * 9 / 16)), 1),
              "tombo": abs(math.degrees(math.atan2(points[1][1] - points[0][1], points[1][0] - points[0][0]))),
              "nitidez": rostos.sharpness(picture, box), "frente": float(rostos.facing(points))}
     if malha:
@@ -721,13 +721,22 @@ def closes(args):
             picture = ImageOps.exif_transpose(image).convert("RGB")
     except Exception as error:  # Pillow raises many kinds for a file it cannot read
         return fail("ilegivel", f"o quadro não abre: {type(error).__name__}")
+    lugar = corta_o_close(rostos, rostos.detector(), picture, args.saida, args.lado)
+
+    return answer(lugar) if lugar else fail("sem_rosto", "nenhum rosto no quadro")
+
+
+def corta_o_close(rostos, session, picture, saida, lado):
+    """The biggest face of `picture` as a square close at `saida`: where it was cut, or None with no face."""
+    from PIL import Image
+
     # found on a smaller copy (the detector's own size), cut from the whole frame
     small = picture.copy()
     small.thumbnail((1920, 1920))
     scale = picture.size[0] / small.size[0]
-    faces = rostos.faces_of(rostos.detector(), small)
+    faces = rostos.faces_of(session, small)
     if not faces:
-        return fail("sem_rosto", "nenhum rosto no quadro")
+        return None
     _, box, _ = max(faces, key=lambda f: (f[1][2] - f[1][0]) * (f[1][3] - f[1][1]))
     left, top, right, bottom = (float(v) * scale for v in box)
     side = int(round(min((bottom - top) * CLOSE, *picture.size)))
@@ -735,10 +744,10 @@ def closes(args):
     y = (top + bottom) / 2 + side * 0.03 - side / 2
     x = int(round(min(max(0, x), picture.size[0] - side)))
     y = int(round(min(max(0, y), picture.size[1] - side)))
-    picture.crop((x, y, x + side, y + side)).resize((args.lado, args.lado), Image.BICUBIC).save(
-        args.saida, "JPEG", quality=95)
+    picture.crop((x, y, x + side, y + side)).resize((lado, lado), Image.BICUBIC).save(
+        saida, "JPEG", quality=95)
 
-    return answer({"lado": side, "x": x, "y": y, "alturaDoRosto": round(bottom - top)})
+    return {"lado": side, "x": x, "y": y, "alturaDoRosto": round(bottom - top)}
 
 
 # (2026-12-27, CONTRATO_PEDIDOS 234; owner: "achei que os dentes dele ficaram brancos demais") The Fiel face paints the
@@ -1026,41 +1035,57 @@ def ultimo_quadro(path):
     return max(times) if times else None
 
 
-def quadros(args):
-    from PIL import Image
-
+def abre_o_video(path):
+    """(its picture stream, its seconds or None); (None, None) for a file with no picture."""
     probed = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-         "stream=color_transfer,color_space:format=duration", "-of", "json", args.entrada],
+         "stream=color_transfer,color_space:format=duration", "-of", "json", path],
         capture_output=True, text=True,
     )
     data = json.loads(probed.stdout or "{}") if probed.returncode == 0 else {}
     if not data.get("streams"):
-        return fail("ilegivel", "o arquivo não tem vídeo")
-    stream = data["streams"][0]
+        return None, None
     try:
         seconds = float(data.get("format", {}).get("duration"))
     except (TypeError, ValueError):
-        seconds = ultimo_quadro(args.entrada)
+        seconds = ultimo_quadro(path)
+
+    return data["streams"][0], seconds
+
+
+def luz_comum(stream):
+    """The filters that bring an iPhone's HDR to common light ("" for a common video), else its picture comes out washed."""
+    # HDR's white is 203 nits (BT.2408), so it is SDR's; not `cortar`'s hable at 100, which gave a real recording a
+    # darker and pinker skin (measured)
+    if stream.get("color_transfer") not in HDR:
+        return ""
+    matrix = "bt2020c" if stream.get("color_space") == "bt2020c" else "bt2020nc"
+
+    return (f"zscale=tin={stream['color_transfer']}:min={matrix}:pin=bt2020:rin=tv:t=linear:npl=203,"
+            "format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:desat=0,"
+            "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,")
+
+
+def ate_o_lado(side):
+    """The filters of a JPEG whose longer side is at most `side`."""
+    # a JPEG is read as bt601 full range: converted to it through RGB (straight from one YUV to the other, swscale
+    # left the skin pinker and a grey wall greener), else the skin changes colour
+    return (f"scale='if(gte(iw,ih),min({side},iw),-2)':'if(gte(iw,ih),-2,min({side},ih))'"
+            ":flags=lanczos,format=rgb24,scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p")
+
+
+def quadros(args):
+    from PIL import Image
+
+    stream, seconds = abre_o_video(args.entrada)
+    if stream is None:
+        return fail("ilegivel", "o arquivo não tem vídeo")
     until = min(QUADROS_ATE, seconds or QUADROS_ATE)
     start = QUADROS_BORDA if seconds and seconds > 4 * QUADROS_BORDA else 0.0
     span = max(0.1, until - 2 * start) if seconds else until
     step = max(QUADROS_PASSO, span / QUADROS_MAX)
 
-    # an iPhone's HDR brought to common light, else its picture comes out washed. HDR's white is 203 nits (BT.2408),
-    # so it is SDR's; not `cortar`'s hable at 100, which gave a real recording a darker and pinker skin (measured)
-    tone = ""
-    if stream.get("color_transfer") in HDR:
-        matrix = "bt2020c" if stream.get("color_space") == "bt2020c" else "bt2020nc"
-        tone = (f"zscale=tin={stream['color_transfer']}:min={matrix}:pin=bt2020:rin=tv:t=linear:npl=203,"
-                "format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:desat=0,"
-                "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,")
-    side = args.lado
-    # a JPEG is read as bt601 full range: converted to it through RGB (straight from one YUV to the other, swscale
-    # left the skin pinker and a grey wall greener), else the skin changes colour
-    scale = (f"scale='if(gte(iw,ih),min({side},iw),-2)':'if(gte(iw,ih),-2,min({side},ih))'"
-             ":flags=lanczos,format=rgb24,scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p")
-
+    tone, scale = luz_comum(stream), ate_o_lado(args.lado)
     rostos, malha_do_rosto = ferramentas_do_rosto()
     session, malha = rostos.detector(), malha_do_rosto.Malha.abrir()
 
@@ -1100,6 +1125,167 @@ def quadros(args):
 
     return answer({"segundos": round(seconds, 2) if seconds else None, "olhados": len(names),
                    "comRosto": len(vistos), "quadros": saem})
+
+
+# `jeito` (2026-12-28, CONTRATO_PEDIDOS 255): how a person talks, out of the video they recorded for the clone.
+# The first minute, eight pictures a second: enough for the mouth, which opens and closes 3 to 5 times a second.
+JEITO_ATE = 60.0
+JEITO_POR_S = 8
+JEITO_LADO = 1280
+# the face's clip: 50 frames at 24 a second (the provider asks for 2 s at least and charges by the length)
+ROSTO_QUADROS = 50
+ROSTO_LADO = 512
+# the scenes a vision call reads the hands in
+CENAS = 12
+CENA_MENOR = 576
+
+
+def percentil(valores, p):
+    em_ordem = sorted(valores)
+
+    return em_ordem[min(len(em_ordem) - 1, int(round(p * (len(em_ordem) - 1))))]
+
+
+def bocas_abertas(vistos, quantas=2):
+    """The seconds with the mouth open as this person opens it: their own upper fifth, facing the camera, sharp, apart."""
+    meio = meio_do_video(vistos)
+    alvo = percentil([v["boca"] for v in vistos], 0.8)
+    servem = [v for v in vistos if abs(v["giro"]) <= 15 and v["boca"] >= 3 * BOCA_FECHADA
+              and v["nitidez"] >= TREMIDO * meio["nitidez"] and v["olho"] >= PISCADA * meio["olho"]]
+    ficam = []
+    # a short recording has no two that far from each other: closer, never the same instant
+    for longe in (QUADROS_LONGE, 0.8):
+        for v in sorted(servem, key=lambda v: abs(v["boca"] - alvo)):
+            if len(ficam) < quantas and all(abs(v["t"] - o["t"]) >= longe for o in ficam):
+                ficam.append(v)
+
+    return ficam
+
+
+def trecho_do_rosto(vistos, seguidos):
+    """The stretch of `seguidos` pictures in a row where the face talks most, whole, still and facing the camera; or None."""
+    import statistics
+
+    melhor = None
+    for i in range(len(vistos) - seguidos + 1):
+        parte = vistos[i:i + seguidos]
+        # a picture with no face in the middle (a hand over it, a cut) breaks the row
+        if parte[-1]["n"] - parte[0]["n"] != seguidos - 1 or max(abs(v["giro"]) for v in parte) > 25:
+            continue
+        alto = statistics.median(v["caixa"][3] - v["caixa"][1] for v in parte)
+        meios = [((v["caixa"][0] + v["caixa"][2]) / 2, (v["caixa"][1] + v["caixa"][3]) / 2) for v in parte]
+        anda = max(max(m[k] for m in meios) - min(m[k] for m in meios) for k in (0, 1)) / alto
+        # past this the head leaves the square
+        if anda > 0.45:
+            continue
+        nota = (statistics.pstdev(v["boca"] for v in parte) - 0.1 * anda
+                - 0.001 * statistics.mean(abs(v["giro"]) for v in parte))
+        if melhor is None or nota > melhor[0]:
+            melhor = (nota, parte, alto, meios)
+
+    return melhor and melhor[1:]
+
+
+def jeito(args):
+    """What the clone learns of how a person talks: how far the mouth opens, two closes with it open, a 2 s close of the
+    face talking (no sound) and the scenes the hands are read in. No paid call."""
+    import statistics
+
+    from PIL import Image
+
+    stream, seconds = abre_o_video(args.entrada)
+    if stream is None:
+        return fail("ilegivel", "o arquivo não tem vídeo")
+    rostos, malha_do_rosto = ferramentas_do_rosto()
+    session, malha = rostos.detector(), malha_do_rosto.Malha.abrir()
+    if malha is None:
+        return fail("sem_malha", "a malha do rosto não está nesta máquina")
+    start = QUADROS_BORDA if seconds and seconds > 4 * QUADROS_BORDA else 0.0
+    span = min(JEITO_ATE, max(0.1, seconds - 2 * start)) if seconds else JEITO_ATE
+    tone = luz_comum(stream)
+
+    def tirar(*pedido):
+        return subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *pedido], capture_output=True, text=True)
+
+    def pronto(path, t):
+        return {"arquivo": os.path.basename(path), "t": round(t, 2), "bytes": os.path.getsize(path), "sha256": sha256(path)}
+
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(args.saida))) as temp:
+        done = tirar("-ss", f"{start:.3f}", "-t", f"{span:.3f}", "-i", args.entrada, "-map", "0:v:0",
+                     "-vf", f"fps={JEITO_POR_S}:round=near,{tone}{ate_o_lado(JEITO_LADO)}", "-q:v", "3",
+                     os.path.join(temp, "%05d.jpg"))
+        names = sorted(os.listdir(temp))
+        if not names:
+            return fail("ilegivel", done.stderr[-400:] or "o vídeo não abriu")
+        vistos, tamanho = [], None
+        for n, name in enumerate(names):
+            try:
+                with Image.open(os.path.join(temp, name)) as shot:
+                    picture = shot.convert("RGB")
+            except Exception:
+                continue
+            tamanho = tamanho or picture.size
+            found = rosto_medido(rostos, session, malha, picture, cuts=((0, 0),))
+            if found:
+                # how sharp what is under the chin is: a hand caught still
+                chao = (0.0, found["caixa"][3], float(picture.size[0]), float(picture.size[1]))
+                corpo = rostos.sharpness(picture, chao) if chao[3] - chao[1] >= 32 else 0.0
+                vistos.append({"n": n, "t": start + n / JEITO_POR_S, "arquivo": name, "corpo": corpo, **found})
+        if not vistos:
+            return fail("sem_rosto", "nenhum rosto no vídeo")
+
+        bocas = []
+        for v in bocas_abertas(vistos):
+            inteiro = os.path.join(temp, "inteiro.jpg")
+            alvo = f"{args.saida}-boca-{len(bocas) + 1}.jpg"
+            tirar("-ss", f"{v['t']:.3f}", "-i", args.entrada, "-map", "0:v:0", "-frames:v", "1",
+                  "-vf", f"{tone}{ate_o_lado(3840)}", "-q:v", "2", inteiro)
+            if not os.path.isfile(inteiro):
+                continue
+            with Image.open(inteiro) as shot:
+                feito = corta_o_close(rostos, session, shot.convert("RGB"), alvo, 1024)
+            os.remove(inteiro)
+            if feito:
+                bocas.append(pronto(alvo, v["t"]))
+
+        rosto = None
+        trecho = trecho_do_rosto(vistos, math.ceil(ROSTO_QUADROS / 24 * JEITO_POR_S) + 1)
+        if trecho:
+            parte, alto, meios = trecho
+            w, h = tamanho
+            side = min(alto * CLOSE, w, h)
+            x = min(max(0.0, statistics.median(m[0] for m in meios) - side / 2), w - side)
+            y = min(max(0.0, statistics.median(m[1] for m in meios) - side * 0.47), h - side)
+            alvo = f"{args.saida}-rosto.mp4"
+            # in shares of the picture: the cut is of the video's own pixels, turned upright by ffmpeg
+            tirar("-ss", f"{parte[0]['t']:.3f}", "-i", args.entrada, "-map", "0:v:0", "-an", "-vf",
+                  f"fps=24,{tone}crop=w='trunc(iw*{side / w:.6f}/2)*2':h='trunc(iw*{side / w:.6f}/2)*2'"
+                  f":x='iw*{x / w:.6f}':y='ih*{y / h:.6f}',scale={ROSTO_LADO}:{ROSTO_LADO}:flags=lanczos,setsar=1",
+                  "-frames:v", str(ROSTO_QUADROS), "-c:v", "libx264", "-preset", "medium", "-crf", "14",
+                  "-pix_fmt", "yuv420p", "-map_metadata", "-1", "-movflags", "+faststart", alvo)
+            feito_s = abre_o_video(alvo)[1] if os.path.isfile(alvo) else None
+            if feito_s and feito_s >= 2:
+                rosto = {**pronto(alvo, parte[0]["t"]), "segundos": round(feito_s, 3)}
+
+        cenas = []
+        passo = max(1, len(vistos) / CENAS)
+        for k in range(min(CENAS, len(vistos))):
+            centro = int((k + 0.5) * passo) if passo > 1 else k
+            perto = vistos[max(0, centro - 3):centro + 4] if passo > 7 else [vistos[min(centro, len(vistos) - 1)]]
+            v = max(perto, key=lambda v: v["corpo"])
+            alvo = f"{args.saida}-cena-{len(cenas) + 1}.jpg"
+            with Image.open(os.path.join(temp, v["arquivo"])) as shot:
+                picture = shot.convert("RGB")
+            escala = min(1.0, CENA_MENOR / min(picture.size))
+            if escala < 1:
+                picture = picture.resize(tuple(int(round(lado * escala / 2)) * 2 for lado in picture.size), Image.LANCZOS)
+            picture.save(alvo, "JPEG", quality=93)
+            cenas.append(pronto(alvo, v["t"]))
+
+    de_frente = [v["boca"] for v in vistos if abs(v["giro"]) <= 25] or [v["boca"] for v in vistos]
+
+    return answer({"segundos": round(seconds, 2) if seconds else None, "olhados": len(names), "comRosto": len(vistos),
+                   "boca": round(percentil(de_frente, 0.9), 4), "bocas": bocas, "rosto": rosto, "cenas": cenas})
 
 
 def main():
@@ -1176,6 +1362,9 @@ def main():
     qu.add_argument("--saida", required=True)
     qu.add_argument("--quantos", type=int, default=8)
     qu.add_argument("--lado", type=int, default=1920)
+    je = sub.add_parser("jeito")
+    je.add_argument("--entrada", required=True)
+    je.add_argument("--saida", required=True)
     g = sub.add_parser("glb")
     g.add_argument("--entrada", required=True)
     g.add_argument("--saida", required=True)
@@ -1190,7 +1379,7 @@ def main():
         return fail("ilegivel", "a foto do clone não existe")
     return {"audio": audio, "foto": foto, "jpeg": jpeg, "fala": fala, "capa": capa, "video": video,
             "imagem": imagem, "slide": slide_em_video, "glb": glb, "cena": cena, "vestir": vestir_clone,
-            "medir": medir, "closes": closes, "dentes": dentes, "quadros": quadros,
+            "medir": medir, "closes": closes, "dentes": dentes, "quadros": quadros, "jeito": jeito,
             "fundo-do-objeto": fundo_do_objeto}[args.acao](args)
 
 
