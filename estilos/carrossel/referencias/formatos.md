@@ -27,6 +27,7 @@ Um carrossel tem UM formato do primeiro ao último slide. Escreva no `HISTORICO.
 | Tipográfico | uma ideia forte, um número, um alerta, um prazo; ou quando não há foto boa | nenhuma |
 | Dual | comparar duas coisas: isto × aquilo, dois tipos, dois jeitos | 2 por slide |
 | One Shot | um fato só, numa imagem só (a explicação vai na legenda do post) | 2, lado a lado |
+| Pessoa e palavra | chamada forte: campanha, anúncio, marca pessoal, curso, academia, evento | 1 pessoa recortada por slide |
 | Duas letras | uma ideia, uma opinião, uma frase que marca | nenhuma |
 | Bilhete | o que levar, um lembrete, uma lista para guardar | nenhuma |
 | WhatsApp | a pergunta que o cliente faz e a resposta | nenhuma |
@@ -169,6 +170,74 @@ Uma imagem só (`peca nova … --unica`). O post inteiro cabe nela; a explicaç�
 - Duas fotos lado a lado, do mesmo tamanho, com canto redondo: `--x 8` e `--x 50.8`, `--largura 41.2`,
   `--altura 40`, `--raio 28`. Fotos em pé.
 - Embaixo, pequeno e cinza: "Contexto completo na legenda" (Inter 500, 30 px, `#536471`).
+
+## Pessoa e palavra
+
+Um pôster: a pessoa recortada na frente de UMA palavra enorme, uma cor só mandando em tudo, e uma moldura. O que
+está aqui são técnicas: a palavra, o jeito dela e a cena nascem do assunto deste cliente, e dois pedidos nunca saem
+com a mesma montagem.
+
+**1. A pessoa.** `<pessoa>` é ela recortada, em preto e branco, com a roupa na cor da marca:
+
+```sh
+recortar entrada/foto.jpg --saida midias/corte.png
+recortar midias/corte.png --saida midias/pessoa.png --pb --roupa 45,70 --cor "<marca>"
+projeto midia por midias/pessoa.png --id pessoa
+```
+
+- `--roupa x,y` é um ponto em cima da roupa, em % do recorte. A cor se espalha pelo tecido e para na pele. Repita
+  `--roupa` em cada pedaço separado por um braço ou pelo cabelo (cada ombro, cada lado do casaco) e na dobra escura que
+  ficou cinza. Abra a prévia: cor no rosto, na mão ou no cabelo = o ponto caiu fora da roupa, tire-o.
+- Sobrou parede clara entre os cachos: `--cabelo`. Sobrou um pedaço de placa ou de quadro: `--apaga x,y,largura,altura`.
+- A foto é a do cliente, nunca o rosto dele refeito. Escolha a que tem atitude: gesto, careta, movimento, corpo
+  inteiro. Sem foto dele, uma do banco com fundo liso. Parada e de frente também serve, mas aí a palavra trabalha mais.
+- Roupa branca, estampada ou pouca roupa: só `--pb`, e a cor fica no fundo.
+
+**2. A palavra.** De 4 a 9 letras, a que a pessoa leva embora: HOJE, MAIS UMA, PLANILHA. Escolha UM jeito:
+
+*Atrás da cabeça* (uma palavra curta e uma pessoa de frente):
+
+```
+projeto mudar <sl> --peca <id> fundo="linear-gradient(170deg, #1f86f2 0%, #0a5cc2 60%, #063f8f 100%)"
+projeto elemento por --peca <id> --slide <sl> --id chamada --texto "Pare de adiar" --x 10 --y 8 --largura 80 --tamanho 46 --peso 700 --cor "#ffffff" --fonte Manrope --alinhamento centro
+projeto elemento por --peca <id> --slide <sl> --id palavra --texto "HOJE" --x 0 --y 12.5 --largura 100 --tamanho 510 --peso 400 --fonte Anton --alinhamento centro --entrelinha 1.1 --cor "#ffffff" --degrade '{"tipo":"linear","angulo":180,"paradas":[{"cor":"#ffffff","em":20},{"cor":"#bfe0ff","em":58},{"cor":"#4fa9fb","em":90}]}'
+projeto elemento por --peca <id> --slide <sl> --id pessoa --midia <pessoa> --x 15 --y 30 --largura 70 --altura 70 --encaixe conter --sombra "0,18,40,#04285fcc"
+projeto elemento por --peca <id> --slide <sl> --id base --forma retangulo --x 0 --y 80 --largura 100 --altura 20 --fundo "#052d69"
+projeto elemento por --peca <id> --slide <sl> --id frase --texto "O melhor dia para começar." --x 8.5 --y 83.4 --largura 44 --tamanho 54 --peso 800 --cor "#ffffff" --fonte Manrope --espacamento -0.03 --entrelinha 1.12
+projeto elemento por --peca <id> --slide <sl> --id botao --texto "Agende sua consulta" --x 54 --y 85.4 --largura 37 --tamanho 31 --peso 800 --cor "#0a4aa3" --fundo-do-texto "#ffffff" --raio 18 --fonte Manrope --alinhamento centro
+projeto elemento por --peca <id> --slide <sl> --id moldura --tipo vetor --de estilos/carrossel/recursos/moldura-selo-feed.svg --x 0 --y 0 --largura 100
+```
+
+*Repetida* (corpo inteiro, em movimento): a mesma palavra em 4 linhas que enchem o slide, a mesma letra e o mesmo
+tamanho, uma embaixo da outra. As quatro vão antes da pessoa. Depois da pessoa, UMA delas de novo, no mesmo x e y, em
+branco e com `--sombra "0,10,34,#00000099"`: ela passa na frente do corpo, na altura da coxa ou do peito, nunca no
+rosto. A repetição tem um motivo do assunto (as repetições do treino, os dias da semana), com um número pequeno em
+cima de cada linha quando ele existe.
+
+*Em degraus* (palavra comprida, pessoa do peito para cima): a palavra quebrada na sílaba, "plani" em cima à esquerda e
+"lha" mais embaixo à direita, encostando na cabeça sem cobrir o rosto (este pedaço entra depois da pessoa). O fundo em duas cores na diagonal
+(`linear-gradient(137deg, #f3efff 0%, #f3efff 47%, #5a22e6 47.1%, #3a10b0 100%)`): a parte de cima escura no claro, a de baixo
+branca no escuro, cada uma inteira dentro da sua cor. Letra redonda e pesada (Bricolage Grotesque 800, perto de 300 px).
+
+**3. A moldura**, por último, por cima de tudo. Uma por pedido:
+
+- selo: `moldura-selo-<formato>.svg`; papel rasgado: `moldura-rasgada-<formato>.svg` (`feed`, `quadrado`, `stories`).
+  A cor do papel é a do arquivo: para outra, copie o SVG para a pasta do pedido e troque o `fill`.
+- uma do assunto, desenhada por você: a célula marcada de uma planilha (`--forma retangulo --x 2 --y 1.6 --largura 96
+  --altura 96.8 --fundo transparent --borda "marca,7"` e o quadradinho no canto), o visor da câmera, a ficha, o ingresso.
+
+**O que não pode faltar:**
+
+- **Uma cor só**, a da marca, do claro ao escuro, com branco e quase preto. Marca clara (amarelo, limão): o fundo é a
+  marca e as letras são pretas.
+- A palavra se lê mesmo com a pessoa na frente: a cabeça cobre no máximo uma letra e meia, e sempre dá para adivinhar
+  qual é. Não deu: outra palavra, a pessoa mais embaixo, ou uma linha repetida na frente.
+- O fim do recorte (a cintura, a mesa) fica escondido atrás da base ou da moldura. Corpo inteiro pisa numa sombra
+  macia, antes da pessoa: `--forma elipse --largura 46 --altura 0.8 --fundo "#00000040" --sombra "0,0,34,#000000aa"`.
+- Embaixo, uma frase curta e um botão, nada mais. Nenhum texto abaixo de 24 px.
+- Nada de estrelas, nota, selo de "melhor" ou número que o pedido não deu: parece avaliação inventada.
+- Num carrossel, a mesma moldura e a mesma cor em todos; o jeito da palavra muda, e um slide do meio pode ir sem
+  pessoa, só com a palavra.
 
 ## Duas letras
 

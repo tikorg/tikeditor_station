@@ -1,4 +1,5 @@
 #!/bin/sh
 # recortar <foto> --saida <recorte.png> [--inteiro]: a person or an object out of its background, the rest of the photo untouched (on this machine); --inteiro keeps the photo's size
 # recortar <gravação> --fundo <imagem> --saida <novo.mp4> [--previa]: the person of a recording over another ground
+# recortar <recorte.png> --saida <novo.png> [--pb] [--roupa x,y --cor "#hex"] [--cabelo] [--apaga x,y,l,a]: a cut that is ready, in black and white with one color
 exec "${TIK_PYTHON:-/opt/venv/bin/python}" -I "$(dirname "$0")/../recortar.py" "$@"

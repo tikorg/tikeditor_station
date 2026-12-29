@@ -446,6 +446,12 @@ def main():
     parser.add_argument("--de", type=float)
     parser.add_argument("--ate", type=float)
     parser.add_argument("--pessoa", action="store_true")
+    parser.add_argument("--pb", action="store_true")
+    parser.add_argument("--roupa", action="append", default=[])
+    parser.add_argument("--cor")
+    parser.add_argument("--tolerancia", type=float)
+    parser.add_argument("--cabelo", action="store_true")
+    parser.add_argument("--apaga", action="append", default=[])
     args = parser.parse_args()
 
     if args.conferir:
@@ -509,6 +515,21 @@ def main():
         return 2
 
     os.makedirs(os.path.dirname(os.path.abspath(args.saida)), exist_ok=True)
+
+    if args.pb or args.roupa or args.cor or args.cabelo or args.apaga:
+        import uma_cor
+
+        points = [uma_cor.numbers(p, 2) for p in args.roupa]
+        boxes = [uma_cor.numbers(b, 4) for b in args.apaga]
+        color = uma_cor.hex_color(args.cor)
+        if None in points or None in boxes or bool(points) != bool(color) \
+                or (args.tolerancia is not None and not 5 <= args.tolerancia <= 90):
+            print('uso: recortar <recorte.png> --saida <novo.png> [--pb] [--roupa x,y [--roupa x,y] --cor "#1868d6" '
+                  "[--tolerancia 30]] [--cabelo] [--apaga x,y,largura,altura] (tudo em % do recorte)", file=sys.stderr)
+            return 2
+
+        return uma_cor.run(sys.modules[__name__], args.entrada, args.saida, args.pb, points, color,
+                           args.tolerancia or uma_cor.TOLERANCE, args.cabelo, boxes)
 
     return run(args.entrada, args.saida, args.objeto, args.inteiro)
 
