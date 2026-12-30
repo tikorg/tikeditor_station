@@ -232,6 +232,10 @@ export const KIT = {
   "boom-title": { file: "sfx/boom-title.mp3", gain: 0.247, lead: 0.006 },
   "logo-bloom": { file: "sfx/logo-bloom.mp3", gain: 0.236, lead: 0.34 },
   "ui-pop": { file: "sfx/ui-pop.mp3", gain: 0.138, lead: 0.012 },
+  /* (2026-12-29, CONTRATO_PEDIDOS 257) the end of the hook (scripts/sfx_gancho.py, synthesised): `t` is the picture's
+     CUT; the sound grows for 2.9 s under the speech, stops dry 30 ms before it and leaves a big room's echo. Its gain
+     is the owner's mix: 2.5 dB under the voice at its height. */
+  "hook-cut": { file: "sfx/hook-cut.mp3", gain: 0.243, lead: 2.93 },
   pop: { file: "sfx/pop.wav", gain: 0.3, lead: 0 },
   bubble: { file: "sfx/bubble.wav", gain: 0.28, lead: 0 },
   chip: { file: "sfx/chip.wav", gain: 0.22, lead: 0 },

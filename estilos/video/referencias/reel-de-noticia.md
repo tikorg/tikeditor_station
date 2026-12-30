@@ -72,10 +72,13 @@ duas vezes, com o conteúdo diferente. Um logo ou uma foto que não veio nunca s
 
 É o som que faz a troca parecer inevitável: um ar que cresce por meio segundo e bate no quadro do corte.
 
+**O primeiro corte, o do gancho, é outro** quando a abertura chama atenção para o que vem: a abertura dividida acaba num suspense que para seco, e a pessoa aparece inteira
+(`hook-cut`, uma vez só). Como: `corte-do-gancho.md`. O sopro é das outras trocas.
+
 - `projeto efeito por --nome swell --em <o segundo do corte>`: o `--em` é o CORTE, o som começa antes sozinho.
   `swell-short` nas trocas mais leves.
-- As cenas do item 3 já trazem o delas. Ponha à mão nos outros cortes que mudam de assunto: o fim da abertura, a
-  volta para a pessoa numa frase forte, a virada ("mas ainda é um protótipo"), o chamado.
+- As cenas do item 3 já trazem o delas. Ponha à mão nos outros cortes que mudam de assunto: a volta
+  para a pessoa numa frase forte, a virada ("mas ainda é um protótipo"), o chamado.
 - De 8 a 14 num reel de 100 s, nunca em todos os cortes nem dois a menos de 2 s um do outro.
 - Embaixo, uma música só de pulso, baixa (`--abaixo 24`), sem melodia que dispute com a voz.
 

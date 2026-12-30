@@ -44,6 +44,10 @@ pedido pede), em qualquer formato e duração.
   trechos na mesma caixa), `estouro` (a troca de capítulo, com desfoque), `lampejo` (desfaz um estado ou pula), `vira` (a coisa citada vira a cena), `amassar` (a
   ideia descartada), `particulas` (a ideia que sai de cena). Um Reels de 30 a 60 s tem de 2 a 4, escolhidas pelo
   tom; nunca o vídeo inteiro só de corte seco, nunca uma a cada corte. Como e onde: `referencias/transicoes.md`.
+- **O corte do gancho.** Um vídeo curto (Reels, notícia, corte, anúncio) em que a pessoa começa fazendo ou falando algo que
+  chama atenção para o que vem, e depois explica: a troca entre os dois ganha o suspense que cresce e para seco: quadro de perto ou dividido até ali,
+  `projeto efeito por --nome hook-cut --em <a 1ª palavra da explicação>`, a música some junto, e a pessoa inteira e limpa.
+  Uma vez só, nunca antes de 3 s, nem em depoimento ou assunto delicado. Abra `referencias/corte-do-gancho.md` antes.
 - **A música.** Um Reels, um anúncio, um vídeo curto narrado: uma música baixa por baixo da voz, do começo ao
   fim (`banco buscar "<clima>" --tipo musica`; `referencias/som.md`). Sem ela, cada respiro entre duas
   frases é silêncio. O pedido manda: "sem música" vale.
@@ -264,6 +268,7 @@ O que um editor sabe está em `referencias/`, um arquivo por assunto. Em todos, 
 | `referencias/ordem-do-trabalho.md` | ao começar um vídeo sobre a gravação do cliente: o caminho inteiro, passo a passo, com o que conferir em cada um |
 | `referencias/ritmo.md` | sempre, para a lista dos trechos: os capítulos, o que monta, a cada quanto tempo |
 | `referencias/abertura-e-fechamento.md` | sempre: os primeiros segundos e o fim |
+| `referencias/corte-do-gancho.md` | o vídeo abre com uma frase que prende: o suspense, o silêncio e a pessoa inteira |
 | `referencias/fala.md` | antes da primeira `voz`, quando é você que escreve a fala: a 1ª frase, os degraus, a virada, o fim |
 | `referencias/texto-na-tela.md` | ao escrever o texto de uma tela: encurtar, o tempo de ler, o que a tela pode afirmar |
 | `referencias/apoio.md` | as imagens de apoio: o que mostrar, onde não, achar no banco |

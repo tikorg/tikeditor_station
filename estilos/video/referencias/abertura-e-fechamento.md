@@ -23,6 +23,9 @@ coisa fixa na tela: a frase escrita some quando a frase acaba, e nada entra que 
 história ou um depoimento em que a pessoa é o assunto, ou um pedido que pede o vídeo limpo, ficam sem.
 Um corte de uma gravação longa também fica sem: é a fala como foi dita.
 
+**A frase que prende acaba num corte.** Quando o vídeo abre com um gancho de verdade, o fim dele pode ganhar o suspense que
+para seco e a pessoa inteira na tela: `corte-do-gancho.md`.
+
 O que um editor faz com os primeiros 5 a 10 s de um vídeo longo:
 
 1. **Deixa a fala trabalhar.** A primeira frase é o gancho (a pergunta, a promessa do vídeo, o problema).

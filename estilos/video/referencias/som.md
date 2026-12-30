@@ -81,6 +81,9 @@ animada", "a música que mandei" valem mais que tudo aqui.
   **O sorteio.** Uma peça nova já nasce com o seu (`sorteio` da peça): o pop, o toque, a notificação, o sucesso, o sopro, a
   câmera e outros sons que as TELAS fazem sozinhas tocam uma opção parecida, a mesma no vídeo inteiro. Não é para mexer: o som
   que você põe à mão (`efeito por`, `--som`) é sempre o que você disse.
+- **O fim do gancho** (`hook-cut`): um suspense que cresce por 3 s embaixo da fala e para seco no corte para a pessoa
+  inteira. O `--em` é o segundo do CORTE, nunca antes de 3 s; uma vez por vídeo. A técnica inteira (o quadro, a música que some
+  junto): `corte-do-gancho.md`.
 - **O sopro antes do corte** (`swell`, e `swell-short` nas trocas leves): um ar que cresce por meio segundo e bate
   no quadro do corte. O `--em` é o segundo do CORTE; o som começa antes sozinho. É dos reels rápidos, de muitos
   cortes (`reel-de-noticia.md`): nas trocas de assunto, nunca em todas, nem dois a menos de 2 s.

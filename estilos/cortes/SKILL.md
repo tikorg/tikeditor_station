@@ -35,6 +35,18 @@ a várias horas) deve virar vários vídeos curtos, cada um com um momento que s
 - **Um corte é a fala como foi dita.** Ninguém pediu cartão, imagem nem tela: num pedido de "só os
   cortes" nada entra na tela além do título do começo (e da legenda, quando o pedido pede). Um corte
   inteiro só com a pessoa está certo, e o `projeto conferir` não reclama dele.
+- **O corte do gancho: decida em todo corte, ponha só onde faz sentido.** Faz sentido quando a pessoa COMEÇA fazendo ou
+  falando algo que chama atenção para o que vem: uma promessa, uma revelação, uma pergunta, um gesto, uma demonstração.
+  Aí ele entra sozinho, o pedido não precisa pedir. Um corte que já abre explicando ou contando fica sem.
+  - **Onde**: na primeira frase que já EXPLICA, desde que comece depois dos 3 s (quase sempre entre 3 e 10 s). O gancho costuma ter
+    duas frases, a que prende e a revelação: "Você lava o rosto errado. E é isso que te dá espinha. | O sabonete comum
+    tira…". A primeira acabar antes dos 3 s não é motivo para pular: siga até a próxima.
+  - **Como**: até ali o rosto de perto; nessa palavra o som `hook-cut` para seco e a pessoa aparece inteira. Os comandos
+    estão na tabela abaixo; o porquê, em `corte-do-gancho.md`, das referências da skill `video`. Uma vez por corte, sem pôr
+    música por causa dele.
+  - **Nunca** num depoimento, numa história triste, num assunto delicado, nem quando o pedido quer a fala pura ("sem
+    efeitos").
+  - Diga na resposta onde entrou, ou por que não.
 
 ## O que serve da biblioteca
 
@@ -50,6 +62,7 @@ projeto trecho por --peca corte-1-o-erro-da-dieta --midia <gravação> --de 'fal
 | a gravação deitada num corte em pé | `enquadrar --peca <id>` acha a pessoa em cada plano, desenha uma folha e imprime as linhas `projeto zoom por … --na-gravacao x,y`; abra a folha ANTES de rodar as linhas ("O enquadramento, plano a plano") |
 | um plano sem ninguém (um slide, uma tela) | `projeto mudar <trecho> encaixe=inteiro` (a imagem inteira sobre o próprio desfoque) |
 | o título do corte, nos primeiros 3 s | tela `faixa` (`--em inicio --ate 3`), abaixo do rosto. Caiu no rosto: `projeto mudar <cartão> y=<altura em %>` |
+| o corte do gancho (a regra acima); a explicação começa em "O sabonete comum" | `projeto zoom por --peca <id> --em 0 --ate 'fala:"O sabonete comum"' --pessoa meio --escala 1.25` e `projeto efeito por --peca <id> --nome hook-cut --em 'fala:"O sabonete comum"'`: a mesma palavra nos dois. O corte já tem zoom de enquadrar: só a escala muda até ali |
 | legenda, SÓ se o pedido pediu | `projeto cartao legenda --em 3 --campos '{"quebra":"pausa","grupo":"inteiro","pintar":"maior","contorno":5.4,"tamanho":45,"fonte":"Montserrat","caixaAlta":true,"porVez":3,"corDestaque":"#FFE600"}'`: começa quando a faixa sai. `grupo: "inteiro"`: as 3 palavras entram juntas e ficam paradas (sem ele o texto pula a cada palavra); `contorno: 5.4`: o traço preto grosso, que se lê sobre qualquer fundo; o amarelo é o destaque de costume |
 | as palavras que a legenda pinta | `"destaques":["fermento","murcho"]` nos campos; sem isso, `pintar: "maior"` pinta a mais longa de cada grupo |
 | uma palavra que a transcrição ouviu errado | `--trocas '{"nucleofit":"Núcleo Fit"}'` na legenda |
@@ -81,6 +94,7 @@ Confira antes de rodar cada linha:
 
 - O título se lê? A faixa está fora do rosto?
 - A cabeça está inteira no quadro, em todos os planos?
+- O corte do gancho entrou, ou você sabe dizer por que não? O quadro de antes está de perto, e o de depois, inteiro?
 - Uma palavra que a transcrição errou (nome, marca, termo técnico) está certa na tela?
 
 Saiu errado: corrija só aquela peça e siga.
