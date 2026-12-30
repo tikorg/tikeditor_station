@@ -323,6 +323,22 @@
       "licenca": "biblioteca/instrumentsans/OFL.txt"
     },
     {
+      "familia": "Unbounded",
+      "pasta": "unbounded",
+      "categoria": "sem serifa",
+      "parece": "larga e redonda, de painel e de capa de disco",
+      "uso": "número gigante e palavra curta em 800; a linha de apoio em 300",
+      "substitui": [],
+      "arquivos": [
+        {
+          "arquivo": "biblioteca/unbounded/Unbounded[wght].ttf",
+          "pesos": "200 900",
+          "estilo": "normal"
+        }
+      ],
+      "licenca": "biblioteca/unbounded/OFL.txt"
+    },
+    {
       "familia": "Outfit",
       "pasta": "outfit",
       "categoria": "sem serifa",

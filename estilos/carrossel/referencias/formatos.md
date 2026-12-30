@@ -31,7 +31,8 @@ Um carrossel tem UM formato do primeiro ao último slide. Escreva no `HISTORICO.
 | Duas letras | uma ideia, uma opinião, uma frase que marca | nenhuma |
 | Bilhete | o que levar, um lembrete, uma lista para guardar | nenhuma |
 | WhatsApp | a pergunta que o cliente faz e a resposta | nenhuma |
-| Faixa | um produto, um app ou um serviço com várias partes; o único que também sai em vídeo | as que o desenho pede |
+| Faixa | um produto, um app ou um serviço com várias partes; também sai em vídeo | as que o desenho pede |
+| Resumo | o ano, o mês ou a semana em números; retrospectiva, conquistas, um marco; também sai em vídeo | as do cliente, quando há |
 | Com desenho | figuras desenhadas: papel recortado, caneta, neon, cartaz ou luz de estúdio | nenhuma |
 
 ## As fotos
@@ -401,6 +402,54 @@ o rosto ou o título inteiros. O título, a faixa e o cabeçalho são os da capa
 ```
 projeto cena --peca <id> --slide <sl> --tela esteira --dados '{"letra":"Bricolage Grotesque","itens":[{"midia":"<imagem 1>"},{"midia":"<imagem 2>","foco":10},{"midia":"<imagem 3>"},{"midia":"<imagem 4>"},{"midia":"<imagem 5>"},{"midia":"<imagem 6>"}],"antes":"Quero esse","depois":"Pedido","dica":"6 pratos da casa"}'
 ```
+
+## Resumo
+
+**Um número por página, maior que tudo**, num fundo de cor que respira, com objetos de cromo do assunto em volta. É o post de "nosso
+ano em números", "um mês de forno", "30 dias de treino", "chegamos a mil". O pedido costuma vir assim: "tipo a retrospectiva do
+Spotify", "resumo do ano", "recap", "um wrapped da clínica".
+
+Cada slide é uma tela só (`projeto cena --tela resumo`): o texto, o número, as fotos e os objetos são campos dela. **Não ponha
+elementos por cima.** Preencha só os blocos daquela página; o resto se arruma sozinho em feed, quadrado, stories e deitado.
+
+**Antes de desenhar, os números.** São os que o cliente deu, escritos como ele escreve. Faltou, pergunte uma vez, com exemplos do
+negócio dele ("quantas consultas no ano? qual o serviço mais pedido? desde quando?"). Sem números, use o que é verdade e se conta
+(anos de casa, dias da semana aberta, itens do cardápio) ou outro formato. Nunca invente, arredonde nem estime.
+
+**Escreva o roteiro em uma linha por página antes de abrir a primeira.** De 4 a 8, cada uma com UMA informação e um jeito diferente:
+
+| A página conta | Campos |
+| --- | --- |
+| a abertura | `titulo` + `palavra` (o nome, o tema), 4 a 6 `objetos` |
+| uma quantidade | `numero` + `rotulo`, um objeto ao lado, ou `fotos` |
+| um número com história | `numero` + `texto` que muda o jeito de ler ("57 por hora, sem parar") |
+| os mais pedidos, os primeiros lugares | `titulo` + `itens` com `numero` (e `midia`) |
+| o que foi conquistado | `titulo` + `itens` com `objeto` |
+| quem fez | `palavra` + `pessoa` (recortada) + `texto` |
+| o convite | `campo` (a palavra que se comenta) ou `palavra` + `botao` |
+
+```
+projeto cena --peca <id> --slide <sl> --tela resumo --dados '{"letra":"Unbounded","titulo":"Um mês de","palavra":"Forno","objetos":[{"nome":"wheat"},{"nome":"fogo"},{"nome":"xicara"},{"nome":"sun"}],"assina":"@paodavila"}'
+```
+
+```
+projeto cena --peca <id> --slide <sl> --tela resumo --dados '{"letra":"Unbounded","numero":"4h15","rotulo":"a primeira fornada","detalhe":"todo dia, faça sol ou faça chuva","objetos":[{"nome":"sun"},{"nome":"relogio"},{"nome":"snow"},{"nome":"xicara"}],"assina":"@paodavila"}'
+```
+
+```
+projeto cena --peca <id> --slide <sl> --tela resumo --dados '{"letra":"Unbounded","titulo":"Os queridinhos","itens":[{"texto":"Pão na chapa","numero":"9.310"},{"texto":"Broa de milho","numero":"6.044"},{"texto":"Café coado","numero":"5.872"}],"assina":"@paodavila"}'
+```
+
+- **Os objetos são do assunto**, nunca enfeite: a padaria leva trigo e fogo; a clínica, agenda e coração. Todo ícone da lista vira
+  objeto de cromo. `robo`, `cerebro` e `chip` só para quem fala de tecnologia.
+- **A cor vem da marca**: a dela e a oposta. Só mexa em `cores` se o cliente pedir. `Unbounded` é a letra deste visual; a conta que
+  tem letra própria e faz questão dela fica sem `letra`.
+- **Duas páginas seguidas nunca são iguais**: mude o bloco principal e o `fundo` (`lentes`, `mancha`, `manchas`, `faixas`, `cantos`,
+  `onda`, `aneis`). Se o carrossel servisse a outro negócio só trocando o nome, refaça o roteiro.
+- `palavra` até 9 letras, `numero` até 10, `rotulo` e `texto` uma linha curta. O texto encolhe para caber: se ficou pequeno, corte palavras.
+- **Em vídeo** (só quando o cliente pediu ou escolheu): `--em-video`. O número rola, os objetos giram e a volta repete sem emenda, em 5 s.
+  Aqui todas as páginas podem ir em vídeo, até 8; cada uma leva cerca de um minuto para sair, então acerte os textos parados antes.
+- **Num vídeo** (Reels ou deitado): a mesma tela é um cartão, com `"comeca":"vazio"`: monta no `--em` e fica até o `--ate`.
 
 ## Com desenho
 

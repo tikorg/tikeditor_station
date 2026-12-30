@@ -20,6 +20,7 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | --- | --- | --- | --- |
 | uma palavra que nasce, quebra, sobe ou ganha volume | `ponto` (`quica`, `corta`, `sobe`, `volume`) | animado | sim |
 | um número que corre, uma lista que desce, passos num caminho | `ponto` (`conta`, `lista`, `caminho`) | animado | sim |
+| o ano, o mês ou um resultado em números, uma informação por tela cheia | `resumo` (já está na biblioteca: `projeto cartao por --tela resumo`, com `"comeca":"vazio"`) | da biblioteca | sim |
 | um objeto que se desenha num traço | `ponto` (`desenha`), `linha_viva` | animado, ilustrado | sim |
 | uma frase que bate, estica, acende ou atravessa a tela | `letras_na_batida` | animado | sim |
 | o produto do cliente enorme, com a foto dele | `produto_em_destaque` | animado | sim, uma cena dela |

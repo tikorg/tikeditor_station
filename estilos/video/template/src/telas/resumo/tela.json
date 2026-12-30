@@ -1,0 +1,682 @@
+{
+  "id": "resumo",
+  "nome": "Resumo em números",
+  "curto": "Resumo",
+  "grupo": "numeros",
+  "resumo": "Uma informação por página, com o número maior que tudo, rolando casa a casa, num fundo de cor que respira. Em volta, objetos de cromo do assunto, fotos, uma lista ou a pessoa. A volta leva 5 s e termina como começou: repete sem emenda.",
+  "quando": "A pessoa conta o que fez num período (\"o ano da clínica\", \"30 dias de treino\", \"nosso mês em números\"), ou um número é a notícia. Uma página para cada informação: abertura, um número por página, lista, a pessoa, convite. Preencha só os blocos daquela página: o que fica vazio não aparece. Os números são os que a pessoa deu: faltou um, pergunte; nunca invente nem arredonde.",
+  "campos": {
+    "titulo": "a linha pequena de cima (\"Meu ano na\", \"Os favoritos\") (opcional)",
+    "palavra": "uma palavra enorme (o nome da marca, \"Obrigado\") (opcional)",
+    "numero": "o número que rola, escrito como aparece (\"1.284\", \"98%\", \"+37\"), até 10 letras (opcional)",
+    "rotulo": "o que o número conta (\"consultas\") (opcional)",
+    "texto": "uma frase curta que dá sentido ao número (opcional)",
+    "detalhe": "a linha fina de apoio (\"de janeiro a dezembro\") (opcional)",
+    "fotos": "[{ midia }]: uma vira um cartão grande; de 2 a 4, uma fila; de 5 a 8, uma esteira que anda (opcional)",
+    "itens": "[{ texto, detalhe, numero, midia, objeto }]: de 1 a 5 linhas, na ordem de cima para baixo; com `objeto` a linha ganha um objeto de cromo no lugar da posição (opcional)",
+    "pessoa": "a foto da pessoa, da cabeça à cintura, numa cápsula (melhor recortada, de fundo transparente) (opcional)",
+    "campo": "a palavra que se escreve sozinha num campo de comentário, até 9 letras (\"AGENDA\") (opcional)",
+    "convite": "o que o campo diz vazio (\"Comente aqui...\") (opcional)",
+    "botao": "o texto de um botão claro (\"Marque a sua\") (opcional)",
+    "assina": "a linha pequena do pé: o perfil ou o site (opcional)",
+    "objetos": "[{ nome }]: até 8 objetos de cromo do ASSUNTO: um só fica ao lado do número; vários, em volta. Qualquer ícone da lista vira objeto; prontos com volume: chip, cubo, robo, zap (o raio), cerebro, varinha, camera, trofeu (opcional)",
+    "fundo": "\"lentes\", \"mancha\", \"manchas\", \"faixas\", \"cantos\", \"onda\" ou \"aneis\": o desenho da cor do fundo; sem ele, a tela escolhe pelo que a página tem. Troque de uma página para outra",
+    "ordem": "a ordem dos blocos, de cima para baixo, pelos nomes dos campos (\"numero rotulo fotos\") (opcional)",
+    "comeca": "\"pronto\" (padrão): começa e termina com tudo na tela, para um slide que repete; \"vazio\": começa vazia, monta e fica, para um cartão dentro de um vídeo",
+    "dura": "quanto dura a página de um slide em vídeo, em segundos: 5 (sem ele) ou mais; o que passa de 5 é a página parada para ler",
+    "letra": "a família das letras: \"Unbounded\" (larga, a deste visual) ou outra da lista; sem ela, a da conta",
+    "cores": "{ fundo, destaque, segunda } em #rrggbb, só quando a cor da marca não serve (opcional)"
+  },
+  "origem": "geral",
+  "cheia": true,
+  "tomDoChao": "escuro",
+  "visuais": [],
+  "previa": {
+    "quadro": 4
+  },
+  "tipos": {
+    "titulo": {
+      "tipo": "texto",
+      "rotulo": "Abertura"
+    },
+    "palavra": {
+      "tipo": "texto",
+      "rotulo": "Palavra grande"
+    },
+    "numero": {
+      "tipo": "texto",
+      "rotulo": "Número"
+    },
+    "rotulo": {
+      "tipo": "texto",
+      "rotulo": "Rótulo"
+    },
+    "texto": {
+      "tipo": "texto",
+      "rotulo": "Frase"
+    },
+    "detalhe": {
+      "tipo": "texto",
+      "rotulo": "Apoio"
+    },
+    "fotos": {
+      "tipo": "lista",
+      "rotulo": "Fotos",
+      "itens": {
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Foto"
+        }
+      }
+    },
+    "itens": {
+      "tipo": "lista",
+      "rotulo": "Itens",
+      "itens": {
+        "texto": {
+          "tipo": "texto",
+          "rotulo": "Texto"
+        },
+        "detalhe": {
+          "tipo": "texto",
+          "rotulo": "Apoio"
+        },
+        "numero": {
+          "tipo": "texto",
+          "rotulo": "Número"
+        },
+        "midia": {
+          "tipo": "midia",
+          "rotulo": "Foto"
+        },
+        "objeto": {
+          "tipo": "opcao",
+          "opcoes": [
+            "chip",
+            "cubo",
+            "robo",
+            "cerebro",
+            "varinha",
+            "camera",
+            "trofeu",
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ],
+          "rotulo": "Objeto"
+        }
+      }
+    },
+    "pessoa": {
+      "tipo": "midia",
+      "rotulo": "Pessoa"
+    },
+    "campo": {
+      "tipo": "texto",
+      "rotulo": "Comentário"
+    },
+    "convite": {
+      "tipo": "texto",
+      "rotulo": "Campo vazio"
+    },
+    "botao": {
+      "tipo": "texto",
+      "rotulo": "Botão"
+    },
+    "assina": {
+      "tipo": "texto",
+      "rotulo": "Pé"
+    },
+    "objetos": {
+      "tipo": "lista",
+      "rotulo": "Objetos",
+      "itens": {
+        "nome": {
+          "tipo": "opcao",
+          "opcoes": [
+            "chip",
+            "cubo",
+            "robo",
+            "cerebro",
+            "varinha",
+            "camera",
+            "trofeu",
+            "chat",
+            "agenda",
+            "ok",
+            "x",
+            "predio",
+            "pessoa",
+            "dinheiro",
+            "alerta",
+            "relogio",
+            "documento",
+            "estrela",
+            "telefone",
+            "grafico",
+            "coracao",
+            "pacote",
+            "sacola",
+            "xicara",
+            "garrafa",
+            "talheres",
+            "tesoura",
+            "balanca",
+            "livro",
+            "presente",
+            "local",
+            "fogo",
+            "mic",
+            "check",
+            "sparkles",
+            "clock",
+            "arrow-up",
+            "arrow-down",
+            "trending",
+            "pin",
+            "calendar",
+            "link",
+            "file",
+            "pill",
+            "bell",
+            "rotate",
+            "video",
+            "activity",
+            "utensils",
+            "repeat",
+            "chevron-left",
+            "zap",
+            "plus",
+            "shirt",
+            "square",
+            "image",
+            "message",
+            "tag",
+            "star",
+            "wallet",
+            "arrow",
+            "sliders",
+            "spark",
+            "wheat",
+            "sun",
+            "snow",
+            "flame",
+            "bag",
+            "layers",
+            "seta-mao",
+            "circulo-mao"
+          ],
+          "rotulo": "Objeto"
+        }
+      }
+    },
+    "fundo": {
+      "tipo": "opcao",
+      "opcoes": [
+        "lentes",
+        "mancha",
+        "manchas",
+        "faixas",
+        "cantos",
+        "onda",
+        "aneis"
+      ],
+      "rotulo": "Fundo"
+    },
+    "ordem": {
+      "tipo": "texto",
+      "rotulo": "Ordem"
+    },
+    "comeca": {
+      "tipo": "opcao",
+      "opcoes": [
+        "pronto",
+        "vazio"
+      ],
+      "rotulo": "Começa"
+    },
+    "dura": {
+      "tipo": "numero",
+      "rotulo": "Duração"
+    },
+    "letra": {
+      "tipo": "opcao",
+      "opcoes": [
+        "Bricolage Grotesque",
+        "Sora",
+        "Inter",
+        "Manrope",
+        "Playfair Display",
+        "Bebas Neue",
+        "Caveat",
+        "Montserrat",
+        "Space Mono",
+        "Anton",
+        "Archivo Black",
+        "Instrument Sans",
+        "Unbounded"
+      ],
+      "rotulo": "Letra"
+    },
+    "cores": {
+      "tipo": "grupo",
+      "rotulo": "Cores",
+      "campos": {
+        "fundo": {
+          "tipo": "cor",
+          "rotulo": "Fundo"
+        },
+        "destaque": {
+          "tipo": "cor",
+          "rotulo": "Destaque"
+        },
+        "segunda": {
+          "tipo": "cor",
+          "rotulo": "Segunda"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 5,
+    "lado": "centro",
+    "comeca": "vazio",
+    "titulo": "Nosso ano",
+    "numero": "1.284",
+    "rotulo": "consultas",
+    "texto": "107 pessoas por mês",
+    "detalhe": "de janeiro a dezembro",
+    "objetos": [
+      {
+        "nome": "agenda"
+      },
+      {
+        "nome": "coracao"
+      },
+      {
+        "nome": "trofeu"
+      },
+      {
+        "nome": "chat"
+      }
+    ],
+    "letra": "Unbounded"
+  },
+  "sons": [
+    {
+      "som": "swell-short",
+      "em": "entrada",
+      "atraso": 1.65,
+      "ganho": 0.16,
+      "se": "numero",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "pronto"
+        ],
+        "ausente": true
+      },
+      "sobre": "o número começa a rolar"
+    },
+    {
+      "som": "swell-short",
+      "em": "entrada",
+      "atraso": 0.05,
+      "ganho": 0.16,
+      "se": "numero",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "o número começa a rolar"
+    },
+    {
+      "som": "detent-2",
+      "em": "letras:numero",
+      "padrao": 3.02,
+      "passo": 0.18,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "pronto"
+        ],
+        "ausente": true
+      },
+      "sobre": "um algarismo pousa"
+    },
+    {
+      "som": "detent-2",
+      "em": "letras:numero",
+      "padrao": 1.42,
+      "passo": 0.18,
+      "ganho": 0.3,
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "um algarismo pousa"
+    },
+    {
+      "som": "key",
+      "em": "letras:campo",
+      "padrao": 2.25,
+      "passo": 0.12,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "pronto"
+        ],
+        "ausente": true
+      },
+      "sobre": "uma letra é escrita"
+    },
+    {
+      "som": "key",
+      "em": "letras:campo",
+      "padrao": 0.65,
+      "passo": 0.12,
+      "ganho": 0.22,
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "uma letra é escrita"
+    },
+    {
+      "som": "click",
+      "em": "entrada",
+      "atraso": 3.65,
+      "ganho": 0.26,
+      "se": "campo",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "pronto"
+        ],
+        "ausente": true
+      },
+      "sobre": "o botão de enviar é apertado"
+    },
+    {
+      "som": "click",
+      "em": "entrada",
+      "atraso": 2.05,
+      "ganho": 0.26,
+      "se": "campo",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "o botão de enviar é apertado"
+    },
+    {
+      "som": "blip-2",
+      "em": "entrada",
+      "atraso": 1.9,
+      "ganho": 0.14,
+      "se": "itens",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "pronto"
+        ],
+        "ausente": true
+      },
+      "sobre": "uma linha da lista chega"
+    },
+    {
+      "som": "blip-2",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.14,
+      "se": "itens",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "uma linha da lista chega"
+    },
+    {
+      "som": "blip-1",
+      "em": "entrada",
+      "atraso": 2.22,
+      "ganho": 0.14,
+      "se": "itens",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "pronto"
+        ],
+        "ausente": true
+      },
+      "sobre": "outra linha da lista chega"
+    },
+    {
+      "som": "blip-1",
+      "em": "entrada",
+      "atraso": 0.62,
+      "ganho": 0.14,
+      "se": "itens",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "outra linha da lista chega"
+    },
+    {
+      "som": "bloop",
+      "em": "entrada",
+      "atraso": 1.95,
+      "ganho": 0.16,
+      "se": "fotos",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "pronto"
+        ],
+        "ausente": true
+      },
+      "sobre": "a foto chega"
+    },
+    {
+      "som": "bloop",
+      "em": "entrada",
+      "atraso": 0.35,
+      "ganho": 0.16,
+      "se": "fotos",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "a foto chega"
+    },
+    {
+      "som": "swell-short",
+      "em": "entrada",
+      "atraso": 0.1,
+      "ganho": 0.16,
+      "se": "palavra",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "a palavra grande sobe"
+    },
+    {
+      "som": "bloop",
+      "em": "entrada",
+      "atraso": 0.5,
+      "ganho": 0.16,
+      "se": "objetos",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "os objetos chegam"
+    },
+    {
+      "som": "bloop",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.16,
+      "se": "pessoa",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "a pessoa chega"
+    },
+    {
+      "som": "ui-pop",
+      "em": "entrada",
+      "atraso": 1.05,
+      "ganho": 0.2,
+      "se": "botao",
+      "seIgual": {
+        "campo": "comeca",
+        "valores": [
+          "vazio"
+        ]
+      },
+      "sobre": "o botão aparece"
+    }
+  ],
+  "tempos": [],
+  "pedacos": {
+    "titulo": {
+      "nome": "Abertura",
+      "tipo": "texto",
+      "campo": "titulo"
+    },
+    "palavra": {
+      "nome": "Palavra grande",
+      "tipo": "texto",
+      "campo": "palavra"
+    },
+    "numero": {
+      "nome": "Número",
+      "tipo": "texto",
+      "campo": "numero"
+    },
+    "rotulo": {
+      "nome": "Rótulo",
+      "tipo": "texto",
+      "campo": "rotulo"
+    },
+    "texto": {
+      "nome": "Frase",
+      "tipo": "texto",
+      "campo": "texto"
+    },
+    "detalhe": {
+      "nome": "Apoio",
+      "tipo": "texto",
+      "campo": "detalhe"
+    },
+    "campo": {
+      "nome": "Comentário",
+      "tipo": "texto",
+      "campo": "campo"
+    },
+    "botao": {
+      "nome": "Botão",
+      "tipo": "texto",
+      "campo": "botao"
+    },
+    "assina": {
+      "nome": "Pé",
+      "tipo": "texto",
+      "campo": "assina"
+    },
+    "itens[]": {
+      "nome": "Linha",
+      "tipo": "texto",
+      "campo": "itens[].texto",
+      "apagar": "item"
+    }
+  }
+}

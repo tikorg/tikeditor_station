@@ -11,11 +11,13 @@ declare module "three" {
   export class BufferGeometry extends Solto {}
   export class CanvasTexture extends Solto {}
   export class CapsuleGeometry extends Solto {}
+  export class CatmullRomCurve3 extends Solto {}
   export class CircleGeometry extends Solto {}
   export class Color extends Solto {}
   export class CylinderGeometry extends Solto {}
   export class DirectionalLight extends Solto {}
   export class Euler extends Solto {}
+  export class ExtrudeGeometry extends Solto {}
   export class Float32BufferAttribute extends Solto {}
   export class Group extends Solto {}
   export class LatheGeometry extends Solto {}
@@ -37,9 +39,11 @@ declare module "three" {
   export class ShaderMaterial extends Solto {}
   export class Shape extends Solto {}
   export class ShapeGeometry extends Solto {}
+  export class SphereGeometry extends Solto {}
   export class Texture extends Solto {}
   export class TextureLoader extends Solto {}
   export class TorusGeometry extends Solto {}
+  export class TubeGeometry extends Solto {}
   export class Vector2 extends Solto {}
   export class Vector3 extends Solto {}
   export class WebGLRenderTarget extends Solto {}
@@ -48,6 +52,11 @@ declare module "three" {
   export const BackSide: any;
   export const DoubleSide: any;
   export const HalfFloatType: any;
+  export const LinearSRGBColorSpace: any;
   export const NoBlending: any;
   export const SRGBColorSpace: any;
+}
+declare module "three/examples/jsm/geometries/RoundedBoxGeometry.js" {
+  import { BufferGeometry } from "three";
+  export class RoundedBoxGeometry extends BufferGeometry {}
 }

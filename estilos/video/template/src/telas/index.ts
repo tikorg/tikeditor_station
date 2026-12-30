@@ -206,6 +206,8 @@ import nao_eJson from "./nao_e/tela.json";
 import { Elo } from "./elo";
 import eloJson from "./elo/tela.json";
 // (2026-12-25, CONTRATO_PEDIDOS 224) o estilo Faixa: as três são também o fundo que se mexe de um slide
+import { Resumo } from "./resumo";
+import resumoJson from "./resumo/tela.json";
 import { Leque } from "./leque";
 import lequeJson from "./leque/tela.json";
 import { Esteira } from "./esteira";
@@ -361,6 +363,7 @@ export const TELAS = {
   elo: tela(Elo, eloJson),
   leque: tela(Leque, lequeJson),
   esteira: tela(Esteira, esteiraJson),
+  resumo: tela(Resumo, resumoJson),
   janela: tela(Janela, janelaJson),
   convite: tela(Convite, conviteJson),
   palavra_viva: tela(PalavraViva, palavraVivaJson),

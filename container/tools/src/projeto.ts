@@ -170,7 +170,7 @@ Tempo (<t>): segundos do vídeo (12.5), fala:"palavras ditas" (onde começam), f
         (só nas peças de um estilo desenhado, post_papel, post_caneta, post_neon, post_cartaz e post_estudio: a estação DESENHA o fundo do slide com as peças da tela cena,
          sem tempo nenhum; os textos vão por cima, com elemento por. Vários slides de uma vez, muito mais rápido: um arquivo {"sl1":{"pecas":[…]},"sl2":{"pecas":[…]}};
          sem --dados: desenha de novo os que a peça já tem, depois de copiar a peça para outro formato ou de trocar o --estilo ou as cores)
-  cena --peca <id> [--slide <sl>] --tela leque|esteira|janela|convite (--dados '{…campos…}' | --dados-de <cenas.json>) [--em-video | --parado]
+  cena --peca <id> [--slide <sl>] --tela leque|esteira|janela|convite|resumo (--dados '{…campos…}' | --dados-de <cenas.json>) [--em-video | --parado]
         (em qualquer estilo: o fundo do slide é uma dessas telas do vídeo, parada; com --em-video o slide também se mexe, e o Instagram aceita imagem e vídeo no mesmo
          carrossel. Só quando o cliente pediu ou escolheu em vídeo. Vários de uma vez: {"sl1":{"tela":"leque","emVideo":true,…},"sl2":{"tela":"janela",…}}. --parado volta a ser imagem sem perder o vídeo.
          O que é vídeo continua vídeo e o que é imagem continua imagem quando você desenha de novo: só mude com --em-video ou --parado se o cliente pediu)

@@ -39,6 +39,7 @@ const ARQUIVOS_DA_MARCA = {
   "Archivo Black": "ArchivoBlack-Regular.ttf",
   "Bricolage Grotesque": "BricolageGrotesque[opsz,wdth,wght].ttf",
   "Instrument Sans": "InstrumentSans[wdth,wght].ttf",
+  Unbounded: "Unbounded[wght].ttf",
 } as const;
 /** As famílias que uma tela aceita num campo `fonte` (o `tipos` do tela.json lista as mesmas). */
 export type FonteDaMarca = keyof typeof ARQUIVOS_DA_MARCA;

@@ -2631,6 +2631,45 @@ Um rosto de frente que se desenha em linha num painel claro e mostra, uma por ve
 projeto cartao por --tela regioes_rosto --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"musculos":true,"itens":[{"regiao":"testa","nome":"Testa","nota":"as linhas de expressão","em":"fala:\"...\""},{"regiao":"glabela","nome":"Glabela","nota":"entre as sobrancelhas","em":"fala:\"...\""}]}'
 ```
 
+## `resumo`: Resumo em números
+
+Uma informação por página, com o número maior que tudo, rolando casa a casa, num fundo de cor que respira. Em volta, objetos de cromo do assunto, fotos, uma lista ou a pessoa. A volta leva 5 s e termina como começou: repete sem emenda.
+
+**Quando:** A pessoa conta o que fez num período ("o ano da clínica", "30 dias de treino", "nosso mês em números"), ou um número é a notícia. Uma página para cada informação: abertura, um número por página, lista, a pessoa, convite. Preencha só os blocos daquela página: o que fica vazio não aparece. Os números são os que a pessoa deu: faltou um, pergunte; nunca invente nem arredonde.
+
+**Campos:**
+
+- `titulo`: a linha pequena de cima ("Meu ano na", "Os favoritos") (opcional)
+- `palavra`: uma palavra enorme (o nome da marca, "Obrigado") (opcional)
+- `numero`: o número que rola, escrito como aparece ("1.284", "98%", "+37"), até 10 letras (opcional)
+- `rotulo`: o que o número conta ("consultas") (opcional)
+- `texto`: uma frase curta que dá sentido ao número (opcional)
+- `detalhe`: a linha fina de apoio ("de janeiro a dezembro") (opcional)
+- `fotos`: [{ midia }]: uma vira um cartão grande; de 2 a 4, uma fila; de 5 a 8, uma esteira que anda (opcional)
+- `itens`: [{ texto, detalhe, numero, midia, objeto }]: de 1 a 5 linhas, na ordem de cima para baixo; com `objeto` a linha ganha um objeto de cromo no lugar da posição (opcional)
+- `pessoa`: a foto da pessoa, da cabeça à cintura, numa cápsula (melhor recortada, de fundo transparente) (opcional)
+- `campo`: a palavra que se escreve sozinha num campo de comentário, até 9 letras ("AGENDA") (opcional)
+- `convite`: o que o campo diz vazio ("Comente aqui...") (opcional)
+- `botao`: o texto de um botão claro ("Marque a sua") (opcional)
+- `assina`: a linha pequena do pé: o perfil ou o site (opcional)
+- `objetos`: [{ nome }]: até 8 objetos de cromo do ASSUNTO: um só fica ao lado do número; vários, em volta. Qualquer ícone da lista vira objeto; prontos com volume: chip, cubo, robo, zap (o raio), cerebro, varinha, camera, trofeu (opcional)
+- `fundo`: "lentes", "mancha", "manchas", "faixas", "cantos", "onda" ou "aneis": o desenho da cor do fundo; sem ele, a tela escolhe pelo que a página tem. Troque de uma página para outra
+- `ordem`: a ordem dos blocos, de cima para baixo, pelos nomes dos campos ("numero rotulo fotos") (opcional)
+- `comeca`: "pronto" (padrão): começa e termina com tudo na tela, para um slide que repete; "vazio": começa vazia, monta e fica, para um cartão dentro de um vídeo
+- `dura`: quanto dura a página de um slide em vídeo, em segundos: 5 (sem ele) ou mais; o que passa de 5 é a página parada para ler
+- `letra`: a família das letras: "Unbounded" (larga, a deste visual) ou outra da lista; sem ela, a da conta
+- `cores`: { fundo, destaque, segunda } em #rrggbb, só quando a cor da marca não serve (opcional)
+
+**Peças:** `titulo` (Abertura, campo `titulo`), `palavra` (Palavra grande, campo `palavra`), `numero` (Número, campo `numero`), `rotulo` (Rótulo, campo `rotulo`), `texto` (Frase, campo `texto`), `detalhe` (Apoio, campo `detalhe`), `campo` (Comentário, campo `campo`), `botao` (Botão, campo `botao`), `assina` (Pé, campo `assina`), `itens.<n>` (Linha, campo `itens[].texto`, sai da lista)
+
+**Prévia:** `src/telas/resumo/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela resumo --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"comeca":"vazio","titulo":"Nosso ano","numero":"1.284","rotulo":"consultas","texto":"107 pessoas por mês","detalhe":"de janeiro a dezembro","objetos":[{"nome":"agenda"},{"nome":"coracao"},{"nome":"trofeu"},{"nome":"chat"}],"letra":"Unbounded"}'
+```
+
 ## `revelacao`: Foto trancada que se revela
 
 Um mosaico inclinado de fotos em que a maior está trancada, com o nome em código. Na palavra o cadeado abre, as letras se decifram e a foto sai do desfoque enquanto o mosaico se endireita. Num painel ou no quadro inteiro.

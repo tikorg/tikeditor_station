@@ -10510,6 +10510,385 @@
     }
    }
   },
+  "resumo": {
+   "nome": "Resumo em números",
+   "campos": [
+    "titulo",
+    "palavra",
+    "numero",
+    "rotulo",
+    "texto",
+    "detalhe",
+    "fotos",
+    "itens",
+    "pessoa",
+    "campo",
+    "convite",
+    "botao",
+    "assina",
+    "objetos",
+    "fundo",
+    "ordem",
+    "comeca",
+    "dura",
+    "letra",
+    "cores"
+   ],
+   "sons": [
+    {
+     "som": "swell-short",
+     "em": "entrada",
+     "atraso": 1.65,
+     "ganho": 0.16,
+     "se": "numero",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "pronto"
+      ],
+      "ausente": true
+     },
+     "sobre": "o número começa a rolar"
+    },
+    {
+     "som": "swell-short",
+     "em": "entrada",
+     "atraso": 0.05,
+     "ganho": 0.16,
+     "se": "numero",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "o número começa a rolar"
+    },
+    {
+     "som": "detent-2",
+     "em": "letras:numero",
+     "padrao": 3.02,
+     "passo": 0.18,
+     "ganho": 0.3,
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "pronto"
+      ],
+      "ausente": true
+     },
+     "sobre": "um algarismo pousa"
+    },
+    {
+     "som": "detent-2",
+     "em": "letras:numero",
+     "padrao": 1.42,
+     "passo": 0.18,
+     "ganho": 0.3,
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "um algarismo pousa"
+    },
+    {
+     "som": "key",
+     "em": "letras:campo",
+     "padrao": 2.25,
+     "passo": 0.12,
+     "ganho": 0.22,
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "pronto"
+      ],
+      "ausente": true
+     },
+     "sobre": "uma letra é escrita"
+    },
+    {
+     "som": "key",
+     "em": "letras:campo",
+     "padrao": 0.65,
+     "passo": 0.12,
+     "ganho": 0.22,
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "uma letra é escrita"
+    },
+    {
+     "som": "click",
+     "em": "entrada",
+     "atraso": 3.65,
+     "ganho": 0.26,
+     "se": "campo",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "pronto"
+      ],
+      "ausente": true
+     },
+     "sobre": "o botão de enviar é apertado"
+    },
+    {
+     "som": "click",
+     "em": "entrada",
+     "atraso": 2.05,
+     "ganho": 0.26,
+     "se": "campo",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "o botão de enviar é apertado"
+    },
+    {
+     "som": "blip-2",
+     "em": "entrada",
+     "atraso": 1.9,
+     "ganho": 0.14,
+     "se": "itens",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "pronto"
+      ],
+      "ausente": true
+     },
+     "sobre": "uma linha da lista chega"
+    },
+    {
+     "som": "blip-2",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.14,
+     "se": "itens",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "uma linha da lista chega"
+    },
+    {
+     "som": "blip-1",
+     "em": "entrada",
+     "atraso": 2.22,
+     "ganho": 0.14,
+     "se": "itens",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "pronto"
+      ],
+      "ausente": true
+     },
+     "sobre": "outra linha da lista chega"
+    },
+    {
+     "som": "blip-1",
+     "em": "entrada",
+     "atraso": 0.62,
+     "ganho": 0.14,
+     "se": "itens",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "outra linha da lista chega"
+    },
+    {
+     "som": "bloop",
+     "em": "entrada",
+     "atraso": 1.95,
+     "ganho": 0.16,
+     "se": "fotos",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "pronto"
+      ],
+      "ausente": true
+     },
+     "sobre": "a foto chega"
+    },
+    {
+     "som": "bloop",
+     "em": "entrada",
+     "atraso": 0.35,
+     "ganho": 0.16,
+     "se": "fotos",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "a foto chega"
+    },
+    {
+     "som": "swell-short",
+     "em": "entrada",
+     "atraso": 0.1,
+     "ganho": 0.16,
+     "se": "palavra",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "a palavra grande sobe"
+    },
+    {
+     "som": "bloop",
+     "em": "entrada",
+     "atraso": 0.5,
+     "ganho": 0.16,
+     "se": "objetos",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "os objetos chegam"
+    },
+    {
+     "som": "bloop",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.16,
+     "se": "pessoa",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "a pessoa chega"
+    },
+    {
+     "som": "ui-pop",
+     "em": "entrada",
+     "atraso": 1.05,
+     "ganho": 0.2,
+     "se": "botao",
+     "seIgual": {
+      "campo": "comeca",
+      "valores": [
+       "vazio"
+      ]
+     },
+     "sobre": "o botão aparece"
+    }
+   ],
+   "tempos": [],
+   "lado": "centro",
+   "cheia": true,
+   "listas": [
+    "fotos",
+    "itens",
+    "objetos"
+   ],
+   "pedacos": {
+    "titulo": {
+     "nome": "Abertura",
+     "tipo": "texto",
+     "campo": "titulo"
+    },
+    "palavra": {
+     "nome": "Palavra grande",
+     "tipo": "texto",
+     "campo": "palavra"
+    },
+    "numero": {
+     "nome": "Número",
+     "tipo": "texto",
+     "campo": "numero"
+    },
+    "rotulo": {
+     "nome": "Rótulo",
+     "tipo": "texto",
+     "campo": "rotulo"
+    },
+    "texto": {
+     "nome": "Frase",
+     "tipo": "texto",
+     "campo": "texto"
+    },
+    "detalhe": {
+     "nome": "Apoio",
+     "tipo": "texto",
+     "campo": "detalhe"
+    },
+    "campo": {
+     "nome": "Comentário",
+     "tipo": "texto",
+     "campo": "campo"
+    },
+    "botao": {
+     "nome": "Botão",
+     "tipo": "texto",
+     "campo": "botao"
+    },
+    "assina": {
+     "nome": "Pé",
+     "tipo": "texto",
+     "campo": "assina"
+    },
+    "itens[]": {
+     "nome": "Linha",
+     "tipo": "texto",
+     "campo": "itens[].texto",
+     "apagar": "item"
+    }
+   },
+   "tiposDasPecas": {
+    "titulo": {
+     "tipo": "texto"
+    },
+    "palavra": {
+     "tipo": "texto"
+    },
+    "numero": {
+     "tipo": "texto"
+    },
+    "rotulo": {
+     "tipo": "texto"
+    },
+    "texto": {
+     "tipo": "texto"
+    },
+    "detalhe": {
+     "tipo": "texto"
+    },
+    "campo": {
+     "tipo": "texto"
+    },
+    "botao": {
+     "tipo": "texto"
+    },
+    "assina": {
+     "tipo": "texto"
+    },
+    "itens[].texto": {
+     "tipo": "texto"
+    }
+   }
+  },
   "revelacao": {
    "nome": "Foto trancada que se revela",
    "campos": [

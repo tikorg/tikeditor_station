@@ -181,8 +181,13 @@ const Medidor: React.FC<{ marco: React.RefObject<HTMLDivElement | null>; width: 
         });
     };
     id = requestAnimationFrame(olhar);
+    // (2026-12-30) parado num cartão escolhido, a letra dele pode chegar depois da medida e as molduras das peças
+    // ficavam do tamanho da letra provisória: mede de novo por uns segundos (só avisa se algo mudou)
+    let vezes = 0;
+    const relogio = aoMedir && pedacosDe ? setInterval(() => (vezes++ < 40 ? olhar() : clearInterval(relogio)), 400) : undefined;
     return () => {
       vivo = false;
+      clearInterval(relogio);
       cancelAnimationFrame(id);
       solta();
     };
