@@ -208,6 +208,8 @@ import eloJson from "./elo/tela.json";
 // (2026-12-25, CONTRATO_PEDIDOS 224) o estilo Faixa: as três são também o fundo que se mexe de um slide
 import { Leque } from "./leque";
 import lequeJson from "./leque/tela.json";
+import { Esteira } from "./esteira";
+import esteiraJson from "./esteira/tela.json";
 import { Janela } from "./janela";
 import janelaJson from "./janela/tela.json";
 // (2026-12-27) pancada: o quadro inteiro reage às batidas da música (peca/NaPancada.tsx)
@@ -358,6 +360,7 @@ export const TELAS = {
   nao_e: tela(NaoE, nao_eJson),
   elo: tela(Elo, eloJson),
   leque: tela(Leque, lequeJson),
+  esteira: tela(Esteira, esteiraJson),
   janela: tela(Janela, janelaJson),
   convite: tela(Convite, conviteJson),
   palavra_viva: tela(PalavraViva, palavraVivaJson),

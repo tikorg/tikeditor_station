@@ -788,6 +788,8 @@ caixa medida · el1 (texto): x 8%, y 12%, largura 84%, altura 18.3% (vai de y 12
   bloco para e diz quanto sobrou. Uma chave que o bloco não lê em `--dados` é recusada, com as que valem.
   Na `conversa`: `"de":"pessoa"` é quem escreve para a marca (direita, verde), `"de":"marca"` é a
   resposta dela (esquerda, branco).
+- **Slide em vídeo continua em vídeo, imagem continua imagem**: num ajuste, `projeto cena` de novo no slide, nunca
+  outro fundo por cima. Só o pedido do cliente muda um no outro (`--parado`, `--em-video`).
 - **As peças da marca** (carrossel, imagem e stories). Uma marca guarda o jeito DELA de desenhar a lista, os
   passos, os números e as etiquetas: com a peça guardada, `projeto bloco lista` já sai na versão da marca, em
   qualquer formato (o `CONTEXTO.md` diz quais ela tem). Numa marca com peças, um desses blocos que ela ainda

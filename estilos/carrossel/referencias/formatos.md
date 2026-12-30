@@ -337,7 +337,8 @@ bastante para letra escura em cima), `janela` a do meio, `tinta` a letra escura 
 projeto peca mudar <id> --cores '{"fundo":"#0c0911","destaque":"#ff8126","janela":"#2b1640","tinta":"#160a02","texto":"#fff7ec","suave":"#d8cfe0"}' --pontos "cor:destaque,7.4,94.6,esquerda"
 ```
 
-**A capa** (`leque`): de 3 a 5 cartões, um por parte do assunto.
+**A capa** (`leque`): de 3 a 6 cartões, um por parte do assunto. Quando o assunto se VÊ (estilos, pratos, modelos,
+ambientes), a capa é a `esteira`, no fim desta seção.
 
 ```
 projeto cena --peca <id> --slide <sl> --tela leque --dados '{"letra":"Bricolage Grotesque","itens":[{"nome":"Agenda","cor":"#ffb27a","icone":"agenda"},{"nome":"Prontuário","cor":"#cdb6ff","icone":"documento"},{"nome":"Receita","cor":"#fff7ec","icone":"livro"},{"nome":"Financeiro","cor":"#8ee0b4","icone":"grafico"},{"nome":"Mensagens","cor":"#ff8a8a","icone":"chat"}],"campo":{"vazio":"Solte aqui","cheio":"Tudo junto","um":"item","varios":"itens"},"dica":"Arraste e veja"}'
@@ -379,15 +380,27 @@ projeto elemento por --peca <id> --slide <sl> --texto "<a área>" --x 50.6 --y 4
   --alinhamento direita`. Nenhum desenho passa de 92% da altura.
 - A etiqueta do @ (a moldura e o texto, na mesma caixa) tem largura 7 + 1.6 × (letras), centrada: `x = 50 − largura / 2`. A
   conta sem @ conhecido fica sem ela.
-- Os nomes dos cartões são uma palavra (até 11 letras), do assunto do cliente. A figura de um cartão pode ser uma imagem
+- Os nomes dos cartões são uma palavra (até 11 letras; com 6 cartões, até 10), do assunto do cliente. A figura de um cartão pode ser uma imagem
   recortada do projeto (`midia`) no lugar do `icone`.
 - O que a janela mostra é um exemplo com nome inventado: nunca o nome, a conversa ou os dados de um cliente de verdade.
 - O último slide pode levar o mascote ou o produto recortado da conta (`figura`, no canto de baixo).
 - **Em vídeo** (só quando o cliente pediu ou escolheu): junte `--em-video` ao `projeto cena` da capa e das páginas em que o
   movimento mostra alguma coisa (a conversa que chega, o horário que cai na agenda). Uma ficha que se lê fica parada. De 1
   a 4 slides em vídeo; cada um demora a ser desenhado, então acerte os textos antes. `--parado` devolve a imagem.
+- **Vídeo continua vídeo, imagem continua imagem.** Num ajuste ("mais um cartão", "troca a cor"), desenhe o slide de novo com
+  `projeto cena`: ele segue como estava. Nunca troque o fundo nem refaça com elementos soltos um slide que se mexe. Se a
+  tela não faz o que foi pedido (um 7º cartão), faça o mais perto que ela dá e conte ao cliente. Só o pedido dele muda um no outro.
+- **O som** vem com a tela (os cartões que entram, o clique): nada a pôr. No editor o slide toca mudo até a pessoa ligar o som.
 - Mudar o que está dentro do desenho é `projeto cena` de novo no slide. Título, faixa e frase são elementos: `projeto mudar`.
 - Outro formato (feed, quadrado, stories): copie a peça e rode `projeto cena --peca <cópia>`, que desenha tudo de novo.
+
+**A capa com imagens** (`esteira`): de 3 a 8 imagens do cliente ou do assunto numa fila; o cursor aperta o botão e a fila anda.
+As imagens são em pé (5:6), uma coisa só em cada, sem letra miúda. `foco` (0 o alto, 100 o pé) diz a altura que fica à vista:
+o rosto ou o título inteiros. O título, a faixa e o cabeçalho são os da capa de cima, sem a etiqueta do @: a `dica` fica no lugar dela.
+
+```
+projeto cena --peca <id> --slide <sl> --tela esteira --dados '{"letra":"Bricolage Grotesque","itens":[{"midia":"<imagem 1>"},{"midia":"<imagem 2>","foco":10},{"midia":"<imagem 3>"},{"midia":"<imagem 4>"},{"midia":"<imagem 5>"},{"midia":"<imagem 6>"}],"antes":"Quero esse","depois":"Pedido","dica":"6 pratos da casa"}'
+```
 
 ## Com desenho
 

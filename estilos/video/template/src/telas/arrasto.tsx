@@ -5,7 +5,7 @@ import { F } from "../take";
 import { alpha, c, fonts, FPS, luminance, mix, useLayout } from "../theme";
 import { Lugar, useEntrada, type TelaBase } from "./base";
 
-/* O que as telas do estilo "Faixa" têm em comum (`leque`, `janela`, `convite`): o chão escuro de pontos, o
+/* O que as telas do estilo "Faixa" têm em comum (`leque`, `esteira`, `janela`, `convite`): o chão escuro de pontos, o
    cursor na cor da marca, a etiqueta torta, e o tempo que volta ao começo.
 
    Cada uma desenha numa caixa de 1080 de largura. O segundo 0 é o desenho INTEIRO, e o último é igual ao 0:

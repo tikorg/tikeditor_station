@@ -5,7 +5,7 @@ import { Pedaco } from "../base";
 import { Icone, type IconeDaBiblioteca } from "../icones";
 
 export type LequeProps = ArrastoProps & {
-  /** de 3 a 5 cartões: o nome curto, a cor do papel, e a figura (uma imagem do projeto ou um ícone) */
+  /** de 3 a 6 cartões: o nome curto, a cor do papel, e a figura (uma imagem do projeto ou um ícone) */
   itens: { nome: string; cor?: string; midia?: string; icone?: IconeDaBiblioteca }[];
   /** o campo que recebe os cartões: o que ele diz vazio e cheio, e como se conta */
   campo?: { vazio?: string; cheio?: string; um?: string; varios?: string };
@@ -15,8 +15,11 @@ export type LequeProps = ArrastoProps & {
 
 const PAPEIS = ["#ffb27a", "#cdb6ff", "#fff7ec", "#8ee0b4", "#ff8a8a"];
 /** A ordem em que a mão pega: nunca da esquerda para a direita. */
-const ORDEM: Record<number, number[]> = { 3: [1, 2, 0], 4: [2, 0, 3, 1], 5: [3, 1, 4, 0, 2] };
-const PASSO: Record<number, number> = { 3: 236, 4: 206, 5: 166 };
+const ORDEM: Record<number, number[]> = { 3: [1, 2, 0], 4: [2, 0, 3, 1], 5: [3, 1, 4, 0, 2], 6: [3, 1, 5, 2, 0, 4] };
+const PASSO: Record<number, number> = { 3: 236, 4: 206, 5: 166, 6: 142 };
+/** Com seis, os cartões são menores e abrem menos: os das pontas não saem do quadro. */
+const JEITO = { cartao: 1, giro: 12.5, desce: 22 };
+const JEITO_DE_SEIS = { cartao: 0.86, giro: 9, desce: 12 };
 const ALTO = 700;
 /** O topo da caixa no desenho de 1350 de onde saem estas medidas. */
 const Y0 = 540;
@@ -24,7 +27,7 @@ const Y0 = 540;
 /** Cartões em leque que a mão leva, um a um, para dentro de um campo; o botão é apertado e eles voltam. */
 export const Leque: React.FC<LequeProps> = props => {
   const { em, dura, letra, cores, itens, campo, dica } = props;
-  const lista = (Array.isArray(itens) ? itens : []).filter(i => i && typeof i.nome === "string").slice(0, 5);
+  const lista = (Array.isArray(itens) ? itens : []).filter(i => i && typeof i.nome === "string").slice(0, 6);
   const n = lista.length;
   const ordem = ORDEM[n] ?? lista.map((_, i) => i);
   const volta = 0.95 + n * 0.6;
@@ -33,6 +36,10 @@ export const Leque: React.FC<LequeProps> = props => {
   const f = useLetras(letra);
   const arquivo = useArquivo();
   const passo = PASSO[n] ?? 236;
+  const jeito = n === 6 ? JEITO_DE_SEIS : JEITO;
+  // com seis, o vizinho cobre a direita de cada cartão: o nome e a figura ficam à esquerda, e o nome cabe no que se vê
+  const seis = n === 6;
+  const letraDeSeis = Math.max(24, Math.min(37, Math.floor(150 / (Math.max(1, ...lista.map(i => i.nome.length)) * 0.52))));
 
   const pega = (i: number) => 0.4 + i * 0.6;
   const vez = (j: number) => ordem.indexOf(j);
@@ -41,7 +48,7 @@ export const Leque: React.FC<LequeProps> = props => {
   const total = ocupa.reduce((a, b) => a + b, 0);
   const lugar = (j: number) => {
     const o = ocupa.slice(0, j).reduce((a, b) => a + b, 0) + ocupa[j]! / 2 - total / 2;
-    return { x: 540 + o * passo, y: 740 + o * o * 22, r: o * 12.5 };
+    return { x: 540 + o * passo, y: 740 + o * o * jeito.desce, r: o * jeito.giro };
   };
   const mao = (j: number, em_ = t) => {
     const a = pega(vez(j));
@@ -89,13 +96,13 @@ export const Leque: React.FC<LequeProps> = props => {
           o = seg(t, volta, volta + 0.12);
         } else if (mao(j).cai >= 1) o = 0;
         return (
-          <div key={j} style={{ position: "absolute", left: 0, top: 0, width: 250, height: 380, opacity: o, transform: `translate(${(p.x - 125).toFixed(2)}px, ${(p.y - 190 - Y0).toFixed(2)}px) rotate(${p.r.toFixed(3)}deg) scale(${p.e.toFixed(4)})` }}>
+          <div key={j} style={{ position: "absolute", left: 0, top: 0, width: 250, height: 380, opacity: o, transform: `translate(${(p.x - 125).toFixed(2)}px, ${(p.y - 190 - Y0).toFixed(2)}px) rotate(${p.r.toFixed(3)}deg) scale(${(p.e * jeito.cartao).toFixed(4)})` }}>
             <div style={{ boxSizing: "border-box", width: "100%", height: "100%", borderRadius: 24, border: `7px solid ${k.claro}`, background: item.cor || PAPEIS[j % PAPEIS.length], color: "#23102e", padding: "16px 12px", boxShadow: "0 18px 40px rgba(0,0,0,.47)", display: "flex", flexDirection: "column", alignItems: "center", overflow: "hidden" }}>
               <Pedaco id={`itens.${j}`} style={{ width: "100%" }}>
-                <div style={{ fontFamily: f.titulo, fontWeight: 800, fontSize: item.nome.length > 11 ? 31 : 37, letterSpacing: "-.04em", lineHeight: 1.2, textAlign: "center", whiteSpace: "nowrap" }}>{item.nome}</div>
+                <div style={{ fontFamily: f.titulo, fontWeight: 800, fontSize: seis ? letraDeSeis : item.nome.length > 11 ? 31 : 37, letterSpacing: "-.04em", lineHeight: 1.2, textAlign: seis ? "left" : "center", whiteSpace: "nowrap" }}>{item.nome}</div>
               </Pedaco>
-              <div style={{ flex: 1, width: "100%", minHeight: 0, display: "grid", placeItems: "center" }}>
-                {item.midia ? <Img src={arquivo(item.midia)} style={{ width: "100%", height: 280, objectFit: "contain" }} /> : item.icone ? <Icone nome={item.icone} tamanho={150} cor="#23102e" traco={1.8} /> : null}
+              <div style={{ flex: 1, width: "100%", minHeight: 0, display: "grid", placeItems: seis ? "center start" : "center" }}>
+                {item.midia ? <Img src={arquivo(item.midia)} style={{ width: "100%", height: 280, objectFit: "contain" }} /> : item.icone ? <Icone nome={item.icone} tamanho={seis ? 134 : 150} cor="#23102e" traco={1.8} /> : null}
               </div>
             </div>
           </div>

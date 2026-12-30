@@ -452,7 +452,8 @@ def slide_em_video(args):
     """(2026-12-25, CONTRATO_PEDIDOS 224) A slide that moves: its clip under the picture of its texts.
 
     The texts come as a PNG the size of the slide, transparent where the clip shows, drawn by the same engine as the
-    still slide: letter by letter the same. The sound is a silent track (Instagram refuses a carousel's video without one).
+    still slide: letter by letter the same. The sound is the clip's own (2026-12-29, 258:
+    the screen's effects); a clip with none goes out with a silent track (Instagram refuses a carousel's video without one).
     """
     if not os.path.isfile(args.por_cima):
         return fail("ilegivel", "a imagem dos textos não existe")
@@ -465,9 +466,15 @@ def slide_em_video(args):
              f"tpad=stop_mode=clone:stop_duration=1,format=yuv444p[v];"
              f"[1:v]scale={w}:{h}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuva444p[p];"
              f"[v][p]overlay=format=yuv444,setsar=1,format=yuv420p[o]")
+    faixas = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", args.entrada],
+        capture_output=True, text=True,
+    ).stdout.strip()
+    # (padded, so a sound shorter than its picture never cuts the slide)
+    som = f"[{'0:a:0' if faixas else '2:a'}]aresample=48000,apad[s]"
     done = subprocess.run(
         ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", args.entrada, "-loop", "1", "-framerate", "30", "-i", args.por_cima,
-         "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", grafo, "-map", "[o]", "-map", "2:a",
+         "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", f"{grafo};{som}", "-map", "[o]", "-map", "[s]",
          "-t", f"{args.dura:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
          "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", args.saida],

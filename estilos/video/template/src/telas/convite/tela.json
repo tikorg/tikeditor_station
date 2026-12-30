@@ -113,7 +113,10 @@
       "em": "entrada",
       "atraso": 0.6,
       "ganho": 0.2,
-      "sobre": "a seleção abre"
+      "sobre": "a seleção abre",
+      "ciclo": {
+        "natural": 4
+      }
     },
     {
       "som": "pop",
@@ -121,7 +124,10 @@
       "atraso": 1.7,
       "ganho": 0.2,
       "sobre": "a etiqueta chega",
-      "se": "dica"
+      "se": "dica",
+      "ciclo": {
+        "natural": 4
+      }
     }
   ],
   "tempos": [],

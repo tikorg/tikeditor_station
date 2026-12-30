@@ -3421,7 +3421,10 @@
      "em": "entrada",
      "atraso": 0.6,
      "ganho": 0.2,
-     "sobre": "a seleção abre"
+     "sobre": "a seleção abre",
+     "ciclo": {
+      "natural": 4
+     }
     },
     {
      "som": "pop",
@@ -3429,7 +3432,10 @@
      "atraso": 1.7,
      "ganho": 0.2,
      "sobre": "a etiqueta chega",
-     "se": "dica"
+     "se": "dica",
+     "ciclo": {
+      "natural": 4
+     }
     }
    ],
    "tempos": [],
@@ -4934,6 +4940,110 @@
     }
    }
   },
+  "esteira": {
+   "nome": "Fila de imagens com um botão",
+   "campos": [
+    "itens",
+    "antes",
+    "depois",
+    "dica",
+    "chao",
+    "altura",
+    "dura",
+    "letra",
+    "cores"
+   ],
+   "sons": [
+    {
+     "som": "bloop",
+     "em": "entrada",
+     "atraso": 0.2,
+     "ganho": 0.45,
+     "ciclo": {
+      "lista": "itens",
+      "ate": 8,
+      "grupo": 2,
+      "aoMenos": 3,
+      "passo": 1.3
+     },
+     "sobre": "o botão é apertado"
+    },
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "atraso": 0.65,
+     "ganho": 0.29,
+     "ciclo": {
+      "lista": "itens",
+      "ate": 8,
+      "grupo": 2,
+      "aoMenos": 3,
+      "passo": 1.3
+     },
+     "sobre": "a fila anda"
+    },
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "atraso": 0.95,
+     "ganho": 0.36,
+     "ciclo": {
+      "lista": "itens",
+      "ate": 8,
+      "grupo": 2,
+      "aoMenos": 3,
+      "passo": 1.3
+     },
+     "sobre": "a fila anda mais uma"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 1.08,
+     "ganho": 0.2,
+     "ciclo": {
+      "lista": "itens",
+      "ate": 8,
+      "grupo": 2,
+      "aoMenos": 3,
+      "passo": 1.3
+     },
+     "sobre": "o botão volta"
+    }
+   ],
+   "tempos": [],
+   "lado": "centro",
+   "cheiaSe": {
+    "campo": "chao",
+    "valores": [
+     "pontos"
+    ],
+    "ausente": true
+   },
+   "listas": [
+    "itens"
+   ],
+   "pedacos": {
+    "antes": {
+     "nome": "Botão",
+     "tipo": "texto",
+     "campo": "antes"
+    },
+    "depois": {
+     "nome": "Botão apertado",
+     "tipo": "texto",
+     "campo": "depois"
+    }
+   },
+   "tiposDasPecas": {
+    "antes": {
+     "tipo": "texto"
+    },
+    "depois": {
+     "tipo": "texto"
+    }
+   }
+  },
   "faixa": {
    "nome": "Faixa do título",
    "campos": [
@@ -5820,16 +5930,92 @@
     {
      "som": "pop",
      "em": "entrada",
-     "atraso": 0.65,
+     "atraso": 0.7,
      "ganho": 0.18,
-     "sobre": "o que está dentro chega"
+     "se": "agenda",
+     "seNao": [
+      "midia",
+      "mensagens"
+     ],
+     "ciclo": {
+      "natural": 5
+     },
+     "sobre": "o recado chega"
     },
     {
      "som": "done",
      "em": "entrada",
      "atraso": 2.1,
      "ganho": 0.22,
-     "sobre": "o último pedaço pousa"
+     "se": "agenda",
+     "seNao": [
+      "midia",
+      "mensagens"
+     ],
+     "ciclo": {
+      "natural": 5
+     },
+     "sobre": "o horário cai na agenda"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.18,
+     "seNao": [
+      "midia"
+     ],
+     "ciclo": {
+      "lista": "mensagens",
+      "ate": 5,
+      "passo": 0.75,
+      "divide": 3,
+      "desde": 1,
+      "natural": 5
+     },
+     "sobre": "cada coisa chega"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.18,
+     "seNao": [
+      "midia",
+      "mensagens",
+      "agenda"
+     ],
+     "ciclo": {
+      "lista": "numeros",
+      "ate": 4,
+      "passo": 0.75,
+      "divide": 3,
+      "desde": 1,
+      "natural": 5
+     },
+     "sobre": "cada coisa chega"
+    },
+    {
+     "som": "pop",
+     "em": "entrada",
+     "atraso": 0.3,
+     "ganho": 0.18,
+     "seNao": [
+      "midia",
+      "mensagens",
+      "agenda",
+      "numeros"
+     ],
+     "ciclo": {
+      "lista": "linhas",
+      "ate": 5,
+      "passo": 0.75,
+      "divide": 3,
+      "desde": 1,
+      "natural": 5,
+      "extra": "titulo"
+     },
+     "sobre": "cada coisa chega"
     }
    ],
    "tempos": [],
@@ -6096,28 +6282,41 @@
      "em": "entrada",
      "atraso": 0.9,
      "ganho": 0.2,
-     "sobre": "o primeiro cartão entra"
-    },
-    {
-     "som": "pop",
-     "em": "entrada",
-     "atraso": 1.5,
-     "ganho": 0.2,
-     "sobre": "outro cartão entra"
-    },
-    {
-     "som": "pop",
-     "em": "entrada",
-     "atraso": 2.1,
-     "ganho": 0.2,
-     "sobre": "outro cartão entra"
+     "ciclo": {
+      "lista": "itens",
+      "ate": 6,
+      "passo": 0.6,
+      "sobra": 1.6
+     },
+     "sobre": "cada cartão entra no campo"
     },
     {
      "som": "click",
      "em": "entrada",
-     "atraso": 3.8,
+     "atraso": 0.8,
      "ganho": 0.24,
+     "ciclo": {
+      "lista": "itens",
+      "ate": 6,
+      "passo": 0.6,
+      "sobra": 1.6,
+      "fim": true
+     },
      "sobre": "o botão é apertado"
+    },
+    {
+     "som": "whoosh-soft",
+     "em": "entrada",
+     "atraso": 1.12,
+     "ganho": 0.24,
+     "ciclo": {
+      "lista": "itens",
+      "ate": 6,
+      "passo": 0.6,
+      "sobra": 1.6,
+      "fim": true
+     },
+     "sobre": "os cartões voltam ao leque"
     }
    ],
    "tempos": [],

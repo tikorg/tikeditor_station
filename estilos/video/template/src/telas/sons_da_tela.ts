@@ -83,6 +83,23 @@
  *           note twice in a row), at the line's own volume; `som` is the
  *           first of them, for a reader of before that does not know this
  *           field (an item's own `doItem` sound still wins)
+ *   ciclo   (2026-12-29, CONTRATO_PEDIDOS 258) only with "entrada": the
+ *           screen plays a turn on its own clock ("leque", "esteira",
+ *           "janela", "convite"), with no time in its fields. One sound per
+ *           thing of the turn, or one at its end, stretched like the drawing
+ *           when the card says its own `dura`:
+ *             lista    the field whose items count (at most `ate` of them);
+ *                      without it, one sound, `atraso` seconds into the turn
+ *             extra    a field that, filled, is one more item, in front
+ *             grupo    items per step (2: the belt moves two at a click)
+ *             aoMenos  fewer steps than this = the turn plays twice
+ *             passo    seconds from a step to the next; `divide`: never more
+ *                      than `divide` ÷ the number of steps
+ *             desde    the first step that sounds (1: the first item stays)
+ *             fim      true: one sound, `atraso` seconds from the last step's end
+ *             sobra    seconds of the turn after its steps
+ *             natural  the turn's length, when it does not come from the steps
+ *           An older reader does not know it: one sound, at `atraso`
  *   pedaco  (peças, 2026-11-15) the piece of the card the sound belongs to
  *           (a key of the screen's `pedacos`: "@logo", "@nome", "frase"):
  *           the piece taken out (`apagado` in the card's `pedacos`) is
@@ -123,8 +140,24 @@ export type SomDaTela = {
   doVolume?: string
   alterna?: string[]
   quando?: Record<string, unknown[] | boolean | undefined>
+  ciclo?: CicloDaTela
   pedaco?: string
   sobre?: string
+}
+
+/** (258) A screen's own turn: what the steps are and how long it lasts. */
+export type CicloDaTela = {
+  lista?: string
+  extra?: string
+  ate?: number
+  grupo?: number
+  aoMenos?: number
+  passo?: number
+  divide?: number
+  desde?: number
+  fim?: boolean
+  sobra?: number
+  natural?: number
 }
 
 /** (peças) What the rule reads of a card's `pedacos` (the contract's `Pedaco`). */
@@ -143,6 +176,42 @@ export type SomTocado = {
   sobre?: string
   /** (233) the item said this sound: the video's draw leaves it alone */
   proprio?: true
+}
+
+/**
+ * (258) The seconds of a turn's sounds, counted from the card's `em`: the
+ * same sums as the drawings' (`telas/leque`, `esteira`, `janela`), so a sound
+ * is never late or early for what it follows, whatever the number of items.
+ */
+export function segundosDoCiclo(
+  c: CicloDaTela,
+  atraso: number,
+  campos: Record<string, unknown>
+): number[] {
+  const itens = c.lista === undefined ? null : campos[c.lista]
+  const n =
+    Math.min(c.ate ?? Infinity, Array.isArray(itens) ? itens.length : 0) +
+    (c.extra !== undefined && cheio(campos[c.extra]) ? 1 : 0)
+
+  if (c.lista !== undefined && !n) return []
+
+  const passos = Math.ceil(n / (c.grupo ?? 1))
+  const vezes = passos < (c.aoMenos ?? 0) ? passos * 2 : passos
+  const passo = Math.min(
+    c.passo ?? 0,
+    c.divide === undefined ? Infinity : c.divide / Math.max(1, n)
+  )
+  const natural = c.natural ?? vezes * passo + (c.sobra ?? 0)
+  const dura = campos.dura
+  const k = numero(dura) && dura > 0 && natural > 0 ? dura / natural : 1
+
+  if (c.lista === undefined) return [atraso * k]
+  if (c.fim) return [(vezes * passo + atraso) * k]
+
+  return Array.from(
+    { length: vezes },
+    (_, i) => (i * passo + atraso) * k
+  ).slice(c.desde ?? 0)
 }
 
 /** What an item writes in its `doItem` field to make no sound. */
@@ -890,7 +959,10 @@ export function sonsDaRegra(
       ...(s.sobre ? { sobre: s.sobre } : {})
     })
 
-    if (s.em === 'entrada') {
+    if (s.em === 'entrada' && s.ciclo) {
+      for (const t of segundosDoCiclo(s.ciclo, depois, campos))
+        tocados.push(um(em + t - depois))
+    } else if (s.em === 'entrada') {
       const escritas = s.apos
         ? (Array.isArray(campos[s.apos.lista])
             ? (campos[s.apos.lista] as unknown[])

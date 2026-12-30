@@ -1201,6 +1201,34 @@ Um cartão alto: o título sobre um degradê na cor da marca, de 2 a 4 opções 
 projeto cartao por --tela escolha --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"casca":"claro","entrada":"pousar","titulo":"Encomenda","selo":"SÁBADO 8:00","opcoes":[{"nome":"Pix","texto":"na hora","icone":"zap","valor":96},{"nome":"Cartão","texto":"na retirada","icone":"wallet","valor":99},{"nome":"Fiado","texto":"só clientes da casa","icone":"file"}],"marcada":1,"escolhida":2,"escolhaEm":"fala:\"...\"","total":"TOTAL","prefixo":"R$ ","botao":"Pagar","apertoEm":"fala:\"...\"","feito":"Pago!"}'
 ```
 
+## `esteira`: Fila de imagens com um botão
+
+De 3 a 8 imagens numa fila, a do meio acesa. O cursor aperta o botão, ele vira 'feito', a fila anda duas imagens e o botão volta. O começo e o fim são o mesmo desenho: repete sem emenda.
+
+**Quando:** A pessoa escolhe entre várias coisas que se VEEM: estilos, pratos, modelos, ambientes, trabalhos feitos. É também a capa que se mexe de um carrossel do estilo Faixa. As imagens são do cliente ou do assunto, cada uma com uma coisa só, em pé, sem letra miúda; nunca a foto de um paciente ou de um cliente dele sem o pedido dizer. De 4 a 6 s, uma vez no vídeo.
+
+**Campos:**
+
+- `itens`: [{ midia, foco }]: de 3 a 8; `midia` é o id de uma imagem do projeto (o cartão é em pé, 5:6, e corta as sobras); `foco`: a altura da imagem que fica à vista, de 0 (o alto) a 100 (o pé), 50 sem dizer
+- `antes`: o que o botão diz ("Quero esse"), até 13 letras
+- `depois`: o que ele diz apertado, com um ✓ ao lado ("Pedido"), até 11 letras
+- `dica`: a etiqueta torta no alto, à esquerda ("6 estilos da Galeria"), até 21 letras (opcional)
+- `chao`: "pontos" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; "nenhum": só o desenho, como um cartão sobre o vídeo
+- `altura`: a altura do meio do desenho, em % do quadro, com o chão de pontos (opcional): suba ou desça para caber com um título
+- `dura`: quanto leva a volta inteira, em segundos (opcional). Acabou a volta, o desenho fica parado e inteiro até sair
+- `letra`: a família dos títulos: "Bricolage Grotesque" (a do estilo Faixa) ou outra da lista; sem ela, a da conta
+- `cores`: { fundo, destaque, janela } em #rrggbb, só quando a cor da marca da conta não serve (opcional)
+
+**Peças:** `antes` (Botão, campo `antes`), `depois` (Botão apertado, campo `depois`)
+
+**Prévia:** `src/telas/esteira/previa.jpg`
+
+**No projeto** (todo tempo vem da fala):
+
+```
+projeto cartao por --tela esteira --em 'fala:"..."' --ate 'fim:"..."+1.5' --lado centro --campos '{"altura":50,"letra":"Bricolage Grotesque","itens":[{"midia":"telas/esteira/1.jpg"},{"midia":"telas/esteira/2.jpg"},{"midia":"telas/esteira/3.jpg","foco":6},{"midia":"telas/esteira/4.jpg"},{"midia":"telas/esteira/5.jpg"},{"midia":"telas/esteira/6.jpg"}],"antes":"Quero esse","depois":"Pedido","dica":"6 estilos prontos"}'
+```
+
 ## `faixa`: Faixa do título
 
 O assunto do vídeo, de cara. "faixa": uma faixa de cor de lado a lado do quadro com o título em caixa alta, na letra mais pesada. "etiqueta": um cartãozinho branco de cantos redondos com o título em até duas linhas, que salta torto e endireita. "recorte": um papel da cor da marca cortado à mão, com as palavras fortes em amarelo.
@@ -1576,13 +1604,13 @@ projeto cartao por --tela legenda --em 'fala:"..."' --ate 'fim:"..."+1.5' --camp
 
 ## `leque`: Cartões que entram num campo
 
-De 3 a 5 cartões coloridos em leque. A mão pega um por um e solta num campo embaixo, que conta quantos já entraram; no fim ela aperta o botão e os cartões voltam ao leque. O começo e o fim são o mesmo desenho: repete sem emenda.
+De 3 a 6 cartões coloridos em leque. A mão pega um por um e solta num campo embaixo, que conta quantos já entraram; no fim ela aperta o botão e os cartões voltam ao leque. O começo e o fim são o mesmo desenho: repete sem emenda.
 
 **Quando:** A fala junta coisas numa só ("agenda, prontuário e receita no mesmo lugar", "cinco ingredientes", "tudo numa mala"). É também a capa que se mexe de um carrossel do estilo Faixa. Os nomes são curtos (uma palavra) e do assunto do cliente; cada cartão tem uma figura: uma imagem de fundo transparente do projeto, ou um ícone. De 4 a 6 s, uma vez no vídeo.
 
 **Campos:**
 
-- `itens`: [{ nome, cor, midia, icone }]: de 3 a 5; `nome` até 11 letras; `cor` do papel (#rrggbb, clara; opcional); a figura é `midia` (o id de uma imagem do projeto, de fundo transparente) ou `icone` (um nome da lista de ícones)
+- `itens`: [{ nome, cor, midia, icone }]: de 3 a 6; `nome` até 11 letras (com 6 cartões, até 10); `cor` do papel (#rrggbb, clara; opcional); a figura é `midia` (o id de uma imagem do projeto, de fundo transparente) ou `icone` (um nome da lista de ícones)
 - `campo`: { vazio, cheio, um, varios }: o que o campo diz antes e depois ("Solte aqui", "Tudo junto") e como se conta ("item", "itens")
 - `dica`: a etiqueta torta embaixo do campo ("Arraste e veja") (opcional)
 - `chao`: "pontos" (padrão): enche o quadro com o chão escuro de pontos, na cor da marca; "nenhum": só o desenho, como um cartão sobre o vídeo

@@ -306,16 +306,92 @@
     {
       "som": "pop",
       "em": "entrada",
-      "atraso": 0.65,
+      "atraso": 0.7,
       "ganho": 0.18,
-      "sobre": "o que está dentro chega"
+      "se": "agenda",
+      "seNao": [
+        "midia",
+        "mensagens"
+      ],
+      "ciclo": {
+        "natural": 5
+      },
+      "sobre": "o recado chega"
     },
     {
       "som": "done",
       "em": "entrada",
       "atraso": 2.1,
       "ganho": 0.22,
-      "sobre": "o último pedaço pousa"
+      "se": "agenda",
+      "seNao": [
+        "midia",
+        "mensagens"
+      ],
+      "ciclo": {
+        "natural": 5
+      },
+      "sobre": "o horário cai na agenda"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.18,
+      "seNao": [
+        "midia"
+      ],
+      "ciclo": {
+        "lista": "mensagens",
+        "ate": 5,
+        "passo": 0.75,
+        "divide": 3,
+        "desde": 1,
+        "natural": 5
+      },
+      "sobre": "cada coisa chega"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.18,
+      "seNao": [
+        "midia",
+        "mensagens",
+        "agenda"
+      ],
+      "ciclo": {
+        "lista": "numeros",
+        "ate": 4,
+        "passo": 0.75,
+        "divide": 3,
+        "desde": 1,
+        "natural": 5
+      },
+      "sobre": "cada coisa chega"
+    },
+    {
+      "som": "pop",
+      "em": "entrada",
+      "atraso": 0.3,
+      "ganho": 0.18,
+      "seNao": [
+        "midia",
+        "mensagens",
+        "agenda",
+        "numeros"
+      ],
+      "ciclo": {
+        "lista": "linhas",
+        "ate": 5,
+        "passo": 0.75,
+        "divide": 3,
+        "desde": 1,
+        "natural": 5,
+        "extra": "titulo"
+      },
+      "sobre": "cada coisa chega"
     }
   ],
   "tempos": [],
