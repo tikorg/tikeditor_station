@@ -1,0 +1,322 @@
+{
+  "id": "buraco_negro",
+  "nome": "O buraco negro",
+  "resumo": "Um buraco negro de cinema, com a luz fazendo a curva em volta da sombra, na cor da marca. O que o vídeo cita aparece, dá a volta e cai nele; os cartões saem da sombra e pousam em volta, ou giram e param um a um na batida; a câmera atravessa e o anel de luz vira a marca; no fim, a palavra é digitada numa caixa e os comentários sobem.",
+  "quando": "Abrir ou fechar um vídeo com cara de cinema: um problema que puxa tudo para o mesmo lugar, tudo o que uma marca faz girando em volta de um centro, um lançamento, uma virada de ano, uma revelação; ou UMA cena dessas (de 2 a 5 s) no meio de um vídeo de qualquer estilo. Pede música com peso. Assunto delicado ou explicação calma: outra tela.",
+  "cheia": true,
+  "livre": true,
+  "campos": {
+    "cenas": "o filme: [{ em, jeito, … }], de 1 a 8, na ordem que VOCÊ escrever. `jeito`: chega, engole, solta, orbita, mergulha, assina, chama. O que cada um pede está em `referencias/buraco_negro.md`: `palavra` e `destaque` (a frase, com o fim na cor da marca), `linha`, `itens` [{ em, texto, linha, icone, imagem, cor }]",
+    "passo": "os segundos de UMA batida da música (`batida` mede): a luz pulsa nela, contada do começo do cartão. Sem ele, nada pulsa",
+    "olhar": "de onde se olha o buraco: lado, frente, cima, baixo, perto. Sem ele, sai do nome da marca. Troque quando a ideia pedir outro, ou quando o último vídeo dela já foi assim",
+    "frase": "\"em cima\" ou \"embaixo\" do buraco. Sem ela, sai do nome da marca",
+    "nome": "o nome que assina; sem ele, o da conta",
+    "nomeEmCor": "o pedaço do nome na cor da marca, colado no `nome` (\"One\" + \"Tik\")",
+    "selo": "uma etiqueta curta ao lado do nome",
+    "logo": "um arquivo de logo sem fundo, no lugar do nome (letra escura é clareada sozinha)",
+    "letra": "a fonte: a da marca, ou uma de `fontes lista`",
+    "marca": "\"#rrggbb\": a cor da luz e dos destaques; sem ela, a da conta",
+    "acento": "\"#rrggbb\": a segunda cor dos cartões; sem ela, a da conta"
+  },
+  "textos": [
+    "nome",
+    "nomeEmCor",
+    "selo"
+  ],
+  "tipos": {
+    "cenas": {
+      "tipo": "lista",
+      "rotulo": "Cenas",
+      "itens": {
+        "palavra": {
+          "tipo": "texto",
+          "rotulo": "Frase"
+        },
+        "destaque": {
+          "tipo": "texto",
+          "rotulo": "Frase em cor"
+        },
+        "linha": {
+          "tipo": "texto",
+          "rotulo": "Linha pequena"
+        },
+        "em": {
+          "tipo": "tempo",
+          "rotulo": "Entra em"
+        }
+      }
+    },
+    "marca": {
+      "tipo": "cor",
+      "rotulo": "Cor da luz"
+    },
+    "acento": {
+      "tipo": "cor",
+      "rotulo": "Segunda cor"
+    }
+  },
+  "origem": "Animado",
+  "passagens": {
+    "entra": "corte",
+    "sai": "corte"
+  },
+  "visuais": [],
+  "previa": {
+    "quadro": 1.4
+  },
+  "exemplo": {
+    "em": 0,
+    "ate": 19.5,
+    "passo": 0.5,
+    "nome": "Casa",
+    "nomeEmCor": "Lume",
+    "selo": "Velas",
+    "marca": "#f0702a",
+    "acento": "#7a3cff",
+    "cenas": [
+      {
+        "em": 0,
+        "jeito": "chega",
+        "palavra": "Seu dia",
+        "destaque": "não para.",
+        "linha": "E tudo puxa para o mesmo lugar."
+      },
+      {
+        "em": 2.5,
+        "jeito": "engole",
+        "itens": [
+          {
+            "em": 3,
+            "texto": "Prazo de hoje",
+            "icone": "relogio"
+          },
+          {
+            "em": 3.5,
+            "texto": "Mais uma reunião",
+            "icone": "agenda"
+          },
+          {
+            "em": 4,
+            "texto": "37 mensagens",
+            "icone": "chat"
+          },
+          {
+            "em": 4.5,
+            "texto": "Contas",
+            "icone": "documento"
+          }
+        ]
+      },
+      {
+        "em": 6.5,
+        "jeito": "orbita",
+        "itens": [
+          {
+            "em": 7.5,
+            "texto": "Lavanda",
+            "linha": "Para dormir melhor",
+            "icone": "sparkles"
+          },
+          {
+            "em": 8.5,
+            "texto": "Figo",
+            "linha": "Para a casa cheia",
+            "icone": "fogo"
+          },
+          {
+            "em": 9.5,
+            "texto": "Cedro",
+            "linha": "Para ler sem pressa",
+            "icone": "livro"
+          }
+        ]
+      },
+      {
+        "em": 11.5,
+        "jeito": "mergulha"
+      },
+      {
+        "em": 12.5,
+        "jeito": "assina",
+        "linha": "Acenda e respire."
+      },
+      {
+        "em": 15,
+        "jeito": "chama",
+        "palavra": "Comente",
+        "destaque": "LUZ",
+        "linha": "e receba o guia das velas",
+        "itens": [
+          {
+            "em": 16.5,
+            "texto": "luz"
+          },
+          {
+            "em": 17,
+            "texto": "quero!"
+          },
+          {
+            "em": 17.5,
+            "texto": "LUZ",
+            "icone": "coracao"
+          },
+          {
+            "em": 18,
+            "texto": "já comentei"
+          }
+        ]
+      }
+    ]
+  },
+  "sons": [
+    {
+      "som": "sub",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "chega"
+        ]
+      },
+      "ganho": 0.24,
+      "sobre": "o buraco aparece"
+    },
+    {
+      "som": "drop-1",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "engole"
+        ]
+      },
+      "alterna": [
+        "drop-1",
+        "drop-2",
+        "drop-3"
+      ],
+      "sobre": "cada coisa entra"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "solta"
+        ]
+      },
+      "atraso": -0.12,
+      "ganho": 0.13,
+      "sobre": "um cartão sai da sombra"
+    },
+    {
+      "som": "knock",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "solta"
+        ]
+      },
+      "atraso": 0.12,
+      "sobre": "o cartão pousa"
+    },
+    {
+      "som": "whoosh-soft",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "orbita"
+        ]
+      },
+      "ganho": 0.22,
+      "sobre": "a roda de cartões se abre"
+    },
+    {
+      "som": "glide-short",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "orbita"
+        ]
+      },
+      "ganho": 0.17,
+      "sobre": "um cartão para na frente"
+    },
+    {
+      "som": "climb",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "mergulha"
+        ]
+      },
+      "atraso": 0.95,
+      "ganho": 0.22,
+      "sobre": "a câmera atravessa"
+    },
+    {
+      "som": "sub",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.28,
+      "ganho": 0.26,
+      "sobre": "o anel fecha na marca"
+    },
+    {
+      "som": "glass-3",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "assina"
+        ]
+      },
+      "atraso": 0.5,
+      "sobre": "o nome se escreve"
+    },
+    {
+      "som": "air-short",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "chama"
+        ]
+      },
+      "atraso": 0.3,
+      "sobre": "a caixa sobe"
+    },
+    {
+      "som": "typing",
+      "em": "cada:cenas",
+      "quando": {
+        "jeito": [
+          "chama"
+        ]
+      },
+      "atraso": 0.6,
+      "ganho": 0.16,
+      "sobre": "a palavra é digitada"
+    },
+    {
+      "som": "bloop",
+      "em": "cada:cenas.itens",
+      "quando": {
+        "jeito": [
+          "chama"
+        ]
+      },
+      "alterna": [
+        "bloop",
+        "blip-2",
+        "blip-3"
+      ],
+      "sobre": "cada comentário sobe"
+    }
+  ],
+  "tempos": [
+    "cenas[].em",
+    "cenas[].itens[].em"
+  ],
+  "pedacos": {}
+}

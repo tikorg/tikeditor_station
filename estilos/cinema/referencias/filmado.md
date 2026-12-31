@@ -8,6 +8,7 @@ A cena inteira nasce como um quadro de filme, com a pessoa já dentro dela, e de
 | `plano foto "<o quadro>" <x.png> [--pessoa] [--como <quadro.png>]…` | o quadro inteiro; `--pessoa`: quem está nele é a pessoa do clone; `--como`: a roupa, o lugar e a luz de outro quadro |
 | `plano rosto <x.png> --saida <pasta> "<olhar, expressão>" [--como <rosto aprovado>]` | o rosto real no quadro pronto (3, abaixo) |
 | `plano viva <x.png> "<o que acontece>" <y.mp4> --segundos 3` | o movimento, a parte cara: só de quadro que o cliente já viu e aprovou |
+| `plano viva <x.png> "<o caminho da câmera>" <y.mp4> --segundos 5 --ate <z.png>` | uma tomada só, de um quadro até o outro: a câmera dá a volta na pessoa sem corte. O próximo plano começa em `<z.png>` e emenda. Os dois quadros são do mesmo lugar, vistos de ângulos vizinhos (até uns 90°), e os dois já vistos pelo cliente. Diga na descrição para que lado a câmera anda |
 | `plano boca <y.mp4> <fala.mp3> <z.mp4>` | a boca diz uma frase feita com `voz`. Só no trecho em que ela fala. O clipe volta cortado no fim da fala: se a cena precisa continuar depois dela, siga com outro plano |
 
 **0. O preço vem antes.** Escreva os planos, faça a conta com `plano preco` (cada quadro, os rostos de perto, os segundos de movimento com meio de

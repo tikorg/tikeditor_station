@@ -2,7 +2,7 @@
  * plano preco --quadros <n> --rostos <n> --segundos <n> --fala <n>
  * plano foto "<o quadro>" <x.png> [--pessoa [--foto N]] [--como <quadro.png>]… [--formato retrato] [--nova]
  * plano rosto <quadro.png> --saida <pasta> ["<olhar e expressão>"] [--como <rosto aprovado.png>] [--quantas 3] [--perto x,y] [--assim-mesmo] [--nova]
- * plano viva <quadro.png> "<o que acontece>" <y.mp4> --segundos 3 [--comparei] [--assim-mesmo] [--sem-mostrar "<as palavras dele>"] [--nova]
+ * plano viva <quadro.png> "<o que acontece>" <y.mp4> --segundos 3 [--ate <quadro final.png>] [--comparei] [--assim-mesmo] [--sem-mostrar "<as palavras dele>"] [--nova]
  * plano boca <y.mp4> <fala.mp3> <z.mp4>
  *
  * (2026-12-26, CONTRATO_PEDIDOS 230) The shots of a filmed scene, the order's
@@ -31,7 +31,7 @@ export const USAGE = `plano preco --quadros <n> --rostos <n> --segundos <n> --fa
 plano foto "<o quadro, em inglês>" <x.png> [--pessoa] [--foto <n do clone>] [--como <quadro.png>]… [--formato retrato|feed|quadrado|paisagem]
 plano foto "<o quadro, em inglês>" <x.png> --visual filme3d|bicho|desenho3d|massinha [--personagem <desenho.png>]… [--como <quadro.png>]…
 plano rosto <quadro.png> --saida <pasta> ["<para onde olha, a expressão>"] [--como <rosto aprovado.png>] [--quantas 3] [--perto 0.4,0.3] [--assim-mesmo]
-plano viva <quadro.png> "<o que acontece, em inglês>" <y.mp4> --segundos <3 a 10> [--comparei] [--assim-mesmo] [--sem-mostrar "<as palavras dele>"]
+plano viva <quadro.png> "<o que acontece, em inglês>" <y.mp4> --segundos <3 a 10> [--ate <quadro final.png>] [--comparei] [--assim-mesmo] [--sem-mostrar "<as palavras dele>"]
 plano viva <quadro de personagem.png> "<o que acontece, em inglês>" <y.mp4> --segundos <3 a 10> --fala "<a frase>" --quem "<papel>" [--voz <id>]
 plano boca <y.mp4> <fala.mp3> <z.mp4>
 --nova: o mesmo pedido outra vez, com outro resultado (paga de novo)`
@@ -40,6 +40,7 @@ const OPCOES = {
   quadros: { type: 'string' },
   rostos: { type: 'string' },
   segundos: { type: 'string' },
+  ate: { type: 'string' },
   fala: { type: 'string' },
   visual: { type: 'string' },
   personagem: { type: 'string', multiple: true },
@@ -81,6 +82,7 @@ const DELE: Record<string, { args: [number, number]; opcoes: string[] }> = {
     args: [3, 3],
     opcoes: [
       'segundos',
+      'ate',
       'comparei',
       'assim-mesmo',
       'sem-mostrar',
@@ -186,6 +188,7 @@ export function parsePlanoArgs(argv: string[], env: Env): PlanoRequest {
       return {
         acao,
         quadro: png(a[0]!),
+        ate: v.ate === undefined ? null : png(v.ate),
         descricao: a[1]!,
         saida: mp4(a[2]!),
         segundos: numero(v.segundos, '--segundos'),

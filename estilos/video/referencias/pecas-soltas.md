@@ -36,6 +36,11 @@ vídeo é curto, ou o pedido só tem o que ele faz). Mesmo assim a ordem, a quan
 | uma coisa aberta, com o que passa por dentro | `palco_de_luz` (`corte`), com o objeto que você desenha | animado | sim |
 | uma coisa apagada que se acende | `palco_de_luz` (`acende`, `camadas`) | animado | sim |
 | a marca cunhada numa medalha de metal | `viagem_3d` (`ficha`, `assina`) | animado | sim |
+| os problemas ou as tarefas que engolem o dia, com cara de cinema | `buraco_negro` (`engole`) | animado | sim |
+| uma coleção ou os produtos saindo da sombra e ficando lado a lado | `buraco_negro` (`solta`) | animado | sim |
+| tudo o que a empresa faz, girando em volta de um centro | `buraco_negro` (`orbita`) | animado | sim |
+| a marca revelada por um anel de luz | `buraco_negro` (`assina`) | animado | sim |
+| "comente X" digitado numa caixa, com os comentários subindo | `buraco_negro` (`chama`) | animado | sim |
 | muita coisa que entra num lugar só | `pasta_viva` (`enche`, `assina`) | animado | sim |
 | as partes de um curso, de um acervo, de um serviço | `pasta_viva` (`pastas`) | animado | sim |
 | quantas aulas, páginas ou modelos existem, espalhados | `pasta_viva` (`folhas`) | animado | sim |

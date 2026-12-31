@@ -140,8 +140,12 @@ const segundos = (values.segundos ?? '0')
   .filter(n => Number.isFinite(n) && n >= 0)
 const nomes = (values.nomes ?? '').split(',').filter(Boolean)
 
-if (!segundos.length || segundos.length > 60)
-  fail('--segundos: de 1 a 60 números')
+// (2026-12-31) the whole film measured is 6 stills a second, up to 90 s: with 60 for every call,
+// `frame --movimento tudo` failed on any film over 10 s
+const MAX = values.movimento ? 541 : 60
+
+if (!segundos.length || segundos.length > MAX)
+  fail(`--segundos: de 1 a ${MAX} números`)
 
 let doc
 

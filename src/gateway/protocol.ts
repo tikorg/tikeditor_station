@@ -712,6 +712,8 @@ export type PlanoRequest =
   | {
       acao: 'viva'
       quadro: string
+      /** (2026-12-31, 263) The shot it ends on: one take from `quadro` to it, with no cut. */
+      ate?: string | null
       descricao: string
       saida: string
       segundos: number
