@@ -134,7 +134,8 @@ export const USAGE = [
   'ele fala de uma peça que a conta já fez, sem anexar ("igual ao dos óculos"): some --igual <vid_… ou img_…>, e o cartão abre com ela já marcada',
   'num vídeo pronto que ele quer em outro estilo, sem dizer qual: perguntar --modelos (a lista) e depois perguntar --modelos <id>,<id>,<id>,<id>',
   'o modelo, o estilo e a legenda ele escolhe ali: não pergunte; só quando o pedido diz o nome de um modelo ou descreve o visual (de que traço, material ou cores o vídeo é feito; não que imagens entram, onde ficam, nem o corte), ou que é só cortar ou dublar: perguntar --sem-visual <o modelo, corte, dublagem ou outro> "<só as palavras do pedido que dizem isso, até 10>"',
-  'num carrossel, imagem, logo ou mascote novo, os 4 estilos de cada um que o cliente vai ver, do que mais combina para o que menos (os nomes estão no PEDIDO.md): perguntar --estilos <id>,<id>,<id>,<id>, junto com as perguntas ou sozinho; o pedido já diz com palavras qual é: perguntar --sem-visual <o estilo, foto, existe ou outro> "<as palavras dele>"'
+  'num carrossel, imagem, logo ou mascote novo, os 4 estilos de cada um que o cliente vai ver, do que mais combina para o que menos (os nomes estão no PEDIDO.md): perguntar --estilos <id>,<id>,<id>,<id>, junto com as perguntas ou sozinho; o pedido já diz com palavras qual é: perguntar --sem-visual <o estilo, foto, existe ou outro> "<as palavras dele>"',
+  'o PEDIDO.md diz que o cliente deixou o estilo com você: escolha um e diga qual, perguntar --modelos <id> (vídeo) ou --estilos <id> (imagem); fica anotado e nada disso vai para ele'
 ].join('\n     ')
 
 /** The card the runner reads at the end of the turn (root of the work folder). */
@@ -503,6 +504,13 @@ export type MarcaDoCartao = {
   ditoLido?: true
   /** (192) The customer's words that settle the look (`--sem-visual`): no look question in this job. */
   visualDito?: string
+  /**
+   * (owner, 2027-01-01, CONTRATO_PEDIDOS 266) The words leave the style to the
+   * editor (`WorkerJob.deixaOEstilo`): the agent still says which
+   * (`--modelos`, `--estilos`), and the first is kept as the order's instead of
+   * asked ({@link escolherPorEle}).
+   */
+  livre?: true
   dispensado?: { texto: string; em: string }
 }
 
@@ -1775,6 +1783,92 @@ export function modeloNoPedido(marca: MarcaDoCartao | null) {
   return new Set(ditos.map(({ id }) => id)).size === 1 ? ditos[0]! : null
 }
 
+/**
+ * (owner, 2027-01-01, CONTRATO_PEDIDOS 266) The words leave the style to the
+ * editor ("Escolhe você o estilo … e monta direto"): what the card would ask is
+ * picked here, the agent's first of each kind, as "Escolhe você" on the card
+ * does ({@link quatroModelos}: one that spends more is never it). Kept as the
+ * order's, and the mark owes it no more. Every kind owed has to have a valid
+ * id of the agent's: the house's order is never a choice made for the subject.
+ */
+export function escolherPorEle(
+  dir: string,
+  marca: MarcaDoCartao,
+  modelos: readonly string[],
+  estilos: readonly string[]
+): string[] {
+  const doVideo = marca.aparencia ? marca.modelos : undefined
+  const deles = marca.estilos ?? []
+  const falta = [
+    ...(doVideo && !doVideo.podem.some(({ id }) => modelos.includes(id))
+      ? [`${MODELOS} <id> (os ids em "Os modelos deste vídeo", no PEDIDO.md)`]
+      : []),
+    ...(deles.some(({ podem }) => !podem.some(({ id }) => estilos.includes(id)))
+      ? [
+          `${ESTILOS} <id>${deles.length > 1 ? `, um de cada tipo (${deles.map(({ de }) => de).join(', ')})` : ''} (os ids em "Os estilos", no PEDIDO.md)`
+        ]
+      : [])
+  ]
+
+  if (falta.length)
+    throw new UsageError(
+      `o cliente deixou o estilo com você: escolha o que mais combina com o assunto e diga qual, na mesma chamada: perguntar ${falta.join(' ')}. Nada disso vai para ele.`
+    )
+
+  const linhas: string[] = []
+
+  if (doVideo) {
+    const id = quatroModelos(modelos, doVideo)[0]!
+    const nome = doVideo.podem.find(modelo => modelo.id === id)!.nome
+
+    guardarModeloDito(dir, id)
+    linhas.push(
+      `O modelo do vídeo é ${nome}, escolhido por você: crie a peça com \`--modelo ${id}\`.`
+    )
+  }
+
+  for (const dele of deles) {
+    const id = quatroModelos(estilos, dele)[0]!
+    const estilo = dele.podem.find(um => um.id === id)!
+
+    guardarEstiloDito(dir, dele.de, id)
+    linhas.push(
+      `O estilo (${dele.de}) é ${estilo.nome}, escolhido por você, do começo ao fim. ${estilo.como}`
+    )
+  }
+
+  const {
+    aparencia: _aparencia,
+    modelos: _modelos,
+    estilos: _estilos,
+    pedido: _pedido,
+    ...resto
+  } = marca
+
+  writeFileSync(
+    path.join(dir, CARTAO_ARQUIVO),
+    JSON.stringify({
+      ...resto,
+      ...(doVideo ? { visualDito: DEIXOU_COM_VOCE } : {}),
+      ...(deles.length
+        ? {
+            estilosDitos: {
+              ...marca.estilosDitos,
+              ...Object.fromEntries(
+                deles.map(({ de }) => [de, DEIXOU_COM_VOCE])
+              )
+            }
+          }
+        : {})
+    })
+  )
+
+  return linhas
+}
+
+/** (266) What the mark keeps in the place of the customer's words. */
+const DEIXOU_COM_VOCE = 'o cliente deixou o estilo com o editor'
+
 /** (CONTRATO_PEDIDOS 80) Whether the station's mark says this turn's card owes the duration question. */
 export function devePerguntarDuracao(dir: string) {
   try {
@@ -1933,6 +2027,21 @@ if (import.meta.main) {
       )
     }
 
+    // (266) the words leave the style to the editor: kept here, never asked;
+    // what else the card asks goes on without it
+    let escolhidos: string[] = []
+
+    if (
+      marca?.livre &&
+      !troca &&
+      !marca.semTipo &&
+      (marca.aparencia || marca.estilos?.length)
+    ) {
+      escolhidos = escolherPorEle(dir, marca, modelos ?? [], estilos ?? [])
+      console.log(escolhidos.join('\n'))
+      marca = lerMarcaDoCartao(dir)
+    }
+
     // (2026-12-20) `--nada` with questions on stdin too: the questions are
     // asked (V2 #10: `--modelos … --nada "…" <<'FIM'` with the two roles'
     // voices, and the card went with only the models)
@@ -1947,6 +2056,18 @@ if (import.meta.main) {
         (argv.length || !disseQuais
           ? argv.join(' ').trim()
           : (await lerStdin()).trim())
+
+    // (266) only the style came: nothing goes to the customer
+    if (escolhidos.length && disseQuais && !nada && !lido) {
+      console.log(
+        marca?.elementos || marca?.duracao
+          ? 'Nada foi para o cliente. Pergunte com `perguntar` só o que muda a peça e só ele sabe, ou `perguntar --nada "<onde está cada resposta>"`, e monte.'
+          : 'Nada foi para o cliente: monte agora. Na resposta, diga em uma frase o estilo que você escolheu.'
+      )
+
+      return
+    }
+
     const soOVisual =
       (nada || (disseQuais && !lido)) &&
       (marca?.aparencia === true || Boolean(marca?.estilos?.length)) &&

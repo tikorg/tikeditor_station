@@ -375,7 +375,7 @@ o que copiar (a cópia tem a duração e o formato do exemplo): monte. Peça pro
   do cartão e a 1ª opção levam o nome ou o lugar que você ACHOU e a fala não disse: "É a da Ana Lima, de Recife?", com "É a da Ana Lima" e "É outra".
 - **O jeito da peça ele escolhe**, vendo 4 exemplos que você separa (nomes no `PEDIDO.md`): vídeo novo ou pronto em
   outro estilo, `perguntar --modelos a,b,c,d`; carrossel, imagem, logo ou mascote novo, `perguntar --estilos a,b,c,d`.
-  Numa logo ou arte da marca, nome, cores e "Sobre a empresa" da conta respondem o resto: não pergunte símbolo nem sensação.
+  Ele deixou o estilo com você (o `PEDIDO.md` diz)? Diga UM no mesmo comando e monte: não vai para ele. Numa logo ou arte da marca, nome, cores e "Sobre a empresa" da conta respondem o resto: não pergunte símbolo nem sensação.
 - **Nunca pergunte** estilo, cartão nem legenda (vêm nessa escolha), nome, registro profissional, o que a conta tem, o
   que o pedido já diz, nem licença para fazer o que ele pediu. Material que falta é o `FALTOU.md`, não pergunta.
 - **O que falta agora vai numa chamada só de `perguntar`**: de 1 a 4 perguntas, cada uma com 2 a 4 opções curtas
