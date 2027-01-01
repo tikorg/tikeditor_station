@@ -157,7 +157,9 @@ export const TOOL_TIMEOUT_SECONDS = {
   // (2026-12-22, CONTRATO_PEDIDOS 205) 4 to 8 min a scene, three at a time
   trocar: 90 * 60,
   // (2026-12-26, CONTRATO_PEDIDOS 230) a still in ~1 min, a clip in 2 to 6
-  plano: 40 * 60
+  plano: 40 * 60,
+  // (2027-01-01, CONTRATO_PEDIDOS 264) the machine's start (~4 min), a wait for its turn, up to 240 frames
+  cinema: 75 * 60
 } as const
 
 export const GATEWAY_ROUTES = {
@@ -180,7 +182,9 @@ export const GATEWAY_ROUTES = {
   // (2026-12-22, CONTRATO_PEDIDOS 205) other clothes and another place at each snap of the fingers
   trocar: '/ferramentas/trocar',
   // (2026-12-26, CONTRATO_PEDIDOS 230) the shots of a filmed scene, the clone in them
-  plano: '/ferramentas/plano'
+  plano: '/ferramentas/plano',
+  // (2027-01-01, CONTRATO_PEDIDOS 264) a 3D scene's frames on our cloud GPU
+  cinema: '/ferramentas/cinema'
 } as const
 
 export type ToolName = Exclude<keyof typeof GATEWAY_ROUTES, 'health'>
@@ -327,6 +331,8 @@ export const GATEWAY_ERRORS = {
   sceneSwapFailed: 'E_TROCA_FALHOU',
   /** (2026-12-26, CONTRATO_PEDIDOS 230) `plano`: a still or a clip was not made. What was paid stays in the cache. */
   shotFailed: 'E_PLANO_FALHOU',
+  /** (2027-01-01, CONTRATO_PEDIDOS 264) `cinema`: the frames were not drawn (the scene's own error included, said in words). */
+  sceneFailed: 'E_CENA_FALHOU',
   /** In an `erro` line: anything else that broke on the station. */
   internal: 'E_ESTACAO'
 } as const
@@ -668,6 +674,40 @@ export type TrocarResult = {
 | clip say a sentence of the clone's voice. Usage line: `imagem`.
 |
 */
+
+/** (2027-01-01, CONTRATO_PEDIDOS 264) A 3D scene drawn on our cloud GPU (`src/gateway/tools/cinema.ts`); the `cinema` command asks it, never the agent by hand. */
+export type CinemaRequest = {
+  acao: 'desenhar'
+  /** The scene's folder in one `.tar`. */
+  pacote: string
+  /** The scene's file inside it. */
+  cena: string
+  modo: 'prova' | 'filme'
+  /** Frames from 1. */
+  quadros: number[]
+  largura: number
+  altura: number
+  semFundo: boolean
+  /** Where the frames come back, in one `.tar`. */
+  saida: string
+}
+
+export type CinemaResult = {
+  /** Null = no frame was drawn. */
+  saida: WorkPath | null
+  /** What Blender said of the scene (`rodar.py`'s `montada`). */
+  montada: Record<string, unknown> | null
+  /** Seconds of each frame drawn. */
+  tempos: number[]
+  feitos: number
+  /** Why it stopped before the last frame; '' = it did not. */
+  aviso: string
+}
+
+/** Frames of one call: ~10 s of film. */
+export const CINEMA_MAX_QUADROS = 240
+export const CINEMA_MAX_QUADROS_PROVA = 12
+export const CINEMA_MAX_PACOTE_BYTES = 300 * 1024 * 1024
 
 export type PlanoRequest =
   | {
@@ -1705,6 +1745,7 @@ export type GatewayTools = {
   dublar: ToolCall<DublarRequest, DublarResult>
   trocar: ToolCall<TrocarRequest, TrocarResult>
   plano: ToolCall<PlanoRequest, PlanoResult>
+  cinema: ToolCall<CinemaRequest, CinemaResult>
 }
 
 /**

@@ -1,0 +1,3 @@
+#!/bin/sh
+# cinema prova|filmar|conferir: a 3D scene written for Blender, looked at and filmed (here, or on the cloud GPU through the station gateway)
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../../render/cinema/cinema.mjs" "$@"

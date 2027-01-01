@@ -6,9 +6,12 @@
  *   filmar   <cena.py> --saida <x.mp4> [--so 2.0-3.5]          the film; a frame already drawn of the same scene is kept
  *   conferir <x.mp4>                                           stuck, black and stray frames, and where it jumps
  *
+ * Blender runs here when this machine has a GPU that films in a reasonable time; else the station's cloud GPU draws the
+ * frames (CONTRATO_PEDIDOS 264) and everything else of the command stays the same.
+ *
  * One line of JSON per answer on stdout. Blender's own talk goes to `<trabalho>/blender.log`.
  */
-import { execFileSync, spawn } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   copyFileSync,
@@ -24,6 +27,8 @@ import {
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
+
+import { callTool, toWorkPath } from '../../tools/src/lib.ts'
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 const FORMATOS = {
@@ -77,10 +82,10 @@ const ff = (args, opt = {}) =>
   })
 const nome = n => String(n).padStart(5, '0')
 
-/** The scene's own print: its folder's files (the .py, the pictures, the models). */
-function marca(cena) {
-  const h = createHash('sha256'),
-    pasta = path.dirname(path.resolve(cena))
+/** The scene's files: what its print is made of, and what goes to the cloud GPU. */
+function arquivos(cena) {
+  const pasta = path.dirname(path.resolve(cena)),
+    lista = []
   const anda = d => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((x, y) =>
       x.name < y.name ? -1 : 1
@@ -89,11 +94,93 @@ function marca(cena) {
       const p = path.join(d, e.name)
       if (e.isDirectory()) anda(p)
       else if (/\.(py|png|jpe?g|glb|hdr|exr|json|ttf|otf|webp)$/i.test(e.name))
-        h.update(path.relative(pasta, p)).update(readFileSync(p))
+        lista.push(path.relative(pasta, p))
     }
   }
   anda(pasta)
+  return { pasta, lista }
+}
+
+/** The scene's own print: its folder's files (the .py, the pictures, the models). */
+function marca(cena) {
+  const h = createHash('sha256'),
+    { pasta, lista } = arquivos(cena)
+  for (const rel of lista)
+    h.update(rel).update(readFileSync(path.join(pasta, rel)))
   return h.digest('hex').slice(0, 16)
+}
+
+/** A film past this on this computer goes to the cloud: its GPU is none, or weak for this scene. */
+const MAX_MINUTOS_AQUI = 25
+/** Frames of one call to the cloud; a longer film goes on in the next command. */
+const MAX_QUADROS_NUVEM = 240
+const temNuvem = Boolean(
+  process.env.TIK_GATEWAY_URL && process.env.TIK_PEDIDO_TOKEN
+)
+const temBlender = () =>
+  spawnSync(BLENDER, ['--version'], { stdio: 'ignore' }).status === 0
+const medida = trabalho => path.join(trabalho, 'medida.json')
+
+/** Here or in the cloud, by what the last still of this scene measured on this computer. */
+function naNuvem(trabalho) {
+  if (!temNuvem) return false
+  if (!temBlender()) return true
+  try {
+    return JSON.parse(readFileSync(medida(trabalho), 'utf8')).fraca === true
+  } catch {
+    return false
+  }
+}
+
+const desenhar = (pedido, trabalho) =>
+  naNuvem(trabalho) ? nuvem(pedido, trabalho) : blender(pedido, trabalho)
+
+/** The same request and the same answer as `blender`, on the station's cloud GPU. */
+async function nuvem(pedido, trabalho) {
+  const { pasta, lista } = arquivos(pedido.cena),
+    ida = path.join(trabalho, 'cena.tar'),
+    volta = path.join(trabalho, 'quadros.tar'),
+    nomes = path.join(trabalho, 'cena.txt'),
+    quadros = pedido.quadros.slice(0, MAX_QUADROS_NUVEM)
+  let dito = ''
+  writeFileSync(nomes, lista.join('\n') + '\n')
+  execFileSync('tar', ['-cf', ida, '-C', pasta, '-T', nomes])
+  try {
+    const r = await callTool(
+      'cinema',
+      {
+        acao: 'desenhar',
+        pacote: toWorkPath(ida, process.env),
+        cena: path.basename(pedido.cena),
+        modo: pedido.modo,
+        quadros,
+        largura: pedido.largura,
+        altura: pedido.altura,
+        semFundo: pedido.semFundo,
+        saida: toWorkPath(volta, process.env)
+      },
+      process.env,
+      l => {
+        if (l.detalhe && l.detalhe !== dito)
+          process.stderr.write(`${(dito = l.detalhe)}\n`)
+      }
+    )
+    if (r.saida) execFileSync('tar', ['-xf', volta, '-C', pedido.saida])
+    if (!r.feitos)
+      return { tempos: [], erro: { mensagem: r.aviso || 'nenhum quadro saiu' } }
+    return {
+      tempos: r.tempos,
+      montada: r.montada,
+      aviso: r.aviso,
+      naNuvem: true,
+      fim: true,
+      parou: r.feitos < pedido.quadros.length
+    }
+  } catch (e) {
+    return { tempos: [], erro: { mensagem: e.message } }
+  } finally {
+    for (const p of [ida, volta, nomes]) rmSync(p, { force: true })
+  }
 }
 
 function blender(pedido, trabalho) {
@@ -229,7 +316,7 @@ if (acao === 'prova') {
   const saida = path.join(trabalho, 'prova')
   rmSync(saida, { recursive: true, force: true })
   mkdirSync(saida, { recursive: true })
-  const r = await blender(
+  const r = await desenhar(
     {
       ...base,
       modo: 'prova',
@@ -261,7 +348,14 @@ if (acao === 'prova') {
     meio =
       r.tempos.slice(1).sort((x, y) => x - y)[
         Math.floor((r.tempos.length - 1) / 2)
-      ] ?? r.tempos[0]
+      ] ?? r.tempos[0],
+    // measured on one small scene: 6 times the quick still's
+    minutos = +((meio * 6 * total) / 60).toFixed(0) || 1
+  if (!r.naNuvem)
+    writeFileSync(
+      medida(trabalho),
+      JSON.stringify({ fraca: !m.placa || minutos > MAX_MINUTOS_AQUI })
+    )
   sai({
     folha,
     segundos: qs.map(n => +((n - 1) / FPS).toFixed(2)),
@@ -272,14 +366,19 @@ if (acao === 'prova') {
     placa: m.placa,
     imagensQueFaltam: m.imagensQueFaltam,
     segundosPorQuadro: meio,
-    ...(m.placa
-      ? {}
-      : {
-          aviso:
-            'sem placa de vídeo: o filme sai no processador, muito mais devagar'
-        }),
-    // measured on one small scene: 6 times the quick still's
-    filmeEmMinutos: +((meio * 6 * total) / 60).toFixed(0) || 1
+    ...(r.naNuvem
+      ? {
+          onde: 'placa na nuvem: a hora aberta é cobrada uma vez e serve às próximas provas e filmes desta conta'
+        }
+      : temNuvem && naNuvem(trabalho)
+        ? { onde: 'o filme desta cena sai na placa da nuvem, que é cobrada' }
+        : m.placa
+          ? {}
+          : {
+              aviso:
+                'sem placa de vídeo: o filme sai no processador, muito mais devagar'
+            }),
+    filmeEmMinutos: minutos
   })
 } else {
   if (!a.saida?.endsWith('.mp4') && !a['sem-fundo'])
@@ -324,7 +423,7 @@ if (acao === 'prova') {
   const falta = quer.filter(n => !pronto(n)),
     t0 = Date.now()
   if (falta.length) {
-    const r = await blender(
+    const r = await desenhar(
       {
         ...base,
         modo: 'filme',
@@ -342,6 +441,7 @@ if (acao === 'prova') {
       if (f2) {
         sai({
           continua: true,
+          ...(r.aviso ? { aviso: r.aviso } : {}),
           prontos: total - f2,
           faltam: f2,
           minutosQueFaltam: +(
@@ -349,7 +449,11 @@ if (acao === 'prova') {
             60000 /
             Math.max(1, falta.length - f2)
           ).toFixed(0),
-          faca: 'rode o mesmo comando de novo, sem mudar a cena: ele segue de onde parou'
+          ...(r.aviso
+            ? {}
+            : {
+                faca: 'rode o mesmo comando de novo, sem mudar a cena: ele segue de onde parou'
+              })
         })
         process.exit(0)
       }

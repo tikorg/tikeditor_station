@@ -13,7 +13,7 @@ def diz(tipo, **k): print('CINEMA ' + json.dumps({'tipo': tipo, **k}, ensure_asc
 def placa():
     """A placa que existir; sem nenhuma, o processador (muito mais lento: quem chamou decide)."""
     p = bpy.context.preferences.addons['cycles'].preferences
-    for tipo in ('OPTIX', 'CUDA', 'METAL', 'HIP', 'ONEAPI'):
+    for tipo in P.get('placas') or ('OPTIX', 'CUDA', 'METAL', 'HIP', 'ONEAPI'):
         try: p.compute_device_type = tipo; p.get_devices()
         except Exception: continue
         achou = [d for d in p.devices if d.type == tipo]
@@ -48,6 +48,9 @@ try:
     y.use_denoising = True; y.denoiser = 'OPENIMAGEDENOISE'
     try: y.denoising_use_gpu = bool(tipo)
     except Exception: pass
+    if P.get('limpezaRapida'):
+        # The cloud GPU machine has 2 processors and no denoiser on its card: 39 s a frame the usual way, under 2 this one.
+        y.denoising_use_gpu = False; y.denoising_prefilter = 'NONE'; y.denoising_quality = 'FAST'
     if y.sample_clamp_indirect == 0: y.sample_clamp_indirect = 6
     R = S.render; R.resolution_x, R.resolution_y, R.resolution_percentage = P['largura'], P['altura'], P['pct']
     R.use_persistent_data = True; R.film_transparent = False if not P.get('semFundo') else True

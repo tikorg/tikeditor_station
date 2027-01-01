@@ -19,7 +19,7 @@ Há dois jeitos de fazer um plano, e o olho percebe na hora quando os dois estã
   de verdade. Pessoa real diante de cenário ou de figurante modelado é o pior resultado que existe: vira piada.
 - Na dúvida, ponha lado a lado um quadro com a pessoa e um quadro do mundo: parecem tirados pela mesma câmera, no mesmo dia? Se não, refaça
   o mundo, não a pessoa.
-- `cinema` não existe em toda máquina (`command -v cinema`). Se não existir, faça tudo filmado; se o pedido só funciona construído, diga isso ao cliente antes de começar.
+- A placa pode não estar disponível (o comando diz). Sem ela, faça tudo filmado; se o pedido só funciona construído, diga isso ao cliente antes de começar.
 - Escreva a escolha e o motivo no alto do `out/planos.md`.
 
 ## O trabalho, na ordem
@@ -53,7 +53,10 @@ Há dois jeitos de fazer um plano, e o olho percebe na hora quando os dois estã
 | `cinema conferir <x.mp4>` | quadro preto, parado, solto, e onde salta |
 
 `--formato em-pe` (padrão), `deitado`, `quadrado`, `feed`. A prova diz os segundos por quadro e os minutos do filme.
-Filmar demora: um comando filma por até 9 minutos e guarda os quadros; se a resposta disser `continua`, rode o mesmo comando de novo. Faça a conta antes, filme um plano por vez, e nunca filme uma cena que você não olhou em prova.
+O computador tem placa de vídeo boa: a cena sai nele, sem custo. Não tem, ou ela levaria mais de 25 minutos: sai numa placa na nuvem, que é cobrada
+por hora inteira, e a resposta diz isso em `onde`. A hora aberta serve a todas as provas e filmes seguintes, então deixe as cenas escritas antes da
+primeira prova e use a hora até o fim. Antes de abrir a primeira, avise o cliente (`avisar`) que a cena em 3D tem esse custo a mais.
+Filmar demora: um comando filma por até 9 minutos (na nuvem, até uns 50) e guarda os quadros; se a resposta disser `continua`, rode o mesmo comando de novo. Faça a conta antes, filme um plano por vez, e nunca filme uma cena que você não olhou em prova.
 
 ## A cena construída
 
