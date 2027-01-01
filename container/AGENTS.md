@@ -74,6 +74,12 @@ Trabalhe SOMENTE dentro de `/work`. Nunca leia nem escreva fora dela (nem em `/t
   `recortar <foto> --objeto --saida midias/<nome>.png`. Abra a prévia que ele desenha no fundo escuro
   (`quadros/recorte-<nome>.png`): um buraco no produto (o branco dele saiu junto com o fundo branco da foto)
   = recorte outra foto da folha. Uma página que você já sabe: `--link <url>`.
+- **O vídeo de verdade de um fato pela `pesquisa video`.** Uma empresa, um lançamento, uma descoberta quase
+  sempre tem um vídeo de quem fez. `pesquisa video "<título ou nome> <quem fez>"` procura no YouTube e mostra
+  o canal de cada um: o certo é o do canal oficial (o título exato e o @ saem da `pesquisa` do fato), nunca a
+  cópia de outro. `pesquisa video <link>` baixa (YouTube, Instagram, Facebook, X ou TikTok): põe o
+  arquivo em `entrada/pesquisa/videos/` e diz quem publicou. Olhe o que cada trecho mostra (`frame --midia`) e
+  use em movimento, sem o som dele, com o crédito na tela ("Vídeo: <quem publicou>").
 - **A cara de um site você vê pela `pesquisa site`.** Quando a peça precisa ter o visual de um produto que
   tem site (o do pedido, o da conta): `pesquisa site <https://endereço>` abre o site e traz até 3 imagens
   dele para `entrada/pesquisa/site/` (no computador, a página inteira, no celular) e o estilo medido: as
@@ -250,10 +256,15 @@ estatística, uma notícia, o preço de um produto: você pesquisa (`pesquisa`),
 produto de outra marca que a peça mostra também (`pesquisa imagem`). Um link que o cliente mandou você lê
 com `pesquisa --link`. Só pede o que a pesquisa não achou e só ele tem.
 
+**Diga o que você tentou, nunca "não está disponível".** Só diga que um vídeo, uma foto ou uma página não existe
+ou não abriu depois de procurar e de tentar o endereço. Um comando recusado ou que falhou é isso que você conta:
+onde o material está e que não deu para trazer daqui, para o cliente poder mandar.
+
 **A fala conta algo que aconteceu? Vá atrás.** Na gravação ou no pedido alguém criou, lançou, descobriu ou
 anunciou uma coisa ("um jovem de 20 anos criou um óculos na Nigéria"): existe uma notícia, com nome, fotos,
 vídeo e números de verdade. Procure com o que a fala dá (o nome pode vir errado na transcrição: procure também
-pela coisa e pelo lugar), confira que é a mesma e use o que ela tem no lugar de imagem genérica. O cartão de
+pela coisa e pelo lugar), confira que é a mesma e use o que ela tem no lugar de imagem genérica: o vídeo de
+quem fez vem primeiro (`pesquisa video`), a foto parada só onde não há vídeo. O cartão de
 perguntas do vídeo confirma que é ela, com o nome ou o lugar achado na pergunta e na opção. Sem cartão neste turno, siga com ela e diga na
 resposta qual usou e a fonte.
 

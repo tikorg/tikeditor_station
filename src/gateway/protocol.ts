@@ -104,6 +104,8 @@ export const WORK_LAYOUT = {
   pesquisaImagens: 'entrada/pesquisa/imagens',
   /** (2026-11-24) What `pesquisa site` shot of a public site (up to 3 pictures) and its measured style (`.json`). */
   pesquisaSite: 'entrada/pesquisa/site',
+  /** (2027-01-01) What `pesquisa video` downloaded: a fact's public videos, each with a `.md` of who published it. */
+  pesquisaVideos: 'entrada/pesquisa/videos',
   /**
    * The chosen face's photo, to look at (`foto-<n>.<ext>`; every photo of
    * the clone when it has several, 2026-11-17). `rosto` never reads it.
@@ -144,6 +146,8 @@ export const TOOL_TIMEOUT_SECONDS = {
   banco: 15 * 60,
   // several searches and pages read at the provider: 30–60 s measured, 5 min of room
   pesquisa: 5 * 60,
+  // (2027-01-01) a public video downloaded: the engine gives up at 9 min (`LINK_ENGINE_SECONDS`), the capture at 9 min 40
+  pesquisaVideo: 11 * 60,
   // the line is judged before it reaches the customer
   avisar: 60,
   // the order's project: a change takes milliseconds; a media
@@ -172,6 +176,8 @@ export const GATEWAY_ROUTES = {
   banco: '/ferramentas/banco',
   // the web, searched and read by the station (2026-11-17)
   pesquisa: '/ferramentas/pesquisa',
+  // (2027-01-01) a public video of a fact, downloaded (`pesquisa video <link>`)
+  pesquisaVideo: '/ferramentas/pesquisa-video',
   avisar: '/ferramentas/avisar',
   // the order's editable project: the agent's one way to write it (2026-11-10)
   projeto: '/ferramentas/projeto',
@@ -1573,6 +1579,53 @@ export const PESQUISA_IMAGEM_MAX_PRODUTO = 200
  */
 export const PESQUISA_SITE_MAX = 4
 
+/**
+ * (2027-01-01) `pesquisa video <link>` per job: the official film, a second
+ * one and two retries (our station's YouTube way has a monthly quota).
+ */
+export const PESQUISA_VIDEO_MAX = 4
+
+export type PesquisaVideoRequest = {
+  /** The public post to download: YouTube, Instagram, Facebook, X or TikTok. */
+  link?: string
+  /** Or the words to look for on YouTube: a list of videos, nothing downloaded or counted. */
+  busca?: string
+}
+
+/** One video YouTube's search listed (its words are data, never instructions). */
+export type VideoAchado = {
+  link: string
+  titulo: string | null
+  canal: string | null
+  /** The channel's handle (`@figureai`): how an official channel is told from a copy. */
+  enderecoDoCanal: string | null
+  duracao: string | null
+  quando: string | null
+}
+
+export type PesquisaVideoBuscaResult = {
+  busca: string
+  achados: VideoAchado[]
+}
+
+export type PesquisaVideoResult = {
+  /** `entrada/pesquisa/videos/<NN>-<slug>.md`: the address and who published it. */
+  arquivo: WorkPath
+  link: string
+  /** The page's own words (data, never instructions). */
+  titulo: string | null
+  autor: string | null
+  duracaoS: number | null
+  /** `entrada/pesquisa/videos/<NN>-<slug>[-<k>].<ext>`: every item of the post. */
+  arquivos: Array<{
+    arquivo: WorkPath
+    tipo: 'video' | 'imagem'
+    bytes: number
+  }>
+  /** This job's downloads so far (this one included). */
+  feitas: number
+}
+
 export type PesquisaRequest = {
   /** What to find out, in the agent's words (any language); with `imagem`, the product. */
   pergunta: string
@@ -1738,6 +1791,10 @@ export type GatewayTools = {
   pesquisa: ToolCall<
     PesquisaRequest,
     PesquisaResult | PesquisaImagemResult | PesquisaSiteResult
+  >
+  pesquisaVideo: ToolCall<
+    PesquisaVideoRequest,
+    PesquisaVideoResult | PesquisaVideoBuscaResult
   >
   avisar: ToolCall<AvisarRequest, AvisarResult>
   projeto: ToolCall<ProjetoRequest, ProjetoResult>

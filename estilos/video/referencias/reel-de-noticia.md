@@ -14,10 +14,16 @@ Antes de montar, com a transcrição lida:
 3. **Diga ao cliente qual achou**, com a fonte, e pergunte se é essa quando ainda dá para perguntar (`perguntar`,
    no mesmo cartão das outras dúvidas): "É a do ônibus elétrico feito em Recife?" (curta: quem ou o quê, e onde). Não dá mais para
    perguntar, ou a dúvida não muda o vídeo: siga e diga na resposta qual notícia usou e de onde veio.
-4. **Traga o que ela tem de verdade**: a foto da pessoa, a da coisa, o vídeo dela funcionando, o lugar, os
-   números. Uma foto real da notícia vale mais que qualquer imagem do banco. O que não tem foto
+4. **Traga o vídeo de quem fez, antes de montar.** Procure o vídeo oficial da notícia (o canal da empresa no
+   YouTube, o post de quem criou, a página que o pedido deu): `pesquisa video "<título> <quem fez>"` acha,
+   `pesquisa video <link>` baixa. Veja o que cada trecho mostra e ponha cada um na frase que fala
+   dele, em movimento, com o crédito "Vídeo: <quem publicou>".
+   Um reel de notícia só de fotos paradas só sai quando a busca não achou vídeo nenhum ou ele não baixou, e a
+   resposta diz qual dos dois foi, com o endereço.
+5. **E o resto que ela tem de verdade**: a foto da pessoa, a da coisa, o lugar, os números. Uma foto real da
+   notícia vale mais que qualquer imagem do banco. O que não tem foto
    (como funciona, onde fica, quanto custa) é cena da biblioteca.
-5. **A fala manda no fato.** A fonte diz outra coisa (a idade, o ano)? Na tela vai o que a fala diz, e a
+6. **A fala manda no fato.** A fonte diz outra coisa (a idade, o ano)? Na tela vai o que a fala diz, e a
    resposta conta a diferença. Um número que só a fonte tem só entra com a fonte pequena na tela.
    Fonte fraca ou manchete exagerada fica de fora.
 
